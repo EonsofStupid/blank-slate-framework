@@ -145,6 +145,15 @@ src/
     README.md
     registry.gen.server.ts
     registry.gen.ts
+  integrations/
+    supabase/
+      auth-attacher.ts
+      auth-middleware.ts
+      client.server.ts
+      client.ts
+      cron-auth.ts
+      previewAuthStorage.ts
+      types.ts
   lib/
     coldlight/
       AGENTS.md
@@ -210,8 +219,11 @@ src/
   server.ts
   start.ts
   styles.css
+supabase/
+  config.toml
 tokens/
   README.md
+.env
 .gitignore
 AGENTS.md
 README.md
