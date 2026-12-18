@@ -37,7 +37,7 @@
       "author": "project",
       "problem": "A file imports an adapter's provider or contract file directly.",
       "pattern": {
-        "ref": "docs/architecture/adapters.md",
+        "ref": ".ai/specs/adapters.md",
         "summary": "App code imports only @/adapters/<name>, the contract and factory."
       },
       "remediation": "Import from @/adapters/<name>. Export the missing type or factory from that adapter's index.ts if it is not there.",
@@ -51,7 +51,7 @@
       "author": "project",
       "problem": "A vendor SDK is imported outside the one folder allowed to import it.",
       "pattern": {
-        "ref": "docs/architecture/adapters.md",
+        "ref": ".ai/specs/adapters.md",
         "summary": "Each external service sits behind an adapter; its SDK is imported only in src/adapters/<name>/providers/."
       },
       "remediation": "Call the adapter instead of the SDK. If the adapter lacks the operation, add it to the contract and to every provider.",
@@ -65,7 +65,7 @@
       "author": "project",
       "problem": "Zod is imported. Runtime validation uses ArkType only.",
       "pattern": {
-        "ref": "docs/reference/arktype.md",
+        "ref": ".ai/reference/arktype.md",
         "summary": "Schemas are ArkType types at module scope; server functions validate with assertInput(schema)."
       },
       "remediation": "Write the schema with ArkType and derive the type from it.",
@@ -79,11 +79,95 @@
       "author": "project",
       "problem": "The Next.js server-only package is imported. TanStack Start does not use it.",
       "pattern": {
-        "ref": "docs/reference/biome.md",
+        "ref": ".ai/reference/biome.md",
         "summary": "A server-only module is named *.server.ts; the build keeps it out of the browser bundle."
       },
       "remediation": "Remove the import and name the module *.server.ts.",
       "extend": "None. This follows the framework's own convention."
+    },
+    {
+      "id": "kb/required-file",
+      "version": 1,
+      "source": "fitness",
+      "scope": "the project root and every major boundary",
+      "author": "project",
+      "problem": "A file the knowledge base requires is missing.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#required-files",
+        "summary": "A fixed set of files exists in every project, plus AGENTS.md and README.md at each major boundary."
+      },
+      "remediation": "Create the file with real content for its job. Do not create an empty placeholder.",
+      "extend": "A new required file is added to the required list in fitness.config.json and to the table in the knowledge-base spec."
+    },
+    {
+      "id": "kb/size",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every markdown file outside test fixtures",
+      "author": "project",
+      "problem": "A knowledge-base file is outside its line or byte limit.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#limits",
+        "summary": "Each kind of file has a line cap and a byte cap; the root set also has a 15-line minimum."
+      },
+      "remediation": "Over the cap: split the file by topic and link the parts from the parent. Under the minimum: the file is missing content its job requires; write that content, never filler.",
+      "extend": "Limits change only through a decision, then in fitness.config.json."
+    },
+    {
+      "id": "kb/taxonomy",
+      "version": 1,
+      "source": "fitness",
+      "scope": ".ai/**/*.md",
+      "author": "project",
+      "problem": "A file under .ai/ does not open with its kind, parent, owner and status, or uses a value that is not allowed.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#taxonomy",
+        "summary": "The first line is a comment: <!-- kind: ... | parent: ... | owner: ... | status: ... -->."
+      },
+      "remediation": "Add or correct the first line. The parent is the file one hop closer to the root, as a path relative to this file.",
+      "extend": "A new kind or status is added to fitness.config.json and to the knowledge-base spec together."
+    },
+    {
+      "id": "kb/link",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every markdown file outside test fixtures",
+      "author": "project",
+      "problem": "A link or a backticked pointer leads to a file or heading that does not exist.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#links",
+        "summary": "A pointer is a markdown link to the one file that owns the fact, and every link resolves."
+      },
+      "remediation": "Point the link at the file that owns the fact now. If the fact moved, link to its new home; if it is gone, remove the sentence.",
+      "extend": "History files (decisions, ledger, plans) may mention old paths in backticks; real links in them must still resolve."
+    },
+    {
+      "id": "kb/reachable",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every markdown file outside test fixtures",
+      "author": "project",
+      "problem": "A knowledge-base file cannot be reached from the root AGENTS.md in three hops or fewer.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#links",
+        "summary": "Every governed file is within three hops of the root rules by following links."
+      },
+      "remediation": "Link the file from its parent: the map for .ai/ files, the structure spec for a boundary, the folder README for files beside it.",
+      "extend": "A deeper tree needs an index file closer to the root, not a higher hop limit."
+    },
+    {
+      "id": "kb/ledger",
+      "version": 1,
+      "source": "fitness",
+      "scope": ".ai/ledger/ and accepted decisions",
+      "author": "project",
+      "problem": "The ledger is malformed, out of order, has a changed or removed row, or an accepted decision has no row.",
+      "pattern": {
+        "ref": ".ai/ledger/README.md#format",
+        "summary": "One row per event: date, kind, what changed, a link to the owner file, what it supersedes. Rows are only ever added."
+      },
+      "remediation": "Restore the committed rows exactly, then append a new row at the bottom. Correct an old row with a new row that names it.",
+      "extend": "A new kind of event is added to the ledger kinds in fitness.config.json and to the ledger README."
     }
   ]
 }

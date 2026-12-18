@@ -8,4 +8,4 @@ Rules:
 - Nothing here is imported by app code. Style Dictionary reads it and writes the outputs.
 - Empty until Pass 3.
 
-See `.ai/specs/layout.md`.
+See [`.ai/specs/layout.md`](../.ai/specs/layout.md).

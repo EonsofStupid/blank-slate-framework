@@ -1,3 +1,5 @@
+<!-- kind: plan | parent: ../MAP.md | owner: project | status: record -->
+
 # BeBop feedback test
 
 Run on 2026-12-18 against the import-boundary rule `boundary/feature-entry`.

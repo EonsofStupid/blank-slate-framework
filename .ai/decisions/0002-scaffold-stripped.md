@@ -1,3 +1,5 @@
+<!-- kind: decision | parent: README.md | owner: owner | status: accepted -->
+
 # 0002: What was kept from the platform scaffold
 
 Date: 2026-12-18

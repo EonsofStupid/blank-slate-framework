@@ -1,6 +1,8 @@
+<!-- kind: spec | parent: ../MAP.md | owner: project | status: partial -->
+
 # Validation library
 
-ArkType is the only runtime validation library today. Check: Biome rule `validation/arktype-only` bans the `zod` import everywhere; `src/test/governance/blank-start.test.ts` fails if the package is installed.
+ArkType is the only runtime validation library today. Check: Biome rule `validation/arktype-only` bans the `zod` import everywhere; [`src/test/governance/blank-start.test.ts`](../../src/test/governance/blank-start.test.ts) fails if the package is installed.
 
 ## The phone gate
 

@@ -12,4 +12,4 @@ Reads other tools' machine output, attaches the registry's remediation, emits on
 | `cli.ts`           | command-line entry                                              |
 | `vite.ts`          | build hook                                                      |
 
-To use it elsewhere: copy this folder, add `arktype`, write `bebop.config.json` and a registry. The full contract is in `.ai/specs/bebop.md` of the project it came from.
+To use it elsewhere: copy this folder, add `arktype`, write [`bebop.config.json`](../../bebop.config.json) and a registry. The full contract is in [`.ai/specs/bebop.md`](../../.ai/specs/bebop.md) of the project it came from.

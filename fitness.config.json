@@ -1,0 +1,89 @@
+{
+  "ignore": [
+    "node_modules",
+    ".git",
+    ".lovable",
+    "dist",
+    ".output",
+    ".nitro",
+    ".tanstack",
+    ".vinxi",
+    ".wrangler",
+    ".oj-cache"
+  ],
+  "kb": {
+    "root": "AGENTS.md",
+    "maxHops": 3,
+    "exclude": ["src/test/fixtures/"],
+    "required": [
+      "AGENTS.md",
+      "README.md",
+      ".ai/MAP.md",
+      ".ai/PHILOSOPHY.md",
+      ".ai/specs/architecture.md",
+      ".ai/lexicon/README.md",
+      ".ai/decisions/README.md",
+      ".ai/ledger/README.md",
+      ".ai/parking-lot.md",
+      "src/adapters/AGENTS.md",
+      "src/adapters/README.md",
+      "src/lib/coldlight/AGENTS.md",
+      "src/lib/coldlight/README.md",
+      "devtools/AGENTS.md",
+      "devtools/README.md"
+    ],
+    "taxonomy": {
+      "under": ".ai/",
+      "kinds": [
+        "rules",
+        "orientation",
+        "principles",
+        "spec",
+        "decision",
+        "plan",
+        "ledger",
+        "reference",
+        "lexicon",
+        "open"
+      ],
+      "owners": ["owner", "project", "generated"],
+      "statuses": [
+        "enforced",
+        "partial",
+        "guidance",
+        "proposed",
+        "open",
+        "accepted",
+        "superseded",
+        "generated",
+        "record"
+      ]
+    },
+    "sizes": [
+      { "match": "^\\.ai/ledger/\\d{4}-\\d{2}\\.md$", "exempt": true },
+      { "match": "^\\.ai/reference/file-tree\\.md$", "exempt": true },
+      {
+        "match": "^AGENTS\\.md$",
+        "minLines": 15,
+        "maxLines": 175,
+        "maxBytes": 5120,
+        "outside": ["<!-- LOVABLE:BEGIN -->", "<!-- LOVABLE:END -->"]
+      },
+      {
+        "match": "^(README\\.md|\\.ai/(MAP|PHILOSOPHY)\\.md|\\.ai/(specs|lexicon|reference)/.+\\.md)$",
+        "minLines": 15,
+        "maxLines": 175,
+        "maxBytes": 8192
+      },
+      { "match": "(^|/)AGENTS\\.md$", "maxLines": 60, "maxBytes": 3072 },
+      { "match": ".", "maxLines": 175, "maxBytes": 8192 }
+    ],
+    "historical": [".ai/decisions/", ".ai/ledger/", ".ai/plans/"],
+    "ledger": {
+      "dir": ".ai/ledger",
+      "kinds": ["decision", "structure", "rule", "schema", "dependency"],
+      "decisions": ".ai/decisions",
+      "acceptedStatus": "accepted"
+    }
+  }
+}

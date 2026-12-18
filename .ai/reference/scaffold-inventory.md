@@ -1,3 +1,5 @@
+<!-- kind: reference | parent: ../MAP.md | owner: project | status: record -->
+
 # Scaffold inventory (as received, before stripping)
 
 Recorded 2026-12-18 immediately after the platform scaffold step. See decision 0002 for what was kept.

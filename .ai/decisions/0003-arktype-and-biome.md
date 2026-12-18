@@ -1,3 +1,5 @@
+<!-- kind: decision | parent: README.md | owner: owner | status: accepted -->
+
 # 0003: ArkType for validation, Biome for lint and format
 
 Date: 2026-12-18

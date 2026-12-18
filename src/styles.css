@@ -4,7 +4,7 @@
  * <link> in the head() of src/routes/__root.tsx.
  *
  * The theme is intentionally empty. Design tokens are authored in the design-system pass
- * (see docs/decisions/0001-blank-start.md). Do not paste a borrowed theme here.
+ * (see .ai/decisions/0001-blank-start.md). Do not paste a borrowed theme here.
  */
 @import "tailwindcss" source(none);
 @source "../src";

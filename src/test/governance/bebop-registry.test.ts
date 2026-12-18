@@ -6,6 +6,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 import { Registry } from "../../../devtools/bebop";
+import { RULE_IDS } from "../../../devtools/fitness";
 
 const TAG = /^\[bebop:([a-z0-9/-]+)\] /;
 
@@ -40,6 +41,22 @@ describe("governance: BeBop registry covers the enforced rules", () => {
       .map((rule) => rule.id)
       .sort();
     expect(registered).toEqual(tagged);
+  });
+
+  it("has a registry entry for every fitness rule, and no entry the tool cannot report", () => {
+    const registered = registry.rules
+      .filter((rule) => rule.source === "fitness")
+      .map((rule) => rule.id)
+      .sort();
+    expect(registered).toEqual([...RULE_IDS].sort());
+  });
+
+  it("only names tools BeBop is configured to run", () => {
+    const config = JSON.parse(readFileSync("bebop.config.json", "utf8")) as {
+      sources: { tool: string }[];
+    };
+    const tools = config.sources.map((source) => source.tool).sort();
+    expect([...new Set(registry.rules.map((rule) => rule.source))].sort()).toEqual(tools);
   });
 
   it("keeps rule ids unique per tool", () => {

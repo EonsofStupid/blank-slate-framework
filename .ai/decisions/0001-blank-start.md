@@ -1,3 +1,5 @@
+<!-- kind: decision | parent: README.md | owner: owner | status: accepted -->
+
 # 0001: Blank start, no shadcn/ui
 
 Date: 2026-12-18

@@ -6,6 +6,11 @@
       "tool": "biome",
       "format": "sarif",
       "command": ["node_modules/.bin/biome", "lint", "--reporter=sarif", "."]
+    },
+    {
+      "tool": "fitness",
+      "format": "sarif",
+      "command": ["node", "devtools/fitness/cli.ts", "--sarif"]
     }
   ]
 }

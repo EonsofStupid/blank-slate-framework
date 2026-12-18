@@ -1,3 +1,5 @@
+<!-- kind: plan | parent: ../MAP.md | owner: project | status: record -->
+
 # Pass 2: status
 
 The approved plan is `.lovable/plan/pass-2-lovable-native-layout-ai-governance-modular-architect-2026-12-18.md`. This file tracks what it produced.

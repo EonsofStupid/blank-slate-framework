@@ -1,3 +1,5 @@
+<!-- kind: spec | parent: ../MAP.md | owner: owner | status: guidance -->
+
 # Hosting and provider catalogs
 
 Direction stated by the owner on 2026-12-18. Nothing here is built. No product names appear in these contracts.
@@ -22,7 +24,7 @@ this project  --sync-->  GitHub repository  --workflow-->  pre-configured host
 | 3   | Host           | create a site, deploy a build, read status, roll back |
 | 4   | AI             | generate text (`aiAdapter` already exists)            |
 
-Each catalog repeats the adapter shape from `docs/architecture/adapters.md`: one contract, one factory, several providers, one contract test suite every provider must pass.
+Each catalog repeats the adapter shape from [`.ai/specs/adapters.md`](adapters.md): one contract, one factory, several providers, one contract test suite every provider must pass.
 
 ## What must be true before any of this is built
 
@@ -33,4 +35,4 @@ These are facts about the tools, written here so the design does not assume them
 - **Deploying is usually the host's job, not ours.** The common practice is that the host builds from the GitHub repository on every push, or a GitHub Actions workflow deploys it. A host provider would then configure that link once, rather than upload builds itself.
 - **Email from the app's own domain** has a Lovable-managed path already. A third-party email provider is an addition to it, not a replacement, unless the owner says otherwise.
 
-Open questions are items 5, 7, 8 and 9 in `.ai/parking-lot.md`.
+Open questions are items 5, 7, 8 and 9 in [`.ai/parking-lot.md`](../parking-lot.md).

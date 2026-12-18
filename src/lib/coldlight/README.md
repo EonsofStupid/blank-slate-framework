@@ -11,8 +11,10 @@ Job: the UI library, built from generated tokens. One child folder per job, each
 
 Rules:
 
-- Nothing here imports from `src/features/` or `src/routes/`. Lint rule `boundary/coldlight-upward` fails the build otherwise.
-- No ColdLight file sits loose in `src/lib/`.
+- Nothing here imports from [`src/features/`](../../features/) or [`src/routes/`](../../routes/). Lint rule `boundary/coldlight-upward` fails the build otherwise.
+- No ColdLight file sits loose in [`src/lib/`](../).
 - Empty until Pass 3.
 
-See `.ai/specs/architecture.md`.
+See [`.ai/specs/architecture.md`](../../../.ai/specs/architecture.md).
+
+Local rules: [AGENTS.md](AGENTS.md).

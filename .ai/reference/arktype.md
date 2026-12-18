@@ -1,3 +1,5 @@
+<!-- kind: reference | parent: ../MAP.md | owner: project | status: guidance -->
+
 # ArkType reference
 
 Version: 3.0.10 (pinned). Everything below was run against this version in this repo; do not rely on recalled API shapes, and re-verify after an upgrade.
@@ -22,7 +24,7 @@ type NoteIn = typeof Note.inferIn; // input type
 
 ## With TanStack Start
 
-- Server functions: `createServerFn().inputValidator(assertInput(Schema))`. The handler's `data` is typed from the schema. Covered by `src/test/schemas.test.ts`.
+- Server functions: `createServerFn().inputValidator(assertInput(Schema))`. The handler's `data` is typed from the schema. Covered by [`src/test/schemas.test.ts`](../../src/test/schemas.test.ts).
 - TanStack validators also accept a Standard Schema object directly, so a schema can be passed as-is. Search-param validation (`validateSearch`) has not been exercised in this repo yet; confirm it on the first route that needs it and record the result here.
 
 ## Conventions

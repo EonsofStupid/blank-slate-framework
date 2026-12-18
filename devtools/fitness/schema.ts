@@ -1,0 +1,83 @@
+// Fitness function data shapes. The config is project data and is validated before use.
+import { type } from "arktype";
+
+export const SizeClass = type({
+  /** Regular expression tested against the file's path from the project root. First match wins. */
+  match: "string > 0",
+  "exempt?": "boolean",
+  "minLines?": "number.integer >= 1",
+  "maxLines?": "number.integer >= 1",
+  "maxBytes?": "number.integer >= 1",
+  /** A begin and end marker; the text between them, markers included, is not counted. */
+  "outside?": ["string > 0", "string > 0"],
+});
+export type SizeClass = typeof SizeClass.infer;
+
+export const KbConfig = type({
+  /** The file every governed file must be reachable from. */
+  root: "string > 0",
+  maxHops: "number.integer >= 1",
+  /** Path prefixes whose markdown files are not governed (test fixtures). */
+  exclude: "string[]",
+  required: "string[]",
+  taxonomy: {
+    under: "string > 0",
+    kinds: "string[] >= 1",
+    owners: "string[] >= 1",
+    statuses: "string[] >= 1",
+  },
+  sizes: SizeClass.array(),
+  /** Path prefixes holding history, where an old path in backticks is not a dead pointer. */
+  historical: "string[]",
+  ledger: {
+    dir: "string > 0",
+    kinds: "string[] >= 1",
+    decisions: "string > 0",
+    acceptedStatus: "string > 0",
+  },
+});
+export type KbConfig = typeof KbConfig.infer;
+
+export const DefineRule = type({
+  /** File name inside a feature; `{feature}` is the feature's folder name, `*` any name. */
+  file: "string > 0",
+  factory: "string > 0",
+  "exportName?": "string > 0",
+});
+
+export const DomainConfig = type({
+  roots: "string[]",
+  /** Folders whose source files have their imports checked. */
+  scan: "string[]",
+  alias: { prefix: "string > 0", path: "string > 0" },
+  /** Importers under these prefixes may reach into a domain (tests). */
+  exemptImporters: "string[]",
+  entries: "string[] >= 1",
+  rootFiles: "string[]",
+  domain: { required: "string[]", optional: "string[]" },
+  feature: { required: "string[]", optional: "string[]", folders: "string[]" },
+  define: DefineRule.array(),
+});
+export type DomainConfig = typeof DomainConfig.infer;
+
+export const Config = type({
+  /** Folder names never walked. */
+  ignore: "string[]",
+  kb: KbConfig,
+  "domain?": DomainConfig,
+});
+export type Config = typeof Config.infer;
+
+export interface Finding {
+  ruleId: string;
+  file: string;
+  line: number;
+  message: string;
+}
+
+export class FitnessError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "FitnessError";
+  }
+}

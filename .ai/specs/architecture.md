@@ -1,23 +1,25 @@
+<!-- kind: spec | parent: ../MAP.md | owner: project | status: partial -->
+
 # Architecture
 
 ## Layers
 
 Each layer imports only from the ones listed before it.
 
-1. `tokens/`: authored values
-2. generated output: `src/styles/`, `src/lib/coldlight/generated/`
-3. `src/lib/coldlight/`: generated, resolver, primitives, components, patterns, templates
-4. `src/features/`: boundaries
-5. `src/routes/`: pages
+1. [`tokens/`](../../tokens/): authored values
+2. generated output: [`src/styles/`](../../src/styles/), `src/lib/coldlight/generated/`
+3. [`src/lib/coldlight/`](../../src/lib/coldlight/): generated, resolver, primitives, components, patterns, templates
+4. [`src/features/`](../../src/features/): boundaries
+5. [`src/routes/`](../../src/routes/): pages
 
-`src/lib/` (server functions, helpers, schemas) and `src/adapters/` sit beside the UI layers; features and routes may import them.
+[`src/lib/`](../../src/lib/) (server functions, helpers, schemas) and [`src/adapters/`](../../src/adapters/) sit beside the UI layers; features and routes may import them.
 
-| Rule                                                                     | Check                                   | Status                |
-| ------------------------------------------------------------------------ | --------------------------------------- | --------------------- |
-| `src/lib/coldlight/` never imports from `src/features/` or `src/routes/` | Biome, rule `boundary/coldlight-upward` | enforced              |
-| No ColdLight file sits loose in `src/lib/`                               | none                                    | guidance              |
-| Order between ColdLight's own child folders                              | none                                    | guidance until Pass 3 |
-| Features do not import routes                                            | none                                    | guidance              |
+| Rule                                                                                                                                             | Check                                   | Status                |
+| ------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------- | --------------------- |
+| [`src/lib/coldlight/`](../../src/lib/coldlight/) never imports from [`src/features/`](../../src/features/) or [`src/routes/`](../../src/routes/) | Biome, rule `boundary/coldlight-upward` | enforced              |
+| No ColdLight file sits loose in [`src/lib/`](../../src/lib/)                                                                                     | none                                    | guidance              |
+| Order between ColdLight's own child folders                                                                                                      | none                                    | guidance until Pass 3 |
+| Features do not import routes                                                                                                                    | none                                    | guidance              |
 
 ## Boundaries
 
@@ -44,5 +46,5 @@ No product boundary exists yet. This pass creates the skeleton and the rules onl
 ## Devtools
 
 - A devtool lives in `devtools/<name>/` and imports nothing from `src/`. That is what makes it extractable.
-- Project-specific data a devtool needs (for BeBop, the rule registry and `bebop.config.json`) lives outside the tool's folder.
+- Project-specific data a devtool needs (for BeBop, the rule registry and [`bebop.config.json`](../../bebop.config.json)) lives outside the tool's folder.
 - Status: guidance. No check stops a devtool importing from `src/` yet.

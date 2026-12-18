@@ -33,36 +33,52 @@ use the editor.
 
 Governance comes first: a rule here outranks habit, templates and generated defaults.
 
+Start here: [the map](.ai/MAP.md) says which file answers which question, [structure](.ai/specs/structure.md) says who owns each folder, [philosophy](.ai/PHILOSOPHY.md) settles a tie.
+
 ## Blank start
 
-- Nothing from a template stays unless a decision in `docs/decisions/` chose it. Why: structure is deliberate, not inherited.
+- Nothing from a template stays unless a decision in [`.ai/decisions/`](.ai/decisions/) chose it. Why: structure is deliberate, not inherited.
 - No shadcn/ui: no `components.json`, no `src/components/ui`, no Radix/cva/tailwind-merge helpers pulled in for it. Why: the UI system is authored in its own pass.
 
 ## Adapters (dependency-agnostic layer)
 
 - Every external dependency sits behind an adapter: `dbAdapter` (Supabase, Postgres, Neon), `kpiAdapter` (ClickHouse, DuckDB), `aiAdapter` (Anthropic, OpenAI). Why: providers must be swappable by configuration.
-- App code imports only `@/adapters/<name>` (the contract and factory). Provider SDKs are imported only inside `src/adapters/<name>/providers/`. Why: one leak makes a swap a rewrite.
-- The boundary is enforced by Biome `noRestrictedImports` overrides, never by convention alone.
-- Every provider must pass the adapter's contract test suite in `src/test/adapters/`. Why: the suite is the definition of "swappable".
-- A new external dependency needs a new adapter or a decision record explaining why not.
+- App code imports only `@/adapters/<name>`. Provider SDKs are imported only inside `src/adapters/<name>/providers/`. Why: one leak makes a swap a rewrite.
+- Every provider passes the adapter's contract suite in [`src/test/adapters/`](src/test/adapters/). Why: the suite is the definition of "swappable".
+- A new external dependency needs a new adapter or a decision explaining why not.
 
 ## Validation
 
-- Runtime validation uses ArkType only; Zod is never added. Read `docs/reference/arktype.md` before writing a schema.
-- Schemas live in `src/lib/schemas/`, defined at module scope; types are derived from schemas, not duplicated. Server functions validate with `assertInput(schema)`.
+- Runtime validation uses ArkType only; Zod is never added. Read [`.ai/reference/arktype.md`](.ai/reference/arktype.md) before writing a schema.
+- Schemas are defined at module scope; types are derived from schemas, not duplicated. Server functions validate with `assertInput(schema)`.
 
 ## Lint, format, types
 
-- Biome 2.x only; ESLint and Prettier are never added. Rule changes go in `biome.json` and `docs/reference/biome.md`.
-- Gate for every change: `bun run check`, `bun run lint:ci`, `bun run typecheck`, `bun run test`.
+- Biome 2.x only; ESLint and Prettier are never added. Rule changes go in [`biome.json`](biome.json) and [`.ai/reference/biome.md`](.ai/reference/biome.md).
+- Gate for every change: `bun run check`, `bun run lint:ci`, `bun run typecheck`, `bun run test`, `bun run bebop`.
+- When BeBop fails, fix the code at the location it names. Never edit the rule, its configuration or the registry to make it pass.
 
 ## Structure
 
-- Folder ownership is defined in `docs/architecture/structure.md`; a new top-level folder needs a decision record.
-- Tests live in `src/test/`, never in `src/routes/`. Governance tests in `src/test/governance/` must keep failing when a rule here is broken.
+- Folder ownership is in [`.ai/specs/structure.md`](.ai/specs/structure.md); a new top-level folder needs a decision.
+- Devtools live in `devtools/<name>/` and import nothing from `src/`. Why: they must be extractable.
+- Tests live in [`src/test/`](src/test/), never in [`src/routes/`](src/routes/). Governance tests must keep failing when a rule here is broken.
+
+## Knowledge base
+
+- The rules for these files are in [`.ai/specs/knowledge-base.md`](.ai/specs/knowledge-base.md): required files, four fields, size caps, links that resolve.
+- One fact lives in one file; link to it, never copy it.
+- A nested `AGENTS.md` holds only what differs in its folder.
+- Every "must" names the check that enforces it; a rule with no check is labelled guidance.
 
 ## Records
 
-- Decisions: one numbered file per decision in `docs/decisions/`.
-- Notable changes (schemas, lint rules, structure): a dated line in `docs/JOURNAL.md`.
-- Build plans are produced in passes, each starting from a freshly generated file tree (`docs/architecture/file-tree.md`).
+- Decisions: one numbered file in [`.ai/decisions/`](.ai/decisions/), never rewritten; a new one names what it supersedes.
+- The AI writes a decision or edits this file only when an approved plan lists the change. Otherwise it proposes in [`.ai/plans/`](.ai/plans/) and stops.
+- Notable changes (decisions, structure, rules, schemas, dependencies): one row in [`.ai/ledger/`](.ai/ledger/), append-only.
+- Build plans are produced in passes, each starting from a freshly generated file tree (`bun run tree`).
+
+## Platform before products
+
+- Host and provider-catalog contracts carry no product names. Why: every product reuses them.
+- Lovable hosting is always supported.
