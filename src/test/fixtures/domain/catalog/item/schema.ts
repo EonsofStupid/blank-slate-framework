@@ -7,6 +7,6 @@ export const Item = type({
 export type Item = typeof Item.infer;
 
 export const NewItem = type({
-  name: "0 < string <= 80",
+  name: "0 < string <= 100",
 });
 export type NewItem = typeof NewItem.infer;

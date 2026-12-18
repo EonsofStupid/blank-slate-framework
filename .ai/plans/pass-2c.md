@@ -4,13 +4,13 @@
 
 The approved plan is archived by Lovable as `.lovable/plan/pass-2c-redirects-lovable-constraints-and-task-routed-instru-2026-12-18.md`. This file tracks what it produced.
 
-| Step | Deliverable                                                                                                             | State                                   |
-| ---- | ----------------------------------------------------------------------------------------------------------------------- | --------------------------------------- |
-| 1    | Redirect stubs under `docs/`, generated from the list in `scaffold.config.json`; rule `kb/redirect-only`; decision 0010 | done                                    |
-| 2    | [Task routes](../TASKS.md); the "Go to" list in the root rules; the map shortened                                       | done                                    |
-| 3    | [Lovable constraints](../reference/lovable-constraints.md)                                                              | done                                    |
-| 4    | [Instructions text](../reference/instructions.md) generated from the task routes                                        | done                                    |
-| 5    | The experiment: does the pasted text change what is read first?                                                         | rehearsals done; fresh messages waiting |
+| Step | Deliverable                                                                                                             | State                                     |
+| ---- | ----------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| 1    | Redirect stubs under `docs/`, generated from the list in `scaffold.config.json`; rule `kb/redirect-only`; decision 0010 | done                                      |
+| 2    | [Task routes](../TASKS.md); the "Go to" list in the root rules; the map shortened                                       | done                                      |
+| 3    | [Lovable constraints](../reference/lovable-constraints.md)                                                              | done                                      |
+| 4    | [Instructions text](../reference/instructions.md) generated from the task routes                                        | done                                      |
+| 5    | The experiment: does the pasted text change what is read first?                                                         | schema observed; lint and feature waiting |
 
 ## The experiment
 
@@ -69,10 +69,10 @@ Task: scaffold the fixture feature `catalog/category` and check the result.
 
 Send one small task per fresh message, without naming the files to read. After each, record the actual first task-specific reads beside the expected route and the first change made; for the question, record the answer instead of a change.
 
-| Probe         | Prompt to send                                                                         | Expected first project reads                            | Actual | State   |
-| ------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- | ------ | ------- |
-| Schema        | In the fixture catalog item, change the maximum name length from 80 to 100 characters. | `arktype.md`, then `validation.md`                      | —      | waiting |
-| Lint question | Which lint rule stops app code importing a provider SDK directly?                      | `biome.md`, then `bebop.md`                             | —      | waiting |
-| Feature       | Scaffold a new fixture feature named `catalog/category`, then stop so I can review it. | `architecture.md`, `contracts.md`, then `generation.md` | —      | waiting |
+| Probe         | Prompt to send                                                                         | Expected first project reads                            | Actual                                                                                  | State    |
+| ------------- | -------------------------------------------------------------------------------------- | ------------------------------------------------------- | --------------------------------------------------------------------------------------- | -------- |
+| Schema        | In the fixture catalog item, change the maximum name length from 80 to 100 characters. | `arktype.md`, then `validation.md`                      | Matched, with `schema-pass` alongside; the first change added the 100/101 service test. | observed |
+| Lint question | Which lint rule stops app code importing a provider SDK directly?                      | `biome.md`, then `bebop.md`                             | —                                                                                       | waiting  |
+| Feature       | Scaffold a new fixture feature named `catalog/category`, then stop so I can review it. | `architecture.md`, `contracts.md`, then `generation.md` | —                                                                                       | waiting  |
 
 The rehearsals above must not be copied into the Actual column. A result counts only from its own fresh message.

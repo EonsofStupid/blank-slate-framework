@@ -59,6 +59,14 @@ describe("fixture feature catalog/item: data in, rendered, acted on, stored", ()
     ]);
   });
 
+  it("accepts 100 characters and rejects 101 through the service", async () => {
+    const name = "x".repeat(100);
+    await expect(service.operations.add({ name })).resolves.toMatchObject({ name });
+    await expect(service.operations.add({ name: "x".repeat(101) })).rejects.toThrow(
+      /input rejected: name/,
+    );
+  });
+
   it("does not store a blank item: the form will not submit it and the service refuses it", async () => {
     const before = await service.operations.list({});
     render(<Screen />);
@@ -66,7 +74,7 @@ describe("fixture feature catalog/item: data in, rendered, acted on, stored", ()
     fireEvent.change(screen.getByLabelText("New item"), { target: { value: "   " } });
     fireEvent.submit(screen.getByRole("button", { name: "Add item" }));
     await expect(service.operations.add({ name: "" })).rejects.toThrow(/input rejected: name/);
-    await expect(service.operations.add({ name: "x".repeat(81) })).rejects.toThrow(
+    await expect(service.operations.add({ name: "x".repeat(101) })).rejects.toThrow(
       /input rejected/,
     );
     await waitFor(async () => expect(await service.operations.list({})).toEqual(before));
