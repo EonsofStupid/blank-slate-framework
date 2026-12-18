@@ -25,6 +25,7 @@
     "cross-spawn": "7.1.2"
   },
   "dependencies": {
+    "@supabase/supabase-js": "^2.120.1",
     "@tailwindcss/vite": "^4.3.5",
     "@tanstack/react-query": "^5.101.1",
     "@tanstack/react-router": "1.170.42",
@@ -45,8 +46,11 @@
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
     "@vitejs/plugin-react": "^5.2.0",
+    "drizzle-kit": "0.x",
+    "drizzle-orm": "0.x",
     "jsdom": "^20.0.3",
     "nitro": "3.0.260603-beta",
+    "postgres": "^4.3.0",
     "typescript": "^5.8.3",
     "vite": "8.1.7",
     "vitest": "^4.1.12"
