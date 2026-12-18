@@ -6,7 +6,18 @@
     "useIgnoreFile": true
   },
   "files": {
-    "includes": ["**", "!src/routeTree.gen.ts", "!.lovable", "!bun.lock"]
+    "includes": [
+      "**",
+      "!src/routeTree.gen.ts",
+      "!.lovable",
+      "!bun.lock",
+      "!src/**/registry.gen.ts",
+      "!src/**/registry.gen.server.ts",
+      "!src/domain/**/index.ts",
+      "!src/domain/**/index.server.ts",
+      "!src/test/fixtures/domain/**/index.ts",
+      "!src/test/fixtures/domain/**/index.server.ts"
+    ]
   },
   "formatter": {
     "enabled": true,
@@ -66,10 +77,6 @@
                   "**/adapters/*/contract.ts"
                 ],
                 "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
-              },
-              {
-                "group": ["**/features/*/**"],
-                "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
               }
             ]
           }
@@ -113,8 +120,60 @@
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
                   },
                   {
-                    "group": ["**/features/**", "@/features", "**/routes/**", "@/routes"],
-                    "message": "[bebop:boundary/coldlight-upward] The UI library never imports from src/features or src/routes. See .ai/specs/architecture.md."
+                    "group": ["**/domain/**", "@/domain", "**/routes/**", "@/routes"],
+                    "message": "[bebop:boundary/coldlight-upward] The UI library never imports from src/domain or src/routes. See .ai/specs/architecture.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/core/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/domain/**",
+                      "@/domain",
+                      "**/routes/**",
+                      "@/routes",
+                      "**/coldlight/**",
+                      "@/lib/coldlight"
+                    ],
+                    "message": "[bebop:boundary/core-upward] src/core never imports from src/lib/coldlight, src/domain or src/routes. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -151,10 +210,6 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
-                  },
-                  {
-                    "group": ["**/features/*/**"],
-                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -191,10 +246,6 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
-                  },
-                  {
-                    "group": ["**/features/*/**"],
-                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -233,10 +284,6 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
-                  },
-                  {
-                    "group": ["**/features/*/**"],
-                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }

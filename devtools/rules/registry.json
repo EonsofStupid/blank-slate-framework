@@ -2,29 +2,15 @@
   "version": 1,
   "rules": [
     {
-      "id": "boundary/feature-entry",
-      "version": 1,
-      "source": "biome",
-      "scope": "src/** except src/test/**",
-      "author": "project",
-      "problem": "A file reaches into a feature boundary's private files instead of importing the boundary's entry.",
-      "pattern": {
-        "ref": ".ai/specs/architecture.md#boundaries",
-        "summary": "A boundary is src/features/<boundary>/ and is imported only as @/features/<boundary>, which resolves to its index.ts."
-      },
-      "remediation": "Import from @/features/<boundary>. If the name you need is not exported there, export it from that boundary's index.ts.",
-      "extend": "To share something new, add it to the owning boundary's index.ts. To share across many boundaries, move it to src/lib/."
-    },
-    {
       "id": "boundary/coldlight-upward",
-      "version": 1,
+      "version": 2,
       "source": "biome",
       "scope": "src/lib/coldlight/**",
       "author": "project",
-      "problem": "The UI library imports from a feature boundary or a route, which sit above it in the layer order.",
+      "problem": "The UI library imports from a domain or a route, which sit above it in the layer order.",
       "pattern": {
         "ref": ".ai/specs/architecture.md#layers",
-        "summary": "tokens, generated output, src/lib/coldlight, src/features, src/routes: each layer imports only from the ones before it."
+        "summary": "tokens, generated output, src/core, src/lib/coldlight, src/domain, src/routes: each layer imports only from the ones before it."
       },
       "remediation": "Remove the import. Pass the data or the element in through props from the feature or route that uses the component.",
       "extend": "If a component needs feature data, the feature wraps the component; the component never learns about the feature."
@@ -168,6 +154,62 @@
       },
       "remediation": "Restore the committed rows exactly, then append a new row at the bottom. Correct an old row with a new row that names it.",
       "extend": "A new kind of event is added to the ledger kinds in fitness.config.json and to the ledger README."
+    },
+    {
+      "id": "boundary/core-upward",
+      "version": 1,
+      "source": "biome",
+      "scope": "src/core/**",
+      "author": "project",
+      "problem": "src/core imports from the UI library, a domain or a route, which sit above it in the layer order.",
+      "pattern": {
+        "ref": ".ai/specs/architecture.md#layers",
+        "summary": "tokens, generated output, src/core, src/lib/coldlight, src/domain, src/routes: each layer imports only from the ones before it."
+      },
+      "remediation": "Remove the import. A contract describes a kind of unit; it never needs a particular domain, page or component.",
+      "extend": "If every domain needs the same thing, describe it in a contract and let each domain supply its own."
+    },
+    {
+      "id": "domain/shape",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/domain/**",
+      "author": "project",
+      "problem": "A domain or feature folder is missing a file the pattern requires, or holds one the pattern does not know.",
+      "pattern": {
+        "ref": ".ai/specs/architecture.md#domains-and-features",
+        "summary": "src/domain/<domain>/<feature>/ always has README.md, feature.ts, schema.ts and a generated index.ts, plus only the optional unit files the pattern names."
+      },
+      "remediation": "Missing file: create it with `bun run new <domain>/<feature>` or write it by hand; run `bun run gen` for index files. Unknown file: move its content into the unit file for its kind.",
+      "extend": "A new kind of file is added to the feature list in fitness.config.json, to the contracts spec and to the scaffold templates, through a decision."
+    },
+    {
+      "id": "domain/entry",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/** except tests",
+      "author": "project",
+      "problem": "An import reaches past the entry file of a domain or of a sibling feature.",
+      "pattern": {
+        "ref": ".ai/specs/architecture.md#domains-and-features",
+        "summary": "Another domain is imported as @/domain/<domain> (or its index.server on the server); a sibling feature as ../<feature>. Files inside are private."
+      },
+      "remediation": "Import the entry instead. If the name is not exported there, it is not public: export it from the owning feature file and run `bun run gen`.",
+      "extend": "To share something across many domains, move it to src/core or src/lib rather than widening an entry."
+    },
+    {
+      "id": "contract/define",
+      "version": 1,
+      "source": "fitness",
+      "scope": "unit files in src/domain/**",
+      "author": "project",
+      "problem": "A unit file does not export a unit built with the define function for its kind.",
+      "pattern": {
+        "ref": ".ai/specs/contracts.md#kinds",
+        "summary": "feature.ts exports `feature = defineFeature(...)`; the service, hook, plugin, util and ui files each export a result of their own define function from @/core/contracts."
+      },
+      "remediation": "Wrap the code in the define function for that file. Do not bypass the contract with a plain export.",
+      "extend": "If the contract cannot express what the unit needs, change the base file in src/core/contracts and its suite, through a decision."
     }
   ]
 }

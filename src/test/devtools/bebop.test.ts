@@ -51,14 +51,16 @@ afterEach(() => {
 });
 
 const BOUNDARY = {
-  "src/features/billing/index.ts": 'export { total } from "./schema";\n',
-  "src/features/billing/schema.ts": "export const total = 1;\n",
+  "src/adapters/db/index.ts": 'export { createDbAdapter } from "./providers/memory";\n',
+  "src/adapters/db/providers/memory.ts": "export const createDbAdapter = () => 1;\n",
 };
-const viaEntry = 'import { total } from "@/features/billing";\nexport const x = total;\n';
-const reachingIn = 'import { total } from "@/features/billing/schema";\nexport const x = total;\n';
+const viaEntry =
+  'import { createDbAdapter } from "@/adapters/db";\nexport const x = createDbAdapter;\n';
+const reachingIn =
+  'import { createDbAdapter } from "@/adapters/db/providers/memory";\nexport const x = createDbAdapter;\n';
 
 describe("BeBop feedback loop", () => {
-  it("passes a project that imports a boundary through its entry", () => {
+  it("passes a project that imports an adapter through its entry", () => {
     const p = project({ ...BOUNDARY, "src/routes/invoice.tsx": viaEntry });
     const result = p.run();
     expect(result.findings).toEqual([]);
@@ -66,7 +68,7 @@ describe("BeBop feedback loop", () => {
     expect(result.ok).toBe(true);
   });
 
-  it("fails with the registry's remediation when a file reaches into a boundary", () => {
+  it("fails with the registry's remediation when a file reaches into an adapter", () => {
     const p = project({ ...BOUNDARY, "src/routes/invoice.tsx": reachingIn });
     const result = p.run();
 
@@ -75,7 +77,7 @@ describe("BeBop feedback loop", () => {
     const [item] = result.findings;
     expect(item?.finding).toMatchObject({
       tool: "biome",
-      ruleId: "boundary/feature-entry",
+      ruleId: "boundary/adapter-private",
       toolRuleId: "lint/style/noRestrictedImports",
       file: "src/routes/invoice.tsx",
       line: 1,
@@ -85,18 +87,18 @@ describe("BeBop feedback loop", () => {
     const registry = JSON.parse(readFileSync(REGISTRY, "utf8")) as {
       rules: { id: string; remediation: string; pattern: { ref: string } }[];
     };
-    const rule = registry.rules.find((entry) => entry.id === "boundary/feature-entry");
-    expect(result.xml).toContain('<finding tool="biome" rule="boundary/feature-entry"');
+    const rule = registry.rules.find((entry) => entry.id === "boundary/adapter-private");
+    expect(result.xml).toContain('<finding tool="biome" rule="boundary/adapter-private"');
     expect(result.xml).toContain('registered="true" rule-version="1"');
     expect(result.xml).toContain('<location file="src/routes/invoice.tsx" line="1"');
     expect(result.xml).toContain(`<pattern ref="${rule?.pattern.ref}">`);
-    expect(result.xml).toContain("&lt;boundary&gt;");
-    expect(result.xml).not.toMatch(/<boundary>/);
+    expect(result.xml).toContain("&lt;name&gt;");
+    expect(result.xml).not.toMatch(/<name>/);
   });
 
   it("logs the finding, then its outcome once the import is fixed", () => {
     const p = project({ ...BOUNDARY, "src/routes/invoice.tsx": reachingIn });
-    const key = "biome|boundary/feature-entry|src/routes/invoice.tsx";
+    const key = "biome|boundary/adapter-private|src/routes/invoice.tsx";
 
     expect(p.run().ok).toBe(false);
     expect(p.run().ok).toBe(false);
@@ -160,7 +162,7 @@ describe("BeBop feedback loop", () => {
       encoding: "utf8",
     });
     expect(run.status).toBe(1);
-    expect(run.stderr).toContain('rule="boundary/feature-entry"');
+    expect(run.stderr).toContain('rule="boundary/adapter-private"');
   });
 });
 

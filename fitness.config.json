@@ -30,7 +30,10 @@
       "src/lib/coldlight/AGENTS.md",
       "src/lib/coldlight/README.md",
       "devtools/AGENTS.md",
-      "devtools/README.md"
+      "devtools/README.md",
+      "src/core/AGENTS.md",
+      "src/core/README.md",
+      "src/domain/README.md"
     ],
     "taxonomy": {
       "under": ".ai/",
@@ -60,8 +63,14 @@
       ]
     },
     "sizes": [
-      { "match": "^\\.ai/ledger/\\d{4}-\\d{2}\\.md$", "exempt": true },
-      { "match": "^\\.ai/reference/file-tree\\.md$", "exempt": true },
+      {
+        "match": "^\\.ai/ledger/\\d{4}-\\d{2}\\.md$",
+        "exempt": true
+      },
+      {
+        "match": "^\\.ai/reference/file-tree\\.md$",
+        "exempt": true
+      },
       {
         "match": "^AGENTS\\.md$",
         "minLines": 15,
@@ -75,8 +84,16 @@
         "maxLines": 175,
         "maxBytes": 8192
       },
-      { "match": "(^|/)AGENTS\\.md$", "maxLines": 60, "maxBytes": 3072 },
-      { "match": ".", "maxLines": 175, "maxBytes": 8192 }
+      {
+        "match": "(^|/)AGENTS\\.md$",
+        "maxLines": 60,
+        "maxBytes": 3072
+      },
+      {
+        "match": ".",
+        "maxLines": 175,
+        "maxBytes": 8192
+      }
     ],
     "historical": [".ai/decisions/", ".ai/ledger/", ".ai/plans/"],
     "ledger": {
@@ -85,5 +102,59 @@
       "decisions": ".ai/decisions",
       "acceptedStatus": "accepted"
     }
+  },
+  "domain": {
+    "roots": ["src/domain"],
+    "scan": ["src"],
+    "alias": {
+      "prefix": "@/",
+      "path": "src/"
+    },
+    "exemptImporters": ["src/test/"],
+    "entries": ["index", "index.server"],
+    "rootFiles": ["README.md", "registry.gen.ts", "registry.gen.server.ts"],
+    "domain": {
+      "required": ["AGENTS.md", "README.md", "index.ts"],
+      "optional": ["index.server.ts"]
+    },
+    "feature": {
+      "required": ["README.md", "feature.ts", "schema.ts", "index.ts"],
+      "optional": [
+        "{feature}.server.ts",
+        "{feature}.functions.ts",
+        "hooks.ts",
+        "plugin.ts",
+        "utils.ts",
+        "index.server.ts"
+      ],
+      "folders": ["ui"]
+    },
+    "define": [
+      {
+        "file": "feature.ts",
+        "factory": "defineFeature",
+        "exportName": "feature"
+      },
+      {
+        "file": "{feature}.server.ts",
+        "factory": "defineService"
+      },
+      {
+        "file": "hooks.ts",
+        "factory": "defineHook"
+      },
+      {
+        "file": "plugin.ts",
+        "factory": "definePlugin"
+      },
+      {
+        "file": "utils.ts",
+        "factory": "defineUtil"
+      },
+      {
+        "file": "ui/*.tsx",
+        "factory": "defineUi"
+      }
+    ]
   }
 }

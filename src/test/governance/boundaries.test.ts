@@ -101,41 +101,56 @@ describe("governance: adapter boundary is enforced by lint", () => {
   });
 });
 
-describe("governance: feature and UI library boundaries are enforced by lint", () => {
-  it("lets code import a boundary through its entry", () => {
-    for (const path of ["src/routes/a.tsx", "src/lib/a.ts", "src/features/orders/index.ts"]) {
-      const result = lint(path, use("thing", "@/features/billing"));
-      expect(result.output, path).not.toContain("noRestrictedImports");
-      expect(result.passed, path).toBe(true);
-    }
-  });
-
-  it("blocks code from reaching into a boundary's private files", () => {
-    for (const path of ["src/routes/a.tsx", "src/lib/a.ts", "src/features/orders/index.ts"]) {
-      for (const source of ["@/features/billing/schema", "@/features/billing/components/Total"]) {
-        const result = lint(path, use("thing", source));
-        expect(result.output, `${source} in ${path}`).toContain("[bebop:boundary/feature-entry]");
-        expect(result.passed, `${source} in ${path}`).toBe(false);
-      }
-    }
-  });
-
-  it("lets a boundary import its own files relatively", () => {
-    const result = lint("src/features/billing/index.ts", use("thing", "./schema"));
-    expect(result.output).not.toContain("noRestrictedImports");
-    expect(result.passed).toBe(true);
-  });
-
-  it("blocks the UI library from importing features or routes, entry included", () => {
-    for (const source of ["@/features/billing", "@/features/billing/schema", "@/routes/index"]) {
+describe("governance: layer order is enforced by lint", () => {
+  it("blocks the UI library from importing domains or routes, entry included", () => {
+    for (const source of [
+      "@/domain/billing",
+      "@/domain/billing/invoice/schema",
+      "@/routes/index",
+    ]) {
       const result = lint("src/lib/coldlight/components/Card.tsx", use("thing", source));
       expect(result.output, source).toContain("[bebop:boundary/coldlight-upward]");
       expect(result.passed, source).toBe(false);
     }
   });
 
-  it("keeps the vendor and Zod bans inside the UI library", () => {
-    expect(lint("src/lib/coldlight/components/a.ts", use("z", "zod")).passed).toBe(false);
-    expect(lint("src/lib/coldlight/components/a.ts", use("OpenAI", "openai")).passed).toBe(false);
+  it("blocks src/core from importing the UI library, domains or routes", () => {
+    for (const source of [
+      "@/domain/billing",
+      "../../domain/billing",
+      "@/routes/index",
+      "@/lib/coldlight/components/Card",
+    ]) {
+      const result = lint("src/core/contracts/extra.ts", use("thing", source));
+      expect(result.output, source).toContain("[bebop:boundary/core-upward]");
+      expect(result.passed, source).toBe(false);
+    }
+  });
+
+  it("lets src/core import its own files, shared helpers and ArkType", () => {
+    for (const source of ["./shared", "@/lib/schemas/shared", "arktype"]) {
+      const result = lint("src/core/contracts/extra.ts", use("thing", source));
+      expect(result.output, source).not.toContain("noRestrictedImports");
+      expect(result.passed, source).toBe(true);
+    }
+  });
+
+  it("lets a domain import the layers below it, and a route import a domain", () => {
+    for (const [path, source] of [
+      ["src/domain/billing/invoice/hooks.ts", "@/core/contracts"],
+      ["src/domain/billing/invoice/ui/Total.tsx", "@/lib/coldlight/components/Card"],
+      ["src/routes/invoices.tsx", "@/domain/billing"],
+    ] as const) {
+      const result = lint(path, use("thing", source));
+      expect(result.output, path).not.toContain("noRestrictedImports");
+      expect(result.passed, path).toBe(true);
+    }
+  });
+
+  it("keeps the vendor and Zod bans inside the UI library and src/core", () => {
+    for (const path of ["src/lib/coldlight/components/a.ts", "src/core/contracts/a.ts"]) {
+      expect(lint(path, use("z", "zod")).passed, path).toBe(false);
+      expect(lint(path, use("OpenAI", "openai")).passed, path).toBe(false);
+    }
   });
 });

@@ -61,6 +61,10 @@ Start here: [the map](.ai/MAP.md) says which file answers which question, [struc
 ## Structure
 
 - Folder ownership is in [`.ai/specs/structure.md`](.ai/specs/structure.md); a new top-level folder needs a decision.
+- Import order: [`tokens/`](tokens/), generated output, [`src/core/`](src/core/), [`src/lib/coldlight/`](src/lib/coldlight/), [`src/domain/`](src/domain/), [`src/routes/`](src/routes/). Why: lower layers must not learn about higher ones.
+- Code lives in `src/domain/<domain>/<feature>/` and is imported only through a generated entry: `index.ts`, or `index.server.ts` on the server. Why: private files can change without breaking callers.
+- Every service, util, plugin, hook and UI unit is built with its define function from `@/core/contracts`. Why: one base file per kind keeps a platform-wide change to one edit.
+- Generated files are never edited: change the source and run `bun run gen`. A new feature starts with `bun run new <domain>/<feature>`.
 - Devtools live in `devtools/<name>/` and import nothing from `src/`. Why: they must be extractable.
 - Tests live in [`src/test/`](src/test/), never in [`src/routes/`](src/routes/). Governance tests must keep failing when a rule here is broken.
 

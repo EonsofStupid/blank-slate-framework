@@ -24,7 +24,7 @@ A file named System.md is not used: no tool reads it, and [`AGENTS.md`](../../AG
 
 ## Taxonomy
 
-Every file under `.ai/` opens with one comment line holding four fields:
+Every file under [`.ai/`](../) opens with one comment line holding four fields:
 
 ```text
 <!-- kind: spec | parent: ../MAP.md | owner: project | status: enforced -->
@@ -49,7 +49,7 @@ A comment is used rather than YAML front matter because Biome's markdown formatt
 | Every other governed file                                                                                                          | up to 175 | 8 KB   |
 | Ledger month files, generated files                                                                                                | exempt    | exempt |
 
-A file over its cap is split and its parent links to the parts. It is never trimmed to fit. The numbers live in `fitness.config.json`.
+A file over its cap is split and its parent links to the parts. It is never trimmed to fit. The numbers live in [`fitness.config.json`](../../fitness.config.json).
 
 ## Links
 
@@ -73,4 +73,4 @@ The format and its rules are in [`.ai/ledger/README.md`](../ledger/README.md).
 | Every governed file is within three hops of the root                                     | `kb/reachable`     |
 | The ledger is well formed, ordered and append-only; every accepted decision has its line | `kb/ledger`        |
 
-All six are fitness functions in `devtools/fitness/`, read by BeBop. Proven by `src/test/devtools/fitness-kb.test.ts`.
+All six are fitness functions in [`devtools/fitness/`](../../devtools/fitness/), read by BeBop. Proven by [`src/test/devtools/fitness-kb.test.ts`](../../src/test/devtools/fitness-kb.test.ts).

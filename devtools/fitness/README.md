@@ -12,6 +12,6 @@ Structure checks that no linter covers: which files exist, how big they are, whe
 | `run.ts`       | one run, start to finish                |
 | `cli.ts`       | command-line entry; `--sarif` for BeBop |
 
-Every number and path comes from `fitness.config.json` in the project that uses it. To use it elsewhere: copy this folder, add `arktype`, write that config, and add the tool to BeBop's sources.
+Every number and path comes from [`fitness.config.json`](../../fitness.config.json) in the project that uses it. To use it elsewhere: copy this folder, add `arktype`, write that config, and add the tool to BeBop's sources.
 
 Back to [devtools](../README.md).

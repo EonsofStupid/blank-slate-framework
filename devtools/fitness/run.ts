@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type } from "arktype";
+import { checkDomain } from "./checks/domain.ts";
 import { type Committed, checkKb } from "./checks/kb.ts";
 import { Config, type Finding, FitnessError } from "./schema.ts";
 
@@ -28,6 +29,9 @@ export const RULE_IDS = [
   "kb/link",
   "kb/reachable",
   "kb/ledger",
+  "domain/shape",
+  "domain/entry",
+  "contract/define",
 ] as const;
 
 export function runFitness(options: FitnessOptions): FitnessResult {
@@ -46,5 +50,6 @@ export function runFitness(options: FitnessOptions): FitnessResult {
   const kb = checkKb(project, config.kb, options.committed);
   const order = (a: Finding, b: Finding) =>
     a.ruleId.localeCompare(b.ruleId) || a.file.localeCompare(b.file) || a.line - b.line;
-  return { findings: [...kb.findings].sort(order), notChecked: [...kb.notChecked] };
+  const domain = config.domain ? checkDomain(project, config.domain) : [];
+  return { findings: [...kb.findings, ...domain].sort(order), notChecked: [...kb.notChecked] };
 }

@@ -11,7 +11,7 @@ Job: the UI library, built from generated tokens. One child folder per job, each
 
 Rules:
 
-- Nothing here imports from [`src/features/`](../../features/) or [`src/routes/`](../../routes/). Lint rule `boundary/coldlight-upward` fails the build otherwise.
+- Nothing here imports from [`src/domain/`](../../domain/) or [`src/routes/`](../../routes/). Lint rule `boundary/coldlight-upward` fails the build otherwise.
 - No ColdLight file sits loose in [`src/lib/`](../).
 - Empty until Pass 3.
 

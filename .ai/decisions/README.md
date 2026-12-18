@@ -12,4 +12,6 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0004: BeBop reads, it does not detect](0004-bebop-reads-not-detects.md)
 - [0005: Lovable-native layout](0005-lovable-native-layout.md)
 - [0006: Governance lives in `.ai/`](0006-governance-in-ai.md)
+- [0007: Domains replace features](0007-domain-layout.md)
 - [0008: Knowledge base](0008-knowledge-base.md)
+- [0009: One base file per kind; generated plumbing](0009-contracts-and-generation.md)

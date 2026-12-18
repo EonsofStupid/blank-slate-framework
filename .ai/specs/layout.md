@@ -11,22 +11,23 @@ The governing rule: where Lovable, TanStack Start, Style Dictionary or another t
 | project root                       | The web app lives here, not in a subfolder. One [`package.json`](../../package.json), installed with bun. | exists                                  |
 | `vite.config.ts`                   | TanStack Start on Vite, through Lovable's config package.                                                 | exists                                  |
 | [`AGENTS.md`](../../AGENTS.md)     | Rules the AI reads on every message.                                                                      | exists                                  |
-| [`src/routes/`](../../src/routes/) | One file per page. Thin; imports from features.                                                           | exists                                  |
+| [`src/routes/`](../../src/routes/) | One file per page. Thin; imports from domains.                                                            | exists                                  |
 | [`src/lib/`](../../src/lib/)       | Server functions and helpers.                                                                             | exists                                  |
 | `supabase/migrations/`             | SQL migrations.                                                                                           | not created; the backend is not enabled |
 | `expo/`                            | The phone app, created by Lovable on request.                                                             | not created                             |
 
 ## What we add, because no standard exists
 
-| Path                                             | Job                                                  | State                                  |
-| ------------------------------------------------ | ---------------------------------------------------- | -------------------------------------- |
-| [`.ai/`](../)                                    | Governance: map, lexicon, specs, plans, parking lot. | this pass                              |
-| [`tokens/`](../../tokens/)                       | Authored design tokens, DTCG JSON.                   | README only; Pass 3 fills it           |
-| [`src/styles/`](../../src/styles/)               | Generated token CSS.                                 | README only; Pass 3                    |
-| [`src/lib/coldlight/`](../../src/lib/coldlight/) | The UI library.                                      | README only; Pass 3                    |
-| [`src/features/`](../../src/features/)           | One folder per boundary.                             | README only; no product boundaries yet |
-| [`src/adapters/`](../../src/adapters/)           | Contracts and providers for external services.       | exists (Pass 1)                        |
-| [`devtools/`](../../devtools/)                   | Extractable development tools; BeBop is the first.   | this pass                              |
+| Path                                             | Job                                                  | State                         |
+| ------------------------------------------------ | ---------------------------------------------------- | ----------------------------- |
+| [`.ai/`](../)                                    | Governance: map, lexicon, specs, plans, parking lot. | this pass                     |
+| [`tokens/`](../../tokens/)                       | Authored design tokens, DTCG JSON.                   | README only; Pass 3 fills it  |
+| [`src/styles/`](../../src/styles/)               | Generated token CSS.                                 | README only; Pass 3           |
+| [`src/lib/coldlight/`](../../src/lib/coldlight/) | The UI library.                                      | README only; Pass 3           |
+| [`src/core/`](../../src/core/)                   | The contracts every unit is built with.              | exists (Pass 2b)              |
+| [`src/domain/`](../../src/domain/)               | One folder per domain, one per feature inside it.    | exists; no product domain yet |
+| [`src/adapters/`](../../src/adapters/)           | Contracts and providers for external services.       | exists (Pass 1)               |
+| [`devtools/`](../../devtools/)                   | Extractable development tools; BeBop is the first.   | this pass                     |
 
 There is no `packages/` folder and no workspace. Web and phone do not share source through packages. One domain and one API are kept as strict folders inside `src/` with enforced import rules.
 
