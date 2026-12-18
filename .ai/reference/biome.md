@@ -27,7 +27,7 @@ Version: 2.6.11 (pinned). Biome is the only formatter and linter. ESLint and Pre
 | `style/noRestrictedImports` (per `src/adapters/<library>/**`, `devtools/renderforge/**`) | error, minus that folder's own library                          | The only place a borrowed library may be imported (`boundary/library-owner`)         |
 | `style/noRestrictedImports` (`src/start.ts`)                                             | error, minus the generated Supabase files                       | The platform wires sign-in there (`boundary/platform-generated`)                     |
 
-Ignored files: [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts), the generated registries and entry files under [`src/domain/`](../../src/domain/) and the fixture domain, [`.lovable/`](../../.lovable/), `bun.lock`, the generated Supabase files in `src/integrations/supabase/`, the generated token output (`src/styles/tokens.css`, `src/lib/coldlight/generated/`), and everything in `.gitignore`.
+Ignored files: [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts), the generated registries and entry files under [`src/domain/`](../../src/domain/) and the fixture domain, [`.lovable/`](../../.lovable/), `bun.lock`, each generated Supabase file in `src/integrations/supabase/` by name, each generated token file by name (`src/styles/tokens.css`, `token-names.ts`, `manifest.json`), so a hand-written file placed beside them is still linted, and everything in `.gitignore`.
 
 ## Things to know
 

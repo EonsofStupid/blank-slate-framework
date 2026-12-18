@@ -58,6 +58,23 @@ describe("fitness: style/authored-css", () => {
     expect(result.findings[0]?.message).toContain(css.slice(0, 20));
   });
 
+  it.each([
+    [
+      "a rule between two imports on one line",
+      '@import "a.css"; body { background: red; } @import "b.css";',
+    ],
+    ["a stylesheet smuggled in a data URL", '@import url("data:text/css,h1{color:red}");'],
+    ["an import with no closing semicolon", '@import "a.css"'],
+  ])("fires on the entry stylesheet for %s", (_name, css) => {
+    const fired = project({ [ENTRY]: `${VALID_ENTRY}${css}\n` }).fired();
+    expect(fired).toEqual([`style/authored-css ${ENTRY}`]);
+  });
+
+  it("accepts an import split across lines and a semicolon inside a quoted path", () => {
+    const entry = `${VALID_ENTRY}@import\n  "./styles/a;b.css";\n`;
+    expect(project({ [ENTRY]: entry }).fired()).toEqual([]);
+  });
+
   it("does not check styles when the project has no style settings", () => {
     const p = kbProject({ "src/components/card.css": ".card { color: red; }\n" });
     expect(p.fired()).toEqual([]);

@@ -62,3 +62,10 @@ The real build was run twice: clean, it passed; with the RF002 change, it stoppe
 
 - Whether the token build runs in Lovable's publish build. Parking-lot item 3.
 - Whether an inline `style` that sets only CSS variables is flagged by a Lovable check. The home page now does this once; no flag was seen in this session. Parking-lot item 17.
+
+## After the code review
+
+Two gaps were found by an independent review and closed, each with a test.
+
+- Whole generated folders were left out of lint, so a hand-written file placed in one escaped every check. Lint now leaves out each generated file by name.
+- The entry-stylesheet check read line by line, so a rule placed between two imports on one line passed, as did a stylesheet inside a data URL. It now reads statement by statement.

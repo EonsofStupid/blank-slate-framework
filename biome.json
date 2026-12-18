@@ -17,9 +17,16 @@
       "!src/domain/**/index.server.ts",
       "!src/test/fixtures/domain/**/index.ts",
       "!src/test/fixtures/domain/**/index.server.ts",
-      "!src/integrations/supabase",
       "!src/styles/tokens.css",
-      "!src/lib/coldlight/generated"
+      "!src/lib/coldlight/generated/token-names.ts",
+      "!src/lib/coldlight/generated/manifest.json",
+      "!src/integrations/supabase/auth-attacher.ts",
+      "!src/integrations/supabase/auth-middleware.ts",
+      "!src/integrations/supabase/client.server.ts",
+      "!src/integrations/supabase/client.ts",
+      "!src/integrations/supabase/cron-auth.ts",
+      "!src/integrations/supabase/previewAuthStorage.ts",
+      "!src/integrations/supabase/types.ts"
     ]
   },
   "formatter": {

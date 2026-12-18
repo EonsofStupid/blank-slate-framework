@@ -255,7 +255,19 @@ describe("governance: the generated Supabase files are fenced", () => {
     expect(lint("src/start.ts", use("createClient", "@supabase/supabase-js")).passed).toBe(false);
   });
 
-  it("leaves the generated folder itself out of lint, in the real project", () => {
+  it("still lints a hand-written file placed in a generated folder", () => {
+    for (const path of [
+      "src/lib/coldlight/generated/store.ts",
+      "src/integrations/supabase/store.ts",
+      "src/styles/store.ts",
+    ]) {
+      const result = lint(path, use("create", "zustand"));
+      expect(result.output, path).toContain("[bebop:boundary/library-owner]");
+      expect(result.passed, path).toBe(false);
+    }
+  });
+
+  it("leaves the generated files themselves out of lint, in the real project", () => {
     const run = spawnSync(BIOME, ["lint", "--colors=off", "src/integrations/supabase"], {
       encoding: "utf8",
     });
