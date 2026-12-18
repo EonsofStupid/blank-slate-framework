@@ -33,7 +33,15 @@ use the editor.
 
 Governance comes first: a rule here outranks habit, templates and generated defaults.
 
-Start here: [the map](.ai/MAP.md) says which file answers which question, [structure](.ai/specs/structure.md) says who owns each folder, [philosophy](.ai/PHILOSOPHY.md) settles a tie.
+## Go to
+
+- [Map](.ai/MAP.md): which file answers which question.
+- [Tasks](.ai/TASKS.md): what to read first for the task in hand.
+- [Structure](.ai/specs/structure.md): who owns each folder.
+- [Philosophy](.ai/PHILOSOPHY.md): what settles a tie.
+- [Lovable constraints](.ai/reference/lovable-constraints.md): what the platform fixes, and our way around it.
+- [Ledger](.ai/ledger/README.md): what changed and when.
+- [Parking lot](.ai/parking-lot.md): what is undecided.
 
 ## Blank start
 
@@ -73,6 +81,7 @@ Start here: [the map](.ai/MAP.md) says which file answers which question, [struc
 - The rules for these files are in [`.ai/specs/knowledge-base.md`](.ai/specs/knowledge-base.md): required files, four fields, size caps, links that resolve.
 - One fact lives in one file; link to it, never copy it.
 - A nested `AGENTS.md` holds only what differs in its folder.
+- Old paths are served by generated stubs listed in [`scaffold.config.json`](scaffold.config.json); `docs/` holds nothing else.
 - Every "must" names the check that enforces it; a rule with no check is labelled guidance.
 
 ## Records

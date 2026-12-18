@@ -58,6 +58,14 @@ A file over its cap is split and its parent links to the parts. It is never trim
 - A backticked path to a `.md` file that does not exist is a dead pointer. Decisions, the ledger and plans are history and are exempt.
 - Every governed file is reachable from the root [`AGENTS.md`](../../AGENTS.md) in three hops or fewer.
 
+## Redirects
+
+A path that moved and is still named by something that cannot be changed, such as a workspace skill, gets a stub at the old path. Decision: [`.ai/decisions/0010-redirect-stubs.md`](../decisions/0010-redirect-stubs.md).
+
+- A stub is generated from the redirects list in [`scaffold.config.json`](../../scaffold.config.json) and holds one link to the new home. How it is written is in [the generation spec](generation.md).
+- `docs/` holds only stubs. Knowledge is never written there.
+- Stubs are reached from [Lovable constraints](../reference/lovable-constraints.md), which says why each exists.
+
 ## Ledger
 
 The format and its rules are in [`.ai/ledger/README.md`](../ledger/README.md).
@@ -71,6 +79,7 @@ The format and its rules are in [`.ai/ledger/README.md`](../ledger/README.md).
 | Every [`.ai/`](../) file has its four fields with known values and a parent that exists  | `kb/taxonomy`      |
 | Every link and pointer resolves                                                          | `kb/link`          |
 | Every governed file is within three hops of the root                                     | `kb/reachable`     |
+| A file under `docs/` is a generated redirect stub                                        | `kb/redirect-only` |
 | The ledger is well formed, ordered and append-only; every accepted decision has its line | `kb/ledger`        |
 
-All six are fitness functions in [`devtools/fitness/`](../../devtools/fitness/), read by BeBop. Proven by [`src/test/devtools/fitness-kb.test.ts`](../../src/test/devtools/fitness-kb.test.ts).
+All seven are fitness functions in [`devtools/fitness/`](../../devtools/fitness/), read by BeBop. Proven by [`src/test/devtools/fitness-kb.test.ts`](../../src/test/devtools/fitness-kb.test.ts).

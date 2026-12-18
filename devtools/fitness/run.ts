@@ -29,6 +29,7 @@ export const RULE_IDS = [
   "kb/link",
   "kb/reachable",
   "kb/ledger",
+  "kb/redirect-only",
   "domain/shape",
   "domain/entry",
   "contract/define",

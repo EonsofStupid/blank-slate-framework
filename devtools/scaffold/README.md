@@ -16,6 +16,6 @@ Starts a feature from templates and writes the files that can be worked out from
 | `run.ts`    | `generate`, `scaffoldFeature`, SARIF      |
 | `cli.ts`    | command-line entry                        |
 
-Generated: each feature's and domain's `index.ts` and `index.server.ts`, the two registries and the README of each root, and the file tree. Paths, templates and the header line come from [`scaffold.config.json`](../../scaffold.config.json) and the templates folder of the project that uses it.
+Generated: each feature's and domain's `index.ts` and `index.server.ts`, the two registries and the README of each root, one stub per entry in the redirects list, the Instructions text built from a table of task routes, and the file tree. Paths, templates and the header line come from [`scaffold.config.json`](../../scaffold.config.json) and the templates folder of the project that uses it.
 
 Back to [devtools](../README.md).

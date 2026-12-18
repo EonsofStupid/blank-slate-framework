@@ -9,6 +9,16 @@ export const Root = type({
 });
 export type Root = typeof Root.infer;
 
+export const Redirect = type({
+  /** The old path, inside one of the redirect roots. */
+  from: "string > 0",
+  /** Where the content lives now, from the project root. */
+  to: "string > 0",
+  /** One sentence added to the stub, for a reader who was told to do more than read. */
+  "note?": "string > 0",
+});
+export type Redirect = typeof Redirect.infer;
+
 export const Config = type({
   /** First line of every generated file, inside that file type's comment marks. */
   header: "string > 0",
@@ -21,6 +31,22 @@ export const Config = type({
     client: "string[]",
     /** Files re-exported by a feature's index.server.ts. */
     server: "string[]",
+  },
+  "redirects?": {
+    /** Folders that hold nothing but generated stubs. A stub left there with no entry is removed. */
+    roots: "string[] >= 1",
+    /** Template for one stub, inside the templates folder. */
+    template: "string > 0",
+    entries: Redirect.array(),
+  },
+  "instructions?": {
+    /** Markdown file whose first table maps a task to the files to read first. */
+    source: "string > 0",
+    output: "string > 0",
+    /** Template for the text a person pastes, inside the templates folder. */
+    template: "string > 0",
+    /** Lines written above the pasted text. */
+    preamble: "string[]",
   },
   "tree?": {
     output: "string > 0",

@@ -15,3 +15,4 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0007: Domains replace features](0007-domain-layout.md)
 - [0008: Knowledge base](0008-knowledge-base.md)
 - [0009: One base file per kind; generated plumbing](0009-contracts-and-generation.md)
+- [0010: `docs/` returns only as generated redirect stubs](0010-redirect-stubs.md)

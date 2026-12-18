@@ -156,6 +156,20 @@
       "extend": "A new kind of event is added to the ledger kinds in fitness.config.json and to the ledger README."
     },
     {
+      "id": "kb/redirect-only",
+      "version": 1,
+      "source": "fitness",
+      "scope": "docs/**",
+      "author": "project",
+      "problem": "A file under docs/ is not a generated redirect stub.",
+      "pattern": {
+        "ref": ".ai/specs/knowledge-base.md#redirects",
+        "summary": "Knowledge lives under .ai/. docs/ holds only generated stubs that link an old path to its new home."
+      },
+      "remediation": "Move the content to the file under .ai/ that owns it and delete this file. If an outside reader still uses this path, add it to the redirects list in scaffold.config.json and run `bun run gen`.",
+      "extend": "A new old path is one entry in the redirects list. A new folder of stubs is added to the redirect roots in scaffold.config.json and fitness.config.json together, through a decision."
+    },
+    {
       "id": "boundary/core-upward",
       "version": 1,
       "source": "biome",
@@ -213,9 +227,9 @@
     },
     {
       "id": "gen/drift",
-      "version": 1,
+      "version": 2,
       "source": "scaffold",
-      "scope": "generated files: entries, registries, the domain index, the file tree",
+      "scope": "generated files: entries, registries, the domain index, redirect stubs, the Instructions text, the file tree",
       "author": "project",
       "problem": "A generated file is missing, differs from what the generator writes, or is left over with nothing to generate it from.",
       "pattern": {

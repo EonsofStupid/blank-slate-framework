@@ -27,6 +27,12 @@ export const KbConfig = type({
     statuses: "string[] >= 1",
   },
   sizes: SizeClass.array(),
+  "redirects?": {
+    /** Path prefixes that may hold nothing but generated redirect stubs. */
+    roots: "string[] >= 1",
+    /** The exact first line of a generated stub. */
+    marker: "string > 0",
+  },
   /** Path prefixes holding history, where an old path in backticks is not a dead pointer. */
   historical: "string[]",
   ledger: {

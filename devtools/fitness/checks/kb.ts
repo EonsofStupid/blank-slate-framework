@@ -1,4 +1,4 @@
-// Knowledge-base checks: required files, size, taxonomy, links, reachability, ledger.
+// Knowledge-base checks: required files, size, redirect folders, taxonomy, links, reachability, ledger.
 import { spawnSync } from "node:child_process";
 import { exists, isDir, type Project, read, resolveFrom, walk } from "../files.ts";
 import { anchors, FIELDS, isExternal, links, pointers, tableRows } from "../markdown.ts";
@@ -90,6 +90,19 @@ export function checkKb(
       );
     if (rule.maxBytes !== undefined && bytes > rule.maxBytes)
       add("kb/size", file, 1, `${file} is ${bytes} bytes; the cap is ${rule.maxBytes}.`);
+  }
+
+  if (config.redirects) {
+    const { roots, marker } = config.redirects;
+    for (const file of walk(project, (path) => under(path, roots))) {
+      if (file.endsWith(".md") && read(project, file).split("\n")[0] === marker) continue;
+      add(
+        "kb/redirect-only",
+        file,
+        1,
+        `${file} is not a generated redirect stub. ${roots.join(", ")} holds only stubs for paths that moved.`,
+      );
+    }
   }
 
   const { taxonomy } = config;

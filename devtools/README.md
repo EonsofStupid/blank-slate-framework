@@ -13,6 +13,6 @@ Tools:
 - `bebop/`: the rule-feedback loop. See [`.ai/specs/bebop.md`](../.ai/specs/bebop.md). Run with `bun run bebop`.
 - `fitness/`: structure checks for the knowledge base. See [its README](fitness/README.md). Run with `bun run fitness`.
 - `scaffold/`: starts a feature and writes the generated files. See [its README](scaffold/README.md). Run with `bun run new` and `bun run gen`.
-- `templates/`: this project's starting text for a domain and a feature. Project data, not a tool.
+- `templates/`: this project's starting text for a domain and a feature, and the wording of a redirect stub and of the Instructions text. Project data, not a tool.
 
 Local rules: [AGENTS.md](AGENTS.md). BeBop's own notes: [bebop/README.md](bebop/README.md).

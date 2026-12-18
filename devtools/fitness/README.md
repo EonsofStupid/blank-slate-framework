@@ -1,6 +1,6 @@
 # Fitness
 
-Structure checks that no linter covers: which files exist, how big they are, whether their links resolve. It reports problems as SARIF and gives no advice; BeBop attaches the remediation.
+Structure checks that no linter covers: which files exist, how big they are, whether their links resolve, whether a redirect folder holds only stubs. It reports problems as SARIF and gives no advice; BeBop attaches the remediation.
 
 | File           | Job                                     |
 | -------------- | --------------------------------------- |

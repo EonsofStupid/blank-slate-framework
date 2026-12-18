@@ -1,7 +1,7 @@
 // Works out what every generated file should contain. Reads the file system, writes nothing.
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 import { type Config, camel, pascal, type Root, ScaffoldError } from "./schema.ts";
 
 export interface Plan {
@@ -141,6 +141,83 @@ function planRoot(cwd: string, config: Config, root: Root, plan: Plan) {
   );
 }
 
+const filesUnder = (cwd: string, path: string): string[] =>
+  isDir(join(cwd, path))
+    ? readdirSync(join(cwd, path))
+        .sort()
+        .flatMap((name) =>
+          isDir(join(cwd, path, name)) ? filesUnder(cwd, `${path}/${name}`) : [`${path}/${name}`],
+        )
+    : [];
+
+/** One stub per moved path: a generated file at the old path that links to the new one. */
+function planRedirects(cwd: string, config: Config, plan: Plan) {
+  const redirects = config.redirects;
+  if (!redirects) return;
+  const marker = `<!-- ${config.header} -->`;
+  const template = readTemplate(cwd, config, redirects.template);
+  for (const entry of redirects.entries) {
+    if (!redirects.roots.some((root) => entry.from.startsWith(root)) || !entry.from.endsWith(".md"))
+      throw new ScaffoldError(
+        `Redirect "${entry.from}" must be a .md path under ${redirects.roots.join(" or ")}.`,
+      );
+    if (plan.files.has(entry.from))
+      throw new ScaffoldError(`Redirect "${entry.from}" is listed twice.`);
+    plan.files.set(
+      entry.from,
+      render(template, {
+        header: config.header,
+        to: entry.to,
+        link: posix.relative(posix.dirname(entry.from), entry.to),
+        note: entry.note ? `\n${entry.note}\n` : "",
+      }),
+    );
+  }
+  for (const root of redirects.roots) {
+    for (const file of filesUnder(cwd, root.replace(/\/$/, ""))) {
+      if (plan.files.has(file)) continue;
+      if (readFileSync(join(cwd, file), "utf8").startsWith(marker)) plan.stale.push(file);
+    }
+  }
+}
+
+/** The text for the Instructions box: each task and its files, as paths from the project root. */
+function planInstructions(cwd: string, config: Config, plan: Plan) {
+  const settings = config.instructions;
+  if (!settings) return;
+  const sourcePath = join(cwd, settings.source);
+  if (!existsSync(sourcePath))
+    throw new ScaffoldError(`Instructions source is missing: ${settings.source}`);
+  const rows = readFileSync(sourcePath, "utf8")
+    .split("\n")
+    .filter((line) => line.trim().startsWith("|"))
+    .map((line) =>
+      line
+        .trim()
+        .replace(/^\||\|$/g, "")
+        .split("|")
+        .map((cell) => cell.trim()),
+    )
+    .filter((cells, index) => index > 0 && !cells.every((cell) => /^:?-+:?$/.test(cell)));
+  if (rows.length === 0)
+    throw new ScaffoldError(`${settings.source} has no table of tasks to build instructions from.`);
+  const routes = rows.map(([task = "", reads = ""]) => {
+    const paths = [...reads.matchAll(/\[[^\]]*\]\(([^)\s]+)\)/g)].map((match) =>
+      posix.normalize(posix.join(posix.dirname(settings.source), match[1] ?? "")),
+    );
+    if (!task || paths.length === 0)
+      throw new ScaffoldError(`${settings.source}: the row "${task}" links to no file.`);
+    return `- ${task}: ${paths.join(", ")}`;
+  });
+  const text = render(readTemplate(cwd, config, settings.template), {
+    routes: routes.join("\n"),
+  }).trimEnd();
+  plan.files.set(
+    settings.output,
+    [...settings.preamble, "", "```text", text, "```", ""].join("\n"),
+  );
+}
+
 function planTree(cwd: string, tree: NonNullable<Config["tree"]>, plan: Plan) {
   const git = (...args: string[]) => spawnSync("git", args, { cwd, encoding: "utf8" });
   const tracked = git("ls-files");
@@ -196,6 +273,8 @@ export function planAll(cwd: string, config: Config): Plan {
     if (!isDir(join(cwd, root.path))) throw new ScaffoldError(`Root does not exist: ${root.path}`);
     planRoot(cwd, config, root, plan);
   }
+  planRedirects(cwd, config, plan);
+  planInstructions(cwd, config, plan);
   if (config.tree) planTree(cwd, config.tree, plan);
   return plan;
 }

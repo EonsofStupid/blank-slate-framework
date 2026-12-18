@@ -17,6 +17,7 @@
 | [`tokens/`](../../tokens/)                       | Authored design tokens, DTCG JSON (Pass 3)                               | n/a                                                                                                                                                                                   |
 | `devtools/<tool>/`                               | Extractable development tools                                            | never `src/`                                                                                                                                                                          |
 | [`devtools/rules/`](../../devtools/rules/)       | This project's rule registry for BeBop                                   | n/a                                                                                                                                                                                   |
+| [`docs/`](../../docs/)                           | Generated redirect stubs for paths that moved; nothing else              | n/a                                                                                                                                                                                   |
 | [`.ai/`](../)                                    | Governance: the knowledge base                                           | n/a                                                                                                                                                                                   |
 
 ## Boundaries

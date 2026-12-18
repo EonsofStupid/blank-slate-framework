@@ -33,4 +33,6 @@ One word, one meaning. No synonyms are invented; if a word is missing, add it he
 | Connector        | A workspace-level credential for an external service, linked through Lovable.                                                          | a provider                                |
 | Decision         | An accepted record of a choice. Written by the owner, never by the AI.                                                                 | a proposal                                |
 | Proposal         | A draft decision in [`.ai/plans/`](../plans/) waiting for the owner.                                                                   | a decision                                |
+| Redirect stub    | A generated file at an old path whose only content is a link to the new one.                                                           | a copy of the file                        |
+| Task route       | One row in [the task routes](../TASKS.md): a task and the files to read before starting it.                                            | a rule                                    |
 | Pass             | One round of planning and building, started from a fresh file tree.                                                                    | a sprint                                  |
