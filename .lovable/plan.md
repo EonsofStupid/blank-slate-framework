@@ -1,6 +1,13 @@
-# Pass 2: Lovable-native layout, the `.ai` documentation layer and the architecture notes
+# Pass 2: Lovable-native layout, `.ai` governance, modular architecture and BeBop's feedback loop
 
-This pass produces documentation, decisions and a small enforced skeleton. It builds no screens, no data sources and no database. Pass 3 (design tokens and UI foundations) follows once these notes are approved.
+Revised against a freshly generated tree of 52 files. This pass produces documentation, decisions, a small enforced architecture skeleton and one real BeBop feedback path. It builds no product screens, CMS, site factory, data sources or database. Pass 3 (design tokens and UI foundations) follows once these notes are approved.
+
+## Platform before products
+
+- BeBop is the development-time rule-feedback tool, not the CMS and not a deployed product.
+- The broader platform is the product we are structuring now. somd.app is far away and eventually becomes one product deployed and managed internally by that platform.
+- Common hosting targets and repeated provider catalogs are platform concerns. Their contracts and catalogs must be reusable across products and services, with no somd.app names or assumptions in them.
+- Where a newly built site lives remains open; this pass does not choose between tenants in one published app, separately published Lovable projects, or another hosting model.
 
 ## What "Lovable-native" means
 
@@ -51,6 +58,7 @@ README.md                 <= 150 lines: human quickstart, pointer to .ai/INDEX.m
     ops-plane.md
     rbac-and-flags.md
     providers-adapters.md
+    bebop-feedback.md
     signals-taxonomy.md
     validation-and-lint.md
   adrs/                   decisions, numbered, never rewritten, only superseded
@@ -62,7 +70,7 @@ README.md                 <= 150 lines: human quickstart, pointer to .ai/INDEX.m
 ```
 
 - The current `docs/` folder is retired: the three decision records are renumbered into `.ai/adrs/`, architecture notes become boundary files, references and the journal move across.
-- New ADRs: template with `## Invariants (Do Not Violate)`, Lovable-native layout (supersedes the monorepo idea), core and modules, ops plane, access model, design tokens in DTCG format.
+- New ADRs: template with `## Invariants (Do Not Violate)`, Lovable-native layout (supersedes the monorepo idea), core and modules, ops plane, access model, design tokens in DTCG format, BeBop's tool-independent feedback contract, and reusable provider catalogs.
 - Nested `AGENTS.md` (<= 60 lines) in `src/core/`, `src/modules/`, `src/adapters/` and `src/ops/`, each linking to its boundary file.
 
 ## Step 3: Dev plan lifecycle (scratchpad to saved plan)
@@ -93,9 +101,11 @@ src/
     ui/            components (from Pass 3 on)
     index.ts       the only file other code may import
   ops/             the management plane, built as modules with their own area
-  adapters/        dbAdapter, kpiAdapter, aiAdapter and the data-source provider contract
+  adapters/        dbAdapter, kpiAdapter, aiAdapter and reusable service/provider catalogs
   design-tokens/   filled in Pass 3
   routes/          thin pages that mount module screens; no domain logic
+devtools/
+  bebop/           extractable development-only feedback engine; never imported by product code
 ```
 
 Module rules, enforced by lint and tests rather than convention:
@@ -106,6 +116,8 @@ Module rules, enforced by lint and tests rather than convention:
 - Schemas drive the UI: one ArkType schema gives the type, the server check and the form's inline messages.
 
 Ops plane: a separate area (`/ops`) for managing people, roles, groups, flags, data sources and audit history. It uses the same module contract, every action in it requires a capability and writes an audit entry, and product modules never import from it.
+
+Provider catalogs describe available implementations by service and capability. Catalog entries contain no product-specific configuration; connection details come from each deployment's configuration. Hosting gets its own adapter decision when deployment work begins, rather than leaking host APIs into modules.
 
 ## Step 5: Access model (my reading of "primary and secondary", please correct)
 
@@ -125,9 +137,28 @@ Only enough code to make the rules real:
 - Access types and `can()` with ArkType schemas and tests taken from Step 5 (primary only, group grant, specific grant, out-of-scope grant refused, expired grant refused).
 - Lint rules for the new folders, and governance tests: line caps on every capped file, every ADR has an Invariants section, every `.ai` file is listed in `INDEX.md`, no module imports another module's internals.
 
-## Step 7: Verify and record
+## Step 7: Prove BeBop's feedback loop end to end
+
+Build the smallest complete vertical slice, not a mocked demo:
+
+```text
+tool output -> tool reader -> normalized finding -> rule registry
+            -> one XML message -> failed build + event log
+            -> clean rerun records the outcome
+```
+
+- **Readers:** one narrow reader contract per tool. Implement Biome's SARIF reader now. Style Dictionary and fitness-function readers arrive with those tools; their contract tests use captured machine-output fixtures, not hand-written pretend output.
+- **Normalized finding:** an ArkType schema for tool, rule ID, severity, file, location and raw message. A finding with no registry entry fails closed with an explicit "unregistered rule" message.
+- **Registry:** each entry is validated by ArkType and holds remediation, pattern reference, version, scope and author. A governance test requires an entry for every enabled Biome rule.
+- **XML emitter:** one stable shape for every tool, with XML escaping, remediation and pattern reference inline. Keep SARIF as input; XML is deliberately the agent-facing output.
+- **Build delivery:** wire BeBop into the real build path. Add a temporary genuine violation, confirm the build exits nonzero and that the exact XML reaches `/tmp/observability/build-errors.log`, then remove only that violation. A permanent fixture test proves the same chain without leaving the project broken.
+- **Outcome log:** append schema-validated JSONL events locally. An outcome is recorded when the same rule and file are clean on the next run; this is the initial explicit definition, not an AI-generated guess.
+- **Extraction boundary:** BeBop owns its contracts, readers, registry schema, emitter and tests under `devtools/bebop/`; only a thin build-script adapter knows about this repository.
+
+## Step 8: Verify and record
 
 - Format, lint, typecheck and tests pass; the preview still shows the blank page.
+- Run the real production build once with the temporary violation to prove agent-visible failure, then again after removing it to prove recovery.
 - Regenerate the file tree into `.ai/reference/file-tree.md`.
 - Save this plan to `.ai/plans/` with its closing section, and log open decisions in `lessons-learned.md`.
 
@@ -135,17 +166,22 @@ Only enough code to make the rules real:
 
 - `AGENTS.md`, `biome.json`, `scripts/tree.ts` and the governance tests currently point at `docs/`; they are updated in the same step that moves the files so no rule is left unenforced.
 - Biome `noRestrictedImports` overrides gain entries for `src/core`, `src/modules/*`, `src/ops`.
-- `src/core`, `src/modules`, `src/ops` and `src/design-tokens` are new top-level source folders; each gets its decision record, as the current rules require.
+- `src/core`, `src/modules`, `src/ops`, `src/design-tokens` and root `devtools/` are new top-level folders; each gets its decision record, as the current rules require.
+- BeBop runs in the development/build toolchain, never in the Cloudflare Worker request path; Node-only file and process APIs stay out of `src/` runtime imports.
 - ArkType 3.0.10 and Biome 2.6.11 stay pinned.
 
 ## Open decisions carried forward
 
 - Lovable's phone-app API helper declares its schemas with Zod, which clashes with our ArkType-only rule. Decided in the phone pass, logged now.
 - Which providers sit behind dbAdapter, kpiAdapter and aiAdapter.
-- The actual list of roles, groups and first modules for somd.app.
+- Where sites built by the future CMS/site factory are deployed and how custom domains are allocated.
+- The first common hosting targets and the first reusable provider catalogs.
+- The actual list of platform roles, groups and first modules. somd.app-specific roles and modules wait for that product's own later pass.
 
 ## Later passes
 
-- Pass 3: design tokens (DTCG format) and UI foundations, authored from scratch.
-- Pass 4: backend and provider choices, access storage, the ops plane screens.
-- Pass 5 onward: feature modules, each planned from the then-current file tree.
+- Pass 3: axis-defined DTCG JSON, Style Dictionary, its real BeBop reader, and UI foundations authored from scratch. Tailwind handles layout and structure only.
+- Pass 4: backend and provider choices, access storage, server-enforced flags and the ops plane screens.
+- Pass 5: page definitions, the component library and the first visual editing foundations, including passive teaching through tooltips and modals.
+- Later: fitness functions and their BeBop reader, hosting adapters, the site factory and multi-site management after the deployment answer.
+- Far later: somd.app as one internally deployed product, followed by its phone app. Every pass starts from a freshly generated file tree.
