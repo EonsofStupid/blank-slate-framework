@@ -104,7 +104,7 @@
     }
   },
   "domain": {
-    "roots": ["src/domain"],
+    "roots": ["src/domain", "src/test/fixtures/domain"],
     "scan": ["src"],
     "alias": {
       "prefix": "@/",

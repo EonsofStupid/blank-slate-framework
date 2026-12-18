@@ -152,6 +152,7 @@ src/
       kpi.contract.ts
     contracts/
       contracts.test.tsx
+      registry.test.ts
       unit.contract.ts
     devtools/
       bebop.test.ts
@@ -159,6 +160,29 @@ src/
       fitness-kb.test.ts
       kb-project.ts
       scaffold.test.ts
+    fixtures/
+      domain/
+        catalog/
+          item/
+            ui/
+              ItemList.tsx
+            README.md
+            feature.ts
+            hooks.ts
+            index.server.ts
+            index.ts
+            item.server.ts
+            plugin.ts
+            schema.ts
+            utils.ts
+          AGENTS.md
+          README.md
+          index.server.ts
+          index.ts
+        README.md
+        registry.gen.server.ts
+        registry.gen.ts
+      catalog-item.test.tsx
     governance/
       bebop-registry.test.ts
       blank-start.test.ts

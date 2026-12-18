@@ -28,8 +28,19 @@ afterEach(() => {
 function project() {
   const root = mkdtempSync(join(tmpdir(), "scaffold-"));
   roots.push(root);
-  for (const file of ["scaffold.config.json", "fitness.config.json"])
-    cpSync(file, join(root, file));
+  // The real settings, limited to the app's own root: the fixture root is this repository's.
+  const scaffold = JSON.parse(readFileSync("scaffold.config.json", "utf8")) as { roots: unknown[] };
+  const fitness = JSON.parse(readFileSync("fitness.config.json", "utf8")) as {
+    domain: { roots: string[] };
+  };
+  writeFileSync(
+    join(root, "scaffold.config.json"),
+    JSON.stringify({ ...scaffold, roots: scaffold.roots.slice(0, 1) }),
+  );
+  writeFileSync(
+    join(root, "fitness.config.json"),
+    JSON.stringify({ ...fitness, domain: { ...fitness.domain, roots: ["src/domain"] } }),
+  );
   cpSync("devtools/templates", join(root, "devtools/templates"), { recursive: true });
   mkdirSync(join(root, "src/domain"), { recursive: true });
   const read = (path: string) => readFileSync(join(root, path), "utf8");
