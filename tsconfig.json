@@ -3,6 +3,7 @@
     "src/**/*.ts",
     "src/**/*.tsx",
     "scripts/**/*.ts",
+    "devtools/**/*.ts",
     "vite.config.ts",
     "vitest.config.ts"
   ],

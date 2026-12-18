@@ -8,6 +8,13 @@
 | `src/adapters/<name>/`           | `contract.ts` (interface + types), `index.ts` (factory and registry)                   | nothing vendor-specific                                        |
 | `src/adapters/<name>/providers/` | One file per provider implementing the contract                                        | vendor SDKs, the adapter's own contract                        |
 | `src/test/`                      | All tests, including adapter contract suites and governance tests                      | anything                                                       |
+| `src/features/<boundary>/`       | One boundary: `index.ts`, `schema.ts`, `server.ts`, `components/`                      | `src/lib`, `src/adapters`, `src/lib/coldlight`                 |
+| `src/lib/coldlight/`             | The UI library (Pass 3)                                                                | generated tokens; never `src/features` or `src/routes`         |
+| `src/styles/`                    | Generated token CSS (Pass 3)                                                           | n/a                                                            |
+| `tokens/`                        | Authored design tokens, DTCG JSON (Pass 3)                                             | n/a                                                            |
+| `devtools/<tool>/`               | Extractable development tools; BeBop                                                   | never `src/`                                                   |
+| `devtools/rules/`                | This project's rule registry for BeBop                                                 | n/a                                                            |
+| `.ai/`                           | Governance: map, lexicon, specs, plans, parking lot                                    | n/a                                                            |
 | `docs/architecture/`             | How the system is shaped                                                               | n/a                                                            |
 | `docs/decisions/`                | Why it is shaped that way                                                              | n/a                                                            |
 | `docs/reference/`                | Verified tool usage (Biome, ArkType)                                                   | n/a                                                            |

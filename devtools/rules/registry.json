@@ -1,0 +1,89 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "id": "boundary/feature-entry",
+      "version": 1,
+      "source": "biome",
+      "scope": "src/** except src/test/**",
+      "author": "project",
+      "problem": "A file reaches into a feature boundary's private files instead of importing the boundary's entry.",
+      "pattern": {
+        "ref": ".ai/specs/architecture.md#boundaries",
+        "summary": "A boundary is src/features/<boundary>/ and is imported only as @/features/<boundary>, which resolves to its index.ts."
+      },
+      "remediation": "Import from @/features/<boundary>. If the name you need is not exported there, export it from that boundary's index.ts.",
+      "extend": "To share something new, add it to the owning boundary's index.ts. To share across many boundaries, move it to src/lib/."
+    },
+    {
+      "id": "boundary/coldlight-upward",
+      "version": 1,
+      "source": "biome",
+      "scope": "src/lib/coldlight/**",
+      "author": "project",
+      "problem": "The UI library imports from a feature boundary or a route, which sit above it in the layer order.",
+      "pattern": {
+        "ref": ".ai/specs/architecture.md#layers",
+        "summary": "tokens, generated output, src/lib/coldlight, src/features, src/routes: each layer imports only from the ones before it."
+      },
+      "remediation": "Remove the import. Pass the data or the element in through props from the feature or route that uses the component.",
+      "extend": "If a component needs feature data, the feature wraps the component; the component never learns about the feature."
+    },
+    {
+      "id": "boundary/adapter-private",
+      "version": 1,
+      "source": "biome",
+      "scope": "src/** except src/test/**",
+      "author": "project",
+      "problem": "A file imports an adapter's provider or contract file directly.",
+      "pattern": {
+        "ref": "docs/architecture/adapters.md",
+        "summary": "App code imports only @/adapters/<name>, the contract and factory."
+      },
+      "remediation": "Import from @/adapters/<name>. Export the missing type or factory from that adapter's index.ts if it is not there.",
+      "extend": "A new provider is a new file in src/adapters/<name>/providers/ that passes the adapter's contract suite."
+    },
+    {
+      "id": "boundary/vendor-sdk",
+      "version": 1,
+      "source": "biome",
+      "scope": "everything outside the owning adapter's providers folder",
+      "author": "project",
+      "problem": "A vendor SDK is imported outside the one folder allowed to import it.",
+      "pattern": {
+        "ref": "docs/architecture/adapters.md",
+        "summary": "Each external service sits behind an adapter; its SDK is imported only in src/adapters/<name>/providers/."
+      },
+      "remediation": "Call the adapter instead of the SDK. If the adapter lacks the operation, add it to the contract and to every provider.",
+      "extend": "A new external service gets a new adapter, or a decision record explaining why not."
+    },
+    {
+      "id": "validation/arktype-only",
+      "version": 1,
+      "source": "biome",
+      "scope": "everything",
+      "author": "project",
+      "problem": "Zod is imported. Runtime validation uses ArkType only.",
+      "pattern": {
+        "ref": "docs/reference/arktype.md",
+        "summary": "Schemas are ArkType types at module scope; server functions validate with assertInput(schema)."
+      },
+      "remediation": "Write the schema with ArkType and derive the type from it.",
+      "extend": "The only planned exception is the phone API route schemas, and only if the gate in .ai/specs/validation.md fails."
+    },
+    {
+      "id": "stack/no-server-only",
+      "version": 1,
+      "source": "biome",
+      "scope": "everything",
+      "author": "project",
+      "problem": "The Next.js server-only package is imported. TanStack Start does not use it.",
+      "pattern": {
+        "ref": "docs/reference/biome.md",
+        "summary": "A server-only module is named *.server.ts; the build keeps it out of the browser bundle."
+      },
+      "remediation": "Remove the import and name the module *.server.ts.",
+      "extend": "None. This follows the framework's own convention."
+    }
+  ]
+}

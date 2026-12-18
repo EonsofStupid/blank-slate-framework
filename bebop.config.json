@@ -1,0 +1,11 @@
+{
+  "registry": "devtools/rules/registry.json",
+  "log": "node_modules/.cache/bebop/events.jsonl",
+  "sources": [
+    {
+      "tool": "biome",
+      "format": "sarif",
+      "command": ["node_modules/.bin/biome", "lint", "--reporter=sarif", "."]
+    }
+  ]
+}

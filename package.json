@@ -14,7 +14,8 @@
     "typecheck": "tsgo --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tree": "bun scripts/tree.ts"
+    "tree": "bun scripts/tree.ts",
+    "bebop": "bun devtools/bebop/cli.ts"
   },
   "overrides": {
     "rolldown": "1.2.1",

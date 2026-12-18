@@ -8,8 +8,11 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { bebop } from "./devtools/bebop/vite";
 
 export default defineConfig({
+  // BeBop runs the rule tools at the start of every build and fails it with one XML message.
+  vite: { plugins: [bebop()] },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

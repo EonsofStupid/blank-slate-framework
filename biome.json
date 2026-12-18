@@ -42,21 +42,21 @@
           "level": "error",
           "options": {
             "paths": {
-              "zod": "Runtime validation uses ArkType only. See docs/reference/arktype.md.",
-              "server-only": "TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
-              "@supabase/supabase-js": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-              "@supabase/ssr": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-              "pg": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-              "postgres": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-              "@neondatabase/serverless": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-              "@clickhouse/client": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-              "@clickhouse/client-web": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-              "duckdb": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-              "@duckdb/node-api": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-              "@duckdb/duckdb-wasm": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-              "@anthropic-ai/sdk": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-              "openai": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-              "@lovable.dev/ai-gateway": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
+              "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+              "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+              "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+              "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+              "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+              "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+              "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+              "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+              "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+              "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+              "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+              "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+              "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+              "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+              "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
             },
             "patterns": [
               {
@@ -65,7 +65,11 @@
                   "**/adapters/*/contract",
                   "**/adapters/*/contract.ts"
                 ],
-                "message": "Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+              },
+              {
+                "group": ["**/features/*/**"],
+                "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
               }
             ]
           }
@@ -75,7 +79,7 @@
   },
   "overrides": [
     {
-      "includes": ["src/adapters/db/providers/**"],
+      "includes": ["src/lib/coldlight/**"],
       "linter": {
         "rules": {
           "style": {
@@ -83,16 +87,21 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "zod": "Runtime validation uses ArkType only. See docs/reference/arktype.md.",
-                  "server-only": "TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
-                  "@clickhouse/client": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@clickhouse/client-web": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "duckdb": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/node-api": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/duckdb-wasm": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@anthropic-ai/sdk": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "openai": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "@lovable.dev/ai-gateway": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
                 },
                 "patterns": [
                   {
@@ -101,7 +110,51 @@
                       "**/adapters/*/contract",
                       "**/adapters/*/contract.ts"
                     ],
-                    "message": "Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                  },
+                  {
+                    "group": ["**/features/**", "@/features", "**/routes/**", "@/routes"],
+                    "message": "[bebop:boundary/coldlight-upward] The UI library never imports from src/features or src/routes. See .ai/specs/architecture.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/db/providers/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                  },
+                  {
+                    "group": ["**/features/*/**"],
+                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -119,16 +172,16 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "zod": "Runtime validation uses ArkType only. See docs/reference/arktype.md.",
-                  "server-only": "TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
-                  "@supabase/supabase-js": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@supabase/ssr": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "pg": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "postgres": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@neondatabase/serverless": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@anthropic-ai/sdk": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "openai": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "@lovable.dev/ai-gateway": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
                 },
                 "patterns": [
                   {
@@ -137,7 +190,11 @@
                       "**/adapters/*/contract",
                       "**/adapters/*/contract.ts"
                     ],
-                    "message": "Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                  },
+                  {
+                    "group": ["**/features/*/**"],
+                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -155,18 +212,18 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "zod": "Runtime validation uses ArkType only. See docs/reference/arktype.md.",
-                  "server-only": "TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
-                  "@supabase/supabase-js": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@supabase/ssr": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "pg": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "postgres": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@neondatabase/serverless": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@clickhouse/client": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@clickhouse/client-web": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "duckdb": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/node-api": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/duckdb-wasm": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md."
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md."
                 },
                 "patterns": [
                   {
@@ -175,7 +232,11 @@
                       "**/adapters/*/contract",
                       "**/adapters/*/contract.ts"
                     ],
-                    "message": "Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See docs/architecture/adapters.md."
+                  },
+                  {
+                    "group": ["**/features/*/**"],
+                    "message": "[bebop:boundary/feature-entry] Import the boundary entry (@/features/<boundary>) only. Files inside a boundary are private to it. See .ai/specs/architecture.md."
                   }
                 ]
               }
@@ -193,21 +254,21 @@
               "level": "error",
               "options": {
                 "paths": {
-                  "zod": "Runtime validation uses ArkType only. See docs/reference/arktype.md.",
-                  "server-only": "TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
-                  "@supabase/supabase-js": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@supabase/ssr": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "pg": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "postgres": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@neondatabase/serverless": "Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
-                  "@clickhouse/client": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@clickhouse/client-web": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "duckdb": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/node-api": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@duckdb/duckdb-wasm": "Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
-                  "@anthropic-ai/sdk": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "openai": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
-                  "@lovable.dev/ai-gateway": "Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See docs/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See docs/architecture/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See docs/architecture/adapters.md."
                 }
               }
             }
