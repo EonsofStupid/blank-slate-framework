@@ -67,7 +67,7 @@ Pages stay thin files in [`src/routes/`](../../src/routes/) that import a domain
 
 Tests under [`src/test/`](../../src/test/) may import a feature's private files. No product domain exists yet; the proof runs on a fixture domain in `src/test/fixtures/domain/`.
 
-What goes in each file: [`.ai/specs/contracts.md`](contracts.md). The generator is step 3 of Pass 2b.
+What goes in each file: [`.ai/specs/contracts.md`](contracts.md). How files are generated: [`.ai/specs/generation.md`](generation.md).
 
 ## Devtools
 

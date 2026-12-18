@@ -11,6 +11,11 @@
       "tool": "fitness",
       "format": "sarif",
       "command": ["node", "devtools/fitness/cli.ts", "--sarif"]
+    },
+    {
+      "tool": "scaffold",
+      "format": "sarif",
+      "command": ["node", "devtools/scaffold/cli.ts", "gen", "--check", "--sarif"]
     }
   ]
 }

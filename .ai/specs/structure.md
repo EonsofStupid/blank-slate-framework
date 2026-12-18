@@ -39,4 +39,4 @@ Skeleton folders with a README only: [tokens](../../tokens/README.md), [styles](
 
 - A new top-level folder, at the root or under `src/`, needs a decision.
 - [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts) is generated and never edited.
-- [`.ai/reference/file-tree.md`](../reference/file-tree.md) is regenerated with `bun run tree` at the start of every plan pass.
+- [`.ai/reference/file-tree.md`](../reference/file-tree.md) is regenerated with `bun run gen` at the start of every plan pass.

@@ -29,7 +29,7 @@ A service validates in both directions: input before the work, output after it. 
 
 ## What a person writes, and what is generated
 
-A person writes `feature.ts`, `schema.ts`, the README and only the unit files the feature needs. Entry files, the registries and the index of domains are generated. The generator is step 3 of Pass 2b.
+A person writes `feature.ts`, `schema.ts`, the README and only the unit files the feature needs. Entry files, the registries and the index of domains are generated. How files are generated: [`.ai/specs/generation.md`](generation.md).
 
 ## Changing a kind
 

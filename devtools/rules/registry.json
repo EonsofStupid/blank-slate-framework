@@ -210,6 +210,20 @@
       },
       "remediation": "Wrap the code in the define function for that file. Do not bypass the contract with a plain export.",
       "extend": "If the contract cannot express what the unit needs, change the base file in src/core/contracts and its suite, through a decision."
+    },
+    {
+      "id": "gen/drift",
+      "version": 1,
+      "source": "scaffold",
+      "scope": "generated files: entries, registries, the domain index, the file tree",
+      "author": "project",
+      "problem": "A generated file is missing, differs from what the generator writes, or is left over with nothing to generate it from.",
+      "pattern": {
+        "ref": ".ai/specs/generation.md#authored-and-generated",
+        "summary": "Generated files are committed and always hold exactly what `bun run gen` writes."
+      },
+      "remediation": "Run `bun run gen` and commit the result. Never edit a generated file by hand; change the authored file it is built from.",
+      "extend": "To generate something new, add it to devtools/scaffold and scaffold.config.json; to stop generating a file, remove it there, not by hand."
     }
   ]
 }

@@ -80,7 +80,7 @@ Start here: [the map](.ai/MAP.md) says which file answers which question, [struc
 - Decisions: one numbered file in [`.ai/decisions/`](.ai/decisions/), never rewritten; a new one names what it supersedes.
 - The AI writes a decision or edits this file only when an approved plan lists the change. Otherwise it proposes in [`.ai/plans/`](.ai/plans/) and stops.
 - Notable changes (decisions, structure, rules, schemas, dependencies): one row in [`.ai/ledger/`](.ai/ledger/), append-only.
-- Build plans are produced in passes, each starting from a freshly generated file tree (`bun run tree`).
+- Build plans are produced in passes, each starting from a freshly generated file tree (`bun run gen`).
 
 ## Platform before products
 

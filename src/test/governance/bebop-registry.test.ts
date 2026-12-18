@@ -7,6 +7,7 @@ import { describe, expect, it } from "vitest";
 
 import { Registry } from "../../../devtools/bebop";
 import { RULE_IDS } from "../../../devtools/fitness";
+import { RULE_IDS as SCAFFOLD_RULE_IDS } from "../../../devtools/scaffold";
 
 const TAG = /^\[bebop:([a-z0-9/-]+)\] /;
 
@@ -49,6 +50,13 @@ describe("governance: BeBop registry covers the enforced rules", () => {
       .map((rule) => rule.id)
       .sort();
     expect(registered).toEqual([...RULE_IDS].sort());
+  });
+
+  it("has a registry entry for every scaffold rule", () => {
+    const registered = registry.rules
+      .filter((rule) => rule.source === "scaffold")
+      .map((rule) => rule.id);
+    expect(registered).toEqual([...SCAFFOLD_RULE_IDS]);
   });
 
   it("only names tools BeBop is configured to run", () => {

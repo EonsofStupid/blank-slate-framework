@@ -1,0 +1,41 @@
+// `node devtools/scaffold/cli.ts gen [--check] [--sarif]` and `... new <domain>/<feature> [--root <path>]`.
+import { generate, scaffoldFeature, toSarif } from "./run.ts";
+import { ScaffoldError } from "./schema.ts";
+
+const [command, ...args] = process.argv.slice(2);
+const cwd = process.cwd();
+
+function gen() {
+  const sarif = args.includes("--sarif");
+  const check = sarif || args.includes("--check");
+  const result = generate({ cwd, write: !check });
+  for (const note of result.notChecked) console.error(`not checked: ${note}`);
+  if (sarif) {
+    // Always exits zero so BeBop reads the result; BeBop fails the build.
+    console.log(JSON.stringify(toSarif(result.drift)));
+    return;
+  }
+  for (const item of result.drift) console.log(`${check ? item.problem : "wrote"}  ${item.file}`);
+  console.log(
+    check
+      ? `${result.drift.length} generated file(s) out of date.`
+      : `${result.drift.length} file(s) updated.`,
+  );
+  if (check && result.drift.length > 0) process.exitCode = 1;
+}
+
+try {
+  if (command === "gen") gen();
+  else if (command === "new") {
+    const rootAt = args.indexOf("--root");
+    const root = rootAt >= 0 ? args[rootAt + 1] : undefined;
+    const target = args.find((arg, index) => !arg.startsWith("--") && index !== rootAt + 1);
+    if (!target) throw new ScaffoldError("Usage: new <domain>/<feature> [--root <path>]");
+    for (const file of scaffoldFeature({ cwd, target, ...(root ? { root } : {}) }))
+      console.log(`wrote  ${file}`);
+  } else throw new ScaffoldError("Usage: gen [--check] [--sarif] | new <domain>/<feature>");
+} catch (error) {
+  if (!(error instanceof ScaffoldError)) throw error;
+  console.error(error.message);
+  process.exitCode = 2;
+}

@@ -8,7 +8,7 @@ The approved plan is archived by Lovable as `.lovable/plan/pass-2b-knowledge-bas
 | ---- | ------------------------------------------------------------------------------------------------------------- | ----------- |
 | 1    | `docs/` folded into `.ai/`; required files; four fields; links; ledger; `AGENTS.md` updated; six `kb/` checks | done        |
 | 2    | `src/domain/`, `src/core/contracts/`, `domain/` and `contract/` checks                                        | done        |
-| 3    | `devtools/scaffold/`, `new` and `gen`, drift check                                                            | not started |
+| 3    | `devtools/scaffold/`, `new` and `gen`, drift check                                                            | done        |
 | 4    | Proof on a fixture domain; each rule broken in turn                                                           | not started |
 
 Next: Pass 3, design tokens and UI foundations.

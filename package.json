@@ -14,9 +14,10 @@
     "typecheck": "tsgo --noEmit",
     "test": "vitest run",
     "test:watch": "vitest",
-    "tree": "bun scripts/tree.ts",
     "bebop": "bun devtools/bebop/cli.ts",
-    "fitness": "node devtools/fitness/cli.ts"
+    "fitness": "node devtools/fitness/cli.ts",
+    "gen": "node devtools/scaffold/cli.ts gen",
+    "new": "node devtools/scaffold/cli.ts new"
   },
   "overrides": {
     "rolldown": "1.2.1",
