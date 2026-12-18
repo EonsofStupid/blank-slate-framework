@@ -16,3 +16,8 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0008: Knowledge base](0008-knowledge-base.md)
 - [0009: One base file per kind; generated plumbing](0009-contracts-and-generation.md)
 - [0010: `docs/` returns only as generated redirect stubs](0010-redirect-stubs.md)
+- [0011: RenderForge and the token pipeline](0011-renderforge-token-pipeline.md)
+- [0012: BeBop is the sensor layer](0012-bebop-sensor-layer.md)
+- [0013: Borrowed libraries have one owning folder](0013-library-adapters.md)
+- [0014: Platform-generated Supabase files](0014-platform-generated-supabase.md)
+- [0015: No authored CSS](0015-no-authored-css.md)

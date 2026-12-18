@@ -54,6 +54,12 @@ Governance comes first: a rule here outranks habit, templates and generated defa
 - App code imports only `@/adapters/<name>`. Provider SDKs are imported only inside `src/adapters/<name>/providers/`. Why: one leak makes a swap a rewrite.
 - Every provider passes the adapter's contract suite in [`src/test/adapters/`](src/test/adapters/). Why: the suite is the definition of "swappable".
 - A new external dependency needs a new adapter or a decision explaining why not.
+- A borrowed UI or state library has one owning folder, `src/adapters/<name>/`; nothing else imports it. Check: `boundary/library-owner`.
+
+## ColdLight
+
+- Style values are authored only in [`tokens/`](tokens/) as DTCG JSON; `bun run tokens:build` writes the output, which is committed. Spec: [ColdLight](.ai/specs/coldlight.md). Checks: `RF001` to `RF900`, `style/authored-css`.
+- Guidance until its checks exist: the AI writes no CSS, no raw value in a `style` prop, and Tailwind classes for layout only.
 
 ## Validation
 

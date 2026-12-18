@@ -41,7 +41,7 @@ describe("governance: blank start", () => {
     expect(installed).toEqual(expect.arrayContaining(["arktype", "@biomejs/biome"]));
   });
 
-  it("ships an empty theme: no borrowed color tokens in the stylesheet", () => {
+  it("holds no authored value in the stylesheet entry: no borrowed color tokens", () => {
     const css = readFileSync("src/styles.css", "utf8");
     expect(css).not.toMatch(/--(background|foreground|primary|sidebar|radius)\b/);
     expect(css).not.toMatch(/oklch\(/);

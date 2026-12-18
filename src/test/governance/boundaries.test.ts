@@ -154,3 +154,111 @@ describe("governance: layer order is enforced by lint", () => {
     }
   });
 });
+
+describe("governance: a borrowed library has one owning folder", () => {
+  const LIBRARIES = [
+    ["motion", "motion/react", "motion"],
+    ["motion", "motion", "animate"],
+    ["flow", "@xyflow/react", "ReactFlow"],
+    ["table", "@tanstack/react-table", "useReactTable"],
+    ["state", "zustand", "create"],
+    ["state", "zustand/middleware", "persist"],
+    ["state", "jotai", "atom"],
+    ["state", "jotai/utils", "atomWithStorage"],
+    ["pacing", "@tanstack/react-pacer", "useDebouncedValue"],
+    ["hotkeys", "@tanstack/react-hotkeys", "useHotkey"],
+  ] as const;
+
+  it.each(LIBRARIES)("blocks %s's package %s everywhere outside its folder", (owner, pkg, name) => {
+    const other = owner === "motion" ? "flow" : "motion";
+    for (const path of [
+      "src/routes/page.tsx",
+      "src/lib/coldlight/components/Thing.tsx",
+      "src/domain/billing/invoice/ui/Total.tsx",
+      "src/core/contracts/extra.ts",
+      "src/test/thing.test.tsx",
+      `src/adapters/${other}/index.ts`,
+      "src/adapters/db/providers/x.ts",
+    ]) {
+      const result = lint(path, use(name, pkg));
+      expect(result.output, `${pkg} in ${path}`).toContain("[bebop:boundary/library-owner]");
+      expect(result.passed, `${pkg} in ${path}`).toBe(false);
+    }
+  });
+
+  it.each(LIBRARIES)("allows src/adapters/%s/ to import %s", (owner, pkg, name) => {
+    const result = lint(`src/adapters/${owner}/index.ts`, use(name, pkg));
+    expect(result.output).not.toContain("noRestrictedImports");
+    expect(result.passed).toBe(true);
+  });
+
+  it("lets the UI library and a domain import a library adapter by its entry", () => {
+    for (const path of ["src/lib/coldlight/components/Thing.tsx", "src/domain/a/b/ui/C.tsx"]) {
+      const result = lint(path, use("motion", "@/adapters/motion"));
+      expect(result.output, path).not.toContain("noRestrictedImports");
+      expect(result.passed, path).toBe(true);
+    }
+  });
+
+  it("keeps Style Dictionary inside devtools/renderforge", () => {
+    for (const path of [
+      "src/lib/tokens.server.ts",
+      "devtools/fitness/extra.ts",
+      "src/test/a.test.ts",
+    ]) {
+      const result = lint(path, use("StyleDictionary", "style-dictionary"));
+      expect(result.output, path).toContain("[bebop:boundary/library-owner]");
+      expect(result.passed, path).toBe(false);
+    }
+    const inside = lint(
+      "devtools/renderforge/extra.ts",
+      use("StyleDictionary", "style-dictionary"),
+    );
+    expect(inside.output).not.toContain("noRestrictedImports");
+    expect(inside.passed).toBe(true);
+    expect(lint("devtools/renderforge/extra.ts", use("create", "zustand")).passed).toBe(false);
+  });
+});
+
+describe("governance: the generated Supabase files are fenced", () => {
+  const SOURCES = [
+    "@/integrations/supabase/client",
+    "@/integrations/supabase/client.server",
+    "../integrations/supabase/auth-middleware",
+  ];
+
+  it("blocks app code, the UI library, domains and tests from importing them", () => {
+    for (const path of [
+      "src/routes/page.tsx",
+      "src/lib/notes.functions.ts",
+      "src/lib/coldlight/components/Thing.tsx",
+      "src/domain/billing/invoice/invoice.server.ts",
+      "src/adapters/kpi/providers/x.ts",
+      "src/test/thing.test.ts",
+    ]) {
+      for (const source of SOURCES) {
+        const result = lint(path, use("supabase", source));
+        expect(result.output, `${source} in ${path}`).toContain(
+          "[bebop:boundary/platform-generated]",
+        );
+        expect(result.passed, `${source} in ${path}`).toBe(false);
+      }
+    }
+  });
+
+  it("allows the db providers, and src/start.ts where the platform wires sign-in", () => {
+    for (const path of ["src/adapters/db/providers/supabase.ts", "src/start.ts"]) {
+      const result = lint(path, use("supabase", "@/integrations/supabase/client"));
+      expect(result.output, path).not.toContain("noRestrictedImports");
+      expect(result.passed, path).toBe(true);
+    }
+    expect(lint("src/start.ts", use("createClient", "@supabase/supabase-js")).passed).toBe(false);
+  });
+
+  it("leaves the generated folder itself out of lint, in the real project", () => {
+    const run = spawnSync(BIOME, ["lint", "--colors=off", "src/integrations/supabase"], {
+      encoding: "utf8",
+    });
+    expect(`${run.stdout}${run.stderr}`).not.toContain("noRestrictedImports");
+  });
+});

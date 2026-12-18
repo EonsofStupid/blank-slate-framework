@@ -66,11 +66,24 @@ export const DomainConfig = type({
 });
 export type DomainConfig = typeof DomainConfig.infer;
 
+export const StyleConfig = type({
+  /** File endings that mark a stylesheet. */
+  extensions: "string[] >= 1",
+  /** The one stylesheet a person may touch. It holds imports only. */
+  entry: "string > 0",
+  /** Stylesheets a build writes. Everything else with a stylesheet ending is a finding. */
+  generated: "string[]",
+  /** At-rules the entry may use, such as `@import`. */
+  entryAllows: "string[] >= 1",
+});
+export type StyleConfig = typeof StyleConfig.infer;
+
 export const Config = type({
   /** Folder names never walked. */
   ignore: "string[]",
   kb: KbConfig,
   "domain?": DomainConfig,
+  "style?": StyleConfig,
 });
 export type Config = typeof Config.infer;
 

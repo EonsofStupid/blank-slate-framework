@@ -164,5 +164,11 @@
         "factory": "defineUi"
       }
     ]
+  },
+  "style": {
+    "extensions": [".css", ".scss", ".sass", ".less", ".styl", ".pcss"],
+    "entry": "src/styles.css",
+    "generated": ["src/styles/tokens.css"],
+    "entryAllows": ["@import", "@source"]
   }
 }

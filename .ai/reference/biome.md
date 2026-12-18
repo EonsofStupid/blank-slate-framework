@@ -14,18 +14,20 @@ Version: 2.6.11 (pinned). Biome is the only formatter and linter. ESLint and Pre
 
 ## Rule decisions
 
-| Setting                                                              | Value                                                           | Why                                                                                  |
-| -------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
-| Preset                                                               | `recommended`                                                   | Baseline; deviations are listed here                                                 |
-| Formatter                                                            | 2 spaces, width 100, double quotes, semicolons, trailing commas | Matches the code the platform generates, so generated and authored files agree       |
-| `css.parser.tailwindDirectives`                                      | on                                                              | [`src/styles.css`](../../src/styles.css) uses Tailwind v4 at-rules                   |
-| `style/noRestrictedImports` (global)                                 | error                                                           | Enforces the adapter boundary, ArkType-only validation, and no `server-only` package |
-| `style/noRestrictedImports` (per `src/adapters/<name>/providers/**`) | error, minus that adapter's own vendors                         | The only place a vendor SDK may be imported                                          |
-| `style/noRestrictedImports` (`src/core/**`)                          | error, plus ColdLight, domains and routes banned outright       | [`src/core`](../../src/core/) never imports upward (`boundary/core-upward`)          |
-| `style/noRestrictedImports` (`src/lib/coldlight/**`)                 | error, plus domains and routes banned outright                  | The UI library never imports upward (`boundary/coldlight-upward`)                    |
-| `style/noRestrictedImports` (`src/test/**`)                          | error, without the private-files pattern                        | Tests may import a provider directly; vendor SDKs stay blocked                       |
+| Setting                                                                                  | Value                                                           | Why                                                                                  |
+| ---------------------------------------------------------------------------------------- | --------------------------------------------------------------- | ------------------------------------------------------------------------------------ |
+| Preset                                                                                   | `recommended`                                                   | Baseline; deviations are listed here                                                 |
+| Formatter                                                                                | 2 spaces, width 100, double quotes, semicolons, trailing commas | Matches the code the platform generates, so generated and authored files agree       |
+| `css.parser.tailwindDirectives`                                                          | on                                                              | [`src/styles.css`](../../src/styles.css) uses Tailwind v4 at-rules                   |
+| `style/noRestrictedImports` (global)                                                     | error                                                           | Enforces the adapter boundary, ArkType-only validation, and no `server-only` package |
+| `style/noRestrictedImports` (per `src/adapters/<name>/providers/**`)                     | error, minus that adapter's own vendors                         | The only place a vendor SDK may be imported                                          |
+| `style/noRestrictedImports` (`src/core/**`)                                              | error, plus ColdLight, domains and routes banned outright       | [`src/core`](../../src/core/) never imports upward (`boundary/core-upward`)          |
+| `style/noRestrictedImports` (`src/lib/coldlight/**`)                                     | error, plus domains and routes banned outright                  | The UI library never imports upward (`boundary/coldlight-upward`)                    |
+| `style/noRestrictedImports` (`src/test/**`)                                              | error, without the private-files pattern                        | Tests may import a provider directly; vendor SDKs stay blocked                       |
+| `style/noRestrictedImports` (per `src/adapters/<library>/**`, `devtools/renderforge/**`) | error, minus that folder's own library                          | The only place a borrowed library may be imported (`boundary/library-owner`)         |
+| `style/noRestrictedImports` (`src/start.ts`)                                             | error, minus the generated Supabase files                       | The platform wires sign-in there (`boundary/platform-generated`)                     |
 
-Ignored files: [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts), the generated registries and entry files under [`src/domain/`](../../src/domain/) and the fixture domain, [`.lovable/`](../../.lovable/), `bun.lock`, and everything in `.gitignore`.
+Ignored files: [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts), the generated registries and entry files under [`src/domain/`](../../src/domain/) and the fixture domain, [`.lovable/`](../../.lovable/), `bun.lock`, the generated Supabase files in `src/integrations/supabase/`, the generated token output (`src/styles/tokens.css`, `src/lib/coldlight/generated/`), and everything in `.gitignore`.
 
 ## Things to know
 

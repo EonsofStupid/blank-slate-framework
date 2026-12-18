@@ -1,11 +1,10 @@
 # src/styles/
 
-Job: generated token CSS for the web (`tokens.css`), written by Style Dictionary from [`tokens/`](../../tokens/).
+Job: generated token CSS for the web. `tokens.css` is written by `bun run tokens:build` from [`tokens/`](../../tokens/).
 
 Rules:
 
-- Nothing here is edited by hand.
-- [`src/styles.css`](../styles.css) stays the stylesheet entry the app loads; it will import the generated file.
-- Empty until Pass 3.
+- Nothing here is edited by hand. Rule `RF900` fails the build when the file differs from what the token build writes.
+- [`src/styles.css`](../styles.css) is the stylesheet entry the app loads. It imports `tokens.css` once and holds nothing but imports; rule `style/authored-css` checks that.
 
-See [`.ai/specs/layout.md`](../../.ai/specs/layout.md).
+See [the ColdLight spec](../../.ai/specs/coldlight.md).

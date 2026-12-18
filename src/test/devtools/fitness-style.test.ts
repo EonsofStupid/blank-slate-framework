@@ -1,0 +1,103 @@
+// @vitest-environment node
+// Proves the "no hand-written stylesheet" rule against real files under the project's real
+// settings, then through BeBop and on this repository.
+import { readFileSync, writeFileSync } from "node:fs";
+import { join, resolve } from "node:path";
+import { afterEach, describe, expect, it } from "vitest";
+
+import { runBebop } from "../../../devtools/bebop";
+import { type Config, runFitness } from "../../../devtools/fitness";
+import { cleanKbProjects, kbProject } from "./kb-project";
+
+afterEach(cleanKbProjects);
+
+const real = JSON.parse(readFileSync("fitness.config.json", "utf8")) as Config;
+const ENTRY = "src/styles.css";
+const GENERATED = "src/styles/tokens.css";
+const VALID_ENTRY =
+  '/*\n * A comment may say anything: color: red; { }\n */\n@import "tailwindcss" source(none);\n@import "./styles/tokens.css";\n@source "../src";\n';
+
+/** A valid knowledge base plus the real style settings and a valid pair of stylesheets. */
+function project(changes: Record<string, string> = {}) {
+  const p = kbProject();
+  const config = JSON.parse(readFileSync(join(p.root, "fitness.config.json"), "utf8")) as Config;
+  if (!real.style) throw new Error("fitness.config.json has no style section");
+  p.write("fitness.config.json", JSON.stringify({ ...config, style: real.style }));
+  p.write(ENTRY, VALID_ENTRY);
+  p.write(GENERATED, ":root {\n  --surface-page: #fff;\n}\n");
+  for (const [path, text] of Object.entries(changes)) p.write(path, text);
+  return p;
+}
+
+describe("fitness: style/authored-css", () => {
+  it("passes when the entry holds only imports and the only other stylesheet is generated", () => {
+    expect(project().fired()).toEqual([]);
+  });
+
+  it.each([
+    ["src/components/card.css", ".card { color: red; }\n"],
+    ["src/styles/theme.css", ":root { --brand: #f00; }\n"],
+    ["src/routes/page.module.scss", ".page { margin: 0; }\n"],
+    ["public/extra.less", "@c: red;\n"],
+  ])("fires for the hand-written stylesheet %s", (path, text) => {
+    expect(project({ [path]: text }).fired()).toEqual([`style/authored-css ${path}`]);
+  });
+
+  it.each([
+    ["a custom property", ":root { --brand: #ff0000; }"],
+    ["a rule", "body { background: #111; }"],
+    ["a theme block", "@theme { --color-brand: #f00; }"],
+    ["a utility", "@utility brand { color: red; }"],
+    ["a layer", "@layer base { h1 { font-size: 2rem; } }"],
+  ])("fires on the entry stylesheet for %s, at its line", (_name, css) => {
+    const result = project({ [ENTRY]: `${VALID_ENTRY}${css}\n` }).run();
+    expect(result.findings.map((finding) => `${finding.ruleId} ${finding.file}`)).toEqual([
+      `style/authored-css ${ENTRY}`,
+    ]);
+    expect(result.findings[0]?.line).toBe(7);
+    expect(result.findings[0]?.message).toContain(css.slice(0, 20));
+  });
+
+  it("does not check styles when the project has no style settings", () => {
+    const p = kbProject({ "src/components/card.css": ".card { color: red; }\n" });
+    expect(p.fired()).toEqual([]);
+  });
+
+  it("reaches BeBop with the registry's remediation, and clears once the file is removed", () => {
+    const p = project({ "src/components/card.css": ".card { color: red; }\n" });
+    writeFileSync(
+      join(p.root, "bebop.config.json"),
+      JSON.stringify({
+        registry: resolve("devtools/rules/registry.json"),
+        log: "log/events.jsonl",
+        sources: [
+          {
+            tool: "fitness",
+            format: "sarif",
+            command: ["node", resolve("devtools/fitness/cli.ts"), "--sarif"],
+          },
+        ],
+      }),
+    );
+    const result = runBebop({ cwd: p.root });
+    expect(result.ok).toBe(false);
+    expect(result.findings.map((item) => item.finding.ruleId)).toEqual(["style/authored-css"]);
+    expect(result.xml).toContain('<finding tool="fitness" rule="style/authored-css"');
+    expect(result.xml).toContain('registered="true"');
+    expect(result.xml).toContain('<location file="src/components/card.css" line="1"');
+    expect(result.xml).toContain("tokens/");
+
+    p.remove("src/components/card.css");
+    expect(runBebop({ cwd: p.root }).ok).toBe(true);
+  });
+});
+
+describe("fitness: this repository's stylesheets", () => {
+  it("has no hand-written stylesheet and an entry that holds only imports", () => {
+    const findings = runFitness({ cwd: process.cwd() }).findings.filter(
+      (finding) => finding.ruleId === "style/authored-css",
+    );
+    expect(findings).toEqual([]);
+    expect(readFileSync(ENTRY, "utf8")).toContain('@import "./styles/tokens.css";');
+  });
+});

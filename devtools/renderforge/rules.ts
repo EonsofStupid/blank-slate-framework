@@ -1,0 +1,72 @@
+// RenderForge's token rules. Each has a stable id, so BeBop can attach the registry entry and
+// log outcomes against it. The fix text here is what `build` prints for a person; a test keeps
+// it equal to the registry's remediation.
+export const RULES = {
+  RF001: {
+    name: "primitive-no-reference",
+    fix: "A primitive token holds a raw value. Move the reference into tokens/semantic/ and point it at a primitive.",
+  },
+  RF002: {
+    name: "semantic-must-reference",
+    fix: "A semantic token points at a primitive. Add the raw value under tokens/primitive/ and reference it as {group.name}.",
+  },
+  RF003: {
+    name: "token-has-type",
+    fix: "Set $type on the token or on its group. Use a DTCG type: color, dimension, duration, fontFamily, fontWeight, number, cubicBezier, shadow, border, transition, typography.",
+  },
+  RF004: {
+    name: "token-name-format",
+    fix: "Use lowercase letters, digits and hyphens in every path segment.",
+  },
+  RF100: {
+    name: "token-build-failed",
+    fix: "Read the build error: two tokens share a name or a value collides, or a reference points at a token that does not exist. Rename the token or correct the reference in tokens/.",
+  },
+  RF900: {
+    name: "generated-tokens-fresh",
+    fix: "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",
+  },
+} as const;
+
+export type RuleId = keyof typeof RULES;
+
+/** Every rule id this tool can report. The registry must hold an entry for each. */
+export const RULE_IDS = Object.keys(RULES) as RuleId[];
+
+export interface Violation {
+  rule: RuleId;
+  /** The token's path, dot-separated. */
+  path: string;
+  file: string;
+}
+
+export interface Finding {
+  ruleId: RuleId;
+  file: string;
+  line: number;
+  message: string;
+}
+
+const HEAD = "RenderForge found";
+
+/** One block per violation: rule id and name, token, file, fix. */
+export function formatViolations(violations: readonly Violation[]): string {
+  const blocks = violations.map(
+    (v) =>
+      `[${v.rule}] ${RULES[v.rule].name}\n  token: ${v.path}\n  file:  ${v.file}\n  fix:   ${RULES[v.rule].fix}`,
+  );
+  return `${HEAD} ${violations.length} token violation(s).\n\n${blocks.join("\n\n")}\n`;
+}
+
+const BLOCK = /\[(RF\d{3})\] [a-z-]+\n {2}token: (.+)\n {2}file: {2}(.+)/g;
+
+/** Reads the violations back out of an error message, however the build wrapped the error. */
+export function parseViolations(message: string): Violation[] {
+  const found: Violation[] = [];
+  for (const match of message.matchAll(BLOCK)) {
+    const rule = match[1] ?? "";
+    if (rule in RULES)
+      found.push({ rule: rule as RuleId, path: match[2] ?? "", file: match[3] ?? "" });
+  }
+  return found;
+}

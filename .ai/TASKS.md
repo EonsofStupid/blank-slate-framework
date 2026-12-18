@@ -6,21 +6,23 @@ What to read first for the task in hand. The map answers "where is this fact"; t
 
 A row holds links only, never the fact. The text for the Instructions box is generated from this table: [`.ai/reference/instructions.md`](reference/instructions.md).
 
-| When you are                                | Read first, in order                                                                                                  |
-| ------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
-| Writing or changing a schema                | [ArkType](reference/arktype.md), [validation](specs/validation.md)                                                    |
-| Changing a lint or format rule              | [Biome](reference/biome.md), [BeBop](specs/bebop.md)                                                                  |
-| Fixing a BeBop failure                      | [BeBop](specs/bebop.md), [the rule registry](../devtools/rules/registry.json)                                         |
-| Adding a domain or a feature                | [architecture](specs/architecture.md), [contracts](specs/contracts.md), [generation](specs/generation.md)             |
-| Adding a provider or an external service    | [adapters](specs/adapters.md), [hosting and providers](specs/hosting-and-providers.md)                                |
-| Adding, moving or removing a file or folder | [structure](specs/structure.md), [layout](specs/layout.md), [generation](specs/generation.md)                         |
-| Writing or moving a knowledge-base file     | [knowledge base](specs/knowledge-base.md), [the map](MAP.md)                                                          |
-| Changing a rule or making a decision        | [decisions](decisions/README.md), [proposed decisions](plans/proposed-decisions.md), [philosophy](PHILOSOPHY.md)      |
-| Recording a change                          | [the ledger](ledger/README.md)                                                                                        |
-| Planning a pass                             | [the file tree](reference/file-tree.md), [the parking lot](parking-lot.md), [plans](plans/README.md)                  |
-| Working on the phone app                    | [layout](specs/layout.md), [Lovable constraints](reference/lovable-constraints.md), [the parking lot](parking-lot.md) |
-| Stopped by something Lovable does not allow | [Lovable constraints](reference/lovable-constraints.md)                                                               |
-| Unsure what a word means                    | [the lexicon](lexicon/README.md)                                                                                      |
+| When you are                                | Read first, in order                                                                                                    |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------- |
+| Writing or changing a schema                | [ArkType](reference/arktype.md), [validation](specs/validation.md)                                                      |
+| Changing a lint or format rule              | [Biome](reference/biome.md), [BeBop](specs/bebop.md)                                                                    |
+| Fixing a BeBop failure                      | [BeBop](specs/bebop.md), [the rule registry](../devtools/rules/registry.json)                                           |
+| Adding a domain or a feature                | [architecture](specs/architecture.md), [contracts](specs/contracts.md), [generation](specs/generation.md)               |
+| Adding a provider or an external service    | [adapters](specs/adapters.md), [hosting and providers](specs/hosting-and-providers.md)                                  |
+| Changing a token, a style or a component    | [ColdLight](specs/coldlight.md), [tokens](../tokens/README.md), [the ColdLight library](../src/lib/coldlight/README.md) |
+| Adding or wrapping a borrowed library       | [adapters](specs/adapters.md), [Biome](reference/biome.md)                                                              |
+| Adding, moving or removing a file or folder | [structure](specs/structure.md), [layout](specs/layout.md), [generation](specs/generation.md)                           |
+| Writing or moving a knowledge-base file     | [knowledge base](specs/knowledge-base.md), [the map](MAP.md)                                                            |
+| Changing a rule or making a decision        | [decisions](decisions/README.md), [proposed decisions](plans/proposed-decisions.md), [philosophy](PHILOSOPHY.md)        |
+| Recording a change                          | [the ledger](ledger/README.md)                                                                                          |
+| Planning a pass                             | [the file tree](reference/file-tree.md), [the parking lot](parking-lot.md), [plans](plans/README.md)                    |
+| Working on the phone app                    | [layout](specs/layout.md), [Lovable constraints](reference/lovable-constraints.md), [the parking lot](parking-lot.md)   |
+| Stopped by something Lovable does not allow | [Lovable constraints](reference/lovable-constraints.md)                                                                 |
+| Unsure what a word means                    | [the lexicon](lexicon/README.md)                                                                                        |
 
 ## Rules
 

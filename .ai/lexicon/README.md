@@ -36,3 +36,14 @@ One word, one meaning. No synonyms are invented; if a word is missing, add it he
 | Redirect stub    | A generated file at an old path whose only content is a link to the new one.                                                           | a copy of the file                        |
 | Task route       | One row in [the task routes](../TASKS.md): a task and the files to read before starting it.                                            | a rule                                    |
 | Pass             | One round of planning and building, started from a fresh file tree.                                                                    | a sprint                                  |
+| RenderForge      | The Style Dictionary config and its hooks ([`devtools/renderforge/`](../../devtools/renderforge/)), plus the resolver in ColdLight.    | BeBop, which checks                       |
+| Library adapter  | The one folder that owns a borrowed library: `src/adapters/<name>/`.                                                                   | a service adapter with providers          |
+
+## ColdLight terms
+
+- [Token pipeline](token-pipeline.md)
+- [Styling contract](styling-contract.md)
+- [Structure and targets](coldlight-structure.md)
+- [File layout when extracted](coldlight-layout.md)
+- [Scope and enforcement](scope-and-enforcement.md)
+- [Retired terms](retired-terms.md)

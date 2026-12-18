@@ -16,6 +16,11 @@
       "tool": "scaffold",
       "format": "sarif",
       "command": ["node", "devtools/scaffold/cli.ts", "gen", "--check", "--sarif"]
+    },
+    {
+      "tool": "renderforge",
+      "format": "sarif",
+      "command": ["node", "devtools/renderforge/cli.ts", "check", "--sarif"]
     }
   ]
 }

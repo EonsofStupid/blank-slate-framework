@@ -18,18 +18,19 @@ A person authors what only a person can decide. Everything that follows from the
 
 ## Authored and generated
 
-| File                                                                                                       | Written by                                                                                 |
-| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------ |
-| `<domain>/AGENTS.md`, `<domain>/README.md`                                                                 | a person; `new` writes a starting text                                                     |
-| `<feature>/README.md`, `feature.ts`, `schema.ts`                                                           | a person; `new` writes a starting text                                                     |
-| `<feature>/<feature>.server.ts`, `<feature>.functions.ts`, `hooks.ts`, `plugin.ts`, `utils.ts`, `ui/*.tsx` | a person, only when needed                                                                 |
-| `<feature>/index.ts`, `<feature>/index.server.ts`                                                          | `gen`: re-exports the files that exist                                                     |
-| `<domain>/index.ts`, `<domain>/index.server.ts`                                                            | `gen`: one namespace per feature                                                           |
-| [`src/domain/registry.gen.ts`](../../src/domain/registry.gen.ts), `registry.gen.server.ts`                 | `gen`: every feature, keyed `<domain>/<feature>`                                           |
-| [`src/domain/README.md`](../../src/domain/README.md)                                                       | `gen`: the index of domains and features                                                   |
-| `docs/**/*.md`                                                                                             | `gen`: one stub per entry in the redirects list, linking the old path to the new one       |
-| [`.ai/reference/instructions.md`](../reference/instructions.md)                                            | `gen`: the text for the Instructions box, from the table in [the task routes](../TASKS.md) |
-| [`.ai/reference/file-tree.md`](../reference/file-tree.md)                                                  | `gen`: every file git knows about                                                          |
+| File                                                                                                       | Written by                                                                                                                            |
+| ---------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `<domain>/AGENTS.md`, `<domain>/README.md`                                                                 | a person; `new` writes a starting text                                                                                                |
+| `<feature>/README.md`, `feature.ts`, `schema.ts`                                                           | a person; `new` writes a starting text                                                                                                |
+| `<feature>/<feature>.server.ts`, `<feature>.functions.ts`, `hooks.ts`, `plugin.ts`, `utils.ts`, `ui/*.tsx` | a person, only when needed                                                                                                            |
+| `<feature>/index.ts`, `<feature>/index.server.ts`                                                          | `gen`: re-exports the files that exist                                                                                                |
+| `<domain>/index.ts`, `<domain>/index.server.ts`                                                            | `gen`: one namespace per feature                                                                                                      |
+| [`src/domain/registry.gen.ts`](../../src/domain/registry.gen.ts), `registry.gen.server.ts`                 | `gen`: every feature, keyed `<domain>/<feature>`                                                                                      |
+| [`src/domain/README.md`](../../src/domain/README.md)                                                       | `gen`: the index of domains and features                                                                                              |
+| `docs/**/*.md`                                                                                             | `gen`: one stub per entry in the redirects list, linking the old path to the new one                                                  |
+| [`.ai/reference/instructions.md`](../reference/instructions.md)                                            | `gen`: the text for the Instructions box, from the table in [the task routes](../TASKS.md)                                            |
+| [`.ai/reference/file-tree.md`](../reference/file-tree.md)                                                  | `gen`: every file git knows about                                                                                                     |
+| `src/styles/tokens.css`, `src/lib/coldlight/generated/*`                                                   | `bun run tokens:build`, not `gen`: Style Dictionary, from [`tokens/`](../../tokens/README.md). See [the ColdLight spec](coldlight.md) |
 
 An `index.server.ts` exists only where a feature has a service. When the last one goes, `gen` removes the entry. A stub whose entry leaves the redirects list is removed the same way.
 

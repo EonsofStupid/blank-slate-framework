@@ -1,0 +1,95 @@
+{
+  "generatedBy": "renderforge",
+  "count": 9,
+  "tokens": [
+    {
+      "name": "color-cyan-500",
+      "cssVar": "--color-cyan-500",
+      "type": "color",
+      "tier": "primitive",
+      "path": "color.cyan.500",
+      "source": "tokens/primitive/color.json",
+      "references": []
+    },
+    {
+      "name": "color-gray-50",
+      "cssVar": "--color-gray-50",
+      "type": "color",
+      "tier": "primitive",
+      "path": "color.gray.50",
+      "source": "tokens/primitive/color.json",
+      "references": []
+    },
+    {
+      "name": "color-gray-900",
+      "cssVar": "--color-gray-900",
+      "type": "color",
+      "tier": "primitive",
+      "path": "color.gray.900",
+      "source": "tokens/primitive/color.json",
+      "references": []
+    },
+    {
+      "name": "duration-base",
+      "cssVar": "--duration-base",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.base",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "duration-fast",
+      "cssVar": "--duration-fast",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.fast",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "surface-inverse",
+      "cssVar": "--surface-inverse",
+      "type": "color",
+      "tier": "semantic",
+      "path": "surface.inverse",
+      "source": "tokens/semantic/surface.json",
+      "references": [
+        "{color.gray.900}"
+      ]
+    },
+    {
+      "name": "surface-page",
+      "cssVar": "--surface-page",
+      "type": "color",
+      "tier": "semantic",
+      "path": "surface.page",
+      "source": "tokens/semantic/surface.json",
+      "references": [
+        "{color.gray.50}"
+      ]
+    },
+    {
+      "name": "text-accent",
+      "cssVar": "--text-accent",
+      "type": "color",
+      "tier": "semantic",
+      "path": "text.accent",
+      "source": "tokens/semantic/surface.json",
+      "references": [
+        "{color.cyan.500}"
+      ]
+    },
+    {
+      "name": "text-primary",
+      "cssVar": "--text-primary",
+      "type": "color",
+      "tier": "semantic",
+      "path": "text.primary",
+      "source": "tokens/semantic/surface.json",
+      "references": [
+        "{color.gray.900}"
+      ]
+    }
+  ]
+}

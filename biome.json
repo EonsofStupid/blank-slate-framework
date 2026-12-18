@@ -16,7 +16,10 @@
       "!src/domain/**/index.ts",
       "!src/domain/**/index.server.ts",
       "!src/test/fixtures/domain/**/index.ts",
-      "!src/test/fixtures/domain/**/index.server.ts"
+      "!src/test/fixtures/domain/**/index.server.ts",
+      "!src/integrations/supabase",
+      "!src/styles/tokens.css",
+      "!src/lib/coldlight/generated"
     ]
   },
   "formatter": {
@@ -77,6 +80,52 @@
                   "**/adapters/*/contract.ts"
                 ],
                 "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+              },
+              {
+                "group": [
+                  "**/integrations/supabase/**",
+                  "**/integrations/supabase",
+                  "@/integrations/supabase"
+                ],
+                "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+              },
+              {
+                "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": [
+                  "@tanstack/react-pacer",
+                  "@tanstack/react-pacer/**",
+                  "@tanstack/pacer",
+                  "@tanstack/pacer/**"
+                ],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": [
+                  "@tanstack/react-hotkeys",
+                  "@tanstack/react-hotkeys/**",
+                  "@tanstack/hotkeys",
+                  "@tanstack/hotkeys/**"
+                ],
+                "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+              },
+              {
+                "group": ["style-dictionary", "style-dictionary/**"],
+                "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
               }
             ]
           }
@@ -118,6 +167,52 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
                   },
                   {
                     "group": ["**/domain/**", "@/domain", "**/routes/**", "@/routes"],
@@ -166,6 +261,52 @@
                   },
                   {
                     "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  },
+                  {
+                    "group": [
                       "**/domain/**",
                       "@/domain",
                       "**/routes/**",
@@ -210,6 +351,44 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
                   }
                 ]
               }
@@ -246,6 +425,52 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
                   }
                 ]
               }
@@ -284,6 +509,702 @@
                       "**/adapters/*/contract.ts"
                     ],
                     "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/motion/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/flow/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/table/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/state/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/pacing/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/adapters/hotkeys/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["devtools/renderforge/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    {
+      "includes": ["src/start.ts"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "paths": {
+                  "zod": "[bebop:validation/arktype-only] Runtime validation uses ArkType only. See .ai/reference/arktype.md.",
+                  "server-only": "[bebop:stack/no-server-only] TanStack Start does not use the Next.js server-only package. Name the module *.server.ts instead.",
+                  "@supabase/supabase-js": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@supabase/ssr": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "pg": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "postgres": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@neondatabase/serverless": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@clickhouse/client-web": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "duckdb": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/node-api": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@duckdb/duckdb-wasm": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/kpi/providers/. Use the kpiAdapter contract. See .ai/specs/adapters.md.",
+                  "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
+                  "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/adapters/*/providers/**",
+                      "**/adapters/*/contract",
+                      "**/adapters/*/contract.ts"
+                    ],
+                    "message": "[bebop:boundary/adapter-private] Import the adapter entry (@/adapters/<name>) only. Providers and contract files are private to the adapter. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
                   }
                 ]
               }
@@ -316,7 +1237,55 @@
                   "@anthropic-ai/sdk": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
                   "openai": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md.",
                   "@lovable.dev/ai-gateway": "[bebop:boundary/vendor-sdk] Vendor SDKs are allowed only inside src/adapters/ai/providers/. Use the aiAdapter contract. See .ai/specs/adapters.md."
-                }
+                },
+                "patterns": [
+                  {
+                    "group": [
+                      "**/integrations/supabase/**",
+                      "**/integrations/supabase",
+                      "@/integrations/supabase"
+                    ],
+                    "message": "[bebop:boundary/platform-generated] The Supabase files Lovable generates are imported only inside src/adapters/db/providers/. Use the dbAdapter contract. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["motion", "motion/**", "framer-motion", "framer-motion/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/motion/. Import @/adapters/motion instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@xyflow/react", "@xyflow/react/**", "@xyflow/system", "reactflow"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/flow/. Import @/adapters/flow instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["@tanstack/react-table", "@tanstack/table-core"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/table/. Import @/adapters/table instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["zustand", "zustand/**", "jotai", "jotai/**"],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/state/. Import @/adapters/state instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-pacer",
+                      "@tanstack/react-pacer/**",
+                      "@tanstack/pacer",
+                      "@tanstack/pacer/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/pacing/. Import @/adapters/pacing instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": [
+                      "@tanstack/react-hotkeys",
+                      "@tanstack/react-hotkeys/**",
+                      "@tanstack/hotkeys",
+                      "@tanstack/hotkeys/**"
+                    ],
+                    "message": "[bebop:boundary/library-owner] This library is imported only inside src/adapters/hotkeys/. Import @/adapters/hotkeys instead. See .ai/specs/adapters.md."
+                  },
+                  {
+                    "group": ["style-dictionary", "style-dictionary/**"],
+                    "message": "[bebop:boundary/library-owner] Style Dictionary is imported only inside devtools/renderforge/. Change the tokens or the RenderForge hooks instead. See .ai/specs/coldlight.md."
+                  }
+                ]
               }
             }
           }

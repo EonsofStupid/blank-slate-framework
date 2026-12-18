@@ -50,6 +50,14 @@ The contracts are intentionally small so the boundary, registry and test harness
 
 [`src/adapters/shared.ts`](../../src/adapters/shared.ts) holds `createRegistry`, used by every adapter's `index.ts`.
 
-## Known follow-up for Pass 2
+## Library adapters
 
-When Lovable Cloud is switched on, the platform generates client files under `src/integrations/supabase/` that import the Supabase SDK outside [`src/adapters/`](../../src/adapters/). Those generated files will need a narrow lint exemption, and only the db provider should import them. This is decided when a provider is chosen, not now.
+A borrowed library (animation, canvas, table, state, pacing, hotkeys) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. The list and the reasons are in [decision 0013](../decisions/0013-library-adapters.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
+
+Check: lint rule `boundary/library-owner`. Style Dictionary is fenced the same way, to [`devtools/renderforge/`](../../devtools/renderforge/README.md).
+
+## Platform-generated files
+
+Lovable writes `src/integrations/supabase/` when Supabase is connected, and wires one import into [`src/start.ts`](../../src/start.ts). Those files are never edited and are left out of lint. Only `src/adapters/db/providers/` and `src/start.ts` may import them. Decision: [0014](../decisions/0014-platform-generated-supabase.md).
+
+Check: lint rule `boundary/platform-generated`. No Supabase provider exists yet.

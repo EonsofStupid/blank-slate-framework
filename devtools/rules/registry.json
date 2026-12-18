@@ -238,6 +238,132 @@
       },
       "remediation": "Run `bun run gen` and commit the result. Never edit a generated file by hand; change the authored file it is built from.",
       "extend": "To generate something new, add it to devtools/scaffold and scaffold.config.json; to stop generating a file, remove it there, not by hand."
+    },
+    {
+      "id": "boundary/library-owner",
+      "version": 1,
+      "source": "biome",
+      "scope": "everything outside the library's owning folder",
+      "author": "project",
+      "problem": "A borrowed library is imported outside the one folder that owns it.",
+      "pattern": {
+        "ref": ".ai/specs/adapters.md#library-adapters",
+        "summary": "Each borrowed library is imported only inside src/adapters/<name>/; Style Dictionary only inside devtools/renderforge/."
+      },
+      "remediation": "Import @/adapters/<name> instead. If the wrapper does not export what you need, add it to that folder's index.ts.",
+      "extend": "A new library gets its own folder under src/adapters/, a lint entry and a decision."
+    },
+    {
+      "id": "boundary/platform-generated",
+      "version": 1,
+      "source": "biome",
+      "scope": "everything except src/adapters/db/providers/ and src/start.ts",
+      "author": "project",
+      "problem": "A file imports the Supabase files Lovable generates under src/integrations/supabase/.",
+      "pattern": {
+        "ref": ".ai/specs/adapters.md#platform-generated-files",
+        "summary": "The generated Supabase client is a detail of the db providers; app code talks to the dbAdapter contract."
+      },
+      "remediation": "Call the dbAdapter instead. If it lacks the operation, add it to the contract and to every provider.",
+      "extend": "A second place that must import these files is added through a decision, then to the lint overrides."
+    },
+    {
+      "id": "style/authored-css",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every stylesheet in the project",
+      "author": "project",
+      "problem": "A stylesheet was written by hand, or the entry stylesheet holds something other than imports.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#no-authored-css",
+        "summary": "Style values are authored as tokens in tokens/; the token build writes the only stylesheet besides the entry file, which holds imports only."
+      },
+      "remediation": "Delete the stylesheet or the rule. Put the value in tokens/ as a token, run `bun run tokens:build`, and use the generated variable.",
+      "extend": "A new generated stylesheet is a new output in style-dictionary.config.mjs and one entry in the style list of fitness.config.json."
+    },
+    {
+      "id": "RF001",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/primitive/**",
+      "author": "project",
+      "problem": "A primitive token references another token.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#token-model",
+        "summary": "Primitive tokens hold raw values, semantic tokens reference other tokens, component tokens are scoped to one kind; every token has a DTCG type and a lowercase, hyphenated name."
+      },
+      "remediation": "A primitive token holds a raw value. Move the reference into tokens/semantic/ and point it at a primitive.",
+      "extend": "A new tier is a new folder under tokens/, a source glob in the config and a rule here, through a decision."
+    },
+    {
+      "id": "RF002",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/semantic/**",
+      "author": "project",
+      "problem": "A semantic token holds a raw value instead of a reference.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#token-model",
+        "summary": "Primitive tokens hold raw values, semantic tokens reference other tokens, component tokens are scoped to one kind; every token has a DTCG type and a lowercase, hyphenated name."
+      },
+      "remediation": "A semantic token points at a primitive. Add the raw value under tokens/primitive/ and reference it as {group.name}.",
+      "extend": "A value that no primitive holds yet is added as a primitive first."
+    },
+    {
+      "id": "RF003",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/**",
+      "author": "project",
+      "problem": "A token has no type, on itself or on its group.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#token-model",
+        "summary": "Primitive tokens hold raw values, semantic tokens reference other tokens, component tokens are scoped to one kind; every token has a DTCG type and a lowercase, hyphenated name."
+      },
+      "remediation": "Set $type on the token or on its group. Use a DTCG type: color, dimension, duration, fontFamily, fontWeight, number, cubicBezier, shadow, border, transition, typography.",
+      "extend": "A type DTCG does not define needs a transform registered in the config, through a decision."
+    },
+    {
+      "id": "RF004",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/**",
+      "author": "project",
+      "problem": "A token path has a segment that is not lowercase letters, digits and hyphens.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#token-model",
+        "summary": "Primitive tokens hold raw values, semantic tokens reference other tokens, component tokens are scoped to one kind; every token has a DTCG type and a lowercase, hyphenated name."
+      },
+      "remediation": "Use lowercase letters, digits and hyphens in every path segment.",
+      "extend": "None. The name becomes a CSS variable and a TypeScript union member, so one format serves both."
+    },
+    {
+      "id": "RF100",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/**",
+      "author": "project",
+      "problem": "Style Dictionary could not build the tokens: a collision or a broken reference.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#pipeline",
+        "summary": "Style Dictionary merges every token file; a collision or a reference to a missing token fails the build."
+      },
+      "remediation": "Read the build error: two tokens share a name or a value collides, or a reference points at a token that does not exist. Rename the token or correct the reference in tokens/.",
+      "extend": "None. These are Style Dictionary's own checks, kept as errors."
+    },
+    {
+      "id": "RF900",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "src/styles/tokens.css and src/lib/coldlight/generated/**",
+      "author": "project",
+      "problem": "A committed generated file differs from what the token build writes.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#pipeline",
+        "summary": "Generated token output is committed and always equals what the build writes from tokens/."
+      },
+      "remediation": "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",
+      "extend": "A new output file is a new format registered in style-dictionary.config.mjs."
     }
   ]
 }

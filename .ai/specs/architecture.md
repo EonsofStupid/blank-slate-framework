@@ -15,14 +15,15 @@ Each layer imports only from the ones listed before it.
 5. [`src/domain/`](../../src/domain/): domains and their features
 6. [`src/routes/`](../../src/routes/): pages
 
-[`src/lib/`](../../src/lib/) (server functions, helpers) and [`src/adapters/`](../../src/adapters/) sit beside these layers; domains and routes may import them, and [`src/core/`](../../src/core/) may import [`src/lib/schemas/`](../../src/lib/schemas/).
+[`src/lib/`](../../src/lib/) (server functions, helpers) and [`src/adapters/`](../../src/adapters/) sit beside these layers; domains and routes may import them, ColdLight may import a library adapter, and [`src/core/`](../../src/core/) may import [`src/lib/schemas/`](../../src/lib/schemas/).
 
-| Rule                                                                        | Check                                   | Status                |
-| --------------------------------------------------------------------------- | --------------------------------------- | --------------------- |
-| [`src/core/`](../../src/core/) never imports ColdLight, a domain or a route | Biome, rule `boundary/core-upward`      | enforced              |
-| ColdLight never imports a domain or a route                                 | Biome, rule `boundary/coldlight-upward` | enforced              |
-| A domain never imports a route                                              | none                                    | guidance              |
-| Order between ColdLight's own child folders                                 | none                                    | guidance until Pass 3 |
+| Rule                                                                        | Check                                   | Status   |
+| --------------------------------------------------------------------------- | --------------------------------------- | -------- |
+| [`src/core/`](../../src/core/) never imports ColdLight, a domain or a route | Biome, rule `boundary/core-upward`      | enforced |
+| ColdLight never imports a domain or a route                                 | Biome, rule `boundary/coldlight-upward` | enforced |
+| A domain never imports a route                                              | none                                    | guidance |
+| Order between ColdLight's own child folders                                 | none                                    | guidance |
+| A borrowed library is imported only in its owning folder                    | Biome, rule `boundary/library-owner`    | enforced |
 
 ## Domains and features
 

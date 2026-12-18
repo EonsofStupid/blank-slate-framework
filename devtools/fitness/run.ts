@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import { type } from "arktype";
 import { checkDomain } from "./checks/domain.ts";
 import { type Committed, checkKb } from "./checks/kb.ts";
+import { checkStyle } from "./checks/style.ts";
 import { Config, type Finding, FitnessError } from "./schema.ts";
 
 export interface FitnessOptions {
@@ -33,6 +34,7 @@ export const RULE_IDS = [
   "domain/shape",
   "domain/entry",
   "contract/define",
+  "style/authored-css",
 ] as const;
 
 export function runFitness(options: FitnessOptions): FitnessResult {
@@ -52,5 +54,9 @@ export function runFitness(options: FitnessOptions): FitnessResult {
   const order = (a: Finding, b: Finding) =>
     a.ruleId.localeCompare(b.ruleId) || a.file.localeCompare(b.file) || a.line - b.line;
   const domain = config.domain ? checkDomain(project, config.domain) : [];
-  return { findings: [...kb.findings, ...domain].sort(order), notChecked: [...kb.notChecked] };
+  const style = config.style ? checkStyle(project, config.style) : [];
+  return {
+    findings: [...kb.findings, ...domain, ...style].sort(order),
+    notChecked: [...kb.notChecked],
+  };
 }

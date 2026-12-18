@@ -1,0 +1,12 @@
+{
+  "surface": {
+    "$type": "color",
+    "page": { "$value": "{color.gray.50}" },
+    "inverse": { "$value": "{color.gray.900}" }
+  },
+  "text": {
+    "$type": "color",
+    "primary": { "$value": "{color.gray.900}" },
+    "accent": { "$value": "{color.cyan.500}" }
+  }
+}

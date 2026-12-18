@@ -1,0 +1,15 @@
+/**
+ * Do not edit directly, this file was auto-generated.
+ */
+
+:root {
+  --color-gray-50: #f7f7f8;
+  --color-gray-900: #111113;
+  --color-cyan-500: #22c3d6;
+  --duration-fast: 0.12s;
+  --duration-base: 0.2s;
+  --surface-page: var(--color-gray-50);
+  --surface-inverse: var(--color-gray-900);
+  --text-primary: var(--color-gray-900);
+  --text-accent: var(--color-cyan-500);
+}

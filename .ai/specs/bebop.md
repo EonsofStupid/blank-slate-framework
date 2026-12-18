@@ -15,12 +15,12 @@ BeBop is the development-time rule-feedback tool. It is not the CMS and not a de
 
 ## Rule sources
 
-| Source               | Machine output                                       | Reader                                                                     | State                                                                    |
-| -------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
-| Biome                | SARIF 2.1.0 (`biome lint --reporter=sarif`)          | [`devtools/bebop/readers/sarif.ts`](../../devtools/bebop/readers/sarif.ts) | built                                                                    |
-| Biome GritQL plugins | SARIF, same reader                                   | same                                                                       | no plugin written yet                                                    |
-| Style Dictionary     | build errors                                         | not built                                                                  | Pass 3, with the tool                                                    |
-| Fitness functions    | SARIF 2.1.0 (`node devtools/fitness/cli.ts --sarif`) | same                                                                       | built: the `kb/` rules, see [the knowledge-base spec](knowledge-base.md) |
+| Source               | Machine output                                                 | Reader                                                                     | State                                                                    |
+| -------------------- | -------------------------------------------------------------- | -------------------------------------------------------------------------- | ------------------------------------------------------------------------ |
+| Biome                | SARIF 2.1.0 (`biome lint --reporter=sarif`)                    | [`devtools/bebop/readers/sarif.ts`](../../devtools/bebop/readers/sarif.ts) | built                                                                    |
+| Biome GritQL plugins | SARIF, same reader                                             | same                                                                       | no plugin written yet                                                    |
+| Style Dictionary     | SARIF 2.1.0 (`node devtools/renderforge/cli.ts check --sarif`) | same                                                                       | built: the RF rules, see [the ColdLight spec](coldlight.md)              |
+| Fitness functions    | SARIF 2.1.0 (`node devtools/fitness/cli.ts --sarif`)           | same                                                                       | built: the `kb/` rules, see [the knowledge-base spec](knowledge-base.md) |
 
 ## Rule ids
 
