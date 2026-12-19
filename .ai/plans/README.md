@@ -4,7 +4,7 @@
 
 What is being built, what was built, and what is waiting for the owner. An approved plan is archived by Lovable under `.lovable/plan/`; the files here track what each one produced.
 
-- [Pass 3c: a gate that runs anywhere, and the records brought in line](pass-3c.md)
+- [Pass 3c: a gate that runs anywhere, and the records brought in line](pass-3c.md), and [its proof](pass-3c-proof.md)
 - [Pass 3b: the colour wheel and the component foundation](pass-3b.md)
 - [Pass 3a: ColdLight foundation, token pipeline, borrowed libraries](pass-3a.md)
 - [Pass 2c: redirects, Lovable constraints, task-routed Instructions](pass-2c.md)
