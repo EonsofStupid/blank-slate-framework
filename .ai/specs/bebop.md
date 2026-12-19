@@ -46,7 +46,7 @@ A tool whose output cannot be read becomes a `<tool-failure>` and fails the run.
 
 ## The log
 
-[`node_modules/.cache/bebop/events.jsonl`](../../node_modules/.cache/bebop/events.jsonl), one JSON object per line: `finding`, `outcome`, `run`. It is local to the machine that ran the build and is not committed. Moving it to the database is a later pass.
+`node_modules/.cache/bebop/events.jsonl`, one JSON object per line: `finding`, `outcome`, `run`. It is local to the machine that ran the build and is not committed. Moving it to the database is a later pass.
 
 ## Checks
 
