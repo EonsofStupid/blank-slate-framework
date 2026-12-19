@@ -29,6 +29,11 @@ The approved plan is archived by Lovable as `.lovable/plan/pass-3c-a-gate-that-r
 | The clean-copy run       | Two tests need git history, so a copy without it fails them. A GitHub checkout has it; the rehearsal lent the copy this repository's history, read-only.                                   |
 | Not covered by the test  | The devtools start `git`, which no dependency or `engines` entry provides. Recorded as a limit in decision 0021.                                                                           |
 
+## After the code review
+
+- The workflow test did not see a step made skippable. It now fails on any `if:` or `continue-on-error`. Broken on purpose twice: `continue-on-error` under the test step, `if: false` under the last step.
+- The script reader missed binaries started through `bun x`, `bunx`, `npx`, `bun --bun` or after a pipe. It now reads them; one test covers each form.
+
 ## Proof
 
 The broken-rule table and the pasted outputs of the gate, the build and the clean-copy run: [Pass 3c proof](pass-3c-proof.md).

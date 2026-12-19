@@ -55,19 +55,27 @@ function unprovided(input: Pkg, gate: string[], bins: Set<string>): Missing[] {
       missing.push({ script: name, binary: "", why: "no such script in package.json" });
       return;
     }
-    for (const command of source.split(/&&|\|\||;/)) {
+    for (const command of source.split(/&&|\|\||;|\|/)) {
       const words = command
         .trim()
         .split(/\s+/)
         .filter((word) => !/^\w+=/.test(word));
-      const first = basename(words[0] ?? "");
+      let first = basename(words[0] ?? "");
       if (first === "") continue;
-      if (first === "bun" || first === "node") {
+      // `bunx tool`, `npx tool` and `bun x tool` start a binary, downloading it when nothing provides it.
+      const args = words.slice(1).filter((word) => !word.startsWith("-"));
+      if (first === "bunx" || first === "npx") first = basename(args[0] ?? first);
+      else if (first === "bun" || first === "node") {
         if (!runtimes.has(first)) {
           missing.push({ script: name, binary: first, why: "runtime not named in engines" });
         }
-        if (first === "bun" && words[1] === "run" && words[2] !== undefined) visit(words[2]);
-        continue;
+        if (first !== "bun") continue;
+        if (args[0] === "run" && args[1] !== undefined) visit(args[1]);
+        // `bun x tool`, and `bun --bun tool`, which starts a binary rather than a file.
+        const started = args[0] === "x" ? args[1] : args[0];
+        const isBinary = args[0] === "x" || (words[1] === "--bun" && !/[./]/.test(started ?? "."));
+        if (!isBinary || started === undefined) continue;
+        first = basename(started);
       }
       if (!bins.has(first)) {
         missing.push({ script: name, binary: first, why: "no declared dependency provides it" });
@@ -141,6 +149,28 @@ describe("governance: the gate runs from declared dependencies", () => {
       ]);
     });
 
+    it("a binary started through bun x, bunx, npx, bun --bun or after a pipe", () => {
+      const broken = {
+        scripts: {
+          a: "bun x tsgo --noEmit",
+          b: "bunx eslint .",
+          c: "npx --yes prettier .",
+          d: "bun --bun rollup -c",
+          e: "biome ci . | tee out.log",
+          f: "bun --bun vitest run && bun x biome ci . && bun tool.ts",
+        },
+        engines: { bun: "*" },
+      };
+      const why = "no declared dependency provides it";
+      expect(unprovided(broken, ["a", "b", "c", "d", "e", "f"], have)).toEqual([
+        { script: "a", binary: "tsgo", why },
+        { script: "b", binary: "eslint", why },
+        { script: "c", binary: "prettier", why },
+        { script: "d", binary: "rollup", why },
+        { script: "e", binary: "tee", why },
+      ]);
+    });
+
     it("a runtime engines does not name", () => {
       const broken = { scripts: { bebop: "node tool.ts" }, engines: { bun: "*" } };
       expect(unprovided(broken, ["bebop"], have)).toEqual([
@@ -192,6 +222,12 @@ describe("governance: the GitHub workflow runs the gate and never commits", () =
       "bun install --frozen-lockfile",
       ...gate.map((name) => `bun run ${name}`),
     ]);
+  });
+
+  it("has no step or job that can be skipped or allowed to fail", () => {
+    expect(code).not.toMatch(/^\s*(- )?if:/m);
+    expect(code).not.toMatch(/continue-on-error/);
+    expect("      - run: bun run test\n        if: false").toMatch(/^\s*(- )?if:/m);
   });
 
   it("fails when the gate or the build rewrote a tracked file", () => {

@@ -22,6 +22,8 @@ Each was broken in the real files, seen failing in `gate-scripts.test.ts`, and r
 
 ## Output: the gate and the build, in this project
 
+The last run, after the code review.
+
 ```text
 $ bun run gen
 $ node devtools/scaffold/cli.ts gen
@@ -29,27 +31,25 @@ $ node devtools/scaffold/cli.ts gen
 exit=0
 $ bun run check
 $ biome check --write .
-Checked 262 files in 91ms. No fixes applied.
+Checked 263 files in 94ms. No fixes applied.
 exit=0
 $ bun run lint:ci
 $ biome ci .
-Checked 262 files in 73ms. No fixes applied.
+Checked 263 files in 74ms. No fixes applied.
 exit=0
 $ bun run typecheck
 $ tsgo --noEmit
 exit=0
 $ bun run test
- Test Files  24 passed (24)
-      Tests  492 passed (492)
-   Start at  18:55:15
-   Duration  29.55s (transform 1.33s, setup 1.94s, import 4.78s, tests 63.38s, environment 2.65s)
+      Tests  494 passed (494)
+   Start at  19:00:55
+   Duration  31.06s (transform 1.22s, setup 1.94s, import 4.90s, tests 67.41s, environment 2.63s)
 exit=0
 $ bun run bebop
 $ bun devtools/bebop/cli.ts
 BeBop: no findings.
 exit=0
 $ bun run build
-ℹ Generated dist/client/_headers
 ℹ Generated dist/nitro.json
 [nitro] ✔ You can preview this build using npx vite preview
 [nitro] ✔ You can deploy this build using npx nitro deploy --prebuilt
