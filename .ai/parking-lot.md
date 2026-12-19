@@ -25,5 +25,8 @@ What is undecided or unverified, and what it blocks. Nothing here may be relied 
 | 22  | Tailwind color, type and shadow classes are not checked. A class such as a text color utility would bypass the tokens.                                                                                                                           | not built      | the full "no authored CSS" rule           |
 | 23  | `style/inline-style` reads text, not syntax: a style object held under another name and spread onto an element is not seen.                                                                                                                      | not built      | the full "no authored CSS" rule           |
 | 24  | The hue lab has not been tried in a published build. Its route guard is tested; that the published bundle leaves the screen's code out has not been inspected.                                                                                   | unverified     | publishing with developer screens present |
-| 25  | The gate workflow has never run on GitHub. Its steps were rehearsed in a clean copy; whether Lovable's GitHub link may push a workflow file is not known.                                                                                        | unverified     | trusting the workflow as a second gate    |
 | 26  | No check stops a site importing from the factory or from ops ([decision 0020](decisions/0020-site-isolation.md)): none of those folders exists. The check is written with the first of them.                                                     | not built      | the site factory                          |
+
+## Gate verification
+
+Items 25, 27 and 28 continue in [the gate-verification parking lot](parking-lot-gate.md).
