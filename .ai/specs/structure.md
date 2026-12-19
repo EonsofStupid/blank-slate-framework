@@ -22,6 +22,7 @@
 | [`devtools/renderforge/`](../../devtools/renderforge/) | The token build on top of Style Dictionary                               | `style-dictionary`, never `src/`                                                    |
 | [`docs/`](../../docs/)                                 | Generated redirect stubs for paths that moved; nothing else              | n/a                                                                                 |
 | [`.ai/`](../)                                          | Governance: the knowledge base                                           | n/a                                                                                 |
+| `.github/workflows/`                                   | The gate workflow; it reads and never commits                            | n/a                                                                                 |
 
 ## Boundaries
 

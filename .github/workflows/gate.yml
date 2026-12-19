@@ -1,0 +1,49 @@
+# The gate and a build, on every push and pull request.
+# This workflow only reads: it never commits, pushes or opens a pull request.
+# Rules: .ai/decisions/0021-portable-gate.md
+name: gate
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: gate-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.24.0"
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - run: bun install --frozen-lockfile
+
+      - run: bun run check
+      - run: bun run lint:ci
+      - run: bun run typecheck
+      - run: bun run test
+      - run: bun run bebop
+      - run: bun run build
+
+      - name: Nothing was rewritten
+        run: |
+          if [ -n "$(git status --porcelain)" ]; then
+            echo "The gate or the build changed tracked files. Run the gate locally and commit the result:"
+            git status --porcelain
+            exit 1
+          fi

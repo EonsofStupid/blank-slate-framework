@@ -15,6 +15,10 @@ this project  --sync-->  GitHub repository  --workflow-->  pre-configured host
       +--publish--> Lovable hosting (always)        connector holds the credentials
 ```
 
+## Sites
+
+Decided in [decision 0020](../decisions/0020-site-isolation.md): each deployed site has its own database and its own instance, is linked to a multi-site dashboard, and can be disconnected by its owner. Nothing is built for it.
+
 ## Provider catalogs, in the owner's order
 
 | #   | Catalog        | Example operations (not a contract yet)               |
@@ -35,4 +39,4 @@ These are facts about the tools, written here so the design does not assume them
 - **Deploying is usually the host's job, not ours.** The common practice is that the host builds from the GitHub repository on every push, or a GitHub Actions workflow deploys it. A host provider would then configure that link once, rather than upload builds itself.
 - **Email from the app's own domain** has a Lovable-managed path already. A third-party email provider is an addition to it, not a replacement, unless the owner says otherwise.
 
-Open questions are items 5, 7, 8 and 9 in [`.ai/parking-lot.md`](../parking-lot.md).
+Open questions are items 7, 8 and 9 in [`.ai/parking-lot.md`](../parking-lot.md).

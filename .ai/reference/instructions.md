@@ -23,8 +23,9 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Adding, moving or removing a file or folder: .ai/specs/structure.md, .ai/specs/layout.md, .ai/specs/generation.md
 - Writing or moving a knowledge-base file: .ai/specs/knowledge-base.md, .ai/MAP.md
 - Changing a rule or making a decision: .ai/decisions/README.md, .ai/plans/proposed-decisions.md, .ai/PHILOSOPHY.md
+- Changing a script, a dependency or the workflow: .ai/decisions/0021-portable-gate.md, .ai/specs/pass-protocol.md
 - Recording a change: .ai/ledger/README.md
-- Planning a pass: .ai/reference/file-tree.md, .ai/parking-lot.md, .ai/plans/README.md
+- Planning a pass: .ai/specs/pass-protocol.md, .ai/reference/file-tree.md, .ai/parking-lot.md, .ai/plans/README.md
 - Working on the phone app: .ai/specs/layout.md, .ai/reference/lovable-constraints.md, .ai/parking-lot.md
 - Stopped by something Lovable does not allow: .ai/reference/lovable-constraints.md
 - Unsure what a word means: .ai/lexicon/README.md

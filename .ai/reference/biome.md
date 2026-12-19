@@ -12,6 +12,8 @@ Version: 2.6.11 (pinned). Biome is the only formatter and linter. ESLint and Pre
 | `bun run lint:ci`   | The gate: fails on any formatting or lint problem, changes nothing |
 | `bun run typecheck` | `tsgo --noEmit`; Biome does not typecheck                          |
 
+The whole gate, and where else it runs: [decision 0021](../decisions/0021-portable-gate.md).
+
 ## Rule decisions
 
 | Setting                                                                                  | Value                                                           | Why                                                                                  |

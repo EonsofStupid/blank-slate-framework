@@ -34,6 +34,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | What goes in the Instructions box?                             | [`.ai/reference/instructions.md`](reference/instructions.md)               | generated |
 | What was decided?                                              | [`.ai/decisions/README.md`](decisions/README.md)                           | accepted  |
 | What changed and when?                                         | [`.ai/ledger/README.md`](ledger/README.md)                                 | enforced  |
+| How is a pass planned, proven and reported?                    | [`.ai/specs/pass-protocol.md`](specs/pass-protocol.md)                     | guidance  |
 | What is being built now, and what was built?                   | [`.ai/plans/README.md`](plans/README.md)                                   | record    |
 | What is waiting for the owner's decision?                      | [`.ai/plans/proposed-decisions.md`](plans/proposed-decisions.md)           | proposed  |
 | What is undecided and what does it block?                      | [`.ai/parking-lot.md`](parking-lot.md)                                     | open      |

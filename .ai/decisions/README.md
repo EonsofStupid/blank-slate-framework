@@ -25,3 +25,5 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0017: Recipes generate the component stylesheet](0017-recipes-generate-component-rules.md)
 - [0018: React Aria has one owning folder](0018-react-aria-adapter.md)
 - [0019: Developer screens run in development only](0019-development-only-screens.md)
+- [0020: A deployed site stands alone](0020-site-isolation.md)
+- [0021: The gate runs anywhere and its workflow never commits](0021-portable-gate.md)

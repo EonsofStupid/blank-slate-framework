@@ -74,4 +74,8 @@ What goes in each file: [`.ai/specs/contracts.md`](contracts.md). How files are 
 
 - A devtool lives in `devtools/<name>/` and imports nothing from `src/`. That is what makes it extractable.
 - Project data a devtool needs lives outside the tool's folder: the rule registry, the templates and the config files at the root.
-- Status: guidance. No check stops a devtool importing from `src/` yet.
+- Check: `boundary/devtools-extractable`.
+
+## Sites
+
+A deployed site stands alone and imports nothing from the factory or from ops: [decision 0020](../decisions/0020-site-isolation.md). Status: guidance; neither folder exists yet.
