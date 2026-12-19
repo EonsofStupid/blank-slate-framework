@@ -1,3 +1,3 @@
 # src/lib/coldlight/generated/
 
-Build output of `bun run tokens:build`: `token-names.ts` (the `TokenName` union and `token()`) and `manifest.json` (every token with its tier and type). Never edited by hand; rule `RF900` checks it. Back to [ColdLight](../README.md).
+Build output of `bun run tokens:build`: `token-names.ts` (the `TokenName` union and `token()`), `manifest.json` (every token with its tier and type), `numbers.ts` (number tokens, for code that needs a measure), `hues.ts` (the hue registry) and `recipes.ts` (what the resolver may be asked for). Never edited by hand; rule `RF900` checks it. Back to [ColdLight](../README.md).

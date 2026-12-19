@@ -276,10 +276,24 @@
       "problem": "A stylesheet was written by hand, or the entry stylesheet holds something other than imports.",
       "pattern": {
         "ref": ".ai/specs/coldlight.md#no-authored-css",
-        "summary": "Style values are authored as tokens in tokens/; the token build writes the only stylesheet besides the entry file, which holds imports only."
+        "summary": "Style values are authored as tokens in tokens/; the token build writes the only stylesheets besides the entry file, which holds imports only."
       },
       "remediation": "Delete the stylesheet or the rule. Put the value in tokens/ as a token, run `bun run tokens:build`, and use the generated variable.",
       "extend": "A new generated stylesheet is a new output in style-dictionary.config.mjs and one entry in the style list of fitness.config.json."
+    },
+    {
+      "id": "style/inline-style",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/**/*.tsx, except the React Aria adapter and tests",
+      "author": "project",
+      "problem": "A style prop is given something other than clStyle().",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#inline-styles",
+        "summary": "An element's inline style carries ColdLight variables only, through clStyle(), which refuses any name that does not start with --cl-."
+      },
+      "remediation": "Remove the inline style. Put the value in tokens/component/<kind>.json and the property in the kind's recipe; pass a value computed at run time as a --cl- variable through clStyle().",
+      "extend": "A library that must receive a style object is wrapped in its adapter folder, which is listed as exempt in fitness.config.json."
     },
     {
       "id": "RF001",
@@ -338,6 +352,20 @@
       "extend": "None. The name becomes a CSS variable and a TypeScript union member, so one format serves both."
     },
     {
+      "id": "RF005",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/primitive/** and tokens/scale/**",
+      "author": "project",
+      "problem": "A raw color is not written in OKLCH.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-color.md#the-chroma-scale",
+        "summary": "Color is OKLCH everywhere. A hue is one line in tokens/scale/chroma.json and the build writes its steps, fitted to sRGB."
+      },
+      "remediation": "Write the color as oklch(L C H). To add a hue, add one line to tokens/scale/chroma.json and let the build write its steps.",
+      "extend": "None. One color space keeps every step comparable and lets the build fit it to the screen."
+    },
+    {
       "id": "RF100",
       "version": 1,
       "source": "renderforge",
@@ -352,10 +380,52 @@
       "extend": "None. These are Style Dictionary's own checks, kept as errors."
     },
     {
+      "id": "RF200",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/scale/**",
+      "author": "project",
+      "problem": "A generated palette or ground would be illegible: its contrast is below 4.5:1.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-color.md#contrast",
+        "summary": "Every hue's accent and its text, and every ground and its muted text, are measured by the build; a hue that fails does not ship."
+      },
+      "remediation": "The hue's accent and its text, or its ground and muted text, fall below 4.5:1. Change the hue's maxChroma or its curves in tokens/scale/chroma.json until the ratio clears.",
+      "extend": "None. The threshold is WCAG AA and lives in the color module, not in the tool."
+    },
+    {
+      "id": "RF300",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "A recipe holds a raw value, an unknown word or function, or a reference that is not a token of its own kind.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Point the property at a token of the same kind, as {kind.name}, and put the value in tokens/component/<kind>.json. A recipe may also use the functions and keywords listed in devtools/renderforge/recipes.ts; it never holds a number or a color.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "RF301",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "A recipe file does not have the shape of a recipe.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#shape",
+        "summary": "One file per kind, named after it: parts with base, states and variants; presets that name existing variants; bindable tokens that reference another token."
+      },
+      "remediation": "A recipe is { component, presets?, parts: { root, ... } }; a part holds base, states and variants; the file is named after its component and every preset names a variant that exists.",
+      "extend": "A new field is added to the Recipe schema in devtools/renderforge/recipes.ts and to the spec together."
+    },
+    {
       "id": "RF900",
       "version": 1,
       "source": "renderforge",
-      "scope": "src/styles/tokens.css and src/lib/coldlight/generated/**",
+      "scope": "src/styles/*.css and src/lib/coldlight/generated/**",
       "author": "project",
       "problem": "A committed generated file differs from what the token build writes.",
       "pattern": {

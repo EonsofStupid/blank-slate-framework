@@ -167,6 +167,9 @@ describe("governance: a borrowed library has one owning folder", () => {
     ["state", "jotai/utils", "atomWithStorage"],
     ["pacing", "@tanstack/react-pacer", "useDebouncedValue"],
     ["hotkeys", "@tanstack/react-hotkeys", "useHotkey"],
+    ["aria", "react-aria-components", "Button"],
+    ["aria", "react-aria", "useButton"],
+    ["aria", "react-stately", "useToggleState"],
   ] as const;
 
   it.each(LIBRARIES)("blocks %s's package %s everywhere outside its folder", (owner, pkg, name) => {

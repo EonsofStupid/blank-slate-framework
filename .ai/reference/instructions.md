@@ -16,7 +16,9 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Fixing a BeBop failure: .ai/specs/bebop.md, devtools/rules/registry.json
 - Adding a domain or a feature: .ai/specs/architecture.md, .ai/specs/contracts.md, .ai/specs/generation.md
 - Adding a provider or an external service: .ai/specs/adapters.md, .ai/specs/hosting-and-providers.md
-- Changing a token, a style or a component: .ai/specs/coldlight.md, tokens/README.md, src/lib/coldlight/README.md
+- Changing a token or a style: .ai/specs/coldlight.md, tokens/README.md
+- Adding or changing a component: .ai/specs/coldlight-recipes.md, src/lib/coldlight/README.md
+- Adding or changing a hue or a color: .ai/specs/coldlight-color.md, tokens/README.md
 - Adding or wrapping a borrowed library: .ai/specs/adapters.md, .ai/reference/biome.md
 - Adding, moving or removing a file or folder: .ai/specs/structure.md, .ai/specs/layout.md, .ai/specs/generation.md
 - Writing or moving a knowledge-base file: .ai/specs/knowledge-base.md, .ai/MAP.md

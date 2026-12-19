@@ -30,7 +30,7 @@ A person authors what only a person can decide. Everything that follows from the
 | `docs/**/*.md`                                                                                             | `gen`: one stub per entry in the redirects list, linking the old path to the new one                                                  |
 | [`.ai/reference/instructions.md`](../reference/instructions.md)                                            | `gen`: the text for the Instructions box, from the table in [the task routes](../TASKS.md)                                            |
 | [`.ai/reference/file-tree.md`](../reference/file-tree.md)                                                  | `gen`: every file git knows about                                                                                                     |
-| `src/styles/tokens.css`, `src/lib/coldlight/generated/*`                                                   | `bun run tokens:build`, not `gen`: Style Dictionary, from [`tokens/`](../../tokens/README.md). See [the ColdLight spec](coldlight.md) |
+| `src/styles/*.css`, `src/lib/coldlight/generated/*`                                                        | `bun run tokens:build`, not `gen`: Style Dictionary, from [`tokens/`](../../tokens/README.md). See [the ColdLight spec](coldlight.md) |
 
 An `index.server.ts` exists only where a feature has a service. When the last one goes, `gen` removes the entry. A stub whose entry leaves the redirects list is removed the same way.
 

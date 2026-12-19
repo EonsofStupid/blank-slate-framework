@@ -21,3 +21,7 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0013: Borrowed libraries have one owning folder](0013-library-adapters.md)
 - [0014: Platform-generated Supabase files](0014-platform-generated-supabase.md)
 - [0015: No authored CSS](0015-no-authored-css.md)
+- [0016: Color is a derived scale with one copy of its maths](0016-chroma-scale.md)
+- [0017: Recipes generate the component stylesheet](0017-recipes-generate-component-rules.md)
+- [0018: React Aria has one owning folder](0018-react-aria-adapter.md)
+- [0019: Developer screens run in development only](0019-development-only-screens.md)

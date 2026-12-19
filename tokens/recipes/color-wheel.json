@@ -1,0 +1,31 @@
+{
+  "component": "color-wheel",
+  "parts": {
+    "root": {},
+    "track": {
+      "base": {
+        "background": "{color-wheel.track.background}"
+      }
+    },
+    "thumb": {
+      "base": {
+        "width": "{color-wheel.thumb.size}",
+        "height": "{color-wheel.thumb.size}",
+        "border-radius": "{color-wheel.thumb.radius}",
+        "background-color": "{color-wheel.thumb.background}",
+        "border-style": "solid",
+        "border-width": "{color-wheel.thumb.line-width}",
+        "border-color": "{color-wheel.thumb.line}",
+        "cursor": "grab"
+      },
+      "states": {
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{color-wheel.thumb.focus-width}",
+          "outline-color": "{color-wheel.thumb.focus}",
+          "outline-offset": "{color-wheel.thumb.focus-width}"
+        }
+      }
+    }
+  }
+}

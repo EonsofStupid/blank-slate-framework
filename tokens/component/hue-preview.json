@@ -1,0 +1,74 @@
+{
+  "hue-preview": {
+    "step": {
+      "$type": "color",
+      "25": {
+        "$value": "{color.cyan.25}"
+      },
+      "50": {
+        "$value": "{color.cyan.50}"
+      },
+      "100": {
+        "$value": "{color.cyan.100}"
+      },
+      "200": {
+        "$value": "{color.cyan.200}"
+      },
+      "300": {
+        "$value": "{color.cyan.300}"
+      },
+      "400": {
+        "$value": "{color.cyan.400}"
+      },
+      "500": {
+        "$value": "{color.cyan.500}"
+      },
+      "600": {
+        "$value": "{color.cyan.600}"
+      },
+      "700": {
+        "$value": "{color.cyan.700}"
+      },
+      "800": {
+        "$value": "{color.cyan.800}"
+      },
+      "900": {
+        "$value": "{color.cyan.900}"
+      },
+      "950": {
+        "$value": "{color.cyan.950}"
+      },
+      "975": {
+        "$value": "{color.cyan.975}"
+      }
+    },
+    "swatch": {
+      "color": {
+        "$type": "color",
+        "$value": "{hue-preview.step.500}"
+      },
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.10}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.sm}"
+      }
+    },
+    "stage": {
+      "background": {
+        "$type": "color",
+        "$value": "{hue-preview.step.300}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.lg}"
+      },
+      "padding": {
+        "$type": "dimension",
+        "$value": "{size.6}"
+      }
+    }
+  }
+}

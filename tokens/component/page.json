@@ -1,0 +1,28 @@
+{
+  "page": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.page}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{font-family.sans}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.8}"
+    }
+  }
+}

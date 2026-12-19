@@ -1,0 +1,68 @@
+{
+  "component": "button",
+  "presets": {
+    "neutral": {
+      "tone": "neutral"
+    },
+    "accent": {
+      "tone": "accent"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{button.background}",
+        "color": "{button.text}",
+        "border-style": "solid",
+        "border-width": "{button.line-width}",
+        "border-color": "{button.line}",
+        "border-radius": "{button.radius}",
+        "padding-inline": "{button.padding-inline}",
+        "padding-block": "{button.padding-block}",
+        "font-size": "{button.size}",
+        "font-weight": "{button.weight}",
+        "cursor": "pointer",
+        "outline-style": "none"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "{button.background-hover}"
+        },
+        "pressed": {
+          "background-color": "{button.background-pressed}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{button.focus-width}",
+          "outline-color": "{button.focus}",
+          "outline-offset": "{button.focus-width}"
+        },
+        "disabled": {
+          "opacity": "{button.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      },
+      "variants": {
+        "tone": {
+          "neutral": {},
+          "accent": {
+            "base": {
+              "background-color": "{button.accent.background}",
+              "color": "{button.accent.text}",
+              "border-color": "transparent",
+              "box-shadow": "glow({button.accent.glow}, {button.glow-size})"
+            },
+            "states": {
+              "hovered": {
+                "background-color": "{button.accent.background-hover}"
+              },
+              "pressed": {
+                "background-color": "{button.accent.background-pressed}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

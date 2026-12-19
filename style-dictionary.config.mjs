@@ -1,33 +1,83 @@
 // RenderForge, build side: the Style Dictionary config. Style Dictionary finds and merges the
 // token files, resolves references, transforms and writes; RenderForge only registers hooks.
 // Warnings throw, so a token collision or a broken reference fails the build.
-import { manifestFormat, tokenNamesFormat, validateTokens } from "./devtools/renderforge/index.ts";
+//
+// The colour arithmetic is the project's own module, handed to the chroma scale here. The
+// browser imports the same file, so a preview cannot show a colour the build would not write.
+import {
+  chromaScale,
+  componentRulesFormat,
+  manifestFormat,
+  numbersFormat,
+  recipesFormat,
+  tierOf,
+  tokenNamesFormat,
+  validateTokens,
+} from "./devtools/renderforge/index.ts";
+import * as chroma from "./src/lib/coldlight/color/chroma.ts";
+
+const scale = chromaScale(chroma);
+const recipes = { recipes: "tokens/recipes" };
+// Style Dictionary's own color transform rewrites to hex or rgb, which would undo OKLCH, so
+// the transforms are listed and that one is left out.
+const transforms = [
+  "attribute/cti",
+  "name/kebab",
+  "time/seconds",
+  "fontFamily/css",
+  "cubicBezier/css",
+  "border/css/shorthand",
+  "shadow/css/shorthand",
+];
 
 export default {
-  source: ["tokens/primitive/**/*.json", "tokens/semantic/**/*.json", "tokens/component/**/*.json"],
+  source: [
+    "tokens/scale/**/*.json",
+    "tokens/primitive/**/*.json",
+    "tokens/semantic/**/*.json",
+    "tokens/component/**/*.json",
+  ],
   log: { warnings: "error", verbosity: "default", errors: { brokenReferences: "throw" } },
   hooks: {
+    parsers: { "renderforge/chroma-scale": scale.parser },
     preprocessors: { "renderforge/validate": validateTokens },
     formats: {
       "renderforge/manifest": manifestFormat,
       "renderforge/token-names": tokenNamesFormat,
+      "renderforge/numbers": numbersFormat,
+      "renderforge/hues": scale.huesFormat,
+      "renderforge/recipes": recipesFormat,
+      "renderforge/component-rules": componentRulesFormat,
     },
   },
+  parsers: ["renderforge/chroma-scale"],
   preprocessors: ["renderforge/validate"],
   platforms: {
     "web-css": {
-      transformGroup: "css",
+      prefix: "cl",
+      transforms,
       buildPath: "src/styles/",
       files: [
-        { destination: "tokens.css", format: "css/variables", options: { outputReferences: true } },
+        {
+          destination: "tokens.css",
+          format: "css/variables",
+          // A kind's own tokens are written with its rules, on its element.
+          filter: (token) => tierOf(token.filePath) !== "component",
+          options: { outputReferences: true },
+        },
+        { destination: "components.css", format: "renderforge/component-rules", options: recipes },
       ],
     },
     "web-code": {
-      transformGroup: "css",
+      prefix: "cl",
+      transforms,
       buildPath: "src/lib/coldlight/generated/",
       files: [
         { destination: "token-names.ts", format: "renderforge/token-names" },
         { destination: "manifest.json", format: "renderforge/manifest" },
+        { destination: "numbers.ts", format: "renderforge/numbers" },
+        { destination: "hues.ts", format: "renderforge/hues" },
+        { destination: "recipes.ts", format: "renderforge/recipes", options: recipes },
       ],
     },
   },

@@ -19,6 +19,8 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | What is authored, what is generated, and how?                  | [`.ai/specs/generation.md`](specs/generation.md)                           | enforced  |
 | How do adapters and providers work?                            | [`.ai/specs/adapters.md`](specs/adapters.md)                               | enforced  |
 | How do tokens become styles, and what may be written by hand?  | [`.ai/specs/coldlight.md`](specs/coldlight.md)                             | partial   |
+| How does a hue become colors, and where is the maths?          | [`.ai/specs/coldlight-color.md`](specs/coldlight-color.md)                 | enforced  |
+| How does a component get its look without CSS?                 | [`.ai/specs/coldlight-recipes.md`](specs/coldlight-recipes.md)             | enforced  |
 | Which ColdLight milestone is next?                             | [`.ai/specs/coldlight-milestones.md`](specs/coldlight-milestones.md)       | partial   |
 | How does a broken rule reach the AI?                           | [`.ai/specs/bebop.md`](specs/bebop.md)                                     | enforced  |
 | Which rules exist and what fixes them?                         | [`devtools/rules/registry.json`](../devtools/rules/registry.json)          | enforced  |

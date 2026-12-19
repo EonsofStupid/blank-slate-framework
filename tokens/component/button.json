@@ -1,0 +1,82 @@
+{
+  "button": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "background-hover": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "background-pressed": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "accent": {
+      "$type": "color",
+      "background": {
+        "$value": "{accent.base}"
+      },
+      "background-hover": {
+        "$value": "{accent.hover}"
+      },
+      "background-pressed": {
+        "$value": "{accent.pressed}"
+      },
+      "text": {
+        "$value": "{text.on-accent}"
+      },
+      "glow": {
+        "$value": "{glow.color}"
+      }
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.hairline}"
+    },
+    "glow-size": {
+      "$type": "dimension",
+      "$value": "{blur.glow}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.md}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.medium}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    }
+  }
+}

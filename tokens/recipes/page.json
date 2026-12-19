@@ -1,0 +1,15 @@
+{
+  "component": "page",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{page.background}",
+        "color": "{page.text}",
+        "font-family": "{page.font}",
+        "font-size": "{page.size}",
+        "line-height": "{page.leading}",
+        "padding": "{page.padding}"
+      }
+    }
+  }
+}

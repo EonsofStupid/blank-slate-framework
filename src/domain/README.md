@@ -8,4 +8,5 @@ The shape of a domain is in the architecture spec; what goes in each file is in 
 
 ## Domains
 
-No domain exists yet.
+- [devfactory](devfactory/README.md) ([local rules](devfactory/AGENTS.md))
+  - [hue-lab](devfactory/hue-lab/README.md): Preview the ramp and accent a hue would produce, and propose it for the chroma scale.

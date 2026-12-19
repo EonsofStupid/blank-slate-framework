@@ -7,8 +7,8 @@ The first four milestones of [the ColdLight spec](coldlight.md). One at a time; 
 | #   | Milestone                  | State                                                                                                                         |
 | --- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Token pipeline             | built in Pass 3a; acceptance in [its record](../plans/pass-3a.md)                                                             |
-| 2   | Resolver                   | not started                                                                                                                   |
-| 3   | First primitive and recipe | not started                                                                                                                   |
+| 2   | Resolver                   | built in Pass 3b; [its record](../plans/pass-3b.md)                                                                           |
+| 3   | First primitive and recipe | built in Pass 3b, with six more kinds; same record                                                                            |
 | 4   | One BeBop feedback path    | built earlier, in Pass 2 and 2b: [the feedback test](../plans/bebop-feedback-test.md), [the proof](../plans/pass-2b-proof.md) |
 
 ## Rules for every milestone
@@ -28,7 +28,7 @@ Acceptance: the rule tests pass; `tokens:build` writes three files and exits 0; 
 
 ## Milestone 2: resolver
 
-Not started until Milestone 1 passes.
+Built. How it works now: [recipes and the resolver](coldlight-recipes.md). The steps below are the owner's original text.
 
 1. First, test whether an element with an inline `style` that sets only CSS variables is flagged by any Lovable check. Report the result before writing the resolver.
 2. Implement `renderForge({ kind, preset, state })` in `src/lib/coldlight/resolver/` returning `{ kind, dataAttrs, cssVars }`.
@@ -52,7 +52,7 @@ An import-boundary check that fails the build with the rule id, the file and the
 
 ## Not confirmed
 
-Each of these is an item in [the parking lot](../parking-lot.md): whether the token build runs in Lovable's publish build; whether inline CSS variables are flagged by a Lovable check; whether a failed build's message reaches Lovable's agent on its own; and the GitHub workflow that would regenerate token output, which is not installed.
+Each of these is an item in [the parking lot](../parking-lot.md): whether the token build runs in Lovable's publish build; whether a failed build's message reaches Lovable's agent on its own; and the GitHub workflow that would regenerate token output, which is not installed.
 
 ## Verified
 

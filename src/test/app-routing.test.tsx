@@ -1,6 +1,6 @@
 import { QueryClient } from "@tanstack/react-query";
 import { createRouter, rootRouteId } from "@tanstack/react-router";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { routeTree } from "@/routeTree.gen";
 
@@ -13,5 +13,49 @@ describe("App routing", () => {
     const matches = router.matchRoutes("/");
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+});
+
+// The developer screens exist in development only: outside it the path answers not-found
+// before anything loads, and the screen's code is never imported.
+describe("Developer screens", () => {
+  afterEach(() => {
+    vi.unstubAllEnvs();
+    vi.resetModules();
+  });
+
+  const load = async (dev: boolean) => {
+    vi.resetModules();
+    vi.stubEnv("DEV", dev);
+    const imported = vi.fn();
+    vi.doMock("@/domain/devfactory", () => {
+      imported();
+      return { hueLab: { HueLab: { Component: () => null } } };
+    });
+    const { Route } = await import("@/routes/dev.hues");
+    const beforeLoad = Route.options.beforeLoad as unknown as () => void;
+    return { beforeLoad, imported };
+  };
+
+  it("matches /dev/hues", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/dev/hues").at(-1)?.routeId).toBe("/dev/hues");
+  });
+
+  it("lets the hue lab load in development", async () => {
+    const { beforeLoad } = await load(true);
+    expect(() => beforeLoad()).not.toThrow();
+  });
+
+  it("answers not-found outside development and never imports the screen", async () => {
+    const { beforeLoad, imported } = await load(false);
+    let thrown: unknown;
+    try {
+      beforeLoad();
+    } catch (error) {
+      thrown = error;
+    }
+    expect(thrown).toMatchObject({ isNotFound: true });
+    expect(imported).not.toHaveBeenCalled();
   });
 });

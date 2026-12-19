@@ -1,0 +1,38 @@
+{
+  "component": "region",
+  "presets": {
+    "flat": {
+      "material": "flat"
+    },
+    "glass": {
+      "material": "glass"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "border-style": "solid",
+        "border-width": "{region.line-width}",
+        "border-color": "{region.line}",
+        "border-radius": "{region.radius}",
+        "padding": "{region.padding}"
+      },
+      "variants": {
+        "material": {
+          "flat": {
+            "base": {
+              "background-color": "{region.background}"
+            }
+          },
+          "glass": {
+            "base": {
+              "background-color": "mix({region.glass.tint}, {region.glass.strength})",
+              "border-color": "mix({region.glass.tint}, {region.glass.line-strength})",
+              "backdrop-filter": "blur({region.glass.blur})"
+            }
+          }
+        }
+      }
+    }
+  }
+}

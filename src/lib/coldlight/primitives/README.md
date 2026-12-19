@@ -1,5 +1,5 @@
 # src/lib/coldlight/primitives/
 
-Primitives: unstyled units that own keyboard, focus and accessibility behavior.
+Primitives: units that own keyboard, pointer, focus and screen-reader behavior and paint nothing. Each takes what the resolver returned and a class name for layout. Behavior comes from [the React Aria adapter](../../../adapters/aria/README.md).
 
-Empty until Milestone 3 in [the ColdLight milestones](../../../../.ai/specs/coldlight-milestones.md). Back to [ColdLight](../README.md).
+`style.ts` holds `clStyle()`, the only thing a `style` prop may be given. Spec: [recipes and the resolver](../../../../.ai/specs/coldlight-recipes.md). Back to [ColdLight](../README.md).

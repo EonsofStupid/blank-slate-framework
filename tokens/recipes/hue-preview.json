@@ -1,0 +1,21 @@
+{
+  "component": "hue-preview",
+  "bindable": ["hue-preview.swatch.color"],
+  "parts": {
+    "root": {},
+    "swatch": {
+      "base": {
+        "background-color": "{hue-preview.swatch.color}",
+        "height": "{hue-preview.swatch.size}",
+        "border-radius": "{hue-preview.swatch.radius}"
+      }
+    },
+    "stage": {
+      "base": {
+        "background-color": "{hue-preview.stage.background}",
+        "border-radius": "{hue-preview.stage.radius}",
+        "padding": "{hue-preview.stage.padding}"
+      }
+    }
+  }
+}

@@ -1,0 +1,90 @@
+{
+  "component": "text-block",
+  "presets": {
+    "body": {
+      "level": "body"
+    },
+    "title": {
+      "level": "title"
+    },
+    "heading": {
+      "level": "heading"
+    },
+    "label": {
+      "level": "label"
+    },
+    "caption": {
+      "level": "caption"
+    },
+    "code": {
+      "level": "code"
+    },
+    "warning": {
+      "level": "label",
+      "tone": "warning"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "color": "{text-block.color}",
+        "line-height": "{text-block.leading}",
+        "font-size": "{text-block.body-size}",
+        "font-weight": "{text-block.regular}"
+      },
+      "variants": {
+        "level": {
+          "body": {
+            "base": {
+              "font-size": "{text-block.body-size}"
+            }
+          },
+          "title": {
+            "base": {
+              "font-size": "{text-block.title-size}",
+              "font-weight": "{text-block.bold}",
+              "line-height": "{text-block.leading-tight}"
+            }
+          },
+          "heading": {
+            "base": {
+              "font-size": "{text-block.heading-size}",
+              "font-weight": "{text-block.bold}",
+              "line-height": "{text-block.leading-tight}"
+            }
+          },
+          "label": {
+            "base": {
+              "font-size": "{text-block.label-size}",
+              "font-weight": "{text-block.medium}"
+            }
+          },
+          "caption": {
+            "base": {
+              "font-size": "{text-block.caption-size}",
+              "color": "{text-block.muted}"
+            }
+          },
+          "code": {
+            "base": {
+              "font-size": "{text-block.label-size}",
+              "font-family": "{text-block.mono}"
+            }
+          }
+        },
+        "tone": {
+          "muted": {
+            "base": {
+              "color": "{text-block.muted}"
+            }
+          },
+          "warning": {
+            "base": {
+              "color": "{text-block.warning}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

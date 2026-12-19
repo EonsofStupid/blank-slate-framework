@@ -168,7 +168,13 @@
   "style": {
     "extensions": [".css", ".scss", ".sass", ".less", ".styl", ".pcss"],
     "entry": "src/styles.css",
-    "generated": ["src/styles/tokens.css"],
-    "entryAllows": ["@import", "@source"]
+    "generated": ["src/styles/tokens.css", "src/styles/components.css"],
+    "entryAllows": ["@import", "@source"],
+    "inline": {
+      "extensions": [".tsx", ".jsx"],
+      "roots": ["src"],
+      "helper": "clStyle",
+      "exempt": ["src/adapters/aria/", "src/test/"]
+    }
   }
 }

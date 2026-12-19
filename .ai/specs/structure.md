@@ -37,7 +37,7 @@ A major boundary has a [`README.md`](../../README.md) stating its job and an [`A
 
 The three adapters share one [`AGENTS.md`](../../AGENTS.md), and so do the devtools, because their local rules are identical. A copy per folder would break the one-fact rule.
 
-Folders that hold a README until their milestone: the token tiers after `semantic/` in [tokens](../../tokens/README.md), the library folders after `generated/` in [ColdLight](../../src/lib/coldlight/README.md), and the six library adapters. Generated only: [styles](../../src/styles/README.md).
+Folders that hold a README until their milestone: `section-styles/` and `themes/` in [tokens](../../tokens/README.md), `templates/` in [ColdLight](../../src/lib/coldlight/README.md), and six of the seven library adapters. Generated only: [styles](../../src/styles/README.md).
 
 ## Rules
 

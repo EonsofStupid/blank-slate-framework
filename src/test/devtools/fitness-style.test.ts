@@ -14,6 +14,7 @@ afterEach(cleanKbProjects);
 const real = JSON.parse(readFileSync("fitness.config.json", "utf8")) as Config;
 const ENTRY = "src/styles.css";
 const GENERATED = "src/styles/tokens.css";
+const RULES = "src/styles/components.css";
 const VALID_ENTRY =
   '/*\n * A comment may say anything: color: red; { }\n */\n@import "tailwindcss" source(none);\n@import "./styles/tokens.css";\n@source "../src";\n';
 
@@ -25,6 +26,7 @@ function project(changes: Record<string, string> = {}) {
   p.write("fitness.config.json", JSON.stringify({ ...config, style: real.style }));
   p.write(ENTRY, VALID_ENTRY);
   p.write(GENERATED, ":root {\n  --surface-page: #fff;\n}\n");
+  p.write(RULES, "@layer coldlight {\n}\n");
   for (const [path, text] of Object.entries(changes)) p.write(path, text);
   return p;
 }
@@ -116,5 +118,59 @@ describe("fitness: this repository's stylesheets", () => {
     );
     expect(findings).toEqual([]);
     expect(readFileSync(ENTRY, "utf8")).toContain('@import "./styles/tokens.css";');
+  });
+});
+
+describe("fitness: style/inline-style", () => {
+  const FILE = "src/lib/coldlight/components/thing.tsx";
+  const view = (attribute: string) =>
+    `export const Thing = () => (\n  <div\n    ${attribute}\n  />\n);\n`;
+
+  it("passes when a style prop is given clStyle() and nothing else", () => {
+    expect(project({ [FILE]: view("style={clStyle(look.cssVars, vars)}") }).fired()).toEqual([]);
+  });
+
+  it.each([
+    ["an object of values", 'style={{ color: "red" }}'],
+    ["an object of variables, without the helper", 'style={{ "--cl-x": "1" }}'],
+    ["a variable holding a style", "style={surface}"],
+    ["a call to something else", "style={cssVars(look)}"],
+    ["a string", 'style="color: red"'],
+  ])("fires for %s, at its line", (_name, attribute) => {
+    const result = project({ [FILE]: view(attribute) }).run();
+    expect(
+      result.findings.map((finding) => `${finding.ruleId} ${finding.file}:${finding.line}`),
+    ).toEqual([`style/inline-style ${FILE}:3`]);
+  });
+
+  it("fires once for each style prop on a line, and in routes and domains too", () => {
+    const two = "export const A = () => <a style={x}><b style={y} /></a>;\n";
+    const fired = project({
+      "src/routes/page.tsx": two,
+      "src/domain/shop/cart/ui/Cart.tsx": view("style={x}"),
+    }).fired();
+    expect(fired.sort()).toEqual(
+      [
+        "style/inline-style src/domain/shop/cart/ui/Cart.tsx",
+        "style/inline-style src/routes/page.tsx",
+        "style/inline-style src/routes/page.tsx",
+      ].sort(),
+    );
+  });
+
+  it("leaves the React Aria adapter and tests alone, and ignores files that are not markup", () => {
+    const fired = project({
+      "src/adapters/aria/index.tsx": view("style={NO_FILL}"),
+      "src/test/thing.test.tsx": view("style={x}"),
+      "src/lib/notes.ts": "// style={x}\n",
+    }).fired();
+    expect(fired).toEqual([]);
+  });
+
+  it("has no inline style outside clStyle() in this repository", () => {
+    const result = runFitness({ cwd: process.cwd() });
+    expect(result.findings.filter((finding) => finding.ruleId === "style/inline-style")).toEqual(
+      [],
+    );
   });
 });

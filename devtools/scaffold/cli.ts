@@ -29,7 +29,10 @@ try {
   else if (command === "new") {
     const rootAt = args.indexOf("--root");
     const root = rootAt >= 0 ? args[rootAt + 1] : undefined;
-    const target = args.find((arg, index) => !arg.startsWith("--") && index !== rootAt + 1);
+    // Without --root there is no value to skip, so the first plain argument is the target.
+    const target = args.find(
+      (arg, index) => !arg.startsWith("--") && (rootAt < 0 || index !== rootAt + 1),
+    );
     if (!target) throw new ScaffoldError("Usage: new <domain>/<feature> [--root <path>]");
     for (const file of scaffoldFeature({ cwd, target, ...(root ? { root } : {}) }))
       console.log(`wrote  ${file}`);

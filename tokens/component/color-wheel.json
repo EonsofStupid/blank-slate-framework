@@ -1,0 +1,48 @@
+{
+  "color-wheel": {
+    "outer-radius": {
+      "$type": "number",
+      "$value": "{measure.wheel-outer}"
+    },
+    "inner-radius": {
+      "$type": "number",
+      "$value": "{measure.wheel-inner}"
+    },
+    "track": {
+      "background": {
+        "$type": "gradient",
+        "$value": "{wheel.ring}"
+      }
+    },
+    "thumb": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.6}"
+      },
+      "radius": {
+        "$type": "dimension",
+        "$value": "{radius.full}"
+      },
+      "background": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{text.primary}"
+      },
+      "line-width": {
+        "$type": "dimension",
+        "$value": "{stroke.thick}"
+      },
+      "focus": {
+        "$type": "color",
+        "$value": "{focus.color}"
+      },
+      "focus-width": {
+        "$type": "dimension",
+        "$value": "{stroke.thick}"
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "$chromaScale": {
+    "$description": "Derived chroma scale. The operator authors a hue — angle, maximum chroma, which lightness curve, which chroma curve — and the build emits all 13 steps, gamut-fitted to sRGB, plus a palette per hue built from the recipe, plus a low-chroma GROUND ramp so a light ground can be tinted rather than white. Stage 1 emits the whole library; publication keeps only what a composition references.",
+
+    "$wheel": "24 chromatic hues at 15 degrees. Perceptual just-noticeable hue difference in OKLCH is roughly 8-12 degrees at mid lightness, so 15 is the coarsest spacing with no visible gap and no near-duplicates. maxChroma is per hue because the sRGB gamut is lopsided in OKLCH — yellows run out of chroma high, blues run out low — and one global ceiling would either clip greens or starve blues.",
+
+    "hues": {
+      "crimson": { "hue": 0, "maxChroma": 0.21 },
+      "rose": { "hue": 15, "maxChroma": 0.2 },
+      "vermilion": { "hue": 30, "maxChroma": 0.2 },
+      "amber": { "hue": 45, "maxChroma": 0.19 },
+      "saffron": { "hue": 60, "maxChroma": 0.18 },
+      "honey": { "hue": 75, "maxChroma": 0.17 },
+      "citron": { "hue": 90, "maxChroma": 0.17 },
+      "chartreuse": { "hue": 105, "maxChroma": 0.18 },
+      "lime": { "hue": 120, "maxChroma": 0.2 },
+      "fern": { "hue": 135, "maxChroma": 0.19 },
+      "emerald": { "hue": 150, "maxChroma": 0.17 },
+      "jade": { "hue": 165, "maxChroma": 0.15 },
+      "teal": { "hue": 180, "maxChroma": 0.14 },
+      "cerulean": { "hue": 195, "maxChroma": 0.14 },
+      "cyan": { "hue": 210, "maxChroma": 0.15 },
+      "sky": { "hue": 225, "maxChroma": 0.16 },
+      "azure": { "hue": 240, "maxChroma": 0.18 },
+      "cobalt": { "hue": 255, "maxChroma": 0.2 },
+      "indigo": { "hue": 270, "maxChroma": 0.2 },
+      "iris": { "hue": 285, "maxChroma": 0.2 },
+      "violet": { "hue": 300, "maxChroma": 0.2 },
+      "orchid": { "hue": 315, "maxChroma": 0.19 },
+      "magenta": { "hue": 330, "maxChroma": 0.21 },
+      "fuchsia": { "hue": 345, "maxChroma": 0.21 },
+
+      "graphite": { "hue": 60, "maxChroma": 0.012, "lightness": "neutral", "chroma": "flat" },
+      "slate": { "hue": 250, "maxChroma": 0.022, "lightness": "neutral", "chroma": "flat" },
+      "signal": { "hue": 128, "maxChroma": 0.24, "lightness": "high-contrast" },
+      "phosphor": { "hue": 210, "maxChroma": 0.18, "lightness": "high-contrast" }
+    },
+
+    "$grounds": "Every registered hue also emits a GROUND ramp — the same angle at a ceiling low enough to read as neutral. That is what makes a soft teal or amber light ground reachable without authoring a second neutral family, and it is why light mode is a tint selection rather than a fixed frost. The default tint is slate, which is the frost ground this system already shipped.",
+    "defaultGround": "slate"
+  }
+}

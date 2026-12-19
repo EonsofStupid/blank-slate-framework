@@ -59,7 +59,7 @@ Governance comes first: a rule here outranks habit, templates and generated defa
 ## ColdLight
 
 - Style values are authored only in [`tokens/`](tokens/) as DTCG JSON; `bun run tokens:build` writes the output, which is committed. Spec: [ColdLight](.ai/specs/coldlight.md). Checks: `RF001` to `RF900`, `style/authored-css`.
-- Guidance until its checks exist: the AI writes no CSS, no raw value in a `style` prop, and Tailwind classes for layout only.
+- No authored CSS: component rules come from [recipes](.ai/specs/coldlight-recipes.md). Tailwind: layout only (guidance).
 
 ## Validation
 

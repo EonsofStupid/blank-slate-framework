@@ -4,9 +4,10 @@ import { formatViolations, type Violation } from "./rules.ts";
 
 const REFERENCE = /\{[^{}]+\}/;
 const SEGMENT = /^[a-z0-9]+(-[a-z0-9]+)*$/;
-const TIER = /tokens[\\/](primitive|semantic|component)[\\/]/;
+const TIER = /tokens[\\/](scale|primitive|semantic|component)[\\/]/;
+const OKLCH = /^oklch\(/;
 
-export type Tier = "primitive" | "semantic" | "component";
+export type Tier = "scale" | "primitive" | "semantic" | "component";
 
 /** The tier a token file belongs to, from its folder. */
 export function tierOf(file: unknown): Tier | undefined {
@@ -56,6 +57,10 @@ export function findViolations(dictionary: unknown): Violation[] {
     if (tier === "primitive" && hasReference) violations.push({ rule: "RF001", ...where });
     if (tier === "semantic" && !hasReference) violations.push({ rule: "RF002", ...where });
     if (!token.type) violations.push({ rule: "RF003", ...where });
+    // A scale token is written by the chroma scale, so the same rule guards the generator.
+    const raw = (tier === "primitive" || tier === "scale") && !hasReference;
+    if (raw && token.type === "color" && !OKLCH.test(String(token.value)))
+      violations.push({ rule: "RF005", ...where });
     if (!token.path.every((segment) => SEGMENT.test(segment)))
       violations.push({ rule: "RF004", ...where });
   }

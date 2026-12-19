@@ -1,5 +1,6 @@
 // Style check: no stylesheet is written by hand. The entry stylesheet holds only imports, and
-// every other stylesheet in the project is one the token build generates.
+// every other stylesheet in the project is one the token build generates. In code, a `style`
+// prop is given only the helper that accepts design variables and nothing else.
 import { exists, type Project, read, walk } from "../files.ts";
 import type { Finding, StyleConfig } from "../schema.ts";
 
@@ -75,6 +76,33 @@ export function checkStyle(project: Project, config: StyleConfig): Finding[] {
         statement.line,
         `${config.entry} may hold only ${config.entryAllows.join(" and ")} lines; found: ${statement.text.slice(0, 80)}`,
       );
+    }
+  }
+
+  const inline = config.inline;
+  if (inline) {
+    const markup = walk(
+      project,
+      (path) =>
+        inline.roots.some((root) => path.startsWith(`${root}/`)) &&
+        inline.extensions.some((ext) => path.endsWith(ext)) &&
+        !inline.exempt.some((prefix) => path.startsWith(prefix)),
+    );
+    for (const file of markup) {
+      read(project, file)
+        .split("\n")
+        .forEach((text, index) => {
+          for (const match of text.matchAll(/\bstyle=(\{?)/g)) {
+            const after = text.slice((match.index ?? 0) + match[0].length);
+            if (match[1] === "{" && after.startsWith(`${inline.helper}(`)) continue;
+            findings.push({
+              ruleId: "style/inline-style",
+              file,
+              line: index + 1,
+              message: `${file} sets an inline style without ${inline.helper}(). A style prop carries design variables only.`,
+            });
+          }
+        });
     }
   }
   return findings;

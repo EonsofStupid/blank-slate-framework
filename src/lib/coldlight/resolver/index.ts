@@ -1,0 +1,92 @@
+// RenderForge, runtime side. A kind, a preset and a state go in; the data attributes the
+// generated stylesheet selects on, and the CSS variables to set, come out. Pure: no DOM, no
+// hooks, nothing from React. Every name is checked against what the token build wrote.
+import { type Kind, RECIPES } from "../generated/recipes";
+import type { TokenName } from "../generated/token-names";
+
+export type { Kind };
+export type ClVars = Record<`--cl-${string}`, string>;
+export type DataAttrs = Record<`data-${string}`, string>;
+
+interface Shape {
+  parts: readonly string[];
+  axes: Readonly<Record<string, readonly string[]>>;
+  presets: Readonly<Record<string, Readonly<Record<string, string>>>>;
+  states: readonly string[];
+  fallbacks: Readonly<Record<string, string>>;
+}
+const SHAPES: Readonly<Record<string, Shape>> = RECIPES;
+
+export class ResolveError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "ResolveError";
+  }
+}
+
+export interface ResolveInput {
+  kind: Kind;
+  /** A part of the kind. Left out, the element is the kind's root. */
+  part?: string | undefined;
+  /** A named set of variant choices from the recipe. */
+  preset?: string | undefined;
+  /** Variant choices by axis; these win over the preset. */
+  variants?: Readonly<Record<string, string | undefined>> | undefined;
+  /** States the element is in that the browser or a library does not mark itself. */
+  state?: Readonly<Record<string, boolean | undefined>> | undefined;
+  /** Points one of the kind's bindable tokens at another token, for this element only. */
+  bind?: Partial<Record<TokenName, TokenName>> | undefined;
+}
+
+export interface Resolved {
+  kind: Kind;
+  dataAttrs: DataAttrs;
+  cssVars: ClVars;
+}
+
+const list = (names: readonly string[]) => (names.length > 0 ? names.join(", ") : "none");
+
+export function renderForge(input: ResolveInput): Resolved {
+  const shape = SHAPES[input.kind];
+  if (!shape)
+    throw new ResolveError(
+      `Unknown kind "${input.kind}". Valid kinds: ${list(Object.keys(SHAPES))}.`,
+    );
+  const fail = (what: string, name: string, valid: readonly string[]): never => {
+    throw new ResolveError(
+      `Unknown ${what} "${name}" for ${input.kind}. Valid names: ${list(valid)}.`,
+    );
+  };
+
+  const dataAttrs: DataAttrs = { "data-cl-component": input.kind };
+  if (input.part !== undefined && input.part !== "root") {
+    if (!shape.parts.includes(input.part)) fail("part", input.part, shape.parts);
+    dataAttrs["data-cl-part"] = input.part;
+  }
+
+  const preset = input.preset === undefined ? {} : shape.presets[input.preset];
+  if (!preset) fail("preset", input.preset ?? "", Object.keys(shape.presets));
+  // A choice left undefined does not undo the preset's.
+  const chosen = Object.entries(input.variants ?? {}).filter(([, value]) => value !== undefined);
+  for (const [axis, value] of Object.entries({ ...preset, ...Object.fromEntries(chosen) })) {
+    if (value === undefined) continue;
+    const values = shape.axes[axis];
+    if (!values) fail("variant", axis, Object.keys(shape.axes));
+    else if (!values.includes(value)) fail(`${axis} value`, value, values);
+    dataAttrs[`data-${axis}`] = value;
+  }
+
+  for (const [state, on] of Object.entries(input.state ?? {})) {
+    if (!shape.states.includes(state)) fail("state", state, shape.states);
+    if (on) dataAttrs[`data-${state}`] = "true";
+  }
+
+  const cssVars: ClVars = {};
+  for (const [target, source] of Object.entries(input.bind ?? {})) {
+    const fallback = shape.fallbacks[target];
+    if (!fallback) fail("bindable token", target, Object.keys(shape.fallbacks));
+    cssVars[`--${target as `cl-${string}`}`] = `var(--${source}, var(--${fallback}))`;
+  }
+
+  return { kind: input.kind, dataAttrs, cssVars };
+}

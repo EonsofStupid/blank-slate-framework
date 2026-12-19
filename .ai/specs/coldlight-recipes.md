@@ -1,0 +1,87 @@
+<!-- kind: spec | parent: coldlight.md | owner: project | status: enforced -->
+
+# Recipes and the resolver
+
+How a component gets its look without anyone writing CSS. Part of [the ColdLight spec](coldlight.md). Decision: [0017](../decisions/0017-recipes-generate-component-rules.md).
+
+Practice elsewhere is a hand-written stylesheet per component that reads only variables. Here that stylesheet is generated, because a rule nobody writes cannot hold a raw value.
+
+## The four files of a kind
+
+| File                                      | Holds                                                                |
+| ----------------------------------------- | -------------------------------------------------------------------- |
+| `tokens/component/<kind>.json`            | The kind's values, each a reference to a semantic or primitive token |
+| `tokens/recipes/<kind>.json`              | Which property of which part reads which of those tokens             |
+| `src/lib/coldlight/primitives/`           | Behavior and accessibility; no look                                  |
+| `src/lib/coldlight/components/<kind>.tsx` | The primitive plus the resolver's output, built with `defineUi`      |
+
+## Shape
+
+```json
+{
+  "component": "button",
+  "presets": { "accent": { "tone": "accent" } },
+  "bindable": [],
+  "parts": {
+    "root": {
+      "base": { "background-color": "{button.background}" },
+      "states": { "hovered": { "background-color": "{button.background-hover}" } },
+      "variants": { "tone": { "accent": { "base": {}, "states": {} } } }
+    }
+  }
+}
+```
+
+- The file is named after its component and has a `root` part.
+- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. React Aria sets these itself.
+- A variant is a valued data attribute: `tone: accent` selects `[data-tone="accent"]`.
+- A preset names a set of variant choices. `bindable` lists tokens one element may point elsewhere.
+- `detached: true` on a part means it is drawn outside the root, such as a popover.
+
+A file that breaks the shape fails with RF301.
+
+## Values
+
+A recipe value is one of three things, and nothing else:
+
+1. A reference to a component token of the same kind: `{button.background}`.
+2. A keyword from the list in [`recipes.ts`](../../devtools/renderforge/recipes.ts): `none`, `solid`, `transparent`, `pointer` and a few more.
+3. A function from the same file whose arguments are all references: `blur(a)`, `mix(color, strength)`, `glow(color, spread)`.
+
+A number, a length, a color, a token of another kind or tier, or an unknown word fails with RF300. CSS syntax such as `color-mix` is written by the build, never stored in `tokens/`.
+
+## What is generated
+
+[`src/styles/components.css`](../../src/styles/README.md), one cascade layer named `coldlight`:
+
+- The kind's tokens, declared on the kind's root and its detached parts, not on `:root`. A token that references `accent.base` is therefore resolved where the component is drawn, so an accent or a material set on an ancestor reaches it.
+- One rule per part, state and variant. The root is `[data-cl-component="<kind>"]:not([data-cl-part])`; a part is `[data-cl-component="<kind>"][data-cl-part="<part>"]`.
+
+[`generated/recipes.ts`](../../src/lib/coldlight/generated/README.md): parts, variant axes, presets, states and bindable fallbacks per kind, for the resolver.
+
+## The resolver
+
+`renderForge({ kind, part, preset, variants, state, bind })` in [`src/lib/coldlight/resolver/`](../../src/lib/coldlight/resolver/README.md) returns `{ kind, dataAttrs, cssVars }`.
+
+- Pure: no DOM, no hooks, nothing from React.
+- Every name is checked against `generated/recipes.ts`. An unknown one throws with the valid names.
+- `cssVars` is empty unless `bind` points a bindable token at another token; the value is then a `var()` chain that falls back to what the token references today.
+
+## Inline styles
+
+An element's `style` prop is given `clStyle(...)` and nothing else. `clStyle` accepts only names starting with `--cl-` and throws on any other. Values computed at run time, such as a previewed ramp, travel this way. Fitness rule `style/inline-style` fails on any other `style` prop in `src/`, except in [the React Aria adapter](../../src/adapters/aria/README.md), which must hand the library a style object to remove two colors.
+
+## Not covered
+
+- A style object built elsewhere and spread onto an element is not seen by the check.
+- Tailwind color, type and shadow classes are not checked yet; see [the parking lot](../parking-lot.md).
+
+## Checks
+
+| Must                                                            | Check                                                                                              |
+| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| A recipe holds names only, in the right shape                   | RF300, RF301; [`renderforge-recipes.test.ts`](../../src/test/devtools/renderforge-recipes.test.ts) |
+| The committed stylesheet holds variables and keywords only      | [`src/test/coldlight/generated.test.ts`](../../src/test/coldlight/generated.test.ts)               |
+| The resolver is pure and refuses unknown names                  | [`src/test/coldlight/resolver.test.ts`](../../src/test/coldlight/resolver.test.ts)                 |
+| Every component passes the UI contract and sets no color inline | [`src/test/coldlight/components.test.tsx`](../../src/test/coldlight/components.test.tsx)           |
+| A `style` prop carries variables only                           | `style/inline-style`; [`fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)     |

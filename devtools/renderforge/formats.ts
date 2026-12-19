@@ -8,6 +8,7 @@ interface Token {
   filePath?: string;
   $type?: string;
   type?: string;
+  $value?: unknown;
   original?: { $value?: unknown };
 }
 
@@ -51,6 +52,21 @@ export function tokenNamesFormat({ dictionary }: FormatArgs): string {
     // biome-ignore lint/suspicious/noTemplateCurlyInString: this line is written into the generated file
     "  return `var(--${name})`;",
     "}",
+    "",
+  ].join("\n");
+}
+
+/** numbers.ts: every number token, for the few places code needs a measure and not a style. */
+export function numbersFormat({ dictionary }: FormatArgs): string {
+  const numbers = dictionary.allTokens
+    .filter((token) => (token.$type ?? token.type) === "number")
+    .map((token) => [token.name, Number(token.$value)] as const)
+    .sort(([a], [b]) => a.localeCompare(b));
+  return [
+    `// ${HEADER}`,
+    `export const NUMBERS = ${JSON.stringify(Object.fromEntries(numbers), null, 2)} as const;`,
+    "",
+    "export type NumberName = keyof typeof NUMBERS;",
     "",
   ].join("\n");
 }

@@ -225,7 +225,30 @@ describe("scaffold: gen", () => {
     expect(check.stdout).toContain("missing  src/domain/billing/index.ts");
     expect(cli("gen").status).toBe(0);
     expect(cli("gen", "--check").status).toBe(0);
-    expect(cli("new", "Bad/Name").status).toBe(2);
+    const bad = cli("new", "Bad/Name");
+    expect(bad.status).toBe(2);
+    // The name is what is refused. A usage message here would mean the name was never read.
+    expect(bad.stderr).not.toContain("Usage");
+  });
+
+  it("starts a feature from the command line, with and without --root", () => {
+    const p = project();
+    const cli = (...args: string[]) =>
+      spawnSync("node", [resolve("devtools/scaffold/cli.ts"), ...args], {
+        cwd: p.root,
+        encoding: "utf8",
+      });
+    const plain = cli("new", "shop/cart");
+    expect(plain.stderr).toBe("");
+    expect(plain.status).toBe(0);
+    expect(plain.stdout).toContain("wrote  src/domain/shop/cart/feature.ts");
+    expect(existsSync(join(p.root, "src/domain/shop/cart/feature.ts"))).toBe(true);
+    const rooted = cli("new", "shop/wishlist", "--root", "src/domain");
+    expect(rooted.status).toBe(0);
+    expect(existsSync(join(p.root, "src/domain/shop/wishlist/feature.ts"))).toBe(true);
+    expect(cli("new").status).toBe(2);
+    expect(cli("new").stderr).toContain("Usage");
+    expect(cli("gen", "--check").status).toBe(0);
   });
 });
 

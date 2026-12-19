@@ -24,7 +24,7 @@ const MANIFEST = "src/lib/coldlight/generated/manifest.json";
 describe("renderforge: the validate preprocessor", () => {
   it("returns a valid dictionary unchanged", () => {
     const dictionary = {
-      color: { $type: "color", gray: { 50: { $value: "#fff", filePath: P } } },
+      color: { $type: "color", gray: { 50: { $value: "oklch(1 0 0)", filePath: P } } },
       surface: { $type: "color", page: { $value: "{color.gray.50}", filePath: S } },
     };
     expect(validateTokens(dictionary)).toBe(dictionary);
@@ -36,24 +36,28 @@ describe("renderforge: the validate preprocessor", () => {
   });
 
   it("RF002: a semantic token with a raw value fails", () => {
-    const dictionary = { surface: { $type: "color", page: { $value: "#fff", filePath: S } } };
+    const dictionary = {
+      surface: { $type: "color", page: { $value: "oklch(1 0 0)", filePath: S } },
+    };
     expect(() => validateTokens(dictionary)).toThrow(/RF002/);
   });
 
   it("RF003: a token with no type fails", () => {
-    const dictionary = { color: { a: { $value: "#fff", filePath: P } } };
+    const dictionary = { color: { a: { $value: "oklch(1 0 0)", filePath: P } } };
     expect(() => validateTokens(dictionary)).toThrow(/RF003/);
   });
 
   it("RF004: an uppercase or underscored segment fails", () => {
-    const dictionary = { Color_Main: { $type: "color", a: { $value: "#fff", filePath: P } } };
+    const dictionary = {
+      Color_Main: { $type: "color", a: { $value: "oklch(1 0 0)", filePath: P } },
+    };
     expect(() => validateTokens(dictionary)).toThrow(/RF004/);
   });
 
   it("reports every violation in one error, each with its token and file", () => {
     const dictionary = {
       color: { a: { $value: "{color.b}", filePath: P } },
-      surface: { $type: "color", page: { $value: "#fff", filePath: S } },
+      surface: { $type: "color", page: { $value: "oklch(1 0 0)", filePath: S } },
     };
     expect(() => validateTokens(dictionary)).toThrow(/found 3 token violation/);
     expect(findViolations(dictionary)).toEqual([
@@ -80,12 +84,12 @@ export default {
   preprocessors: ["renderforge/validate"],
   platforms: {
     "web-css": {
-      transformGroup: "css",
+      transforms: ["attribute/cti", "name/kebab", "time/seconds"],
       buildPath: "src/styles/",
       files: [{ destination: "tokens.css", format: "css/variables", options: { outputReferences: true } }],
     },
     "web-code": {
-      transformGroup: "css",
+      transforms: ["attribute/cti", "name/kebab", "time/seconds"],
       buildPath: "src/lib/coldlight/generated/",
       files: [
         { destination: "token-names.ts", format: "renderforge/token-names" },
@@ -97,7 +101,13 @@ export default {
 `;
 
 const TOKENS: Record<string, unknown> = {
-  [P]: { color: { $type: "color", ink: { $value: "#101010" }, paper: { $value: "#fafafa" } } },
+  [P]: {
+    color: {
+      $type: "color",
+      ink: { $value: "oklch(0.17 0 0)" },
+      paper: { $value: "oklch(0.98 0 0)" },
+    },
+  },
   [S]: { surface: { $type: "color", page: { $value: "{color.paper}" } } },
 };
 
@@ -142,8 +152,8 @@ describe("renderforge: build", () => {
     expect(run.out).toContain("RenderForge wrote 3 files.");
 
     const css = p.read(CSS);
-    expect(css).toContain("--color-ink: #101010;");
-    expect(css).toContain("--color-paper: #fafafa;");
+    expect(css).toContain("--color-ink: oklch(0.17 0 0);");
+    expect(css).toContain("--color-paper: oklch(0.98 0 0);");
     expect(css).toContain("--surface-page: var(--color-paper);");
 
     const names = p.read(NAMES);
@@ -174,7 +184,7 @@ describe("renderforge: build", () => {
   it("fails with RF002, the token, the file and the fix when a semantic token holds a raw value", () => {
     const p = project({
       ...TOKENS,
-      [S]: { surface: { $type: "color", page: { $value: "#ffffff" } } },
+      [S]: { surface: { $type: "color", page: { $value: "oklch(1 0 0)" } } },
     });
     const run = p.cli("build");
     expect(run.status).toBe(1);
@@ -196,7 +206,9 @@ describe("renderforge: build", () => {
   it("fails when two files give the same token different values", () => {
     const p = project({
       ...TOKENS,
-      "tokens/primitive/extra.json": { color: { $type: "color", ink: { $value: "#222222" } } },
+      "tokens/primitive/extra.json": {
+        color: { $type: "color", ink: { $value: "oklch(0.25 0 0)" } },
+      },
     });
     expect(p.cli("build").status).toBe(1);
     expect(p.sarifRules()).toEqual(["RF100 tokens"]);
@@ -226,22 +238,30 @@ describe("renderforge: check", () => {
     p.write(
       P,
       JSON.stringify({
-        color: { $type: "color", ink: { $value: "#000000" }, paper: { $value: "#fafafa" } },
+        color: {
+          $type: "color",
+          ink: { $value: "oklch(0 0 0)" },
+          paper: { $value: "oklch(0.98 0 0)" },
+        },
       }),
     );
     expect(p.sarifRules()).toEqual([`RF900 ${CSS}`]);
     expect(p.cli("build").status).toBe(0);
-    expect(p.read(CSS)).toContain("--color-ink: #000000;");
+    expect(p.read(CSS)).toContain("--color-ink: oklch(0 0 0);");
     expect(p.sarifRules()).toEqual([]);
   });
 
   it("names every broken token rule with its file, and never writes into the project", () => {
     const p = project({
       [P]: {
-        color: { $type: "color", ink: { $value: "{color.paper}" }, paper: { $value: "#fff" } },
+        color: {
+          $type: "color",
+          ink: { $value: "{color.paper}" },
+          paper: { $value: "oklch(1 0 0)" },
+        },
       },
       [S]: {
-        surface: { page: { $value: "#ffffff" } },
+        surface: { page: { $value: "oklch(1 0 0)" } },
         Bad_Name: { $type: "color", a: { $value: "{color.paper}" } },
       },
     });
@@ -297,7 +317,7 @@ describe("renderforge: through BeBop", () => {
   it("fails the run for an invalid token and is a tool failure when the config is gone", () => {
     const p = project({
       ...TOKENS,
-      [S]: { surface: { $type: "color", page: { $value: "#ffffff" } } },
+      [S]: { surface: { $type: "color", page: { $value: "oklch(1 0 0)" } } },
     });
     const run = bebop(p.root);
     const result = run();
@@ -327,22 +347,20 @@ describe("renderforge: this repository", () => {
   it("has committed output that equals a fresh build of its tokens", () => {
     const run = spawnSync("node", [CLI, "check"], { encoding: "utf8" });
     expect(run.stderr).toBe("");
-    expect(run.stdout).toContain("Generated files are fresh (3 checked).");
+    expect(run.stdout).toContain("Generated files are fresh (7 checked).");
     expect(run.status).toBe(0);
   });
 
   it("carries each primitive value from the token JSON into the stylesheet", () => {
     const css = readFileSync(CSS, "utf8");
     const colors = JSON.parse(readFileSync(P, "utf8")) as {
-      color: Record<string, Record<string, { $value: string }> | string>;
+      color: Record<string, { $value: string } | string>;
     };
     const seen: string[] = [];
-    for (const [group, shades] of Object.entries(colors.color)) {
-      if (typeof shades === "string") continue;
-      for (const [shade, token] of Object.entries(shades)) {
-        expect(css).toContain(`--color-${group}-${shade}: ${token.$value};`);
-        seen.push(`${group}-${shade}`);
-      }
+    for (const [name, token] of Object.entries(colors.color)) {
+      if (typeof token === "string") continue;
+      expect(css).toContain(`--cl-color-${name}: ${token.$value};`);
+      seen.push(name);
     }
     expect(seen.length).toBeGreaterThan(0);
   });

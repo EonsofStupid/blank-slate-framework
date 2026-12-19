@@ -75,6 +75,17 @@ export const StyleConfig = type({
   generated: "string[]",
   /** At-rules the entry may use, such as `@import`. */
   entryAllows: "string[] >= 1",
+  /** Inline styles in code: the one helper a `style` prop may be given, and where to look. */
+  "inline?": {
+    /** File endings that hold markup. */
+    extensions: "string[] >= 1",
+    /** Folders to look in. */
+    roots: "string[] >= 1",
+    /** The helper that may follow `style={`. */
+    helper: "string > 0",
+    /** Path prefixes left out, each with a reason recorded in the spec. */
+    exempt: "string[]",
+  },
 });
 export type StyleConfig = typeof StyleConfig.infer;
 

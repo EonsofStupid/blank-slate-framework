@@ -1,0 +1,69 @@
+{
+  "component": "select",
+  "parts": {
+    "root": {},
+    "label": {
+      "base": {
+        "font-size": "{select.label-size}",
+        "font-weight": "{select.label-weight}",
+        "color": "{select.label-color}"
+      }
+    },
+    "control": {
+      "base": {
+        "background-color": "{select.background}",
+        "color": "{select.text}",
+        "font-size": "{select.size}",
+        "border-style": "solid",
+        "border-width": "{select.line-width}",
+        "border-color": "{select.line}",
+        "border-radius": "{select.radius}",
+        "padding-inline": "{select.padding-inline}",
+        "padding-block": "{select.padding-block}",
+        "outline-style": "none",
+        "cursor": "pointer"
+      },
+      "states": {
+        "focused": {
+          "border-color": "{select.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{select.focus-width}",
+          "outline-color": "{select.focus}"
+        }
+      }
+    },
+    "popover": {
+      "detached": true,
+      "base": {
+        "background-color": "{select.popover-background}",
+        "border-style": "solid",
+        "border-width": "{select.line-width}",
+        "border-color": "{select.line}",
+        "border-radius": "{select.popover-radius}",
+        "padding": "{select.popover-padding}",
+        "color": "{select.text}",
+        "font-size": "{select.size}"
+      }
+    },
+    "item": {
+      "detached": true,
+      "base": {
+        "padding-inline": "{select.padding-inline}",
+        "padding-block": "{select.padding-block}",
+        "border-radius": "{select.radius}",
+        "cursor": "pointer",
+        "outline-style": "none"
+      },
+      "states": {
+        "focused": {
+          "background-color": "{select.item-background-focus}"
+        },
+        "selected": {
+          "font-weight": "{select.item-weight-selected}"
+        }
+      }
+    }
+  }
+}

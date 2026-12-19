@@ -1,0 +1,37 @@
+{
+  "component": "text-field",
+  "parts": {
+    "root": {},
+    "label": {
+      "base": {
+        "font-size": "{text-field.label-size}",
+        "font-weight": "{text-field.label-weight}",
+        "color": "{text-field.label-color}"
+      }
+    },
+    "control": {
+      "base": {
+        "background-color": "{text-field.background}",
+        "color": "{text-field.text}",
+        "font-size": "{text-field.size}",
+        "border-style": "solid",
+        "border-width": "{text-field.line-width}",
+        "border-color": "{text-field.line}",
+        "border-radius": "{text-field.radius}",
+        "padding-inline": "{text-field.padding-inline}",
+        "padding-block": "{text-field.padding-block}",
+        "outline-style": "none"
+      },
+      "states": {
+        "focused": {
+          "border-color": "{text-field.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{text-field.focus-width}",
+          "outline-color": "{text-field.focus}"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "region": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.hairline}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.lg}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.6}"
+    },
+    "glass": {
+      "tint": {
+        "$type": "color",
+        "$value": "{surface.raised}"
+      },
+      "strength": {
+        "$type": "number",
+        "$value": "{strength.glass}"
+      },
+      "line-strength": {
+        "$type": "number",
+        "$value": "{strength.line}"
+      },
+      "blur": {
+        "$type": "dimension",
+        "$value": "{blur.glass}"
+      }
+    }
+  }
+}

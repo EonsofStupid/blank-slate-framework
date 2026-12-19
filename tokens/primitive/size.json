@@ -1,0 +1,41 @@
+{
+  "size": {
+    "$type": "dimension",
+    "1": { "$value": "0.25rem" },
+    "2": { "$value": "0.5rem" },
+    "3": { "$value": "0.75rem" },
+    "4": { "$value": "1rem" },
+    "5": { "$value": "1.25rem" },
+    "6": { "$value": "1.5rem" },
+    "8": { "$value": "2rem" },
+    "10": { "$value": "2.5rem" }
+  },
+  "radius": {
+    "$type": "dimension",
+    "sm": { "$value": "0.375rem" },
+    "md": { "$value": "0.625rem" },
+    "lg": { "$value": "1rem" },
+    "full": { "$value": "624rem" }
+  },
+  "stroke": {
+    "$type": "dimension",
+    "hairline": { "$value": "0.0625rem" },
+    "thick": { "$value": "0.125rem" }
+  },
+  "blur": {
+    "$type": "dimension",
+    "glass": { "$value": "1rem" },
+    "glow": { "$value": "1.5rem" }
+  },
+  "strength": {
+    "$type": "number",
+    "glass": { "$value": 0.55 },
+    "line": { "$value": 0.6 },
+    "disabled": { "$value": 0.5 }
+  },
+  "measure": {
+    "$type": "number",
+    "wheel-outer": { "$value": 112 },
+    "wheel-inner": { "$value": 80 }
+  }
+}

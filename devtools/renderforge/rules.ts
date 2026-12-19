@@ -18,9 +18,25 @@ export const RULES = {
     name: "token-name-format",
     fix: "Use lowercase letters, digits and hyphens in every path segment.",
   },
+  RF005: {
+    name: "primitive-color-oklch",
+    fix: "Write the color as oklch(L C H). To add a hue, add one line to tokens/scale/chroma.json and let the build write its steps.",
+  },
   RF100: {
     name: "token-build-failed",
     fix: "Read the build error: two tokens share a name or a value collides, or a reference points at a token that does not exist. Rename the token or correct the reference in tokens/.",
+  },
+  RF200: {
+    name: "palette-contrast-holds",
+    fix: "The hue's accent and its text, or its ground and muted text, fall below 4.5:1. Change the hue's maxChroma or its curves in tokens/scale/chroma.json until the ratio clears.",
+  },
+  RF300: {
+    name: "recipe-value-is-component-token",
+    fix: "Point the property at a token of the same kind, as {kind.name}, and put the value in tokens/component/<kind>.json. A recipe may also use the functions and keywords listed in devtools/renderforge/recipes.ts; it never holds a number or a color.",
+  },
+  RF301: {
+    name: "recipe-shape",
+    fix: "A recipe is { component, presets?, parts: { root, ... } }; a part holds base, states and variants; the file is named after its component and every preset names a variant that exists.",
   },
   RF900: {
     name: "generated-tokens-fresh",
