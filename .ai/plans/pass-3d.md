@@ -15,9 +15,9 @@ The owner chose Ubuntu only. Publishing was excluded. No dependency, script, app
 ## What the evidence establishes
 
 - The workflow is present on the synced repository's `main` branch. Lovable's GitHub delivery therefore includes the workflow file.
-- Push run `50527151982`, for commit `70eb27a97d91e1861507a98fdd9f73d92693855a`, completed with `failure`. Its only job is `155905242419`, labelled `ubuntu-latest`.
-- The job has `steps: []`, no runner ID and no runner name. Nothing checked out, installed, tested or built.
-- Its one annotation says: "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings".
+- The synced repository is public: the API reports `private: false`. The Lovable project itself is unpublished, which does not bear on Actions billing. Standard GitHub-hosted runner minutes are free for a public repository, so the block is not a minutes quota.
+- Three push runs exist, for commits `70eb27a`, `d69c4f9` and `54126b6`. Each completed with `failure`, each with one job labelled `ubuntu-latest`, `steps: []`, no runner ID and no runner name. Nothing checked out, installed, tested or built.
+- Each job's one annotation says: "The job was not started because recent account payments have failed or your spending limit needs to be increased. Please check the 'Billing & plans' section in your settings".
 - A new local clone of `d69c4f9faf616874b2ebf001045ec8348eb465bb` had ordinary Git history of its own. It used Git 2.56.1, Node 24.24.0, bun 1.4.5 and the clone's pinned `tsgo`; all 494 tests, the remaining gate and the build passed, with no tracked file rewritten.
 
 ## What differs from the plan
@@ -25,6 +25,7 @@ The owner chose Ubuntu only. Publishing was excluded. No dependency, script, app
 - The first clone command named a nonexistent source path and exited before cloning or mounting anything. The corrected command used the project root; no project file or verification result was affected.
 - Parking-lot items 27 and 28 were added so the non-Linux and external-Git limits have their own open items, as the pass protocol requires.
 - The parking lot passed its 8 KB cap. Items 25, 27 and 28 moved unchanged into [the gate-verification parking lot](../parking-lot-gate.md), linked from the parent; no item was trimmed to fit.
+- The owner's statement that the project is not public was checked against the API: the synced repository is public, and the Lovable project is unpublished. The re-check added the three-run evidence above.
 - No new rule was introduced, so there were no new rules to break on purpose.
 
 ## Proof
@@ -33,7 +34,7 @@ The clean-clone output, GitHub API excerpts and local gate output: [Pass 3d proo
 
 ## Not verified
 
-- A successful GitHub Ubuntu run, the three setup actions, the clean-tree step and the `pull_request` trigger: [parking-lot 25](../parking-lot-gate.md). The push run's billing failure is not evidence for or against the project steps.
+- A successful GitHub Ubuntu run, the three setup actions, the clean-tree step and the `pull_request` trigger: [parking-lot 25](../parking-lot-gate.md). The three runs' billing failures are not evidence for or against the project steps.
 - Windows, macOS and other CPU architectures, intentionally outside the Ubuntu-only scope: [parking-lot 27](../parking-lot-gate.md).
 - Git availability on any other developer machine; the passing clone used this machine's Git: [parking-lot 28](../parking-lot-gate.md).
 - Lovable's publish build, including token generation, BeBop and the fitness steps: parking-lot 3, 10 and 14.
