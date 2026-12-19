@@ -277,3 +277,34 @@ describe("governance: the generated Supabase files are fenced", () => {
     expect(`${run.stdout}${run.stderr}`).not.toContain("noRestrictedImports");
   });
 });
+
+describe("governance: a devtool imports nothing from src", () => {
+  it.each([
+    ["devtools/renderforge/formats.ts", "../../src/lib/coldlight/color/chroma.ts"],
+    ["devtools/fitness/checks/extra.ts", "../../../src/lib/schemas/shared"],
+    ["devtools/bebop/extra.ts", "@/lib/schemas/shared"],
+    ["devtools/scaffold/extra.ts", "@/core/contracts"],
+  ])("blocks %s from importing %s", (path, source) => {
+    const result = lint(path, use("thing", source));
+    expect(result.output, path).toContain("[bebop:boundary/devtools-extractable]");
+    expect(result.passed, path).toBe(false);
+  });
+
+  it("lets a devtool import its own files, another tool's entry and packages", () => {
+    for (const [path, source] of [
+      ["devtools/renderforge/recipes.ts", "./rules.ts"],
+      ["devtools/bebop/run.ts", "../fitness/index.ts"],
+      ["devtools/fitness/schema.ts", "arktype"],
+      ["devtools/renderforge/run.ts", "style-dictionary"],
+    ] as const) {
+      const result = lint(path, use("thing", source));
+      expect(result.output, path).not.toContain("noRestrictedImports");
+      expect(result.passed, path).toBe(true);
+    }
+  });
+
+  it("still keeps Style Dictionary out of the other tools", () => {
+    const result = lint("devtools/fitness/extra.ts", use("StyleDictionary", "style-dictionary"));
+    expect(result.output).toContain("[bebop:boundary/library-owner]");
+  });
+});

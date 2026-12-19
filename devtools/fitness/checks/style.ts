@@ -92,9 +92,10 @@ export function checkStyle(project: Project, config: StyleConfig): Finding[] {
       read(project, file)
         .split("\n")
         .forEach((text, index) => {
-          for (const match of text.matchAll(/\bstyle=(\{?)/g)) {
+          // A prop (`style=`), an object key (`style:`) and an assignment all set a style.
+          for (const match of text.matchAll(/\bstyle\s*(?:=(?!=)|:)\s*\{?\s*/g)) {
             const after = text.slice((match.index ?? 0) + match[0].length);
-            if (match[1] === "{" && after.startsWith(`${inline.helper}(`)) continue;
+            if (after.startsWith(`${inline.helper}(`)) continue;
             findings.push({
               ruleId: "style/inline-style",
               file,

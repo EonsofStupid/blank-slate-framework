@@ -22,6 +22,10 @@ export const RULES = {
     name: "primitive-color-oklch",
     fix: "Write the color as oklch(L C H). To add a hue, add one line to tokens/scale/chroma.json and let the build write its steps.",
   },
+  RF006: {
+    name: "component-must-reference",
+    fix: "A component token points at a semantic or primitive token. Add the raw value under tokens/primitive/ and reference it as {group.name}.",
+  },
   RF100: {
     name: "token-build-failed",
     fix: "Read the build error: two tokens share a name or a value collides, or a reference points at a token that does not exist. Rename the token or correct the reference in tokens/.",

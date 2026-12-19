@@ -164,6 +164,29 @@ describe("hue lab", () => {
     expect(shown()).toEqual(expected({ hue: 210, maxChroma: 0 }));
   });
 
+  it("does not offer an entry the token build would refuse", () => {
+    render(<HueLab />);
+    const copy = () => screen.getByRole("button", { name: "Copy" });
+    type("Maximum chroma", "0");
+    expect(screen.getByText("Maximum chroma must be above 0.")).toBeInTheDocument();
+    expect(screen.queryByText(/"new-hue":/)).not.toBeInTheDocument();
+    expect(copy()).toBeDisabled();
+    fireEvent.click(copy());
+    expect(writeText).not.toHaveBeenCalled();
+
+    type("Maximum chroma", "0.2");
+    for (const name of ["Coral Red", "coral_red", "", "-coral"]) {
+      type("Name", name);
+      expect(
+        screen.getByText("A hue name uses lowercase letters, digits and hyphens."),
+      ).toBeInTheDocument();
+      expect(copy()).toBeDisabled();
+    }
+    type("Name", "coral-red");
+    expect(screen.getByText('"coral-red": { "hue": 210, "maxChroma": 0.2 }')).toBeInTheDocument();
+    expect(copy()).toBeEnabled();
+  });
+
   it("says the palette passes AA for a hue the scale can hold", () => {
     render(<HueLab />);
     expect(within(preview()).getByRole("status")).toHaveTextContent("AA contrast: pass");

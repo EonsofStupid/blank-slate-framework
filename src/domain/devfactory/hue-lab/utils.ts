@@ -1,7 +1,7 @@
 import { defineUtil } from "@/core/contracts";
 import type { HueSpec } from "@/lib/coldlight/color/chroma";
 import { hueDistance } from "@/lib/coldlight/color/hue-spacing";
-import { type HueDraft, MAX_CHROMA } from "./schema";
+import { HUE_NAME, type HueDraft, MAX_CHROMA } from "./schema";
 
 /** The text of a number field as a chroma: 0 when it is not a number, held inside the range. */
 export const chromaOf = defineUtil({
@@ -54,6 +54,27 @@ export const nearestHue = defineUtil({
       returns: "fuchsia",
     },
     { args: [356, { crimson: { hue: 0, maxChroma: 0.21 } }], returns: "crimson" },
+  ],
+});
+
+/** Why the token build would refuse this draft, or null when it would take it. */
+export const refusal = defineUtil({
+  name: "refusal",
+  fn: (draft: HueDraft): string | null => {
+    if (!HUE_NAME.test(draft.name)) return "A hue name uses lowercase letters, digits and hyphens.";
+    if (draft.spec.maxChroma <= 0) return "Maximum chroma must be above 0.";
+    return null;
+  },
+  examples: [
+    { args: [{ name: "coral", spec: { hue: 22.5, maxChroma: 0.2 } }], returns: null },
+    {
+      args: [{ name: "Coral Red", spec: { hue: 22.5, maxChroma: 0.2 } }],
+      returns: "A hue name uses lowercase letters, digits and hyphens.",
+    },
+    {
+      args: [{ name: "coral", spec: { hue: 22.5, maxChroma: 0 } }],
+      returns: "Maximum chroma must be above 0.",
+    },
   ],
 });
 

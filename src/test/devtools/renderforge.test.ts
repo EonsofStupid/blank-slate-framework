@@ -54,6 +54,20 @@ describe("renderforge: the validate preprocessor", () => {
     expect(() => validateTokens(dictionary)).toThrow(/RF004/);
   });
 
+  it("RF006: a component token with a raw value fails, whatever the value", () => {
+    const C = "tokens/component/button.json";
+    for (const value of ["#ff0000", "12px", "oklch(0.5 0.1 20)"]) {
+      const dictionary = { button: { $type: "color", background: { $value: value, filePath: C } } };
+      expect(findViolations(dictionary)).toEqual([
+        { rule: "RF006", path: "button.background", file: C },
+      ]);
+    }
+    const fine = {
+      button: { $type: "color", background: { $value: "{accent.base}", filePath: C } },
+    };
+    expect(findViolations(fine)).toEqual([]);
+  });
+
   it("reports every violation in one error, each with its token and file", () => {
     const dictionary = {
       color: { a: { $value: "{color.b}", filePath: P } },

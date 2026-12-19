@@ -320,6 +320,18 @@ describe("renderforge: recipes become component rules", () => {
     expect(() => p.read(RULES_CSS)).toThrow();
   });
 
+  it("RF006: a raw value cannot reach the stylesheet through a component token", () => {
+    const p = project((files) => {
+      (files[CARD] as { card: { quiet: Json } }).card.quiet = {
+        $type: "color",
+        $value: "#ff0000",
+      };
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toEqual([`RF006 ${CARD} Token card.quiet breaks component-must-reference.`]);
+    expect(() => p.read(RULES_CSS)).toThrow();
+  });
+
   it("RF300: a custom property cannot be set from a recipe", () => {
     const p = project((files) => {
       rootOf(files).base["--cl-x"] = "{card.quiet}";

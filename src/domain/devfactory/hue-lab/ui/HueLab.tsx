@@ -20,7 +20,7 @@ import {
 import { HUE_REGISTRY } from "@/lib/coldlight/generated/hues";
 import { HuePreview } from "@/lib/coldlight/patterns";
 import { CHROMA_STEP, MAX_CHROMA } from "../schema";
-import { angleOf, chromaOf, nearestHue, proposedEntry } from "../utils";
+import { angleOf, chromaOf, nearestHue, proposedEntry, refusal } from "../utils";
 
 const Props = type({});
 
@@ -60,11 +60,13 @@ function HueLabView() {
     };
 
   const isNew = picked === NEW;
-  const name = isNew ? newName.trim() || "new-hue" : picked;
+  const name = isNew ? newName.trim() : picked;
   const hue = angleOf.fn(angle);
   const spec = { hue, maxChroma: chromaOf.fn(chromaText), lightness, chroma };
   const near = nearHues(spec, HUE_REGISTRY, isNew ? undefined : picked);
   const proposal = proposedEntry.fn({ name, spec });
+  // The token build would refuse this entry, so it is not offered for copying.
+  const refused = refusal.fn({ name, spec });
 
   return (
     <Page>
@@ -130,13 +132,20 @@ function HueLabView() {
             </div>
           </Region>
           <div className="flex min-w-0 flex-col gap-6">
-            <HuePreview name={name} spec={spec} />
+            <HuePreview name={name || "unnamed"} spec={spec} />
             <Region label="Proposed change">
               <Text level="heading">Proposed change</Text>
               <Text tone="muted">An entry for the hues in tokens/scale/chroma.json.</Text>
-              <Text level="code">{proposal}</Text>
+              {refused ? (
+                <Text level="label" tone="warning" live>
+                  {refused}
+                </Text>
+              ) : (
+                <Text level="code">{proposal}</Text>
+              )}
               <div className="flex items-center gap-3">
                 <Button
+                  isDisabled={refused !== null}
                   onPress={() => {
                     void navigator.clipboard.writeText(proposal).then(() => setCopied(true));
                   }}

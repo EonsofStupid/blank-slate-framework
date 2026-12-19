@@ -56,6 +56,7 @@ export function findViolations(dictionary: unknown): Violation[] {
     const hasReference = REFERENCE.test(JSON.stringify(token.value));
     if (tier === "primitive" && hasReference) violations.push({ rule: "RF001", ...where });
     if (tier === "semantic" && !hasReference) violations.push({ rule: "RF002", ...where });
+    if (tier === "component" && !hasReference) violations.push({ rule: "RF006", ...where });
     if (!token.type) violations.push({ rule: "RF003", ...where });
     // A scale token is written by the chroma scale, so the same rule guards the generator.
     const raw = (tier === "primitive" || tier === "scale") && !hasReference;

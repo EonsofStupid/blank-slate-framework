@@ -254,6 +254,20 @@
       "extend": "A new library gets its own folder under src/adapters/, a lint entry and a decision."
     },
     {
+      "id": "boundary/devtools-extractable",
+      "version": 1,
+      "source": "biome",
+      "scope": "devtools/**",
+      "author": "project",
+      "problem": "A devtool imports a file from src/.",
+      "pattern": {
+        "ref": "devtools/AGENTS.md",
+        "summary": "A tool imports nothing from src/. Project code reaches a tool as an argument or as configuration, which is what makes the tool extractable."
+      },
+      "remediation": "Remove the import. Hand the tool what it needs from the project's config file, as the Style Dictionary config hands the color module to the chroma scale.",
+      "extend": "None. A tool that needs project code is given it, never reaches for it."
+    },
+    {
       "id": "boundary/platform-generated",
       "version": 1,
       "source": "biome",
@@ -364,6 +378,20 @@
       },
       "remediation": "Write the color as oklch(L C H). To add a hue, add one line to tokens/scale/chroma.json and let the build write its steps.",
       "extend": "None. One color space keeps every step comparable and lets the build fit it to the screen."
+    },
+    {
+      "id": "RF006",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/component/**",
+      "author": "project",
+      "problem": "A component token holds a raw value.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight.md#token-model",
+        "summary": "Primitive tokens hold raw values, semantic tokens reference other tokens, component tokens are scoped to one kind and reference too; every token has a DTCG type and a lowercase, hyphenated name."
+      },
+      "remediation": "A component token points at a semantic or primitive token. Add the raw value under tokens/primitive/ and reference it as {group.name}.",
+      "extend": "None. A raw value in a component token would reach the component stylesheet past the recipe rule."
     },
     {
       "id": "RF100",

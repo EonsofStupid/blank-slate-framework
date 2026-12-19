@@ -42,12 +42,12 @@ Style Dictionary's own color transform is left out: it rewrites to hex or rgb. T
 
 A token has `$value`; `$type` is set on the token or inherited from its group. A reference is written `{group.name}`.
 
-| Tier      | Folder              | Rule                                                             |
-| --------- | ------------------- | ---------------------------------------------------------------- |
-| Scale     | `tokens/scale/`     | A formula, not a list: the build writes the values               |
-| Primitive | `tokens/primitive/` | A raw value. Never a reference                                   |
-| Semantic  | `tokens/semantic/`  | Always a reference to another token                              |
-| Component | `tokens/component/` | A value scoped to one kind; the top-level key is the kind's name |
+| Tier      | Folder              | Rule                                                               |
+| --------- | ------------------- | ------------------------------------------------------------------ |
+| Scale     | `tokens/scale/`     | A formula, not a list: the build writes the values                 |
+| Primitive | `tokens/primitive/` | A raw value. Never a reference                                     |
+| Semantic  | `tokens/semantic/`  | Always a reference to another token                                |
+| Component | `tokens/component/` | Scoped to one kind, named by its top-level key. Always a reference |
 
 | Id           | Name                       | Enforced by                                         |
 | ------------ | -------------------------- | --------------------------------------------------- |
@@ -56,6 +56,7 @@ A token has `$value`; `$type` is set on the token or inherited from its group. A
 | RF003        | token-has-type             | same                                                |
 | RF004        | token-name-format          | same                                                |
 | RF005        | primitive-color-oklch      | same                                                |
+| RF006        | component-must-reference   | same                                                |
 | RF100        | token-build-failed         | Style Dictionary: a collision or a broken reference |
 | RF200        | palette-contrast-holds     | the chroma scale parser                             |
 | RF300, RF301 | recipe value, recipe shape | the component-rules and recipes formats             |
@@ -69,7 +70,7 @@ The goal: the AI never writes CSS. Style values are authored as tokens and Style
 
 | Stage                                                                                              | Check                             | State    |
 | -------------------------------------------------------------------------------------------------- | --------------------------------- | -------- |
-| Token tiers, types and names; colors in OKLCH                                                      | RF001 to RF005                    | enforced |
+| Token tiers, types and names; colors in OKLCH                                                      | RF001 to RF006                    | enforced |
 | Generated files are never hand-edited                                                              | RF900                             | enforced |
 | No stylesheet exists except the entry file and generated output; the entry file holds only imports | fitness rule `style/authored-css` | enforced |
 | Component rules are generated from recipes that hold names only                                    | RF300, RF301                      | enforced |

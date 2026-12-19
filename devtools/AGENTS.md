@@ -2,7 +2,7 @@
 
 Adds to the root rules; repeats none of them. Overview: [README.md](README.md).
 
-- A tool imports nothing from `src/`. That is what makes it extractable.
+- A tool imports nothing from `src/`. That is what makes it extractable. Check: `boundary/devtools-extractable`.
 - A tool's schemas live in the tool's folder, not in [`src/lib/schemas/`](../src/lib/schemas/).
 - Project data stays outside the tool's folder: the rule registry, templates and the `*.config.json` files at the root.
 - A tool that BeBop starts is run with `node` and imports its own files with the `.ts` extension, so it needs no bundler.

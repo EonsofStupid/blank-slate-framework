@@ -136,6 +136,8 @@ describe("fitness: style/inline-style", () => {
     ["a variable holding a style", "style={surface}"],
     ["a call to something else", "style={cssVars(look)}"],
     ["a string", 'style="color: red"'],
+    ["spaces around the equals sign", 'style = {{ color: "red" }}'],
+    ["a spread object that carries a style", '{...{ style: { color: "red" } }}'],
   ])("fires for %s, at its line", (_name, attribute) => {
     const result = project({ [FILE]: view(attribute) }).run();
     expect(
@@ -163,6 +165,8 @@ describe("fitness: style/inline-style", () => {
       "src/adapters/aria/index.tsx": view("style={NO_FILL}"),
       "src/test/thing.test.tsx": view("style={x}"),
       "src/lib/notes.ts": "// style={x}\n",
+      "src/lib/coldlight/primitives/paint.tsx":
+        "export const paint = (look: Look) => ({ ...look.dataAttrs, style: clStyle(look.cssVars) });\nexport type P = { style?: string };\n",
     }).fired();
     expect(fired).toEqual([]);
   });
