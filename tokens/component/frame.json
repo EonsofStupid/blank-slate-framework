@@ -50,11 +50,31 @@
     },
     "main-padding": {
       "$type": "dimension",
-      "$value": "{size.8}"
+      "$value": "{space.inline.loose}"
     },
     "panel-padding": {
       "$type": "dimension",
       "$value": "{size.5}"
+    },
+    "rail-width": {
+      "$type": "dimension",
+      "$value": "{track.rail}"
+    },
+    "panel-width": {
+      "$type": "dimension",
+      "$value": "{track.panel}"
+    },
+    "fold-below": {
+      "$type": "dimension",
+      "$value": "{container.narrow}"
+    },
+    "overlay-level": {
+      "$type": "number",
+      "$value": "{level.overlay}"
+    },
+    "overlay-padding": {
+      "$type": "dimension",
+      "$value": "{space.inline.roomy}"
     }
   }
 }

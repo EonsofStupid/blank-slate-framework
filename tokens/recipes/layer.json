@@ -1,0 +1,59 @@
+{
+  "component": "layer",
+  "parts": {
+    "root": {
+      "base": {
+        "display": "grid",
+        "grid-template-areas": "areas(layer)",
+        "grid-template-columns": "tracks(fill)"
+      }
+    },
+    "content": {
+      "base": {
+        "grid-area": "area(layer)"
+      }
+    },
+    "overlay": {
+      "base": {
+        "grid-area": "area(layer)",
+        "z-index": "{layer.overlay-level}",
+        "padding": "{layer.overlay-padding}",
+        "align-self": "start",
+        "justify-self": "start"
+      },
+      "variants": {
+        "anchor": {
+          "top-start": {},
+          "top-end": {
+            "base": {
+              "justify-self": "end"
+            }
+          },
+          "bottom-start": {
+            "base": {
+              "align-self": "end"
+            }
+          },
+          "bottom-end": {
+            "base": {
+              "align-self": "end",
+              "justify-self": "end"
+            }
+          },
+          "center": {
+            "base": {
+              "align-self": "center",
+              "justify-self": "center"
+            }
+          },
+          "fill": {
+            "base": {
+              "align-self": "stretch",
+              "justify-self": "stretch"
+            }
+          }
+        }
+      }
+    }
+  }
+}

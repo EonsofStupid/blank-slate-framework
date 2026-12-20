@@ -11,14 +11,111 @@
   "parts": {
     "root": {
       "base": {
-        "gap": "{grid.gap}"
+        "container-type": "inline-size"
+      }
+    },
+    "cells": {
+      "base": {
+        "display": "grid",
+        "row-gap": "{grid.gap.roomy.block}",
+        "column-gap": "{grid.gap.roomy.inline}",
+        "grid-template-columns": "columns({grid.count.two}, {grid.item.narrow}, {grid.gap.roomy.inline})"
       },
       "variants": {
         "density": {
           "roomy": {},
           "snug": {
             "base": {
-              "gap": "{grid.gap-snug}"
+              "row-gap": "{grid.gap.snug.block}",
+              "column-gap": "{grid.gap.snug.inline}"
+            }
+          }
+        },
+        "columns": {
+          "two": {},
+          "three": {
+            "base": {
+              "grid-template-columns": "columns({grid.count.three}, {grid.item.narrow}, {grid.gap.roomy.inline})"
+            }
+          },
+          "four": {
+            "base": {
+              "grid-template-columns": "columns({grid.count.four}, {grid.item.narrow}, {grid.gap.roomy.inline})"
+            }
+          }
+        },
+        "item": {
+          "narrow": {
+            "base": {
+              "grid-template-columns": "fit({grid.item.narrow})"
+            }
+          },
+          "medium": {
+            "base": {
+              "grid-template-columns": "fit({grid.item.medium})"
+            }
+          },
+          "wide": {
+            "base": {
+              "grid-template-columns": "fit({grid.item.wide})"
+            }
+          }
+        },
+        "template": {
+          "split": {
+            "base": {
+              "grid-template-areas": "areas(lead lead / main aside)",
+              "grid-template-columns": "tracks(fill, {grid.aside-width})"
+            },
+            "queries": {
+              "narrow": {
+                "below": "{grid.fold-below}",
+                "base": {
+                  "grid-template-areas": "areas(lead / main / aside)",
+                  "grid-template-columns": "tracks(fill)"
+                }
+              }
+            }
+          },
+          "media": {
+            "base": {
+              "grid-template-areas": "areas(figure lead / figure main)",
+              "grid-template-columns": "tracks({grid.figure-width}, fill)"
+            },
+            "queries": {
+              "narrow": {
+                "below": "{grid.fold-below}",
+                "base": {
+                  "grid-template-areas": "areas(figure / lead / main)",
+                  "grid-template-columns": "tracks(fill)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "area": {
+      "variants": {
+        "place": {
+          "lead": {
+            "base": {
+              "grid-area": "area(lead)"
+            }
+          },
+          "main": {
+            "base": {
+              "grid-area": "area(main)"
+            }
+          },
+          "aside": {
+            "base": {
+              "grid-area": "area(aside)"
+            }
+          },
+          "figure": {
+            "base": {
+              "grid-area": "area(figure)"
             }
           }
         }

@@ -97,16 +97,27 @@ describe("generated: the component stylesheet", () => {
   });
 
   it("selects only on ColdLight's attributes and a state or variant attribute", () => {
-    const selectors = lines.filter((line) => /^ {2}\[/.test(line));
+    // A rule inside a container query sits two spaces deeper.
+    const selectors = lines.filter((line) => /^ {2}( {2})?\[/.test(line));
     expect(selectors.length).toBeGreaterThan(20);
     for (const selector of selectors)
       expect(selector).toMatch(
-        /^ {2}\[data-cl-component="[a-z-]+"\](:not\(\[data-cl-part\]\)|\[data-cl-part="[a-z-]+"\])(\[data-[a-z-]+(="[a-z-]+")?\])*( \{|,)$/,
+        /^ {2}( {2})?\[data-cl-component="[a-z-]+"\](:not\(\[data-cl-part\]\)|\[data-cl-part="[a-z-]+"\])(\[data-[a-z-]+(="[a-z-]+")?\])*( \{|,)$/,
       );
   });
 
+  it("holds no at-rule but a container query below a rem length, each holding one rule", () => {
+    const atRules = lines.filter((line) => /^\s*@/.test(line));
+    const queries = atRules.filter((line) => line !== "@layer coldlight {");
+    expect(queries.length).toBeGreaterThan(0);
+    for (const line of queries)
+      expect(line).toMatch(/^ {2}@container \(inline-size < [0-9.]+rem\) \{$/);
+    for (const [index, line] of lines.entries())
+      if (queries.includes(line)) expect(lines[index + 1], line).toMatch(/^ {4}\[/);
+  });
+
   it("gives every property a value built from the kind's own variables, and no raw measure", () => {
-    const declarations = lines.filter((line) => /^ {4}[a-z]/.test(line));
+    const declarations = lines.filter((line) => /^ {4}( {2})?[a-z]/.test(line));
     expect(declarations.length).toBeGreaterThan(50);
     const selfVar = /var\(--cl-[a-z0-9-]+\)/g;
     for (const line of declarations) {
@@ -117,7 +128,16 @@ describe("generated: the component stylesheet", () => {
         .replace(/^0 0 {2}$/, "")
         .replace(/^blur\(\)$/, "")
         // depth(): two inner edges of one width, mirrored, then a cast shadow.
-        .replace(/^inset +0 0 , inset calc\( \* -1\) calc\( \* -1\) 0 0 , +$/, "");
+        .replace(/^inset +0 0 , inset calc\( \* -1\) calc\( \* -1\) 0 0 , +$/, "")
+        // Layout: named areas, track lists, auto-fit and capped columns, a whole axis.
+        .replace(/^("[a-z. ]+" ?)+$/, "")
+        .replace(/^( *(minmax\(0, 1fr\)|auto) *)+$/, "")
+        .replace(/^repeat\(auto-fit, minmax\(min\(100%, \), 1fr\)\)$/, "")
+        .replace(
+          /^repeat\(auto-fill, minmax\(min\(100%, max\(, \(100% - \( - 1\) \* \) \/ \)\), 1fr\)\)$/,
+          "",
+        )
+        .replace(/^1 \/ -1$/, "");
       expect(rest, line).toMatch(/^[a-z-]*$/);
     }
   });

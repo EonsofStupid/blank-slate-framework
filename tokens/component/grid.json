@@ -1,12 +1,62 @@
 {
   "grid": {
     "gap": {
-      "$type": "dimension",
-      "$value": "{size.6}"
+      "snug": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.snug}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.snug}"
+        }
+      },
+      "roomy": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.roomy}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.roomy}"
+        }
+      }
     },
-    "gap-snug": {
+    "count": {
+      "$type": "number",
+      "two": {
+        "$value": "{count.two}"
+      },
+      "three": {
+        "$value": "{count.three}"
+      },
+      "four": {
+        "$value": "{count.four}"
+      }
+    },
+    "item": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "narrow": {
+        "$value": "{track.item-narrow}"
+      },
+      "medium": {
+        "$value": "{track.item-medium}"
+      },
+      "wide": {
+        "$value": "{track.item-wide}"
+      }
+    },
+    "aside-width": {
+      "$type": "dimension",
+      "$value": "{track.panel}"
+    },
+    "figure-width": {
+      "$type": "dimension",
+      "$value": "{track.item-medium}"
+    },
+    "fold-below": {
+      "$type": "dimension",
+      "$value": "{container.compact}"
     }
   }
 }

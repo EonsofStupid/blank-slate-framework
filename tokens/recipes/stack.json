@@ -1,0 +1,99 @@
+{
+  "component": "stack",
+  "parts": {
+    "root": {
+      "base": {
+        "display": "flex",
+        "flex-direction": "column",
+        "row-gap": "{stack.gap.base.block}",
+        "column-gap": "{stack.gap.base.inline}"
+      },
+      "variants": {
+        "direction": {
+          "block": {},
+          "inline": {
+            "base": {
+              "flex-direction": "row"
+            }
+          }
+        },
+        "gap": {
+          "tight": {
+            "base": {
+              "row-gap": "{stack.gap.tight.block}",
+              "column-gap": "{stack.gap.tight.inline}"
+            }
+          },
+          "snug": {
+            "base": {
+              "row-gap": "{stack.gap.snug.block}",
+              "column-gap": "{stack.gap.snug.inline}"
+            }
+          },
+          "base": {},
+          "roomy": {
+            "base": {
+              "row-gap": "{stack.gap.roomy.block}",
+              "column-gap": "{stack.gap.roomy.inline}"
+            }
+          },
+          "loose": {
+            "base": {
+              "row-gap": "{stack.gap.loose.block}",
+              "column-gap": "{stack.gap.loose.inline}"
+            }
+          }
+        },
+        "align": {
+          "start": {
+            "base": {
+              "align-items": "start"
+            }
+          },
+          "center": {
+            "base": {
+              "align-items": "center"
+            }
+          },
+          "end": {
+            "base": {
+              "align-items": "end"
+            }
+          },
+          "stretch": {
+            "base": {
+              "align-items": "stretch"
+            }
+          },
+          "baseline": {
+            "base": {
+              "align-items": "baseline"
+            }
+          }
+        },
+        "justify": {
+          "start": {
+            "base": {
+              "justify-content": "start"
+            }
+          },
+          "center": {
+            "base": {
+              "justify-content": "center"
+            }
+          },
+          "end": {
+            "base": {
+              "justify-content": "end"
+            }
+          },
+          "space-between": {
+            "base": {
+              "justify-content": "space-between"
+            }
+          }
+        }
+      }
+    }
+  }
+}

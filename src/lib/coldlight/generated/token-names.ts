@@ -50,6 +50,16 @@ export type TokenName =
   | "cl-card-shadow-x"
   | "cl-card-shadow-y"
   | "cl-card-text"
+  | "cl-cluster-gap-base-block"
+  | "cl-cluster-gap-base-inline"
+  | "cl-cluster-gap-loose-block"
+  | "cl-cluster-gap-loose-inline"
+  | "cl-cluster-gap-roomy-block"
+  | "cl-cluster-gap-roomy-inline"
+  | "cl-cluster-gap-snug-block"
+  | "cl-cluster-gap-snug-inline"
+  | "cl-cluster-gap-tight-block"
+  | "cl-cluster-gap-tight-inline"
   | "cl-color-amber-100"
   | "cl-color-amber-200"
   | "cl-color-amber-25"
@@ -458,19 +468,35 @@ export type TokenName =
   | "cl-frame-bar-background"
   | "cl-frame-bar-padding-block"
   | "cl-frame-bar-padding-inline"
+  | "cl-frame-fold-below"
   | "cl-frame-font"
   | "cl-frame-leading"
   | "cl-frame-line"
   | "cl-frame-line-width"
   | "cl-frame-main-padding"
+  | "cl-frame-overlay-level"
+  | "cl-frame-overlay-padding"
   | "cl-frame-panel-background"
   | "cl-frame-panel-padding"
+  | "cl-frame-panel-width"
   | "cl-frame-rail-padding"
+  | "cl-frame-rail-width"
   | "cl-frame-size"
   | "cl-frame-text"
   | "cl-glow-color"
-  | "cl-grid-gap"
-  | "cl-grid-gap-snug"
+  | "cl-grid-aside-width"
+  | "cl-grid-count-four"
+  | "cl-grid-count-three"
+  | "cl-grid-count-two"
+  | "cl-grid-figure-width"
+  | "cl-grid-fold-below"
+  | "cl-grid-gap-roomy-block"
+  | "cl-grid-gap-roomy-inline"
+  | "cl-grid-gap-snug-block"
+  | "cl-grid-gap-snug-inline"
+  | "cl-grid-item-medium"
+  | "cl-grid-item-narrow"
+  | "cl-grid-item-wide"
   | "cl-ground-amber-0"
   | "cl-ground-amber-100"
   | "cl-ground-amber-1000"
@@ -749,6 +775,8 @@ export type TokenName =
   | "cl-hue-preview-swatch-color"
   | "cl-hue-preview-swatch-radius"
   | "cl-hue-preview-swatch-size"
+  | "cl-layer-overlay-level"
+  | "cl-layer-overlay-padding"
   | "cl-leading-normal"
   | "cl-leading-tight"
   | "cl-level-overlay"
@@ -1034,6 +1062,16 @@ export type TokenName =
   | "cl-space-inline-snug"
   | "cl-space-inline-tight"
   | "cl-space-inline-vast"
+  | "cl-stack-gap-base-block"
+  | "cl-stack-gap-base-inline"
+  | "cl-stack-gap-loose-block"
+  | "cl-stack-gap-loose-inline"
+  | "cl-stack-gap-roomy-block"
+  | "cl-stack-gap-roomy-inline"
+  | "cl-stack-gap-snug-block"
+  | "cl-stack-gap-snug-inline"
+  | "cl-stack-gap-tight-block"
+  | "cl-stack-gap-tight-inline"
   | "cl-strength-disabled"
   | "cl-strength-glass"
   | "cl-strength-line"
@@ -1180,6 +1218,16 @@ export const TOKEN_NAMES = [
   "cl-card-shadow-x",
   "cl-card-shadow-y",
   "cl-card-text",
+  "cl-cluster-gap-base-block",
+  "cl-cluster-gap-base-inline",
+  "cl-cluster-gap-loose-block",
+  "cl-cluster-gap-loose-inline",
+  "cl-cluster-gap-roomy-block",
+  "cl-cluster-gap-roomy-inline",
+  "cl-cluster-gap-snug-block",
+  "cl-cluster-gap-snug-inline",
+  "cl-cluster-gap-tight-block",
+  "cl-cluster-gap-tight-inline",
   "cl-color-amber-100",
   "cl-color-amber-200",
   "cl-color-amber-25",
@@ -1588,19 +1636,35 @@ export const TOKEN_NAMES = [
   "cl-frame-bar-background",
   "cl-frame-bar-padding-block",
   "cl-frame-bar-padding-inline",
+  "cl-frame-fold-below",
   "cl-frame-font",
   "cl-frame-leading",
   "cl-frame-line",
   "cl-frame-line-width",
   "cl-frame-main-padding",
+  "cl-frame-overlay-level",
+  "cl-frame-overlay-padding",
   "cl-frame-panel-background",
   "cl-frame-panel-padding",
+  "cl-frame-panel-width",
   "cl-frame-rail-padding",
+  "cl-frame-rail-width",
   "cl-frame-size",
   "cl-frame-text",
   "cl-glow-color",
-  "cl-grid-gap",
-  "cl-grid-gap-snug",
+  "cl-grid-aside-width",
+  "cl-grid-count-four",
+  "cl-grid-count-three",
+  "cl-grid-count-two",
+  "cl-grid-figure-width",
+  "cl-grid-fold-below",
+  "cl-grid-gap-roomy-block",
+  "cl-grid-gap-roomy-inline",
+  "cl-grid-gap-snug-block",
+  "cl-grid-gap-snug-inline",
+  "cl-grid-item-medium",
+  "cl-grid-item-narrow",
+  "cl-grid-item-wide",
   "cl-ground-amber-0",
   "cl-ground-amber-100",
   "cl-ground-amber-1000",
@@ -1879,6 +1943,8 @@ export const TOKEN_NAMES = [
   "cl-hue-preview-swatch-color",
   "cl-hue-preview-swatch-radius",
   "cl-hue-preview-swatch-size",
+  "cl-layer-overlay-level",
+  "cl-layer-overlay-padding",
   "cl-leading-normal",
   "cl-leading-tight",
   "cl-level-overlay",
@@ -2164,6 +2230,16 @@ export const TOKEN_NAMES = [
   "cl-space-inline-snug",
   "cl-space-inline-tight",
   "cl-space-inline-vast",
+  "cl-stack-gap-base-block",
+  "cl-stack-gap-base-inline",
+  "cl-stack-gap-loose-block",
+  "cl-stack-gap-loose-inline",
+  "cl-stack-gap-roomy-block",
+  "cl-stack-gap-roomy-inline",
+  "cl-stack-gap-snug-block",
+  "cl-stack-gap-snug-inline",
+  "cl-stack-gap-tight-block",
+  "cl-stack-gap-tight-inline",
   "cl-strength-disabled",
   "cl-strength-glass",
   "cl-strength-line",

@@ -1,0 +1,93 @@
+{
+  "component": "cluster",
+  "parts": {
+    "root": {
+      "base": {
+        "display": "flex",
+        "flex-direction": "row",
+        "row-gap": "{cluster.gap.base.block}",
+        "column-gap": "{cluster.gap.base.inline}",
+        "flex-wrap": "wrap",
+        "align-items": "center"
+      },
+      "variants": {
+        "gap": {
+          "tight": {
+            "base": {
+              "row-gap": "{cluster.gap.tight.block}",
+              "column-gap": "{cluster.gap.tight.inline}"
+            }
+          },
+          "snug": {
+            "base": {
+              "row-gap": "{cluster.gap.snug.block}",
+              "column-gap": "{cluster.gap.snug.inline}"
+            }
+          },
+          "base": {},
+          "roomy": {
+            "base": {
+              "row-gap": "{cluster.gap.roomy.block}",
+              "column-gap": "{cluster.gap.roomy.inline}"
+            }
+          },
+          "loose": {
+            "base": {
+              "row-gap": "{cluster.gap.loose.block}",
+              "column-gap": "{cluster.gap.loose.inline}"
+            }
+          }
+        },
+        "align": {
+          "start": {
+            "base": {
+              "align-items": "start"
+            }
+          },
+          "center": {
+            "base": {
+              "align-items": "center"
+            }
+          },
+          "end": {
+            "base": {
+              "align-items": "end"
+            }
+          },
+          "stretch": {
+            "base": {
+              "align-items": "stretch"
+            }
+          },
+          "baseline": {
+            "base": {
+              "align-items": "baseline"
+            }
+          }
+        },
+        "justify": {
+          "start": {
+            "base": {
+              "justify-content": "start"
+            }
+          },
+          "center": {
+            "base": {
+              "justify-content": "center"
+            }
+          },
+          "end": {
+            "base": {
+              "justify-content": "end"
+            }
+          },
+          "space-between": {
+            "base": {
+              "justify-content": "space-between"
+            }
+          }
+        }
+      }
+    }
+  }
+}
