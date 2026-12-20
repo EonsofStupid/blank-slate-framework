@@ -21,6 +21,7 @@ A row holds links only, never the fact. The text for the Instructions box is gen
 | Writing or moving a knowledge-base file            | [knowledge base](specs/knowledge-base.md), [the map](MAP.md)                                                                                      |
 | Changing a rule or making a decision               | [decisions](decisions/README.md), [proposed decisions](plans/proposed-decisions.md), [philosophy](PHILOSOPHY.md)                                  |
 | Changing a script, a dependency or the workflow    | [decision 0021](decisions/0021-portable-gate.md), [the pass protocol](specs/pass-protocol.md)                                                     |
+| Adding, pinning or removing a package              | [dependency register](reference/dependencies.md), [plan file](../dependencies.plan.json), [decision 0021](decisions/0021-portable-gate.md)        |
 | Self-hosting, the server build, stages or Postgres | [self-hosting](specs/self-hosting.md), [the deploy folder](../deploy/README.md), [adapters](specs/adapters.md)                                    |
 | Recording a change                                 | [the ledger](ledger/README.md)                                                                                                                    |
 | Planning a pass                                    | [the pass protocol](specs/pass-protocol.md), [the file tree](reference/file-tree.md), [the parking lot](parking-lot.md), [plans](plans/README.md) |

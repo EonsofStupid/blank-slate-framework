@@ -24,6 +24,7 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Writing or moving a knowledge-base file: .ai/specs/knowledge-base.md, .ai/MAP.md
 - Changing a rule or making a decision: .ai/decisions/README.md, .ai/plans/proposed-decisions.md, .ai/PHILOSOPHY.md
 - Changing a script, a dependency or the workflow: .ai/decisions/0021-portable-gate.md, .ai/specs/pass-protocol.md
+- Adding, pinning or removing a package: .ai/reference/dependencies.md, dependencies.plan.json, .ai/decisions/0021-portable-gate.md
 - Self-hosting, the server build, stages or Postgres: .ai/specs/self-hosting.md, deploy/README.md, .ai/specs/adapters.md
 - Recording a change: .ai/ledger/README.md
 - Planning a pass: .ai/specs/pass-protocol.md, .ai/reference/file-tree.md, .ai/parking-lot.md, .ai/plans/README.md
