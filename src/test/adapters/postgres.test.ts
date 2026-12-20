@@ -3,38 +3,74 @@
 // the same contract through the real driver when a server is named.
 import { afterAll, afterEach, describe, expect, it, vi } from "vitest";
 
-import { createDbAdapter } from "@/adapters/db";
-import {
-  createPostgresDbAdapterOn,
-  postgresRunner,
-  RECORDS_TABLE,
-} from "@/adapters/db/providers/postgres";
+import { cell, createDbAdapter, TABLES } from "@/adapters/db";
+import { createPostgresDbAdapterOn, postgresRunner } from "@/adapters/db/providers/postgres";
 
 import { describeDbContract } from "./db.contract";
 import { createServerDbAdapter, dropSchemas, pgliteRunner } from "./postgres.harness";
 
-describe("postgres provider: storage", () => {
-  it("keeps every collection in the one cl_ table, the id in its own column", async () => {
+describe("the schema the adapter knows is the schema the migrations build", () => {
+  const SQL_TYPE: Record<string, string> = {
+    uuid: "uuid",
+    text: "text",
+    integer: "int",
+    boolean: "bool",
+    jsonb: "json",
+    "timestamp with time zone": "time",
+  };
+
+  it("has the same tables, columns, types and nullable columns", async () => {
     const run = pgliteRunner();
-    const db = createPostgresDbAdapterOn(run);
-    await db.insert("notes", { id: "n1", title: "First" });
-    await db.insert("tags", { id: "t1", name: "red" });
-    expect(RECORDS_TABLE).toBe("cl_records");
-    const rows = await run(`select collection, id, data from ${RECORDS_TABLE} order by seq`, []);
-    expect(rows).toEqual([
-      { collection: "notes", id: "n1", data: { title: "First" } },
-      { collection: "tags", id: "t1", data: { name: "red" } },
-    ]);
+    const rows = await run(
+      `select table_name, column_name, data_type, is_nullable from information_schema.columns
+       where table_schema = current_schema() order by table_name, ordinal_position`,
+      [],
+    );
+    const built: Record<string, Record<string, string>> = {};
+    for (const row of rows) {
+      const type = SQL_TYPE[String(cell(row, "data_type"))] ?? String(cell(row, "data_type"));
+      const table = String(cell(row, "table_name"));
+      built[table] = {
+        ...built[table],
+        [String(cell(row, "column_name"))]: cell(row, "is_nullable") === "YES" ? `${type}?` : type,
+      };
+    }
+    const known = Object.fromEntries(
+      Object.entries(TABLES).map(([name, spec]) => [name, { ...spec.columns }]),
+    );
+    expect(built).toEqual(known);
   });
 
-  it("stores text that looks like SQL as text", async () => {
-    const db = createPostgresDbAdapterOn(pgliteRunner());
-    const hostile = "'); drop table cl_records; --";
-    await db.insert(hostile, { id: hostile, note: hostile });
-    expect(await db.get(hostile, hostile)).toEqual({ id: hostile, note: hostile });
-    expect(await db.list(hostile)).toHaveLength(1);
+  it("has the same keys and unique groups", async () => {
+    const run = pgliteRunner();
+    const rows = await run(
+      `select c.relname as table_name, i.indisprimary as is_key,
+              array_to_json(array(select a.attname::text from unnest(i.indkey) with ordinality k(attnum, n)
+                join pg_attribute a on a.attrelid = c.oid and a.attnum = k.attnum order by k.n)) as columns
+       from pg_index i join pg_class c on c.oid = i.indrelid join pg_namespace n on n.oid = c.relnamespace
+       where n.nspname = current_schema() and i.indisunique order by c.relname`,
+      [],
+    );
+    const list = (value: unknown) =>
+      (typeof value === "string" ? JSON.parse(value) : value) as string[];
+    for (const [name, spec] of Object.entries(TABLES)) {
+      const mine = rows.filter((row) => cell(row, "table_name") === name);
+      expect(
+        mine.filter((row) => cell(row, "is_key")).map((row) => list(cell(row, "columns"))),
+        name,
+      ).toEqual([[...spec.key]]);
+      expect(
+        mine
+          .filter((row) => !cell(row, "is_key"))
+          .map((row) => list(cell(row, "columns")))
+          .sort(),
+        name,
+      ).toEqual(spec.unique.map((group) => [...group]).sort());
+    }
   });
+});
 
+describe("postgres provider: storage", () => {
   it("answers false to a ping when the statement fails, and never throws", async () => {
     const db = createPostgresDbAdapterOn(async () => {
       throw new Error("connection refused");

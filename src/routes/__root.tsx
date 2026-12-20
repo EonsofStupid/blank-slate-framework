@@ -60,10 +60,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ColdLight" },
+      { title: "Magazine" },
       {
         name: "description",
-        content: "ColdLight: a design system built from tokens, shown in three section styles.",
+        content: "A magazine site: posts, categories and pages, built with ColdLight.",
       },
     ],
     links: [

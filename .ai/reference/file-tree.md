@@ -108,8 +108,14 @@ deploy/
   postgres/
     migrations/
       0001_cl_records.sql
+      0002_cms.sql
+    seeds/
+      demo.sql
     migrate.sh
+    seed.sh
     setup.sh
+  supabase/
+    access.sql
   systemd/
     app.service
   README.md
@@ -193,12 +199,20 @@ src/
     aria/
       README.md
       index.tsx
+    auth/
+      providers/
+        memory.ts
+        supabase.ts
+      contract.ts
+      index.ts
     db/
       providers/
         memory.ts
         postgres.ts
+        supabase.ts
       contract.ts
       index.ts
+      schema.ts
     flow/
       README.md
     hotkeys/
@@ -234,6 +248,43 @@ src/
     AGENTS.md
     README.md
   domain/
+    cms/
+      admin/
+        ui/
+          AdminFrame.tsx
+          EntryEditor.tsx
+          EntryList.tsx
+          LayoutManager.tsx
+          MenuManager.tsx
+          OverviewPanel.tsx
+          SettingsForm.tsx
+          SignInForm.tsx
+          TopicManager.tsx
+        README.md
+        feature.ts
+        hooks.ts
+        index.ts
+        schema.ts
+      content/
+        README.md
+        content.functions.ts
+        content.server.ts
+        feature.ts
+        index.server.ts
+        index.ts
+        schema.ts
+        utils.ts
+      site/
+        ui/
+          SitePage.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+      AGENTS.md
+      README.md
+      index.server.ts
+      index.ts
     devfactory/
       dev-frame/
         ui/
@@ -315,6 +366,7 @@ src/
         token-names.ts
       patterns/
         README.md
+        fields.tsx
         hue-preview.tsx
         index.ts
       primitives/
@@ -333,23 +385,42 @@ src/
       README.md
     schemas/
       shared.ts
+    auth.server.ts
     db.server.ts
     error-capture.ts
     error-page.ts
     health.server.ts
     lovable-error-reporting.ts
+    session.server.ts
     stage.ts
   routes/
     api/
       public/
         health.ts
+    $.tsx
+    $slug.tsx
     __root.tsx
+    admin.content.$segment.$id.tsx
+    admin.content.$segment.index.tsx
+    admin.index.tsx
+    admin.layouts.tsx
+    admin.menus.tsx
+    admin.settings.tsx
+    admin.topics.$segment.tsx
+    admin.tsx
+    author.$slug.tsx
+    category.$slug.tsx
     dev.hues.tsx
     dev.index.tsx
     dev.kinds.tsx
     dev.sections.tsx
+    dev.showcase.tsx
     dev.tsx
     index.tsx
+    posts.$slug.tsx
+    search.tsx
+    sign-in.tsx
+    tag.$slug.tsx
   styles/
     README.md
     components.css
@@ -359,10 +430,15 @@ src/
     adapters/
       adapters.test.ts
       ai.contract.ts
+      auth.contract.ts
       db.contract.ts
       kpi.contract.ts
       postgres.harness.ts
       postgres.test.ts
+    cms/
+      content.test.ts
+      screens.test.tsx
+      session.test.ts
     coldlight/
       chroma.test.ts
       components.test.tsx
@@ -431,6 +507,8 @@ src/
   start.ts
   styles.css
 supabase/
+  migrations/
+    20261220181841_69372289-0754-4596-9792-d79dc8213f5d.sql
   config.toml
 tokens/
   component/

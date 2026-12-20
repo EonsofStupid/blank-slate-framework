@@ -12,9 +12,11 @@ const screens = devFrame.screensOf.fn(registry);
 
 describe("dev frame: screens from the registry", () => {
   it("lists every devfactory feature that exports a screen, with its own summary", () => {
-    const withScreen = Object.entries(registry).filter(([, module]) => "screen" in module);
+    const withScreen = Object.values(registry).flatMap((module) =>
+      "screen" in module ? [module] : [],
+    );
     expect(screens).toHaveLength(withScreen.length);
-    for (const [, module] of withScreen) {
+    for (const module of withScreen) {
       const found = screens.find((entry) => entry.path === module.screen.path);
       expect(found).toEqual({
         path: module.screen.path,
@@ -47,12 +49,13 @@ describe("dev frame: the frame", () => {
       </DevFrame>,
     );
 
-  it("draws one navigation link per screen plus the showcase, and marks the current one", () => {
+  it("draws one navigation link per screen plus the site and the showcase, and marks the current one", () => {
     frame("/dev/kinds");
     const nav = within(screen.getByRole("navigation", { name: "Developer screens" }));
     const links = nav.getAllByRole("link");
     expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["Showcase", "/"],
+      ["The site", "/"],
+      ["Showcase", "/dev/showcase"],
       ...screens.map((entry) => [entry.title, entry.path]),
     ]);
     const current = links.filter((link) => link.getAttribute("aria-current") === "page");

@@ -1,9 +1,14 @@
 import { type } from "arktype";
-import { createDbAdapter, type DbAdapter } from "@/adapters/db";
+import { cell, createDbAdapter, type DbAdapter } from "@/adapters/db";
 import { defineService, operation } from "@/core/contracts";
 import { Item, NewItem } from "./schema";
 
-const COLLECTION = "catalog.items";
+// The fixture borrows a real table: an item is a row of cl_authors, its id the row's slug.
+const TABLE = "cl_authors";
+const itemOf = (row: Readonly<Record<string, unknown>>) => ({
+  id: cell(row, "slug"),
+  name: cell(row, "name"),
+});
 const Nothing = type({});
 
 let adapter: DbAdapter | undefined;
@@ -20,14 +25,23 @@ export const itemService = defineService({
       input: Nothing,
       output: Item.array(),
       // Rows read back from storage are untrusted: the output schema checks them again.
-      run: async () => [...(await db().list(COLLECTION))] as Item[],
+      run: async () => (await db().select(TABLE)).map(itemOf) as Item[],
     }),
     add: operation({
       input: NewItem,
       output: Item,
       run: async ({ name }) => {
-        const count = (await db().list(COLLECTION)).length;
-        return (await db().insert(COLLECTION, { id: `item-${count + 1}`, name })) as Item;
+        const count = (await db().select(TABLE)).length;
+        const [row] = await db().insert(TABLE, [
+          {
+            id: crypto.randomUUID(),
+            slug: `item-${count + 1}`,
+            name,
+            bio: "",
+            created_at: new Date().toISOString(),
+          },
+        ]);
+        return itemOf(row ?? {}) as Item;
       },
     }),
   },

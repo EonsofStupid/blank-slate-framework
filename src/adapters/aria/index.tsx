@@ -19,6 +19,7 @@ import {
   RouterProvider,
   Select,
   SelectValue,
+  TextArea,
   TextField,
 } from "react-aria-components";
 
@@ -48,6 +49,7 @@ export {
   RouterProvider as AriaRouterProvider,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
+  TextArea as AriaTextArea,
   TextField as AriaTextField,
 };
 

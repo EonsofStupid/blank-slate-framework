@@ -11,6 +11,7 @@ import {
   postgresRunner,
   type SqlRunner,
 } from "@/adapters/db/providers/postgres";
+import { createSupabaseDbAdapterOn } from "@/adapters/db/providers/supabase";
 
 export const MIGRATIONS_DIR = join(process.cwd(), "deploy/postgres/migrations");
 
@@ -28,8 +29,10 @@ let engine: Promise<PGlite> | undefined;
 let queue: Promise<unknown> = Promise.resolve();
 let schemas = 0;
 
-/** A runner on an in-process Postgres, in a fresh schema that has had every migration applied. */
-export function pgliteRunner(): SqlRunner {
+const SEED = join(process.cwd(), "deploy/postgres/seeds/demo.sql");
+
+/** A runner on an in-process Postgres, in a fresh schema that has had every migration applied, and the demo content when asked. */
+export function pgliteRunner(options: { seed?: boolean } = {}): SqlRunner {
   schemas += 1;
   const schema = `cl_test_${schemas}`;
   let prepared = false;
@@ -41,6 +44,7 @@ export function pgliteRunner(): SqlRunner {
         await db.exec(`create schema ${schema}`);
         await db.exec(`set search_path to ${schema}`);
         for (const { sql } of migrationFiles()) await db.exec(sql);
+        if (options.seed) await db.exec(readFileSync(SEED, "utf8"));
         prepared = true;
       }
       await db.exec(`set search_path to ${schema}`);
@@ -53,7 +57,87 @@ export function pgliteRunner(): SqlRunner {
 }
 
 /** The provider on an in-process Postgres. Needs no server, so it runs wherever the gate runs. */
-export const createPgliteDbAdapter = (): DbAdapter => createPostgresDbAdapterOn(pgliteRunner());
+export const createPgliteDbAdapter = (options: { seed?: boolean } = {}): DbAdapter =>
+  createPostgresDbAdapterOn(pgliteRunner(options));
+
+const unquote = (list: string) =>
+  [...list.matchAll(/"((?:[^"\\]|\\.)*)"/g)].map((match) =>
+    (match[1] ?? "").replace(/\\(.)/g, "$1"),
+  );
+
+/**
+ * A stand-in for Supabase's Data API: it answers the requests the Supabase provider sends by
+ * running them on an in-process Postgres. It proves what the provider asks for and how it
+ * reads the answers; it has no row rules, which only a real Supabase database can prove.
+ */
+export function dataApiOn(run: SqlRunner): typeof fetch {
+  return async (input, init) => {
+    const address = new URL(String(input));
+    const table = address.pathname.split("/").pop() ?? "";
+    const method = init?.method ?? "GET";
+    const params: (string | null)[] = [];
+    const bind = (value: string) => `$${params.push(value)}`;
+    const where: string[] = [];
+    let tail = "";
+    let limit = "";
+    for (const [name, value] of address.searchParams) {
+      if (name === "select") continue;
+      if (name === "order")
+        tail = ` order by ${value
+          .split(",")
+          .map((part) => part.split("."))
+          .map(([column, direction]) => `${column} ${direction} nulls last`)
+          .join(", ")}`;
+      else if (name === "limit") limit += ` limit ${Number(value)}`;
+      else if (name === "offset") limit += ` offset ${Number(value)}`;
+      else if (name === "or")
+        where.push(
+          `(${[...value.matchAll(/(\w+)\.ilike\."\*(.*?)\*"/g)]
+            .map((match) => `${match[1]} ilike ${bind(`%${match[2]}%`)}`)
+            .join(" or ")})`,
+        );
+      else if (value === "is.null") where.push(`${name} is null`);
+      else if (value.startsWith("eq.")) where.push(`${name}::text = ${bind(value.slice(3))}`);
+      else if (value.startsWith("in.(")) {
+        const items = unquote(value.slice(4, -1));
+        where.push(items.length > 0 ? `${name}::text in (${items.map(bind).join(", ")})` : "false");
+      } else throw new Error(`The stand-in does not know the filter ${name}=${value}`);
+    }
+    const condition = where.length > 0 ? ` where ${where.join(" and ")}` : "";
+    const body = typeof init?.body === "string" ? init.body : "null";
+    const statements: Record<string, () => string> = {
+      GET: () => `select * from ${table}${condition}${tail}${limit}`,
+      POST: () =>
+        `insert into ${table} select * from jsonb_populate_recordset(null::${table}, ${bind(body)}::jsonb) returning *`,
+      PATCH: () =>
+        `update ${table} set ${Object.keys(JSON.parse(body) as object)
+          .map(
+            (column) =>
+              `${column} = (jsonb_populate_record(null::${table}, ${bind(body)}::jsonb)).${column}`,
+          )
+          .join(", ")}${condition} returning *`,
+      DELETE: () => `delete from ${table}${condition} returning *`,
+    };
+    try {
+      const rows = await run(statements[method]?.() ?? "select 1", params);
+      return new Response(JSON.stringify(rows), { status: 200 });
+    } catch (error) {
+      const { code, message } = error as { code?: string; message?: string };
+      return new Response(JSON.stringify({ code, message }), {
+        status: code === "23505" ? 409 : 400,
+      });
+    }
+  };
+}
+
+/** The Supabase provider against the stand-in Data API. */
+export const createStandInSupabaseDbAdapter = (): DbAdapter =>
+  createSupabaseDbAdapterOn({
+    url: "http://supabase.test",
+    publishableKey: "sb_publishable_test",
+    serviceKey: "sb_secret_test",
+    fetch: dataApiOn(pgliteRunner()),
+  });
 
 let servers = 0;
 const open: { close(): Promise<void> }[] = [];
