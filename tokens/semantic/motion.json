@@ -1,0 +1,43 @@
+{
+  "motion": {
+    "enter": {
+      "duration": { "$type": "duration", "$value": "{duration.base}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.decelerate}" }
+    },
+    "exit": {
+      "duration": { "$type": "duration", "$value": "{duration.fast}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.accelerate}" }
+    },
+    "emphasis": {
+      "duration": { "$type": "duration", "$value": "{duration.slow}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.overshoot}" }
+    },
+    "press": {
+      "duration": { "$type": "duration", "$value": "{duration.brisk}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" }
+    },
+    "hover": {
+      "duration": { "$type": "duration", "$value": "{duration.fast}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" }
+    },
+    "focus": {
+      "duration": { "$type": "duration", "$value": "{duration.fast}" },
+      "easing": { "$type": "cubicBezier", "$value": "{easing.standard}" }
+    },
+    "reduced": {
+      "duration": { "$type": "duration", "$value": "{duration.none}" }
+    },
+    "spring": {
+      "duration": { "$type": "duration", "$value": "{duration.slow}" },
+      "bounce": { "$type": "number", "$value": "{bounce.soft}" }
+    },
+    "layout": {
+      "duration": { "$type": "duration", "$value": "{duration.base}" },
+      "bounce": { "$type": "number", "$value": "{bounce.none}" }
+    },
+    "hidden": {
+      "strength": { "$type": "number", "$value": "{presence.hidden}" },
+      "scale": { "$type": "number", "$value": "{presence.shrunk}" }
+    }
+  }
+}
