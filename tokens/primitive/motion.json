@@ -18,6 +18,12 @@
     },
     "long": {
       "$value": "480ms"
+    },
+    "wait": {
+      "$value": "500ms"
+    },
+    "dwell": {
+      "$value": "5000ms"
     }
   },
   "easing": {

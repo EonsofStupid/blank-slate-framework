@@ -1,0 +1,148 @@
+{
+  "component": "dialog",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({dialog.background}, {dialog.material-strength})",
+        "color": "{dialog.text}",
+        "font-family": "{dialog.font}",
+        "font-size": "{dialog.size}",
+        "border-style": "solid",
+        "border-width": "{dialog.line-width}",
+        "border-color": "{dialog.line}",
+        "border-radius": "{dialog.radius}",
+        "padding": "{dialog.padding}",
+        "z-index": "{dialog.level}",
+        "backdrop-filter": "blur({dialog.material-blur})",
+        "box-shadow": "depth({dialog.edge}, {dialog.edge-light}, {dialog.edge-dark}, {dialog.shadow-x}, {dialog.shadow-y}, {dialog.shadow-blur}, {dialog.shadow-color})",
+        "outline-style": "none",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{dialog.enter-duration}",
+        "transition-timing-function": "{dialog.enter-easing}",
+        "max-inline-size": "{dialog.width}",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "{dialog.gap}"
+      },
+      "enter": {
+        "opacity": "{dialog.hidden-strength}",
+        "scale": "{dialog.hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{dialog.hidden-strength}",
+        "scale": "{dialog.hidden-scale}",
+        "transition-duration": "{dialog.exit-duration}",
+        "transition-timing-function": "{dialog.exit-easing}"
+      }
+    },
+    "backdrop": {
+      "detached": true,
+      "base": {
+        "background-color": "mix({dialog.backdrop}, {dialog.backdrop-strength})",
+        "z-index": "{dialog.level}",
+        "transition-property": "opacity",
+        "transition-duration": "{dialog.enter-duration}",
+        "transition-timing-function": "{dialog.enter-easing}"
+      },
+      "enter": {
+        "opacity": "{dialog.hidden-strength}"
+      },
+      "exit": {
+        "opacity": "{dialog.hidden-strength}",
+        "transition-duration": "{dialog.exit-duration}",
+        "transition-timing-function": "{dialog.exit-easing}"
+      }
+    },
+    "title": {
+      "base": {
+        "font-size": "{dialog.title-size}",
+        "font-weight": "{dialog.title-weight}",
+        "margin": "{dialog.none}"
+      }
+    },
+    "description": {
+      "base": {
+        "color": "{dialog.muted}",
+        "margin": "{dialog.none}"
+      }
+    },
+    "actions": {
+      "base": {
+        "display": "flex",
+        "justify-content": "end",
+        "gap": "{dialog.gap}"
+      }
+    },
+    "trigger": {
+      "detached": true,
+      "base": {
+        "background-color": "mix({dialog.control-background}, {dialog.material-strength})",
+        "color": "{dialog.text}",
+        "font-size": "{dialog.size}",
+        "font-weight": "{dialog.control-weight}",
+        "border-style": "solid",
+        "border-width": "{dialog.line-width}",
+        "border-color": "{dialog.control-line}",
+        "border-radius": "{dialog.control-radius}",
+        "padding-inline": "{dialog.control-padding-inline}",
+        "padding-block": "{dialog.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{dialog.motion-duration}",
+        "transition-timing-function": "{dialog.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({dialog.control-background-hover}, {dialog.material-strength})"
+        },
+        "pressed": {
+          "scale": "{dialog.press-scale}",
+          "transition-duration": "{dialog.press-duration}",
+          "transition-timing-function": "{dialog.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{dialog.focus-width}",
+          "outline-color": "{dialog.focus}",
+          "outline-offset": "{dialog.focus-width}"
+        }
+      }
+    },
+    "close": {
+      "base": {
+        "background-color": "mix({dialog.control-background}, {dialog.material-strength})",
+        "color": "{dialog.text}",
+        "font-size": "{dialog.size}",
+        "font-weight": "{dialog.control-weight}",
+        "border-style": "solid",
+        "border-width": "{dialog.line-width}",
+        "border-color": "{dialog.control-line}",
+        "border-radius": "{dialog.control-radius}",
+        "padding-inline": "{dialog.control-padding-inline}",
+        "padding-block": "{dialog.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{dialog.motion-duration}",
+        "transition-timing-function": "{dialog.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({dialog.control-background-hover}, {dialog.material-strength})"
+        },
+        "pressed": {
+          "scale": "{dialog.press-scale}",
+          "transition-duration": "{dialog.press-duration}",
+          "transition-timing-function": "{dialog.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{dialog.focus-width}",
+          "outline-color": "{dialog.focus}",
+          "outline-offset": "{dialog.focus-width}"
+        }
+      }
+    }
+  }
+}

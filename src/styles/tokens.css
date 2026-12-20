@@ -670,12 +670,16 @@
   --cl-count-three: 3;
   --cl-count-four: 4;
   --cl-level-overlay: 1;
+  --cl-level-float: 10;
+  --cl-level-notice: 20;
   --cl-duration-none: 0s;
   --cl-duration-brisk: 0.08s;
   --cl-duration-fast: 0.12s;
   --cl-duration-base: 0.2s;
   --cl-duration-slow: 0.32s;
   --cl-duration-long: 0.48s;
+  --cl-duration-wait: 0.5s;
+  --cl-duration-dwell: 5s;
   --cl-easing-linear: cubic-bezier(0, 0, 1, 1);
   --cl-easing-standard: cubic-bezier(0.2, 0, 0, 1);
   --cl-easing-decelerate: cubic-bezier(0, 0, 0, 1);
@@ -926,6 +930,8 @@
   --cl-motion-hidden-strength: var(--cl-presence-hidden);
   --cl-motion-hidden-scale: var(--cl-presence-shrunk);
   --cl-motion-shown-strength: var(--cl-presence-shown);
+  --cl-motion-hint-delay: var(--cl-duration-wait);
+  --cl-motion-notice-dwell: var(--cl-duration-dwell);
   --cl-shape-corner-field: var(--cl-radius-sm);
   --cl-shape-corner-control: var(--cl-radius-md);
   --cl-shape-corner-surface: var(--cl-radius-lg);
