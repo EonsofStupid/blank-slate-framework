@@ -37,6 +37,7 @@ Practice elsewhere is a hand-written stylesheet per component that reads only va
 - A variant is a valued data attribute: `tone: accent` selects `[data-tone="accent"]`.
 - A preset names a set of variant choices. `bindable` lists tokens one element may point elsewhere.
 - `detached: true` on a part means it is drawn outside the root, such as a popover.
+- `enter` and `exit` on a part hold its look before it has entered and once it is leaving. They select `[data-entering]` and `[data-exiting]`, which React Aria sets, and `enter` is also written as `@starting-style` for an element nothing marks.
 
 A file that breaks the shape fails with RF301.
 
@@ -50,12 +51,16 @@ A recipe value is one of three things, and nothing else:
 
 A number, a length, a color, a token of another kind or tier, or an unknown word fails with RF300. CSS syntax such as `color-mix` is written by the build, never stored in `tokens/`.
 
+Motion is the one exception to "one value": `transition-property` holds property names separated by commas, each one a property the same part sets somewhere in the recipe (RF302). `transition-duration` and `transition-delay` read a `duration` token and `transition-timing-function` a `cubicBezier` token (RF303). A raw time or curve is RF300.
+
 ## What is generated
 
 [`src/styles/components.css`](../../src/styles/README.md), one cascade layer named `coldlight`:
 
 - The kind's tokens, declared on the kind's root and its detached parts, not on `:root`. A token that references `accent.base` is therefore resolved where the component is drawn, so an accent or a material set on an ancestor reaches it.
 - One rule per part, state and variant. The root is `[data-cl-component="<kind>"]:not([data-cl-part])`; a part is `[data-cl-component="<kind>"][data-cl-part="<part>"]`.
+- Per part with `enter` or `exit`: a `[data-entering]` rule, a `[data-exiting]` rule and an `@starting-style` block.
+- Last, one `@media (prefers-reduced-motion: reduce)` block that points every duration token of every kind at `motion.reduced.duration`, on the elements that declare it. A kind with a duration and no such token is RF303.
 
 [`generated/recipes.ts`](../../src/lib/coldlight/generated/README.md): parts, variant axes, presets, states and bindable fallbacks per kind, for the resolver.
 
@@ -78,10 +83,11 @@ An element's `style` prop is given `clStyle(...)` and nothing else. `clStyle` ac
 
 ## Checks
 
-| Must                                                            | Check                                                                                              |
-| --------------------------------------------------------------- | -------------------------------------------------------------------------------------------------- |
-| A recipe holds names only, in the right shape                   | RF300, RF301; [`renderforge-recipes.test.ts`](../../src/test/devtools/renderforge-recipes.test.ts) |
-| The committed stylesheet holds variables and keywords only      | [`src/test/coldlight/generated.test.ts`](../../src/test/coldlight/generated.test.ts)               |
-| The resolver is pure and refuses unknown names                  | [`src/test/coldlight/resolver.test.ts`](../../src/test/coldlight/resolver.test.ts)                 |
-| Every component passes the UI contract and sets no color inline | [`src/test/coldlight/components.test.tsx`](../../src/test/coldlight/components.test.tsx)           |
-| A `style` prop carries variables only                           | `style/inline-style`; [`fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)     |
+| Must                                                            | Check                                                                                                        |
+| --------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| A recipe holds names only, in the right shape                   | RF300, RF301; [`renderforge-recipes.test.ts`](../../src/test/devtools/renderforge-recipes.test.ts)           |
+| A transition names what its part sets and reads typed tokens    | RF302, RF303; same test, and [`motion-generated.test.ts`](../../src/test/coldlight/motion-generated.test.ts) |
+| The committed stylesheet holds variables and keywords only      | [`src/test/coldlight/generated.test.ts`](../../src/test/coldlight/generated.test.ts)                         |
+| The resolver is pure and refuses unknown names                  | [`src/test/coldlight/resolver.test.ts`](../../src/test/coldlight/resolver.test.ts)                           |
+| Every component passes the UI contract and sets no color inline | [`src/test/coldlight/components.test.tsx`](../../src/test/coldlight/components.test.tsx)                     |
+| A `style` prop carries variables only                           | `style/inline-style`; [`fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)               |

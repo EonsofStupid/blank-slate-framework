@@ -50,19 +50,19 @@ A token has `$value`; `$type` is set on the token or inherited from its group. A
 | Semantic  | `tokens/semantic/`  | Always a reference to another token                                |
 | Component | `tokens/component/` | Scoped to one kind, named by its top-level key. Always a reference |
 
-| Id           | Name                       | Enforced by                                         |
-| ------------ | -------------------------- | --------------------------------------------------- |
-| RF001        | primitive-no-reference     | the `renderforge/validate` preprocessor             |
-| RF002        | semantic-must-reference    | same                                                |
-| RF003        | token-has-type             | same                                                |
-| RF004        | token-name-format          | same                                                |
-| RF005        | primitive-color-oklch      | same                                                |
-| RF006        | component-must-reference   | same                                                |
-| RF100        | token-build-failed         | Style Dictionary: a collision or a broken reference |
-| RF200        | palette-contrast-holds     | the chroma scale parser                             |
-| RF300, RF301 | recipe value, recipe shape | the component-rules and recipes formats             |
-| RF400 to 402 | section-style rules        | the section-style formats                           |
-| RF900        | generated-tokens-fresh     | `tokens:check`                                      |
+| Id           | Name                        | Enforced by                                         |
+| ------------ | --------------------------- | --------------------------------------------------- |
+| RF001        | primitive-no-reference      | the `renderforge/validate` preprocessor             |
+| RF002        | semantic-must-reference     | same                                                |
+| RF003        | token-has-type              | same                                                |
+| RF004        | token-name-format           | same                                                |
+| RF005        | primitive-color-oklch       | same                                                |
+| RF006        | component-must-reference    | same                                                |
+| RF100        | token-build-failed          | Style Dictionary: a collision or a broken reference |
+| RF200        | palette-contrast-holds      | the chroma scale parser                             |
+| RF300 to 303 | recipe value, shape, motion | the component-rules and recipes formats             |
+| RF400 to 402 | section-style rules         | the section-style formats                           |
+| RF900        | generated-tokens-fresh      | `tokens:check`                                      |
 
 Every failure names the rule id, the token or file, and the fix. The fixes are in [the rule registry](../../devtools/rules/registry.json).
 

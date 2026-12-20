@@ -52,7 +52,7 @@ The contracts are intentionally small so the boundary, registry and test harness
 
 ## Library adapters
 
-A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. Written so far: `aria`, `table` and `state` ([0027](../decisions/0027-table-and-state-adapters.md)). The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
+A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. Written so far: `aria`, `table`, `state` ([0027](../decisions/0027-table-and-state-adapters.md)) and [`motion`](../../src/adapters/motion/README.md). The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
 
 Check: lint rule `boundary/library-owner`. Style Dictionary is fenced the same way, to [`devtools/renderforge/`](../../devtools/renderforge/README.md).
 
