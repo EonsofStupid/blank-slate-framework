@@ -1,16 +1,16 @@
 // Motion that CSS cannot play: a spring in and out, and a move to a new place in the layout.
-// Every time, bounce and look is read from the generated tokens and handed to the motion adapter,
-// so this file holds names only. Reduced motion is the adapter's job; the time it falls back to
-// is the reduced-motion token.
+// Every time, bounce and look is read from the generated tokens and handed to ColdLight's own
+// motion engine (../motion), so this file holds names only. Reduced motion is the engine's job;
+// the time it falls back to is the reduced-motion token.
 import type { ReactNode } from "react";
+import { DURATIONS, NUMBERS } from "../generated/numbers";
 import {
   LayoutItem,
   LayoutScope,
   type PresenceLook,
   SpringPresence,
   type SpringTiming,
-} from "@/adapters/motion";
-import { DURATIONS, NUMBERS } from "../generated/numbers";
+} from "../motion";
 import type { Resolved } from "../resolver";
 
 /** The spring an element enters and leaves with. */

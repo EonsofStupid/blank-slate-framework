@@ -1,20 +1,9 @@
 // @vitest-environment node
 // This repository's committed motion against its own sources: every kind that times something
 // does so from tokens, neutralises its times under reduced motion, and no ColdLight file holds a
-// time or a curve. The motion library is fenced to its adapter.
-import { spawnSync } from "node:child_process";
-import {
-  copyFileSync,
-  mkdirSync,
-  mkdtempSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  statSync,
-  writeFileSync,
-} from "node:fs";
-import { tmpdir } from "node:os";
-import { dirname, join, resolve } from "node:path";
+// time or a curve. No animation library is installed or imported: ColdLight plays motion itself.
+import { readdirSync, readFileSync, statSync } from "node:fs";
+import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 import { DURATIONS, EASINGS } from "@/lib/coldlight/generated/numbers";
@@ -119,48 +108,29 @@ describe("motion: no ColdLight file holds a time or a curve", () => {
   });
 });
 
-describe("motion: the library is fenced to its adapter", () => {
-  const lint = (path: string) => {
-    const root = mkdtempSync(join(tmpdir(), "motion-fence-"));
-    try {
-      copyFileSync(resolve("biome.json"), join(root, "biome.json"));
-      mkdirSync(dirname(join(root, path)), { recursive: true });
-      writeFileSync(
-        join(root, path),
-        'import { motion } from "motion/react";\nexport const m = motion;\n',
-      );
-      const run = spawnSync(
-        resolve("node_modules/.bin/biome"),
-        ["lint", "--colors=off", "--vcs-enabled=false", path],
-        { cwd: root, encoding: "utf8" },
-      );
-      return { passed: run.status === 0, output: `${run.stdout}\n${run.stderr}` };
-    } finally {
-      rmSync(root, { recursive: true, force: true });
-    }
+describe("motion: ColdLight plays it natively, with no animation library", () => {
+  const LIBRARIES = /from "(motion|framer-motion|motion-dom|motion-utils)(\/[a-z-]+)?"/;
+  const manifest = JSON.parse(readFileSync("package.json", "utf8")) as {
+    dependencies?: Record<string, string>;
+    devDependencies?: Record<string, string>;
   };
 
-  it.each([
-    "src/lib/coldlight/primitives/leak.tsx",
-    "src/routes/leak.tsx",
-    "src/domain/a/b/ui/X.tsx",
-  ])("blocks motion in %s", (path) => {
-    const result = lint(path);
-    expect(result.passed).toBe(false);
-    expect(result.output).toContain("[bebop:boundary/library-owner]");
+  it("lists no animation library in package.json", () => {
+    const names = Object.keys({ ...manifest.dependencies, ...manifest.devDependencies });
+    expect(names.filter((name) => /^(motion|framer-motion)$/.test(name))).toEqual([]);
   });
 
-  it("lets the adapter import it", () => {
-    expect(lint("src/adapters/motion/index.tsx").passed).toBe(true);
-  });
-
-  it("is imported by the adapter alone in this repository", () => {
+  it("imports no animation library anywhere in the source", () => {
     const importers = files("src").filter(
       (file) =>
         /\.tsx?$/.test(file) &&
         !file.startsWith("src/test/") &&
-        /from "(motion|framer-motion)(\/[a-z-]+)?"/.test(readFileSync(file, "utf8")),
+        LIBRARIES.test(readFileSync(file, "utf8")),
     );
-    expect(importers).toEqual(["src/adapters/motion/index.tsx"]);
+    expect(importers).toEqual([]);
+  });
+
+  it("has no motion adapter folder left to import", () => {
+    expect(() => statSync("src/adapters/motion")).toThrow();
   });
 });

@@ -1,11 +1,11 @@
-// The motion adapter and the one pattern that uses it, whole chain: generated tokens go in, a
-// person presses a button, a card springs out or the cards glide to a new order. The spring's
-// look is proven in the browser, not here: jsdom runs no layout.
+// ColdLight's motion engine and the one pattern that uses it, whole chain: generated tokens go in,
+// a person presses a button, a card springs out or the cards glide to a new order. jsdom runs no
+// layout and has no Web Animations API, so here every motion finishes at once; the engine's
+// maths and its playing are proven in motion-engine.test.tsx.
 import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-
-import { SpringPresence, springTransition } from "@/adapters/motion";
 import { DURATIONS, NUMBERS } from "@/lib/coldlight/generated/numbers";
+import { planMotion, SpringPresence } from "@/lib/coldlight/motion";
 import { MotionStack, UNITS as PATTERNS } from "@/lib/coldlight/patterns";
 import {
   HIDDEN,
@@ -39,20 +39,19 @@ describe("motion: timing comes from the tokens", () => {
     expect(HIDDEN.scale).toBeLessThan(SHOWN.scale);
   });
 
-  it("plays a spring, and a tween of the reduced length when less motion is asked for", () => {
-    expect(springTransition(PRESENCE_SPRING, REDUCED_SECONDS, false)).toEqual({
-      type: "spring",
-      visualDuration: PRESENCE_SPRING.seconds,
-      bounce: PRESENCE_SPRING.bounce,
+  it("plays a spring, and the reduced length without movement when less motion is asked for", () => {
+    expect(planMotion(PRESENCE_SPRING, REDUCED_SECONDS, false)).toEqual({
+      kind: "spring",
+      timing: PRESENCE_SPRING,
     });
-    expect(springTransition(PRESENCE_SPRING, REDUCED_SECONDS, true)).toEqual({
-      type: "tween",
-      duration: 0,
+    expect(planMotion(PRESENCE_SPRING, REDUCED_SECONDS, true)).toEqual({
+      kind: "reduced",
+      seconds: 0,
     });
   });
 });
 
-describe("motion: the adapter", () => {
+describe("motion: the engine in React", () => {
   it("keeps a leaving child in the page until it has left, then removes it", async () => {
     const draw = (show: boolean) => (
       <SpringPresence
@@ -69,7 +68,7 @@ describe("motion: the adapter", () => {
     const { rerender } = render(draw(true));
     const holder = screen.getByText("Here").parentElement as HTMLElement;
     expect(holder).toHaveAttribute("data-cl-component", "card");
-    // No inline style but what the library plays.
+    // No inline style but what the engine plays.
     expect(holder.getAttribute("style") ?? "").not.toMatch(/color|px|rem/);
     rerender(draw(false));
     await waitFor(() => expect(screen.queryByText("Here")).toBeNull(), { timeout: 3000 });

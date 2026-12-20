@@ -267,9 +267,6 @@ src/
         memory.ts
       contract.ts
       index.ts
-    motion/
-      README.md
-      index.tsx
     pacing/
       README.md
     state/
@@ -412,6 +409,14 @@ src/
           ripple.png
           tiles.svg
         README.md
+      motion/
+        README.md
+        flip.ts
+        index.ts
+        play.ts
+        presence.ts
+        react.tsx
+        spring.ts
       patterns/
         README.md
         hue-preview.tsx
@@ -474,6 +479,7 @@ src/
       kinds.test.tsx
       layout.test.tsx
       media.test.tsx
+      motion-engine.test.tsx
       motion-generated.test.ts
       motion-reduced.test.tsx
       motion.test.tsx

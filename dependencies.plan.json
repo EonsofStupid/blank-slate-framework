@@ -137,11 +137,6 @@
       "where": "tooling",
       "reason": "The browser environment the test runner loads."
     },
-    "motion": {
-      "plan": "wrap",
-      "where": "src/adapters/motion/",
-      "reason": "Installed and unused; wrap behind the adapter, generate CSS for what CSS can animate, and move to the owner's own code and mirror fork over time."
-    },
     "nitro": {
       "plan": "keep",
       "where": "platform",
