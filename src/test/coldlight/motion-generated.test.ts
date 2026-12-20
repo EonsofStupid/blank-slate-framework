@@ -53,8 +53,11 @@ describe("generated motion: the component stylesheet", () => {
 
   it("opens and closes the select's popover with enter and exit looks", () => {
     const popover = '[data-cl-component="select"][data-cl-part="popover"]';
-    expect(recipe("select").parts.popover?.enter).toBeDefined();
-    expect(recipe("select").parts.popover?.exit).toBeDefined();
+    const { popover: part } = recipe("select").parts as {
+      popover?: { enter?: object; exit?: object };
+    };
+    expect(part?.enter).toBeDefined();
+    expect(part?.exit).toBeDefined();
     expect(RULES).toContain(`  ${popover}[data-entering] {`);
     expect(RULES).toContain(`  ${popover}[data-exiting] {`);
     expect(RULES).toContain(`  @starting-style {\n    ${popover} {`);
