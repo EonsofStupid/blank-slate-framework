@@ -427,3 +427,155 @@ describe("renderforge recipes: through BeBop", () => {
     expect(result.xml).toContain("it never holds a number or a color");
   });
 });
+
+/** The throwaway project with motion tokens, and a card that transitions and enters. */
+const withMotion = (files: Record<string, Json>) => {
+  files["tokens/primitive/motion.json"] = {
+    duration: { $type: "duration", none: { $value: "0ms" }, quick: { $value: "120ms" } },
+    easing: { $type: "cubicBezier", out: { $value: [0, 0, 0, 1] } },
+  };
+  files["tokens/semantic/motion.json"] = {
+    motion: {
+      reduced: { duration: { $type: "duration", $value: "{duration.none}" } },
+      enter: {
+        duration: { $type: "duration", $value: "{duration.quick}" },
+        easing: { $type: "cubicBezier", $value: "{easing.out}" },
+      },
+    },
+  };
+  const card = (files[CARD] as { card: Json }).card;
+  Object.assign(card, {
+    time: { $type: "duration", $value: "{motion.enter.duration}" },
+    curve: { $type: "cubicBezier", $value: "{motion.enter.easing}" },
+  });
+  const recipe = recipeOf(files);
+  const root = recipe.parts.root as Part & { enter?: Json; exit?: Json };
+  Object.assign(root.base, {
+    "transition-property": "background-color, padding",
+    "transition-duration": "{card.time}",
+    "transition-timing-function": "{card.curve}",
+  });
+  root.enter = { padding: "{card.padding}" };
+  root.exit = { "background-color": "{card.background}" };
+};
+
+describe("renderforge recipes: motion", () => {
+  const root = '[data-cl-component="card"]:not([data-cl-part])';
+  const menu = '[data-cl-component="card"][data-cl-part="menu"]';
+
+  it("writes the transition as names and token variables, inside the one layer", () => {
+    const p = project(withMotion);
+    expect(p.cli("build").err).toBe("");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain("    transition-property: background-color, padding;");
+    expect(out).toContain("    transition-duration: var(--cl-card-time);");
+    expect(out).toContain("    transition-timing-function: var(--cl-card-curve);");
+    expect(out.match(/@layer/g)?.length).toBe(1);
+    expect(out.trimEnd().endsWith("}")).toBe(true);
+  });
+
+  it("writes enter as a [data-entering] rule and an @starting-style block, exit as [data-exiting]", () => {
+    const out = (() => {
+      const p = project(withMotion);
+      p.cli("build");
+      return p.read(RULES_CSS);
+    })();
+    expect(out).toContain(`  ${root}[data-entering] {\n    padding: var(--cl-card-padding);\n  }`);
+    expect(out).toContain(
+      `  @starting-style {\n    ${root} {\n      padding: var(--cl-card-padding);\n    }\n  }`,
+    );
+    expect(out).toContain(
+      `  ${root}[data-exiting] {\n    background-color: var(--cl-card-background);\n  }`,
+    );
+    // Enter and exit come after the base, so they win while they apply.
+    expect(out.indexOf(`  ${root} {`)).toBeLessThan(out.indexOf(`${root}[data-entering]`));
+  });
+
+  it("points every duration of the kind at the reduced-motion token under prefers-reduced-motion", () => {
+    const p = project(withMotion);
+    p.cli("build");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain(
+      `  @media (prefers-reduced-motion: reduce) {\n    ${root},\n    ${menu} {\n      --cl-card-time: var(--cl-motion-reduced-duration);\n    }\n  }`,
+    );
+    // Only durations: the curve is left alone.
+    const block = out.slice(out.indexOf("@media"));
+    expect(block).not.toContain("--cl-card-curve");
+    // The reduced block is last, so it wins over the declarations it re-points.
+    expect(out.lastIndexOf("--cl-card-time: var(--cl-motion-enter-duration)")).toBeLessThan(
+      out.indexOf("@media"),
+    );
+  });
+
+  it("writes no reduced-motion block for a project that times nothing", () => {
+    const p = project();
+    p.cli("build");
+    expect(p.read(RULES_CSS)).not.toContain("prefers-reduced-motion");
+  });
+
+  it.each([
+    ["a property the part never sets", "background-color, margin"],
+    ["a property named twice", "padding, padding"],
+    ["a value that is not a list of names", "all 120ms"],
+    ["a token reference", "{card.padding}"],
+  ])("RF302: transition-property with %s fails with its path", (_label, value) => {
+    const p = project((files) => {
+      withMotion(files);
+      rootOf(files).base["transition-property"] = value;
+    });
+    const run = p.cli("build");
+    expect(run.status).toBe(1);
+    expect(run.err).toContain("[RF302] recipe-transition-property-is-set");
+    expect(p.sarif()).toEqual([
+      `RF302 ${RECIPE_FILE} Token card.root.base.transition-property breaks recipe-transition-property-is-set.`,
+    ]);
+    expect(() => p.read(RULES_CSS)).toThrow();
+  });
+
+  it.each([
+    ["a duration read from a dimension token", "transition-duration", "{card.padding}"],
+    ["a curve read from a duration token", "transition-timing-function", "{card.time}"],
+  ])("RF303: %s fails with its path", (_label, property, value) => {
+    const p = project((files) => {
+      withMotion(files);
+      rootOf(files).base[property] = value;
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toEqual([
+      `RF303 ${RECIPE_FILE} Token card.root.base.${property} breaks recipe-motion-token-typed.`,
+    ]);
+  });
+
+  it("RF300: a raw duration or curve in a recipe fails", () => {
+    for (const value of ["120ms", "0.2s", "ease-in-out", "cubic-bezier(0, 0, 1, 1)"]) {
+      const p = project((files) => {
+        withMotion(files);
+        rootOf(files).base["transition-duration"] = value;
+      });
+      expect(p.sarif(), value).toEqual([
+        `RF300 ${RECIPE_FILE} Token card.root.base.transition-duration breaks recipe-value-is-component-token.`,
+      ]);
+    }
+  });
+
+  it("RF303: a kind that holds a duration with no reduced-motion token fails", () => {
+    const p = project((files) => {
+      withMotion(files);
+      const semantic = files["tokens/semantic/motion.json"] as { motion: { reduced?: Json } };
+      delete semantic.motion.reduced;
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toContain(
+      `RF303 ${RECIPE_FILE} Token card.reduced-motion breaks recipe-motion-token-typed.`,
+    );
+  });
+
+  it("RF301: enter that is not an object of declarations fails", () => {
+    const p = project((files) => {
+      withMotion(files);
+      (rootOf(files) as Part & { enter: unknown }).enter = "fade";
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toContain(`RF301 ${RECIPE_FILE} Token card breaks recipe-shape.`);
+  });
+});

@@ -18,7 +18,10 @@
         "border-block-end-width": "{link.line-width}",
         "border-block-end-color": "{link.line}",
         "cursor": "pointer",
-        "outline-style": "none"
+        "outline-style": "none",
+        "transition-property": "color, background-color, border-block-end-color",
+        "transition-duration": "{link.motion-duration}",
+        "transition-timing-function": "{link.motion-easing}"
       },
       "states": {
         "hovered": {

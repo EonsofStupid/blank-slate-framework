@@ -111,6 +111,38 @@
     "edge-dark": {
       "$type": "color",
       "$value": "{material.edge-dark}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.focus.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.focus.easing}"
+    },
+    "popover-enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "popover-enter-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "popover-exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.exit.duration}"
+    },
+    "popover-exit-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.exit.easing}"
+    },
+    "popover-hidden-strength": {
+      "$type": "number",
+      "$value": "{motion.hidden.strength}"
+    },
+    "popover-hidden-scale": {
+      "$type": "number",
+      "$value": "{motion.hidden.scale}"
     }
   }
 }

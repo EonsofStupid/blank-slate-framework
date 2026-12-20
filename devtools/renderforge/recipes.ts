@@ -6,7 +6,16 @@ import { basename, join } from "node:path";
 import { type } from "arktype";
 import { formattedVariables } from "style-dictionary/utils";
 import { HEADER } from "./formats.ts";
-import { formatViolations, type Violation } from "./rules.ts";
+import {
+  isMotionProperty,
+  MOTION_PROPERTY_TYPES,
+  REDUCED_MOTION_TOKEN,
+  reducedMotionLines,
+  TRANSITION_PROPERTY,
+  transitionList,
+  typeOf,
+} from "./motion.ts";
+import { formatViolations, type RuleId, type Violation } from "./rules.ts";
 import { tierOf } from "./validate.ts";
 
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
@@ -55,6 +64,10 @@ const Part = type({
   "base?": Declarations,
   "states?": { "[string]": Declarations },
   "variants?": { "[string]": { "[string]": Block } },
+  // What the part looks like before it has entered and once it is leaving. A transition on the
+  // part plays between these and its base.
+  "enter?": Declarations,
+  "exit?": Declarations,
 });
 export const Recipe = type({
   component: NAME,
@@ -68,6 +81,8 @@ interface Token {
   name: string;
   path: string[];
   filePath?: string;
+  $type?: string;
+  type?: string;
   original?: { $value?: unknown };
 }
 interface Dictionary {
@@ -82,7 +97,7 @@ export interface LoadedRecipe {
 
 class Collector {
   readonly violations: Violation[] = [];
-  add(rule: "RF300" | "RF301", path: string, file: string) {
+  add(rule: Extract<RuleId, `RF30${number}`>, path: string, file: string) {
     this.violations.push({ rule, path, file });
   }
   finish() {
@@ -138,6 +153,22 @@ function cssOf(value: string, vars: Map<string, string>): string | undefined {
   return args.every((arg) => arg !== undefined) ? fn(args as string[]) : undefined;
 }
 
+/** Every property a part sets anywhere, apart from the ones that only describe a transition. */
+function propertiesOf(shape: Recipe["parts"][string]): Set<string> {
+  const blocks = [
+    shape.base,
+    shape.enter,
+    shape.exit,
+    ...Object.values(shape.states ?? {}),
+    ...Object.values(shape.variants ?? {}).flatMap((values) =>
+      Object.values(values).flatMap((block) => [block.base, ...Object.values(block.states ?? {})]),
+    ),
+  ];
+  return new Set(
+    blocks.flatMap((block) => Object.keys(block ?? {})).filter((name) => !isMotionProperty(name)),
+  );
+}
+
 const selectorOf = (component: string, part: string) =>
   part === "root"
     ? `[data-cl-component="${component}"]:not([data-cl-part])`
@@ -149,7 +180,7 @@ export function componentRulesFormat({
   options,
 }: {
   dictionary: Dictionary;
-  options: { recipes?: string; usesDtcg?: boolean };
+  options: { recipes?: string; usesDtcg?: boolean; reducedMotion?: string };
 }): string {
   const recipes = loadRecipes(options.recipes ?? "tokens/recipes");
   const problems = new Collector();
@@ -157,15 +188,40 @@ export function componentRulesFormat({
   const rule = (selector: string, lines: string[]) => {
     if (lines.length > 0) out.push(`  ${selector} {`, ...lines, "  }");
   };
+  // A rule one level down, inside an at-rule that is itself inside the layer.
+  const nested = (selector: string, lines: string[]) =>
+    lines.length > 0 ? [`    ${selector} {`, ...lines.map((line) => `  ${line}`), "    }"] : [];
+  const reducedPath = options.reducedMotion ?? REDUCED_MOTION_TOKEN;
+  const reduced = dictionary.allTokens.find(
+    (token) => token.path.join(".") === reducedPath && tierOf(token.filePath) !== "component",
+  );
+  const reducedMotion: string[] = [];
 
   for (const { file, recipe } of recipes) {
     const { component } = recipe;
     const tokens = componentTokens(dictionary, component);
     const vars = new Map(tokens.map((token) => [token.path.join("."), token.name]));
-    const declare = (declarations: Record<string, string> | undefined, path: string) =>
+    const types = new Map(tokens.map((token) => [token.path.join("."), typeOf(token)]));
+    const declare = (
+      declarations: Record<string, string> | undefined,
+      path: string,
+      set: ReadonlySet<string>,
+    ) =>
       Object.entries(declarations ?? {}).flatMap(([property, value]) => {
+        const at = `${path}.${property}`;
+        // A transition lists names, not values: every one is a property this part sets.
+        if (property === TRANSITION_PROPERTY) {
+          const list = transitionList(value, set);
+          if (!list || list.unset.length > 0) problems.add("RF302", at, file);
+          return list && list.unset.length === 0 ? [`    ${property}: ${list.css};`] : [];
+        }
         const css = NAME.test(property) ? cssOf(value, vars) : undefined;
-        if (css === undefined) problems.add("RF300", `${path}.${property}`, file);
+        if (css === undefined) problems.add("RF300", at, file);
+        // A time reads a duration token and a curve reads a cubicBezier token, never another type.
+        const wanted = MOTION_PROPERTY_TYPES[property];
+        const given = types.get(REFERENCE.exec(value)?.[1] ?? "");
+        if (css !== undefined && wanted !== undefined && given !== wanted)
+          problems.add("RF303", at, file);
         return css === undefined ? [] : [`    ${property}: ${css};`];
       });
     const stateOf = (state: string, path: string) => {
@@ -191,11 +247,12 @@ export function componentRulesFormat({
       if (!NAME.test(part)) problems.add("RF301", `${component}.${part}`, file);
       const selector = selectorOf(component, part);
       const at = `${component}.${part}`;
-      rule(selector, declare(shape.base, `${at}.base`));
+      const set = propertiesOf(shape);
+      rule(selector, declare(shape.base, `${at}.base`, set));
       for (const [state, declarations] of Object.entries(shape.states ?? {}))
         rule(
           selector + stateOf(state, `${at}.states.${state}`),
-          declare(declarations, `${at}.states.${state}`),
+          declare(declarations, `${at}.states.${state}`, set),
         );
       for (const [axis, values] of Object.entries(shape.variants ?? {})) {
         if (!NAME.test(axis)) problems.add("RF301", `${at}.variants.${axis}`, file);
@@ -203,17 +260,35 @@ export function componentRulesFormat({
           const variant = `${selector}[data-${axis}="${value}"]`;
           const where = `${at}.variants.${axis}.${value}`;
           if (!NAME.test(value)) problems.add("RF301", where, file);
-          rule(variant, declare(block.base, `${where}.base`));
+          rule(variant, declare(block.base, `${where}.base`, set));
           for (const [state, declarations] of Object.entries(block.states ?? {}))
             rule(
               variant + stateOf(state, `${where}.states.${state}`),
-              declare(declarations, `${where}.states.${state}`),
+              declare(declarations, `${where}.states.${state}`, set),
             );
         }
       }
+      // Entering: React Aria marks the element while it prepares, and @starting-style covers an
+      // element nothing marks. Leaving: React Aria keeps the element until its transition ends.
+      const enter = declare(shape.enter, `${at}.enter`, set);
+      rule(`${selector}[data-entering]`, enter);
+      rule(`${selector}[data-exiting]`, declare(shape.exit, `${at}.exit`, set));
+      if (enter.length > 0) out.push("  @starting-style {", ...nested(selector, enter), "  }");
     }
+
+    // Less motion: every duration the kind holds is pointed at the reduced-motion token, on the
+    // same elements that declare it, so nothing the kind times can outlast the person's setting.
+    const durations = tokens.filter((token) => typeOf(token) === "duration");
+    if (durations.length > 0 && (!reduced || typeOf(reduced) !== "duration"))
+      problems.add("RF303", `${component}.reduced-motion`, file);
+    else if (durations.length > 0 && reduced)
+      reducedMotion.push(
+        ...nested(holders.join(",\n    "), reducedMotionLines(durations, reduced)),
+      );
   }
   problems.finish();
+  if (reducedMotion.length > 0)
+    out.push("  @media (prefers-reduced-motion: reduce) {", ...reducedMotion, "  }");
   return `${[...out, "}"].join("\n")}\n`;
 }
 

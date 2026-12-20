@@ -22,7 +22,10 @@
         "padding-block": "{select.padding-block}",
         "outline-style": "none",
         "cursor": "pointer",
-        "box-shadow": "depth({select.edge}, {select.edge-light}, {select.edge-dark}, {select.shadow-x}, {select.shadow-y}, {select.shadow-blur}, {select.shadow-color})"
+        "box-shadow": "depth({select.edge}, {select.edge-light}, {select.edge-dark}, {select.shadow-x}, {select.shadow-y}, {select.shadow-blur}, {select.shadow-color})",
+        "transition-property": "background-color, border-color, outline-color, box-shadow",
+        "transition-duration": "{select.motion-duration}",
+        "transition-timing-function": "{select.motion-easing}"
       },
       "states": {
         "focused": {
@@ -48,7 +51,20 @@
         "font-size": "{select.size}",
         "backdrop-filter": "blur({select.material-blur})",
         "box-shadow": "depth({select.edge}, {select.edge-light}, {select.edge-dark}, {select.shadow-x}, {select.shadow-y}, {select.shadow-blur}, {select.shadow-color})",
-        "font-family": "{select.popover-font}"
+        "font-family": "{select.popover-font}",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{select.popover-enter-duration}",
+        "transition-timing-function": "{select.popover-enter-easing}"
+      },
+      "enter": {
+        "opacity": "{select.popover-hidden-strength}",
+        "scale": "{select.popover-hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{select.popover-hidden-strength}",
+        "scale": "{select.popover-hidden-scale}",
+        "transition-duration": "{select.popover-exit-duration}",
+        "transition-timing-function": "{select.popover-exit-easing}"
       }
     },
     "item": {
@@ -58,7 +74,10 @@
         "padding-block": "{select.padding-block}",
         "border-radius": "{select.radius}",
         "cursor": "pointer",
-        "outline-style": "none"
+        "outline-style": "none",
+        "transition-property": "background-color",
+        "transition-duration": "{select.motion-duration}",
+        "transition-timing-function": "{select.motion-easing}"
       },
       "states": {
         "focused": {

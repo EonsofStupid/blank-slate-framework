@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1102,
+  "count": 1159,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -69,6 +69,33 @@
       "tier": "primitive",
       "path": "blur.soft",
       "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
+      "name": "cl-bounce-lively",
+      "cssVar": "--cl-bounce-lively",
+      "type": "number",
+      "tier": "primitive",
+      "path": "bounce.lively",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-bounce-none",
+      "cssVar": "--cl-bounce-none",
+      "type": "number",
+      "tier": "primitive",
+      "path": "bounce.none",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-bounce-soft",
+      "cssVar": "--cl-bounce-soft",
+      "type": "number",
+      "tier": "primitive",
+      "path": "bounce.soft",
+      "source": "tokens/primitive/motion.json",
       "references": []
     },
     {
@@ -270,6 +297,28 @@
       ]
     },
     {
+      "name": "cl-button-motion-duration",
+      "cssVar": "--cl-button-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "button.motion-duration",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.hover.duration}"
+      ]
+    },
+    {
+      "name": "cl-button-motion-easing",
+      "cssVar": "--cl-button-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "button.motion-easing",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.hover.easing}"
+      ]
+    },
+    {
       "name": "cl-button-padding-block",
       "cssVar": "--cl-button-padding-block",
       "type": "dimension",
@@ -289,6 +338,39 @@
       "source": "tokens/component/button.json",
       "references": [
         "{size.5}"
+      ]
+    },
+    {
+      "name": "cl-button-press-duration",
+      "cssVar": "--cl-button-press-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "button.press-duration",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.duration}"
+      ]
+    },
+    {
+      "name": "cl-button-press-easing",
+      "cssVar": "--cl-button-press-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "button.press-easing",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.easing}"
+      ]
+    },
+    {
+      "name": "cl-button-press-scale",
+      "cssVar": "--cl-button-press-scale",
+      "type": "number",
+      "tier": "component",
+      "path": "button.press-scale",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.scale}"
       ]
     },
     {
@@ -435,6 +517,17 @@
       ]
     },
     {
+      "name": "cl-card-hidden-strength",
+      "cssVar": "--cl-card-hidden-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "card.hidden-strength",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.hidden.strength}"
+      ]
+    },
+    {
       "name": "cl-card-line",
       "cssVar": "--cl-card-line",
       "type": "color",
@@ -465,6 +558,28 @@
       "source": "tokens/component/card.json",
       "references": [
         "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-card-motion-duration",
+      "cssVar": "--cl-card-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "card.motion-duration",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.enter.duration}"
+      ]
+    },
+    {
+      "name": "cl-card-motion-easing",
+      "cssVar": "--cl-card-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "card.motion-easing",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.enter.easing}"
       ]
     },
     {
@@ -3993,11 +4108,92 @@
       "references": []
     },
     {
+      "name": "cl-duration-brisk",
+      "cssVar": "--cl-duration-brisk",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.brisk",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
       "name": "cl-duration-fast",
       "cssVar": "--cl-duration-fast",
       "type": "duration",
       "tier": "primitive",
       "path": "duration.fast",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-duration-long",
+      "cssVar": "--cl-duration-long",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.long",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-duration-none",
+      "cssVar": "--cl-duration-none",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.none",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-duration-slow",
+      "cssVar": "--cl-duration-slow",
+      "type": "duration",
+      "tier": "primitive",
+      "path": "duration.slow",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-easing-accelerate",
+      "cssVar": "--cl-easing-accelerate",
+      "type": "cubicBezier",
+      "tier": "primitive",
+      "path": "easing.accelerate",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-easing-decelerate",
+      "cssVar": "--cl-easing-decelerate",
+      "type": "cubicBezier",
+      "tier": "primitive",
+      "path": "easing.decelerate",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-easing-linear",
+      "cssVar": "--cl-easing-linear",
+      "type": "cubicBezier",
+      "tier": "primitive",
+      "path": "easing.linear",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-easing-overshoot",
+      "cssVar": "--cl-easing-overshoot",
+      "type": "cubicBezier",
+      "tier": "primitive",
+      "path": "easing.overshoot",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-easing-standard",
+      "cssVar": "--cl-easing-standard",
+      "type": "cubicBezier",
+      "tier": "primitive",
+      "path": "easing.standard",
       "source": "tokens/primitive/motion.json",
       "references": []
     },
@@ -7122,6 +7318,28 @@
       ]
     },
     {
+      "name": "cl-link-motion-duration",
+      "cssVar": "--cl-link-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "link.motion-duration",
+      "source": "tokens/component/link.json",
+      "references": [
+        "{motion.hover.duration}"
+      ]
+    },
+    {
+      "name": "cl-link-motion-easing",
+      "cssVar": "--cl-link-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "link.motion-easing",
+      "source": "tokens/component/link.json",
+      "references": [
+        "{motion.hover.easing}"
+      ]
+    },
+    {
       "name": "cl-link-padding-block",
       "cssVar": "--cl-link-padding-block",
       "type": "dimension",
@@ -7237,6 +7455,237 @@
       "path": "measure.wheel-outer",
       "source": "tokens/primitive/size.json",
       "references": []
+    },
+    {
+      "name": "cl-motion-emphasis-duration",
+      "cssVar": "--cl-motion-emphasis-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.emphasis.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.slow}"
+      ]
+    },
+    {
+      "name": "cl-motion-emphasis-easing",
+      "cssVar": "--cl-motion-emphasis-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.emphasis.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.overshoot}"
+      ]
+    },
+    {
+      "name": "cl-motion-enter-duration",
+      "cssVar": "--cl-motion-enter-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.enter.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.base}"
+      ]
+    },
+    {
+      "name": "cl-motion-enter-easing",
+      "cssVar": "--cl-motion-enter-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.enter.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.decelerate}"
+      ]
+    },
+    {
+      "name": "cl-motion-exit-duration",
+      "cssVar": "--cl-motion-exit-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.exit.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.fast}"
+      ]
+    },
+    {
+      "name": "cl-motion-exit-easing",
+      "cssVar": "--cl-motion-exit-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.exit.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.accelerate}"
+      ]
+    },
+    {
+      "name": "cl-motion-focus-duration",
+      "cssVar": "--cl-motion-focus-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.focus.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.fast}"
+      ]
+    },
+    {
+      "name": "cl-motion-focus-easing",
+      "cssVar": "--cl-motion-focus-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.focus.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.standard}"
+      ]
+    },
+    {
+      "name": "cl-motion-hidden-scale",
+      "cssVar": "--cl-motion-hidden-scale",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.hidden.scale",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.shrunk}"
+      ]
+    },
+    {
+      "name": "cl-motion-hidden-strength",
+      "cssVar": "--cl-motion-hidden-strength",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.hidden.strength",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.hidden}"
+      ]
+    },
+    {
+      "name": "cl-motion-hover-duration",
+      "cssVar": "--cl-motion-hover-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.hover.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.fast}"
+      ]
+    },
+    {
+      "name": "cl-motion-hover-easing",
+      "cssVar": "--cl-motion-hover-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.hover.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.standard}"
+      ]
+    },
+    {
+      "name": "cl-motion-layout-bounce",
+      "cssVar": "--cl-motion-layout-bounce",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.layout.bounce",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{bounce.none}"
+      ]
+    },
+    {
+      "name": "cl-motion-layout-duration",
+      "cssVar": "--cl-motion-layout-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.layout.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.base}"
+      ]
+    },
+    {
+      "name": "cl-motion-press-duration",
+      "cssVar": "--cl-motion-press-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.press.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.brisk}"
+      ]
+    },
+    {
+      "name": "cl-motion-press-easing",
+      "cssVar": "--cl-motion-press-easing",
+      "type": "cubicBezier",
+      "tier": "semantic",
+      "path": "motion.press.easing",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{easing.standard}"
+      ]
+    },
+    {
+      "name": "cl-motion-press-scale",
+      "cssVar": "--cl-motion-press-scale",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.press.scale",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.pressed}"
+      ]
+    },
+    {
+      "name": "cl-motion-reduced-duration",
+      "cssVar": "--cl-motion-reduced-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.reduced.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.none}"
+      ]
+    },
+    {
+      "name": "cl-motion-shown-strength",
+      "cssVar": "--cl-motion-shown-strength",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.shown.strength",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.shown}"
+      ]
+    },
+    {
+      "name": "cl-motion-spring-bounce",
+      "cssVar": "--cl-motion-spring-bounce",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.spring.bounce",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{bounce.soft}"
+      ]
+    },
+    {
+      "name": "cl-motion-spring-duration",
+      "cssVar": "--cl-motion-spring-duration",
+      "type": "duration",
+      "tier": "semantic",
+      "path": "motion.spring.duration",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{duration.slow}"
+      ]
     },
     {
       "name": "cl-offset-lg",
@@ -9180,6 +9629,42 @@
       ]
     },
     {
+      "name": "cl-presence-hidden",
+      "cssVar": "--cl-presence-hidden",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.hidden",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-presence-pressed",
+      "cssVar": "--cl-presence-pressed",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.pressed",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-presence-shown",
+      "cssVar": "--cl-presence-shown",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.shown",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-presence-shrunk",
+      "cssVar": "--cl-presence-shrunk",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.shrunk",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
       "name": "cl-radius-full",
       "cssVar": "--cl-radius-full",
       "type": "dimension",
@@ -9644,6 +10129,28 @@
       ]
     },
     {
+      "name": "cl-select-motion-duration",
+      "cssVar": "--cl-select-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.motion-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.focus.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-motion-easing",
+      "cssVar": "--cl-select-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.motion-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.focus.easing}"
+      ]
+    },
+    {
       "name": "cl-select-padding-block",
       "cssVar": "--cl-select-padding-block",
       "type": "dimension",
@@ -9677,6 +10184,50 @@
       ]
     },
     {
+      "name": "cl-select-popover-enter-duration",
+      "cssVar": "--cl-select-popover-enter-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.popover-enter-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.enter.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-enter-easing",
+      "cssVar": "--cl-select-popover-enter-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.popover-enter-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.enter.easing}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-exit-duration",
+      "cssVar": "--cl-select-popover-exit-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.popover-exit-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.exit.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-exit-easing",
+      "cssVar": "--cl-select-popover-exit-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.popover-exit-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.exit.easing}"
+      ]
+    },
+    {
       "name": "cl-select-popover-font",
       "cssVar": "--cl-select-popover-font",
       "type": "fontFamily",
@@ -9685,6 +10236,28 @@
       "source": "tokens/component/select.json",
       "references": [
         "{type.family}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-hidden-scale",
+      "cssVar": "--cl-select-popover-hidden-scale",
+      "type": "number",
+      "tier": "component",
+      "path": "select.popover-hidden-scale",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.hidden.scale}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-hidden-strength",
+      "cssVar": "--cl-select-popover-hidden-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "select.popover-hidden-strength",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.hidden.strength}"
       ]
     },
     {
@@ -10600,6 +11173,28 @@
       "source": "tokens/component/text-field.json",
       "references": [
         "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-text-field-motion-duration",
+      "cssVar": "--cl-text-field-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "text-field.motion-duration",
+      "source": "tokens/component/text-field.json",
+      "references": [
+        "{motion.focus.duration}"
+      ]
+    },
+    {
+      "name": "cl-text-field-motion-easing",
+      "cssVar": "--cl-text-field-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "text-field.motion-easing",
+      "source": "tokens/component/text-field.json",
+      "references": [
+        "{motion.focus.easing}"
       ]
     },
     {

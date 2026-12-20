@@ -7,6 +7,9 @@ export type TokenName =
   | "cl-blur-glow"
   | "cl-blur-none"
   | "cl-blur-soft"
+  | "cl-bounce-lively"
+  | "cl-bounce-none"
+  | "cl-bounce-soft"
   | "cl-button-accent-background"
   | "cl-button-accent-background-hover"
   | "cl-button-accent-background-pressed"
@@ -25,8 +28,13 @@ export type TokenName =
   | "cl-button-line"
   | "cl-button-line-width"
   | "cl-button-material-strength"
+  | "cl-button-motion-duration"
+  | "cl-button-motion-easing"
   | "cl-button-padding-block"
   | "cl-button-padding-inline"
+  | "cl-button-press-duration"
+  | "cl-button-press-easing"
+  | "cl-button-press-scale"
   | "cl-button-radius"
   | "cl-button-shadow-blur"
   | "cl-button-shadow-color"
@@ -40,9 +48,12 @@ export type TokenName =
   | "cl-card-edge-dark"
   | "cl-card-edge-light"
   | "cl-card-font"
+  | "cl-card-hidden-strength"
   | "cl-card-line"
   | "cl-card-line-width"
   | "cl-card-material-strength"
+  | "cl-card-motion-duration"
+  | "cl-card-motion-easing"
   | "cl-card-padding"
   | "cl-card-radius"
   | "cl-card-shadow-blur"
@@ -430,7 +441,16 @@ export type TokenName =
   | "cl-depth-offset-x"
   | "cl-depth-offset-y"
   | "cl-duration-base"
+  | "cl-duration-brisk"
   | "cl-duration-fast"
+  | "cl-duration-long"
+  | "cl-duration-none"
+  | "cl-duration-slow"
+  | "cl-easing-accelerate"
+  | "cl-easing-decelerate"
+  | "cl-easing-linear"
+  | "cl-easing-overshoot"
+  | "cl-easing-standard"
   | "cl-focus-color"
   | "cl-font-family-mono"
   | "cl-font-family-sans"
@@ -763,6 +783,8 @@ export type TokenName =
   | "cl-link-hover"
   | "cl-link-line"
   | "cl-link-line-width"
+  | "cl-link-motion-duration"
+  | "cl-link-motion-easing"
   | "cl-link-padding-block"
   | "cl-link-padding-inline"
   | "cl-link-radius"
@@ -774,6 +796,27 @@ export type TokenName =
   | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-motion-emphasis-duration"
+  | "cl-motion-emphasis-easing"
+  | "cl-motion-enter-duration"
+  | "cl-motion-enter-easing"
+  | "cl-motion-exit-duration"
+  | "cl-motion-exit-easing"
+  | "cl-motion-focus-duration"
+  | "cl-motion-focus-easing"
+  | "cl-motion-hidden-scale"
+  | "cl-motion-hidden-strength"
+  | "cl-motion-hover-duration"
+  | "cl-motion-hover-easing"
+  | "cl-motion-layout-bounce"
+  | "cl-motion-layout-duration"
+  | "cl-motion-press-duration"
+  | "cl-motion-press-easing"
+  | "cl-motion-press-scale"
+  | "cl-motion-reduced-duration"
+  | "cl-motion-shown-strength"
+  | "cl-motion-spring-bounce"
+  | "cl-motion-spring-duration"
   | "cl-offset-lg"
   | "cl-offset-none"
   | "cl-offset-sm"
@@ -951,6 +994,10 @@ export type TokenName =
   | "cl-palette-violet-focus-color"
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
+  | "cl-presence-hidden"
+  | "cl-presence-pressed"
+  | "cl-presence-shown"
+  | "cl-presence-shrunk"
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
@@ -995,10 +1042,18 @@ export type TokenName =
   | "cl-select-line-width"
   | "cl-select-material-blur"
   | "cl-select-material-strength"
+  | "cl-select-motion-duration"
+  | "cl-select-motion-easing"
   | "cl-select-padding-block"
   | "cl-select-padding-inline"
   | "cl-select-popover-background"
+  | "cl-select-popover-enter-duration"
+  | "cl-select-popover-enter-easing"
+  | "cl-select-popover-exit-duration"
+  | "cl-select-popover-exit-easing"
   | "cl-select-popover-font"
+  | "cl-select-popover-hidden-scale"
+  | "cl-select-popover-hidden-strength"
   | "cl-select-popover-padding"
   | "cl-select-popover-radius"
   | "cl-select-radius"
@@ -1086,6 +1141,8 @@ export type TokenName =
   | "cl-text-field-line"
   | "cl-text-field-line-width"
   | "cl-text-field-material-strength"
+  | "cl-text-field-motion-duration"
+  | "cl-text-field-motion-easing"
   | "cl-text-field-padding-block"
   | "cl-text-field-padding-inline"
   | "cl-text-field-radius"
@@ -1111,6 +1168,9 @@ export const TOKEN_NAMES = [
   "cl-blur-glow",
   "cl-blur-none",
   "cl-blur-soft",
+  "cl-bounce-lively",
+  "cl-bounce-none",
+  "cl-bounce-soft",
   "cl-button-accent-background",
   "cl-button-accent-background-hover",
   "cl-button-accent-background-pressed",
@@ -1129,8 +1189,13 @@ export const TOKEN_NAMES = [
   "cl-button-line",
   "cl-button-line-width",
   "cl-button-material-strength",
+  "cl-button-motion-duration",
+  "cl-button-motion-easing",
   "cl-button-padding-block",
   "cl-button-padding-inline",
+  "cl-button-press-duration",
+  "cl-button-press-easing",
+  "cl-button-press-scale",
   "cl-button-radius",
   "cl-button-shadow-blur",
   "cl-button-shadow-color",
@@ -1144,9 +1209,12 @@ export const TOKEN_NAMES = [
   "cl-card-edge-dark",
   "cl-card-edge-light",
   "cl-card-font",
+  "cl-card-hidden-strength",
   "cl-card-line",
   "cl-card-line-width",
   "cl-card-material-strength",
+  "cl-card-motion-duration",
+  "cl-card-motion-easing",
   "cl-card-padding",
   "cl-card-radius",
   "cl-card-shadow-blur",
@@ -1534,7 +1602,16 @@ export const TOKEN_NAMES = [
   "cl-depth-offset-x",
   "cl-depth-offset-y",
   "cl-duration-base",
+  "cl-duration-brisk",
   "cl-duration-fast",
+  "cl-duration-long",
+  "cl-duration-none",
+  "cl-duration-slow",
+  "cl-easing-accelerate",
+  "cl-easing-decelerate",
+  "cl-easing-linear",
+  "cl-easing-overshoot",
+  "cl-easing-standard",
   "cl-focus-color",
   "cl-font-family-mono",
   "cl-font-family-sans",
@@ -1867,6 +1944,8 @@ export const TOKEN_NAMES = [
   "cl-link-hover",
   "cl-link-line",
   "cl-link-line-width",
+  "cl-link-motion-duration",
+  "cl-link-motion-easing",
   "cl-link-padding-block",
   "cl-link-padding-inline",
   "cl-link-radius",
@@ -1878,6 +1957,27 @@ export const TOKEN_NAMES = [
   "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-motion-emphasis-duration",
+  "cl-motion-emphasis-easing",
+  "cl-motion-enter-duration",
+  "cl-motion-enter-easing",
+  "cl-motion-exit-duration",
+  "cl-motion-exit-easing",
+  "cl-motion-focus-duration",
+  "cl-motion-focus-easing",
+  "cl-motion-hidden-scale",
+  "cl-motion-hidden-strength",
+  "cl-motion-hover-duration",
+  "cl-motion-hover-easing",
+  "cl-motion-layout-bounce",
+  "cl-motion-layout-duration",
+  "cl-motion-press-duration",
+  "cl-motion-press-easing",
+  "cl-motion-press-scale",
+  "cl-motion-reduced-duration",
+  "cl-motion-shown-strength",
+  "cl-motion-spring-bounce",
+  "cl-motion-spring-duration",
   "cl-offset-lg",
   "cl-offset-none",
   "cl-offset-sm",
@@ -2055,6 +2155,10 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-focus-color",
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
+  "cl-presence-hidden",
+  "cl-presence-pressed",
+  "cl-presence-shown",
+  "cl-presence-shrunk",
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
@@ -2099,10 +2203,18 @@ export const TOKEN_NAMES = [
   "cl-select-line-width",
   "cl-select-material-blur",
   "cl-select-material-strength",
+  "cl-select-motion-duration",
+  "cl-select-motion-easing",
   "cl-select-padding-block",
   "cl-select-padding-inline",
   "cl-select-popover-background",
+  "cl-select-popover-enter-duration",
+  "cl-select-popover-enter-easing",
+  "cl-select-popover-exit-duration",
+  "cl-select-popover-exit-easing",
   "cl-select-popover-font",
+  "cl-select-popover-hidden-scale",
+  "cl-select-popover-hidden-strength",
   "cl-select-popover-padding",
   "cl-select-popover-radius",
   "cl-select-radius",
@@ -2190,6 +2302,8 @@ export const TOKEN_NAMES = [
   "cl-text-field-line",
   "cl-text-field-line-width",
   "cl-text-field-material-strength",
+  "cl-text-field-motion-duration",
+  "cl-text-field-motion-easing",
   "cl-text-field-padding-block",
   "cl-text-field-padding-inline",
   "cl-text-field-radius",

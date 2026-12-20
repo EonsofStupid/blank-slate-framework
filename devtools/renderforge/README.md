@@ -16,8 +16,9 @@ Configures Style Dictionary; it does not replace it. Style Dictionary finds and 
 | `validate.ts`       | The `renderforge/validate` preprocessor: tiers, types and names                                  |
 | `chroma-scale.ts`   | The chroma scale parser and the hue registry format. The colour maths is handed in, not imported |
 | `recipes.ts`        | Recipes: their schema, the component stylesheet format and the resolver's table                  |
+| `motion.ts`         | What a recipe may say about time: transition lists, timed properties, the reduced-motion block   |
 | `section-styles.ts` | Section styles: their schema, the scoped-block format and the name list for the resolver         |
-| `formats.ts`        | The manifest, token-names and numbers formats                                                    |
+| `formats.ts`        | The manifest, token-names and numbers formats; numbers also holds durations and curves           |
 | `run.ts`            | `build`, `check`, SARIF                                                                          |
 | `cli.ts`            | Command-line entry                                                                               |
 

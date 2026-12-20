@@ -1,5 +1,6 @@
 // Style Dictionary formats. Each writes one generated file from the whole dictionary. Neither
 // writes a timestamp, so the same tokens always produce the same file.
+import { motionTimings } from "./motion.ts";
 import { tierOf } from "./validate.ts";
 
 interface Token {
@@ -56,17 +57,37 @@ export function tokenNamesFormat({ dictionary }: FormatArgs): string {
   ].join("\n");
 }
 
-/** numbers.ts: every number token, for the few places code needs a measure and not a style. */
+/**
+ * numbers.ts: every number token, for the few places code needs a measure and not a style; and
+ * every duration in seconds and every curve as four numbers, for code that plays motion.
+ */
 export function numbersFormat({ dictionary }: FormatArgs): string {
   const numbers = dictionary.allTokens
     .filter((token) => (token.$type ?? token.type) === "number")
     .map((token) => [token.name, Number(token.$value)] as const)
     .sort(([a], [b]) => a.localeCompare(b));
+  const { durations, easings } = motionTimings(dictionary.allTokens);
+  const timings =
+    Object.keys(durations).length + Object.keys(easings).length === 0
+      ? []
+      : [
+          "/** Seconds. */",
+          `export const DURATIONS = ${JSON.stringify(durations, null, 2)} as const;`,
+          "",
+          "export type DurationName = keyof typeof DURATIONS;",
+          "",
+          "/** Cubic bezier control points: x1, y1, x2, y2. */",
+          `export const EASINGS = ${JSON.stringify(easings, null, 2)} as const;`,
+          "",
+          "export type EasingName = keyof typeof EASINGS;",
+          "",
+        ];
   return [
     `// ${HEADER}`,
     `export const NUMBERS = ${JSON.stringify(Object.fromEntries(numbers), null, 2)} as const;`,
     "",
     "export type NumberName = keyof typeof NUMBERS;",
     "",
+    ...timings,
   ].join("\n");
 }

@@ -23,6 +23,16 @@ import {
 import type { ClVars, Resolved } from "../resolver";
 import { clStyle } from "./style";
 
+export {
+  HIDDEN,
+  LAYOUT_SPRING,
+  LayoutItemPrimitive,
+  LayoutScopePrimitive,
+  PRESENCE_SPRING,
+  PresencePrimitive,
+  REDUCED_SECONDS,
+  SHOWN,
+} from "./motion";
 export { SectionStyleScope, useSectionStyle } from "./section-scope";
 export { clStyle };
 
