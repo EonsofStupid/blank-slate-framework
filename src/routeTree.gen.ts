@@ -10,21 +10,87 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as SlugRouteImport } from './routes/$slug'
+import { Route as AdminRouteImport } from './routes/admin'
 import { Route as DevRouteImport } from './routes/dev'
+import { Route as SearchRouteImport } from './routes/search'
+import { Route as SignInRouteImport } from './routes/sign-in'
+import { Route as AdminIndexRouteImport } from './routes/admin.index'
+import { Route as AdminLayoutsRouteImport } from './routes/admin.layouts'
+import { Route as AdminMenusRouteImport } from './routes/admin.menus'
+import { Route as AdminSettingsRouteImport } from './routes/admin.settings'
+import { Route as AuthorSlugRouteImport } from './routes/author.$slug'
+import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as DevIndexRouteImport } from './routes/dev.index'
 import { Route as DevHuesRouteImport } from './routes/dev.hues'
 import { Route as DevKindsRouteImport } from './routes/dev.kinds'
 import { Route as DevSectionsRouteImport } from './routes/dev.sections'
+import { Route as DevShowcaseRouteImport } from './routes/dev.showcase'
+import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
+import { Route as TagSlugRouteImport } from './routes/tag.$slug'
+import { Route as AdminTopicsSegmentRouteImport } from './routes/admin.topics.$segment'
 import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
+import { Route as AdminContentSegmentIndexRouteImport } from './routes/admin.content.$segment.index'
+import { Route as AdminContentSegmentIdRouteImport } from './routes/admin.content.$segment.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const SlugRoute = SlugRouteImport.update({
+  id: '/$slug',
+  path: '/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const DevRoute = DevRouteImport.update({
   id: '/dev',
   path: '/dev',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SearchRoute = SearchRouteImport.update({
+  id: '/search',
+  path: '/search',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SignInRoute = SignInRouteImport.update({
+  id: '/sign-in',
+  path: '/sign-in',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminIndexRoute = AdminIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminLayoutsRoute = AdminLayoutsRouteImport.update({
+  id: '/layouts',
+  path: '/layouts',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminMenusRoute = AdminMenusRouteImport.update({
+  id: '/menus',
+  path: '/menus',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AdminSettingsRoute = AdminSettingsRouteImport.update({
+  id: '/settings',
+  path: '/settings',
+  getParentRoute: () => AdminRoute,
+} as any)
+const AuthorSlugRoute = AuthorSlugRouteImport.update({
+  id: '/author/$slug',
+  path: '/author/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CategorySlugRoute = CategorySlugRouteImport.update({
+  id: '/category/$slug',
+  path: '/category/$slug',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DevIndexRoute = DevIndexRouteImport.update({
@@ -47,71 +113,204 @@ const DevSectionsRoute = DevSectionsRouteImport.update({
   path: '/sections',
   getParentRoute: () => DevRoute,
 } as any)
+const DevShowcaseRoute = DevShowcaseRouteImport.update({
+  id: '/showcase',
+  path: '/showcase',
+  getParentRoute: () => DevRoute,
+} as any)
+const PostsSlugRoute = PostsSlugRouteImport.update({
+  id: '/posts/$slug',
+  path: '/posts/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TagSlugRoute = TagSlugRouteImport.update({
+  id: '/tag/$slug',
+  path: '/tag/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AdminTopicsSegmentRoute = AdminTopicsSegmentRouteImport.update({
+  id: '/topics/$segment',
+  path: '/topics/$segment',
+  getParentRoute: () => AdminRoute,
+} as any)
 const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
   id: '/api/public/health',
   path: '/api/public/health',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminContentSegmentIndexRoute =
+  AdminContentSegmentIndexRouteImport.update({
+    id: '/content/$segment/',
+    path: '/content/$segment/',
+    getParentRoute: () => AdminRoute,
+  } as any)
+const AdminContentSegmentIdRoute = AdminContentSegmentIdRouteImport.update({
+  id: '/content/$segment/$id',
+  path: '/content/$segment/$id',
+  getParentRoute: () => AdminRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
+  '/admin': typeof AdminRouteWithChildren
   '/dev': typeof DevRouteWithChildren
+  '/search': typeof SearchRoute
+  '/sign-in': typeof SignInRoute
+  '/admin/layouts': typeof AdminLayoutsRoute
+  '/admin/menus': typeof AdminMenusRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/author/$slug': typeof AuthorSlugRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev/showcase': typeof DevShowcaseRoute
+  '/posts/$slug': typeof PostsSlugRoute
+  '/tag/$slug': typeof TagSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/admin/topics/$segment': typeof AdminTopicsSegmentRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/admin/content/$segment/$id': typeof AdminContentSegmentIdRoute
+  '/admin/content/$segment/': typeof AdminContentSegmentIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
+  '/search': typeof SearchRoute
+  '/sign-in': typeof SignInRoute
+  '/admin/layouts': typeof AdminLayoutsRoute
+  '/admin/menus': typeof AdminMenusRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/author/$slug': typeof AuthorSlugRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev/showcase': typeof DevShowcaseRoute
+  '/posts/$slug': typeof PostsSlugRoute
+  '/tag/$slug': typeof TagSlugRoute
+  '/admin': typeof AdminIndexRoute
   '/dev': typeof DevIndexRoute
+  '/admin/topics/$segment': typeof AdminTopicsSegmentRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/admin/content/$segment/$id': typeof AdminContentSegmentIdRoute
+  '/admin/content/$segment': typeof AdminContentSegmentIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/$slug': typeof SlugRoute
+  '/admin': typeof AdminRouteWithChildren
   '/dev': typeof DevRouteWithChildren
+  '/search': typeof SearchRoute
+  '/sign-in': typeof SignInRoute
+  '/admin/layouts': typeof AdminLayoutsRoute
+  '/admin/menus': typeof AdminMenusRoute
+  '/admin/settings': typeof AdminSettingsRoute
+  '/author/$slug': typeof AuthorSlugRoute
+  '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev/showcase': typeof DevShowcaseRoute
+  '/posts/$slug': typeof PostsSlugRoute
+  '/tag/$slug': typeof TagSlugRoute
+  '/admin/': typeof AdminIndexRoute
   '/dev/': typeof DevIndexRoute
+  '/admin/topics/$segment': typeof AdminTopicsSegmentRoute
   '/api/public/health': typeof ApiPublicHealthRoute
+  '/admin/content/$segment/$id': typeof AdminContentSegmentIdRoute
+  '/admin/content/$segment/': typeof AdminContentSegmentIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
     | '/'
+    | '/$slug'
+    | '/admin'
     | '/dev'
+    | '/search'
+    | '/sign-in'
+    | '/admin/layouts'
+    | '/admin/menus'
+    | '/admin/settings'
+    | '/author/$slug'
+    | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
     | '/dev/sections'
+    | '/dev/showcase'
+    | '/posts/$slug'
+    | '/tag/$slug'
+    | '/admin/'
     | '/dev/'
+    | '/admin/topics/$segment'
     | '/api/public/health'
+    | '/admin/content/$segment/$id'
+    | '/admin/content/$segment/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
+    | '/$slug'
+    | '/search'
+    | '/sign-in'
+    | '/admin/layouts'
+    | '/admin/menus'
+    | '/admin/settings'
+    | '/author/$slug'
+    | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
     | '/dev/sections'
+    | '/dev/showcase'
+    | '/posts/$slug'
+    | '/tag/$slug'
+    | '/admin'
     | '/dev'
+    | '/admin/topics/$segment'
     | '/api/public/health'
+    | '/admin/content/$segment/$id'
+    | '/admin/content/$segment'
   id:
     | '__root__'
     | '/'
+    | '/$slug'
+    | '/admin'
     | '/dev'
+    | '/search'
+    | '/sign-in'
+    | '/admin/layouts'
+    | '/admin/menus'
+    | '/admin/settings'
+    | '/author/$slug'
+    | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
     | '/dev/sections'
+    | '/dev/showcase'
+    | '/posts/$slug'
+    | '/tag/$slug'
+    | '/admin/'
     | '/dev/'
+    | '/admin/topics/$segment'
     | '/api/public/health'
+    | '/admin/content/$segment/$id'
+    | '/admin/content/$segment/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  SlugRoute: typeof SlugRoute
+  AdminRoute: typeof AdminRouteWithChildren
   DevRoute: typeof DevRouteWithChildren
+  SearchRoute: typeof SearchRoute
+  SignInRoute: typeof SignInRoute
+  AuthorSlugRoute: typeof AuthorSlugRoute
+  CategorySlugRoute: typeof CategorySlugRoute
+  PostsSlugRoute: typeof PostsSlugRoute
+  TagSlugRoute: typeof TagSlugRoute
   ApiPublicHealthRoute: typeof ApiPublicHealthRoute
 }
 
@@ -124,11 +323,81 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/$slug': {
+      id: '/$slug'
+      path: '/$slug'
+      fullPath: '/$slug'
+      preLoaderRoute: typeof SlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/dev': {
       id: '/dev'
       path: '/dev'
       fullPath: '/dev'
       preLoaderRoute: typeof DevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/search': {
+      id: '/search'
+      path: '/search'
+      fullPath: '/search'
+      preLoaderRoute: typeof SearchRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sign-in': {
+      id: '/sign-in'
+      path: '/sign-in'
+      fullPath: '/sign-in'
+      preLoaderRoute: typeof SignInRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/': {
+      id: '/admin/'
+      path: '/'
+      fullPath: '/admin/'
+      preLoaderRoute: typeof AdminIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/layouts': {
+      id: '/admin/layouts'
+      path: '/layouts'
+      fullPath: '/admin/layouts'
+      preLoaderRoute: typeof AdminLayoutsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/menus': {
+      id: '/admin/menus'
+      path: '/menus'
+      fullPath: '/admin/menus'
+      preLoaderRoute: typeof AdminMenusRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/settings': {
+      id: '/admin/settings'
+      path: '/settings'
+      fullPath: '/admin/settings'
+      preLoaderRoute: typeof AdminSettingsRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/author/$slug': {
+      id: '/author/$slug'
+      path: '/author/$slug'
+      fullPath: '/author/$slug'
+      preLoaderRoute: typeof AuthorSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/category/$slug': {
+      id: '/category/$slug'
+      path: '/category/$slug'
+      fullPath: '/category/$slug'
+      preLoaderRoute: typeof CategorySlugRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dev/': {
@@ -159,6 +428,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevSectionsRouteImport
       parentRoute: typeof DevRoute
     }
+    '/dev/showcase': {
+      id: '/dev/showcase'
+      path: '/showcase'
+      fullPath: '/dev/showcase'
+      preLoaderRoute: typeof DevShowcaseRouteImport
+      parentRoute: typeof DevRoute
+    }
+    '/posts/$slug': {
+      id: '/posts/$slug'
+      path: '/posts/$slug'
+      fullPath: '/posts/$slug'
+      preLoaderRoute: typeof PostsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/tag/$slug': {
+      id: '/tag/$slug'
+      path: '/tag/$slug'
+      fullPath: '/tag/$slug'
+      preLoaderRoute: typeof TagSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/admin/topics/$segment': {
+      id: '/admin/topics/$segment'
+      path: '/topics/$segment'
+      fullPath: '/admin/topics/$segment'
+      preLoaderRoute: typeof AdminTopicsSegmentRouteImport
+      parentRoute: typeof AdminRoute
+    }
     '/api/public/health': {
       id: '/api/public/health'
       path: '/api/public/health'
@@ -166,13 +463,50 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ApiPublicHealthRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin/content/$segment/': {
+      id: '/admin/content/$segment/'
+      path: '/content/$segment'
+      fullPath: '/admin/content/$segment/'
+      preLoaderRoute: typeof AdminContentSegmentIndexRouteImport
+      parentRoute: typeof AdminRoute
+    }
+    '/admin/content/$segment/$id': {
+      id: '/admin/content/$segment/$id'
+      path: '/content/$segment/$id'
+      fullPath: '/admin/content/$segment/$id'
+      preLoaderRoute: typeof AdminContentSegmentIdRouteImport
+      parentRoute: typeof AdminRoute
+    }
   }
 }
+
+interface AdminRouteChildren {
+  AdminLayoutsRoute: typeof AdminLayoutsRoute
+  AdminMenusRoute: typeof AdminMenusRoute
+  AdminSettingsRoute: typeof AdminSettingsRoute
+  AdminIndexRoute: typeof AdminIndexRoute
+  AdminTopicsSegmentRoute: typeof AdminTopicsSegmentRoute
+  AdminContentSegmentIdRoute: typeof AdminContentSegmentIdRoute
+  AdminContentSegmentIndexRoute: typeof AdminContentSegmentIndexRoute
+}
+
+const AdminRouteChildren: AdminRouteChildren = {
+  AdminLayoutsRoute: AdminLayoutsRoute,
+  AdminMenusRoute: AdminMenusRoute,
+  AdminSettingsRoute: AdminSettingsRoute,
+  AdminIndexRoute: AdminIndexRoute,
+  AdminTopicsSegmentRoute: AdminTopicsSegmentRoute,
+  AdminContentSegmentIdRoute: AdminContentSegmentIdRoute,
+  AdminContentSegmentIndexRoute: AdminContentSegmentIndexRoute,
+}
+
+const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 
 interface DevRouteChildren {
   DevHuesRoute: typeof DevHuesRoute
   DevKindsRoute: typeof DevKindsRoute
   DevSectionsRoute: typeof DevSectionsRoute
+  DevShowcaseRoute: typeof DevShowcaseRoute
   DevIndexRoute: typeof DevIndexRoute
 }
 
@@ -180,6 +514,7 @@ const DevRouteChildren: DevRouteChildren = {
   DevHuesRoute: DevHuesRoute,
   DevKindsRoute: DevKindsRoute,
   DevSectionsRoute: DevSectionsRoute,
+  DevShowcaseRoute: DevShowcaseRoute,
   DevIndexRoute: DevIndexRoute,
 }
 
@@ -187,7 +522,15 @@ const DevRouteWithChildren = DevRoute._addFileChildren(DevRouteChildren)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  SlugRoute: SlugRoute,
+  AdminRoute: AdminRouteWithChildren,
   DevRoute: DevRouteWithChildren,
+  SearchRoute: SearchRoute,
+  SignInRoute: SignInRoute,
+  AuthorSlugRoute: AuthorSlugRoute,
+  CategorySlugRoute: CategorySlugRoute,
+  PostsSlugRoute: PostsSlugRoute,
+  TagSlugRoute: TagSlugRoute,
   ApiPublicHealthRoute: ApiPublicHealthRoute,
 }
 export const routeTree = rootRouteImport

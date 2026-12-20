@@ -32,6 +32,9 @@ function DevFrameView({ screens, current, stage, children, embedded }: typeof Pr
       navigation={
         <>
           <Link href="/" standing="navigation">
+            The site
+          </Link>
+          <Link href="/dev/showcase" standing="navigation" current={current === "/dev/showcase"}>
             Showcase
           </Link>
           {screens.map((screen) => (

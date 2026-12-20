@@ -79,7 +79,11 @@ export function DialogPrimitive({
       {overlay.mounted ? (
         <Portal>
           {modal ? (
-            <div {...paintLook(backdropLook)} {...overlay.attrs} className="fixed inset-block-none" />
+            <div
+              {...paintLook(backdropLook)}
+              {...overlay.attrs}
+              className="fixed inset-block-none"
+            />
           ) : null}
           <div
             ref={panel}

@@ -33,3 +33,6 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0025: A Postgres provider for dbAdapter; every table is prefixed `cl_`](0025-postgres-provider.md)
 - [0026: A Node build beside Lovable's, and a `deploy/` folder](0026-self-hosted-node-server.md)
 - [0027: The table and state adapters are written](0027-table-and-state-adapters.md)
+- [0028: The content model, a table contract for dbAdapter and a Supabase provider](0028-content-model-and-table-contract.md)
+- [0029: authAdapter, a cookie session, and the first account owns the site](0029-auth-adapter-and-site-owner.md)
+- [0030: The magazine: a `cms` domain, public pages from layout rows, an admin in plain words](0030-magazine-domain.md)

@@ -50,12 +50,13 @@ describe("dev frame: the frame", () => {
       </DevFrame>,
     );
 
-  it("draws one navigation link per screen plus the showcase, and marks the current one", () => {
+  it("draws one navigation link per screen plus the site and the showcase, and marks the current one", () => {
     frame("/dev/kinds");
     const nav = within(screen.getByRole("navigation", { name: "Developer screens" }));
     const links = nav.getAllByRole("link");
     expect(links.map((link) => [link.textContent, link.getAttribute("href")])).toEqual([
-      ["Showcase", "/"],
+      ["The site", "/"],
+      ["Showcase", "/dev/showcase"],
       ...screens.map((entry) => [entry.title, entry.path]),
     ]);
     const current = links.filter((link) => link.getAttribute("aria-current") === "page");

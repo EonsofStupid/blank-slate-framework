@@ -117,7 +117,10 @@ export function CheckboxPrimitive({
   });
   return (
     <div {...paint(look)} {...state} className={layout}>
-      <label {...mergeProps(pressProps, hoverProps)} className="inline-flex items-center gap-inline-snug">
+      <label
+        {...mergeProps(pressProps, hoverProps)}
+        className="inline-flex items-center gap-inline-snug"
+      >
         <input
           ref={input}
           {...mergeProps(focusProps, space.keyProps)}

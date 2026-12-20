@@ -34,7 +34,12 @@ export const DevtoolsTabs = defineUi({
       refs.current.get(next)?.focus();
     };
     return (
-      <div role="tablist" aria-label={label} className="flex flex-wrap gap-inline-base" onKeyDown={onKeyDown}>
+      <div
+        role="tablist"
+        aria-label={label}
+        className="flex flex-wrap gap-inline-base"
+        onKeyDown={onKeyDown}
+      >
         {tabs.map((tab) => {
           const isSelected = tab === selected;
           return (

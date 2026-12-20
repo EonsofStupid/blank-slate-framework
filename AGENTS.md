@@ -50,7 +50,7 @@ Governance comes first: a rule here outranks habit, templates and generated defa
 
 ## Adapters (dependency-agnostic layer)
 
-- Every external dependency sits behind an adapter: `dbAdapter` (Supabase, Postgres, Neon), `kpiAdapter` (ClickHouse, DuckDB), `aiAdapter` (Anthropic, OpenAI). Why: providers must be swappable by configuration.
+- Every external dependency sits behind an adapter: `dbAdapter` (Supabase, Postgres, Neon), `authAdapter` (Supabase Auth), `kpiAdapter` (ClickHouse, DuckDB), `aiAdapter` (Anthropic, OpenAI). Why: providers must be swappable by configuration.
 - App code imports only `@/adapters/<name>`. Provider SDKs are imported only inside `src/adapters/<name>/providers/`. Why: one leak makes a swap a rewrite.
 - Every provider passes the adapter's contract suite in [`src/test/adapters/`](src/test/adapters/). Why: the suite is the definition of "swappable".
 - A new external dependency needs a new adapter or a decision explaining why not.

@@ -8,6 +8,10 @@ The shape of a domain is in the architecture spec; what goes in each file is in 
 
 ## Domains
 
+- [cms](cms/README.md) ([local rules](cms/AGENTS.md))
+  - [admin](cms/admin/README.md): The editor's screens: posts, pages, categories, tags, menus, layouts and settings.
+  - [content](cms/content/README.md): Read whole pages for visitors and let editors change posts, topics, menus and layouts.
+  - [site](cms/site/README.md): Draw a public page from its sections: front page, post, archive, search and not-found.
 - [devfactory](devfactory/README.md) ([local rules](devfactory/AGENTS.md))
   - [dependency-register](devfactory/dependency-register/README.md): Show the generated dependency register: every package, its version, owner folder, use and plan.
   - [dev-frame](devfactory/dev-frame/README.md): Draw the app frame around every developer screen and list the screens there are.

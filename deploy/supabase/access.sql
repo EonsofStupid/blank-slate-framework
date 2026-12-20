@@ -55,3 +55,4 @@ grant all on public.cl_user_roles to service_role;
 alter table public.cl_user_roles enable row level security;
 create policy "People read their own roles" on public.cl_user_roles
   for select to authenticated using (user_id = auth.uid());
+

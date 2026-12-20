@@ -18,6 +18,7 @@ interface Shown {
   readonly name: string;
   readonly examples: readonly unknown[];
   readonly Component: (props: never) => ReactNode;
+  readonly props: (value: unknown) => unknown;
 }
 
 const KINDS = Object.keys(RECIPES).sort();
@@ -70,11 +71,12 @@ let roots: Set<string> | undefined;
 /** Every kind drawn as a root (not a part) by any unit's examples. Rendered once. */
 function drawnRoots(): Set<string> {
   if (roots) return roots;
-  roots = new Set<string>();
+  const found = new Set<string>();
+  roots = found;
   const collect = () => {
     // Overlays draw into a portal on document.body, not inside the render container.
     for (const element of document.body.querySelectorAll("[data-cl-component]:not([data-cl-part])"))
-      roots.add(element.getAttribute("data-cl-component") ?? "");
+      found.add(element.getAttribute("data-cl-component") ?? "");
   };
   for (const unit of SHOWN) {
     const Component = unit.Component as (props: unknown) => ReactNode;
@@ -100,7 +102,7 @@ function drawnRoots(): Set<string> {
       }
     }
   }
-  return roots;
+  return found;
 }
 
 describe.each(KINDS)("conformance: %s", (kind) => {

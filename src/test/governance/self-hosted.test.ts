@@ -5,7 +5,7 @@ import { readdirSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
-import { RECORDS_TABLE } from "@/adapters/db/providers/postgres";
+import { tableNames } from "@/adapters/db";
 
 const root = process.cwd();
 const read = (path: string) => readFileSync(join(root, path), "utf8");
@@ -29,24 +29,61 @@ describe("self-hosted: every table is prefixed cl_", () => {
 
   it("finds the tables it is meant to check", () => {
     const tables = sources.flatMap((path) => createdTables(read(path)));
-    expect(tables.sort()).toEqual(["cl_migrations", "cl_records"]);
+    // cl_records is the placeholder the first migration made; the second one drops it.
+    expect(tables.sort()).toEqual(["cl_migrations", "cl_records", ...tableNames].sort());
+    expect(read("deploy/postgres/migrations/0002_cms.sql")).toContain(
+      "drop table if exists cl_records;",
+    );
   });
 
   it.each(sources)("%s creates only cl_ tables, in no named schema", (path) => {
     for (const table of createdTables(read(path))) expect(table).toMatch(/^cl_[a-z0-9_]+$/);
   });
 
-  it("the provider reads and writes a cl_ table that a migration creates", () => {
-    expect(RECORDS_TABLE).toMatch(/^cl_/);
+  it("every table the adapter knows is a cl_ table that a migration creates", () => {
     const migrated = filesUnder("deploy/postgres/migrations").flatMap((path) =>
       createdTables(read(path)),
     );
-    expect(migrated).toContain(RECORDS_TABLE);
+    for (const table of tableNames) {
+      expect(table).toMatch(/^cl_/);
+      expect(migrated).toContain(table);
+    }
   });
 
   it("sees a table without the prefix", () => {
     expect(createdTables("CREATE TABLE IF NOT EXISTS users (id text);")).toEqual(["users"]);
     expect(createdTables('create table "public.cl_x" (id text)')).toEqual(["public.cl_x"]);
+  });
+});
+
+describe("one schema for every database", () => {
+  const squeeze = (text: string) =>
+    text
+      .replace(/--[^\n]*/g, "")
+      .replace(/\s+/g, " ")
+      .trim();
+  const supabase = squeeze(filesUnder("supabase/migrations").map(read).join("\n"));
+
+  it.each([
+    "deploy/postgres/migrations/0002_cms.sql",
+    "deploy/postgres/migrations/0003_site_owner.sql",
+    "deploy/supabase/access.sql",
+    "deploy/supabase/owner-access.sql",
+  ])("the Supabase database was built from %s, word for word", (path) => {
+    expect(supabase).toContain(squeeze(read(path)));
+  });
+
+  it("no table lists sites: one database is one site", () => {
+    expect(tableNames.filter((table) => /site/.test(table) && table !== "cl_settings")).toEqual([]);
+    for (const path of filesUnder("deploy/postgres/migrations"))
+      expect(read(path)).not.toMatch(/\bsite_id\b/);
+  });
+
+  it("the plain Postgres schema names nothing that only Supabase has", () => {
+    for (const path of filesUnder("deploy/postgres"))
+      expect(`${path}: ${/auth\.uid|\banon\b|\bauthenticated\b|public\./.test(read(path))}`).toBe(
+        `${path}: false`,
+      );
   });
 });
 
@@ -77,7 +114,14 @@ describe("self-hosted: the deploy folder", () => {
 
   it("names every setting the app reads in the example environment file", () => {
     const example = read("deploy/env.example");
-    for (const name of ["VITE_APP_STAGE", "PORT", "DB_PROVIDER", "DATABASE_URL", "DATABASE_SCHEMA"])
+    for (const name of [
+      "VITE_APP_STAGE",
+      "PORT",
+      "DB_PROVIDER",
+      "DATABASE_URL",
+      "DATABASE_SCHEMA",
+      "AUTH_PROVIDER",
+    ])
       expect(example).toMatch(new RegExp(`^#? ?${name}=`, "m"));
   });
 

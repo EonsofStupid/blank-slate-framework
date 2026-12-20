@@ -44,7 +44,7 @@ Every one is listed in [`deploy/env.example`](../../deploy/env.example). No fill
 ## Postgres
 
 - The provider is [`src/adapters/db/providers/postgres.ts`](../../src/adapters/db/providers/postgres.ts). Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts), never from a provider.
-- Every table is prefixed `cl_`. Today: `cl_records`, which holds every collection, and `cl_migrations`.
+- Every table is prefixed `cl_`. Today: the fourteen content tables in [the content model](content-model.md), and `cl_migrations`. `deploy/postgres/seed.sh` fills a migrated database with the demo content.
 - A migration is a plain SQL file in [`deploy/postgres/migrations/`](../../deploy/postgres/migrations/), named with a number and words. It names no schema. `migrate.sh` applies each once, in its own transaction.
 - `setup.sh` creates the role and the database on a fresh server, then migrates. It prints the connection string once and writes it nowhere.
 - Lovable's own database files (`supabase/`, `src/integrations/supabase/`) are separate and untouched.

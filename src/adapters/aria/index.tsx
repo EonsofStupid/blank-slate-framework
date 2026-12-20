@@ -14,6 +14,9 @@ import {
   Link,
   parseColor,
   RouterProvider,
+  Select,
+  SelectValue,
+  TextArea,
   TextField,
 } from "react-aria-components";
 
@@ -33,6 +36,9 @@ export {
   Label as AriaLabel,
   Link as AriaLink,
   RouterProvider as AriaRouterProvider,
+  Select as AriaSelect,
+  SelectValue as AriaSelectValue,
+  TextArea as AriaTextArea,
   TextField as AriaTextField,
 };
 

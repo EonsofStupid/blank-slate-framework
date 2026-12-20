@@ -1,89 +1,24 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { createFileRoute, useNavigate } from "@tanstack/react-router";
 
-import { Showcase } from "@/lib/coldlight/templates";
-import { developerScreens } from "@/lib/stage";
+import { content, site } from "@/domain/cms";
 
-const title = "ColdLight";
-const description =
-  "ColdLight: one set of components, restyled by the section it sits in. Retro, glass and flat.";
+// The front page, laid out from the home layout.
+const home = content.pageQuery({ type: "home" });
 
 export const Route = createFileRoute("/")({
-  head: () => ({
-    meta: [
-      { title },
-      { name: "description", content: description },
-      { property: "og:title", content: title },
-      { property: "og:description", content: description },
-      { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
-    ],
-  }),
-  component: Index,
+  loader: ({ context }) => content.loadPage(context.queryClient, { type: "home" }),
+  head: ({ loaderData }) => ({ meta: content.pageMeta.fn(loaderData, "website") }),
+  component: Home,
 });
 
-const SIZES = [
-  { id: "small", label: "Small" },
-  { id: "medium", label: "Medium" },
-  { id: "large", label: "Large" },
-];
-
-// The page's words live here; every color, size and shape comes from the template's kinds.
-function Index() {
+function Home() {
+  const { data } = useSuspenseQuery(home);
+  const navigate = useNavigate();
   return (
-    <Showcase
-      title="ColdLight"
-      lead="A design system where nobody writes CSS. Every value is a token, every component rule is generated, and a section restyles everything inside it."
-      actions={
-        developerScreens
-          ? [
-              { label: "Developer screens", href: "/dev" },
-              { label: "Every kind", href: "/dev/kinds" },
-              { label: "Hue lab", href: "/dev/hues" },
-            ]
-          : []
-      }
-      retro={{
-        heading: "Retro",
-        lead: "Square corners, heavy lines, a hard shadow and a monospace face.",
-        points: [
-          { title: "Tokens", body: "Values are authored once, as JSON, in three tiers." },
-          {
-            title: "Recipes",
-            body: "A recipe says which part reads which token. No rule is written by hand.",
-          },
-          {
-            title: "Kinds",
-            body: "Heading, card, link, grid, button, field and select are all kinds.",
-          },
-        ],
-      }}
-      splitRetro={{
-        heading: "Retro half",
-        lead: "The same components as its neighbour.",
-        points: [
-          { title: "Shape", body: "No rounding, heavy lines." },
-          { title: "Depth", body: "A hard offset shadow." },
-        ],
-      }}
-      splitGlass={{
-        heading: "Glass half",
-        lead: "Nothing here knows the style by name.",
-        points: [
-          { title: "Material", body: "See-through, with a blur behind." },
-          { title: "Type", body: "A lighter weight on controls." },
-        ],
-      }}
-      flat={{
-        heading: "Flat",
-        lead: "Small corners, no shadow, no edge, and a serif face.",
-        points: [
-          { title: "Scoped", body: "A style is a block of re-pointed tokens on the section." },
-          { title: "Nested", body: "A section inside another takes nothing from it." },
-          { title: "Checked", body: "Two styles must differ in shape, depth, material and type." },
-        ],
-      }}
-      choiceLabel="Size"
-      choices={SIZES}
+    <site.SitePage.Component
+      page={data}
+      onSearch={(q) => navigate({ to: "/search", search: q ? { q } : {} })}
     />
   );
 }

@@ -23,13 +23,31 @@ describe("health", () => {
   };
 
   it("reports the stage, the version and a reachable in-memory database by default", async () => {
-    expect(await read({ DB_PROVIDER: "", VITE_APP_STAGE: "staging" })).toEqual({
+    const nothing = { DB_PROVIDER: "", SUPABASE_URL: "", DATABASE_URL: "" };
+    expect(await read({ ...nothing, VITE_APP_STAGE: "staging" })).toEqual({
       status: "ok",
       stage: "staging",
       version,
       database: { provider: "memory", reachable: true },
     });
     expect(version).toMatch(/^\d+\.\d+\.\d+$/);
+  });
+
+  it("picks the database the host offers when none is named: Supabase, then Postgres, then memory", async () => {
+    const provider = async (env: Record<string, string>) => {
+      vi.resetModules();
+      for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value);
+      return (await import("@/lib/db.server")).configuredDbProvider();
+    };
+    const both = {
+      DB_PROVIDER: "",
+      SUPABASE_URL: "https://x.supabase.co",
+      DATABASE_URL: "postgres://u:password@h/d",
+    };
+    expect(await provider(both)).toBe("supabase");
+    expect(await provider({ ...both, SUPABASE_URL: "" })).toBe("postgres");
+    expect(await provider({ ...both, SUPABASE_URL: "", DATABASE_URL: "" })).toBe("memory");
+    expect(await provider({ ...both, DB_PROVIDER: "memory" })).toBe("memory");
   });
 
   it("reports a Postgres that does not answer as degraded, without throwing", async () => {
