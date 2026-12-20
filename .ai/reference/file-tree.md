@@ -134,6 +134,7 @@ devtools/
     README.md
     cli.ts
     emit.ts
+    findings.ts
     index.ts
     log.ts
     run.ts
@@ -295,10 +296,28 @@ src/
     README.md
   domain/
     devfactory/
+      dependency-register/
+        ui/
+          DependencyRegister.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+        utils.ts
       dev-frame/
         ui/
           DevFrame.tsx
           DevIndex.tsx
+        README.md
+        feature.ts
+        hooks.ts
+        index.ts
+        schema.ts
+        utils.ts
+      devtools-overlay/
+        ui/
+          DevtoolsOverlay.tsx
+          DevtoolsTabs.tsx
         README.md
         feature.ts
         hooks.ts
@@ -321,6 +340,31 @@ src/
         index.ts
         schema.ts
         utils.ts
+      kind-inspector/
+        ui/
+          KindInspector.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+        utils.ts
+      rule-browser/
+        ui/
+          RuleBrowser.tsx
+        README.md
+        feature.ts
+        hooks.ts
+        index.ts
+        schema.ts
+        utils.ts
+      section-inspector/
+        ui/
+          SectionInspector.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+        utils.ts
       section-lab/
         ui/
           SectionLab.tsx
@@ -328,6 +372,23 @@ src/
         feature.ts
         index.ts
         schema.ts
+      stage-routes/
+        ui/
+          StageRoutes.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+        utils.ts
+      token-browser/
+        ui/
+          TokenBrowser.tsx
+        README.md
+        feature.ts
+        hooks.ts
+        index.ts
+        schema.ts
+        utils.ts
       AGENTS.md
       README.md
       index.ts
@@ -497,6 +558,7 @@ src/
       scaffold.test.ts
     domain/
       dev-frame.test.tsx
+      devtools-overlay.test.tsx
       hue-lab-maths.test.tsx
       hue-lab.test.tsx
       kind-gallery.test.tsx

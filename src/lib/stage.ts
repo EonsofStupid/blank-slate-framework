@@ -28,6 +28,9 @@ export function resolveStage(setting: string | undefined, devServer: boolean): S
 const setting = import.meta.env.VITE_APP_STAGE;
 const devServer = import.meta.env.DEV;
 
+/** The setting as the build read it, empty when unset (shown by the devtools overlay). */
+export const stageSetting: string = setting ?? "";
+
 /** The stage this build runs as. */
 export const stage: Stage = resolveStage(setting, devServer);
 

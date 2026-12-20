@@ -12,9 +12,12 @@ const screens = devFrame.screensOf.fn(registry);
 
 describe("dev frame: screens from the registry", () => {
   it("lists every devfactory feature that exports a screen, with its own summary", () => {
-    const withScreen = Object.entries(registry).filter(([, module]) => "screen" in module);
+    // Not every devfactory feature is a screen (the overlay's tabs are not), so narrow first.
+    const withScreen = Object.values(registry).flatMap((module) =>
+      "screen" in module ? [module] : [],
+    );
     expect(screens).toHaveLength(withScreen.length);
-    for (const [, module] of withScreen) {
+    for (const module of withScreen) {
       const found = screens.find((entry) => entry.path === module.screen.path);
       expect(found).toEqual({
         path: module.screen.path,
