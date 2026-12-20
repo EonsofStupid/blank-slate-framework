@@ -48,10 +48,10 @@ function Controls({ choiceLabel, choices }: Pick<Props, "choiceLabel" | "choices
   const [choice, setChoice] = useState(choices[0]?.id ?? "");
   const [saved, setSaved] = useState(0);
   return (
-    <div className="flex w-full flex-col gap-4">
+    <div className="flex w-full flex-col gap-block-base">
       <TextField label="Name" value={name} onChange={setName} />
       <Select label={choiceLabel} options={choices} selected={choice} onSelect={setChoice} />
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-inline-base">
         <Button onPress={() => setSaved((count) => count + 1)}>Save</Button>
         <Button tone="accent">Publish</Button>
         <Text level="label" live>{`Saved ${saved} times`}</Text>
@@ -75,7 +75,7 @@ function Points({ section, columns }: { section: Section; columns: "two" | "thre
 
 function Intro({ section }: { section: Section }) {
   return (
-    <div className="flex flex-col gap-1">
+    <div className="flex flex-col gap-block-tight">
       <Heading>{section.heading}</Heading>
       <Text>{section.lead}</Text>
     </div>
@@ -86,12 +86,12 @@ function ShowcaseView(props: Props) {
   const controls = <Controls choiceLabel={props.choiceLabel} choices={props.choices} />;
   return (
     <Page>
-      <div className="mx-auto flex max-w-5xl flex-col gap-8">
-        <header className="flex flex-col gap-3">
+      <div className="mx-auto flex max-w-wide flex-col gap-block-loose">
+        <header className="flex flex-col gap-block-base">
           <Heading level="display">{props.title}</Heading>
           <Text>{props.lead}</Text>
           {props.actions.length > 0 ? (
-            <nav aria-label="Where to go next" className="flex flex-wrap gap-5">
+            <nav aria-label="Where to go next" className="flex flex-wrap gap-inline-roomy">
               {props.actions.map((action) => (
                 <Link key={action.href} href={action.href}>
                   {action.label}

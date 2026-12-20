@@ -184,6 +184,11 @@
       "roots": ["src"],
       "helper": "clStyle",
       "exempt": ["src/adapters/aria/", "src/test/"]
+    },
+    "tailwind": {
+      "extensions": [".tsx", ".ts"],
+      "roots": ["src/lib/coldlight", "src/domain"],
+      "attributes": ["className", "layout"]
     }
   }
 }

@@ -21,7 +21,7 @@ function SelectView({ label, options, selected, onSelect }: typeof Props.infer) 
       controlLook={renderForge({ kind: "select", part: "control" })}
       popoverLook={renderForge({ kind: "select", part: "popover", sectionStyle })}
       itemLook={renderForge({ kind: "select", part: "item" })}
-      layout="flex flex-col gap-1"
+      layout="flex flex-col gap-block-tight"
       label={label}
       options={options}
       selected={selected}

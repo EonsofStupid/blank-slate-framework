@@ -36,6 +36,7 @@ export const RULE_IDS = [
   "contract/define",
   "style/authored-css",
   "style/inline-style",
+  "style/tailwind-layout-only",
 ] as const;
 
 export function runFitness(options: FitnessOptions): FitnessResult {

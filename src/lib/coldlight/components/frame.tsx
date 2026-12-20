@@ -55,26 +55,26 @@ export const frameUi = defineUi({
           <Box
             as={plain ? "div" : "header"}
             look={part("header")}
-            layout="flex flex-wrap items-center justify-between gap-3"
+            layout="flex flex-wrap items-center justify-between gap-inline-base"
           >
             {header}
           </Box>
           <Box
             as={plain ? "div" : "nav"}
             look={part("navigation")}
-            layout="flex flex-col gap-1"
+            layout="flex flex-col gap-block-tight"
             label={navigationLabel}
           >
             {navigation}
           </Box>
-          <Box as={plain ? "div" : "main"} look={part("main")} layout="min-w-0">
+          <Box as={plain ? "div" : "main"} look={part("main")} layout="min-w-inline-none">
             {children}
           </Box>
           {side === undefined ? null : (
             <Box
               as={plain ? "div" : "aside"}
               look={part("side")}
-              layout="flex flex-col gap-3"
+              layout="flex flex-col gap-block-base"
               label={sideLabel}
             >
               {side}

@@ -27,7 +27,7 @@ function Examples({ unit }: { unit: Shown }) {
   return (
     <Region label={`${unit.name} examples`}>
       <Heading level="section">{unit.name}</Heading>
-      <div className="flex w-full flex-col items-start gap-4">
+      <div className="flex w-full flex-col items-start gap-block-base">
         {unit.examples.map((example, index) => (
           // Examples are a fixed list declared with the unit, so their order is their identity.
           // biome-ignore lint/suspicious/noArrayIndexKey: a fixed list that is never reordered
@@ -42,8 +42,8 @@ function Examples({ unit }: { unit: Shown }) {
 
 function KindGalleryView() {
   return (
-    <div className="mx-auto flex max-w-5xl flex-col gap-8">
-      <div className="flex flex-col gap-1">
+    <div className="mx-auto flex max-w-wide flex-col gap-block-loose">
+      <div className="flex flex-col gap-block-tight">
         <Heading level="display">Kinds</Heading>
         <Text tone="muted">
           Every kind the token build knows, then every component drawn from its own examples.
@@ -54,7 +54,11 @@ function KindGalleryView() {
         <Table label="Kinds" columns={KIND_COLUMNS} rows={ROWS} filterLabel="Filter kinds" />
       </Region>
       {GROUPS.map((group) => (
-        <section key={group.title} className="flex flex-col gap-6" aria-label={group.title}>
+        <section
+          key={group.title}
+          className="flex flex-col gap-block-roomy"
+          aria-label={group.title}
+        >
           <Heading>{group.title}</Heading>
           {group.units.map((unit) => (
             <Examples key={unit.name} unit={unit} />

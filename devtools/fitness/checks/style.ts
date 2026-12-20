@@ -49,6 +49,48 @@ function statements(text: string): Statement[] {
   return found;
 }
 
+/**
+ * What a Tailwind utility may not do in ColdLight and domain code, by category. Tailwind is for
+ * layout there: where a box sits, how its children flow and how much space is between them.
+ * Every look comes from a recipe, which reads a token. The first match names the category.
+ */
+const TAILWIND_DENIED: ReadonlyArray<{ category: string; test: RegExp }> = [
+  {
+    category: "a colour",
+    test: /^(bg|from|via|to|fill|stroke|accent|caret|placeholder|decoration|selection)(-|$)/,
+  },
+  {
+    category: "a type",
+    test: /^(font|leading|tracking|indent|italic|not-italic|uppercase|lowercase|capitalize|normal-case|underline|overline|line-through|no-underline|antialiased|subpixel-antialiased)(-|$)|^text-(?!(left|center|right|justify|start|end|wrap|nowrap|balance|pretty|ellipsis|clip)$)/,
+  },
+  { category: "a shadow", test: /^(shadow|inset-shadow|drop-shadow|text-shadow|inset-ring)(-|$)/ },
+  {
+    category: "a look (border, outline, ring, radius, opacity or filter)",
+    test: /^(border(?!-(collapse|separate)$)|divide|outline(?!-(hidden|none)$)|ring|rounded|opacity|blur|brightness|contrast|grayscale|hue-rotate|invert|saturate|sepia|backdrop|filter|mix-blend|bg-blend)(-|$)/,
+  },
+  { category: "motion", test: /^(transition|duration|delay|ease|animate)(-|$)/ },
+];
+
+/** The utility a class names, with its variants, `!` and a negative sign taken off. */
+function utilityOf(name: string): string {
+  let depth = 0;
+  let last = 0;
+  for (let index = 0; index < name.length; index += 1) {
+    const char = name.charAt(index);
+    if (char === "[" || char === "(") depth += 1;
+    else if ((char === "]" || char === ")") && depth > 0) depth -= 1;
+    else if (char === ":" && depth === 0) last = index + 1;
+  }
+  return name.slice(last).replace(/^!|!$/g, "").replace(/^-/, "");
+}
+
+/** Why a class is refused in layout-only code, or undefined when it is a layout utility. */
+export function deniedTailwind(name: string): string | undefined {
+  if (name.includes("[")) return "an arbitrary value";
+  const utility = utilityOf(name);
+  return TAILWIND_DENIED.find((rule) => rule.test.test(utility))?.category;
+}
+
 export function checkStyle(project: Project, config: StyleConfig): Finding[] {
   const findings: Finding[] = [];
   const add = (file: string, line: number, message: string) =>
@@ -102,6 +144,37 @@ export function checkStyle(project: Project, config: StyleConfig): Finding[] {
               line: index + 1,
               message: `${file} sets an inline style without ${inline.helper}(). A style prop carries design variables only.`,
             });
+          }
+        });
+    }
+  }
+  const tailwind = config.tailwind;
+  if (tailwind) {
+    const attribute = new RegExp(
+      `\\b(?:${tailwind.attributes.join("|")})\\s*(?:=(?!=)|:)\\s*\\{?\\s*(["'\`])([^"'\`]*)\\1`,
+      "g",
+    );
+    const code = walk(
+      project,
+      (path) =>
+        tailwind.roots.some((root) => path.startsWith(`${root}/`)) &&
+        tailwind.extensions.some((ext) => path.endsWith(ext)),
+    );
+    for (const file of code) {
+      read(project, file)
+        .split("\n")
+        .forEach((text, index) => {
+          for (const match of text.matchAll(attribute)) {
+            for (const name of (match[2] ?? "").split(/\s+/).filter(Boolean)) {
+              const category = deniedTailwind(name);
+              if (category === undefined) continue;
+              findings.push({
+                ruleId: "style/tailwind-layout-only",
+                file,
+                line: index + 1,
+                message: `${file} uses the Tailwind class ${name}, which sets ${category}. Tailwind is for layout here; the look comes from the kind's recipe.`,
+              });
+            }
           }
         });
     }

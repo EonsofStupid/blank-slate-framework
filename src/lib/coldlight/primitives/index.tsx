@@ -340,7 +340,7 @@ export function TablePrimitive({
               >
                 <AriaButton
                   {...sortLook.dataAttrs}
-                  className="inline-flex items-center gap-2"
+                  className="inline-flex items-center gap-inline-snug"
                   onPress={() => onSort(header.id)}
                 >
                   {header.label}
