@@ -106,18 +106,6 @@ function analyse(dictionary: Dictionary, options: SectionStyleOptions): Analysis
   const shared = dictionary.allTokens.filter((token) => tierOf(token.filePath) !== "component");
   const byPath = new Map(shared.map((token) => [pathOf(token), token]));
 
-  /** Whether `from` reaches `to` by following authored references. */
-  const reaches = (from: Token, to: string, seen = new Set<string>()): boolean => {
-    const path = pathOf(from);
-    if (path === to) return true;
-    if (seen.has(path)) return false;
-    seen.add(path);
-    return referencesOf(from).some((next) => {
-      const token = byPath.get(next);
-      return token ? reaches(token, to, seen) : false;
-    });
-  };
-
   const styles = loaded.map(({ file, style }) => {
     const set = new Map<string, Token>();
     for (const [target, value] of Object.entries(style.set)) {
@@ -128,13 +116,47 @@ function analyse(dictionary: Dictionary, options: SectionStyleOptions): Analysis
         continue;
       }
       const source = byPath.get(REFERENCE.exec(value)?.[1] ?? "");
-      // A reference to the target itself, or to a token built on it, could never resolve.
-      if (!source || typeOf(source) !== typeOf(token) || reaches(source, target))
-        problems.add("RF400", at, file);
+      if (!source || typeOf(source) !== typeOf(token)) problems.add("RF400", at, file);
       else set.set(target, source);
+    }
+    // Inside the style's block a re-pointed token leads to its new source, and every other
+    // token to what it was authored to reference. A target that leads back to itself, alone
+    // or through another target of the same style, could never resolve.
+    const next = (path: string) => {
+      const chosen = set.get(path);
+      if (chosen) return [pathOf(chosen)];
+      const token = byPath.get(path);
+      return token ? referencesOf(token) : [];
+    };
+    const loops = (target: string) => {
+      const seen = new Set<string>();
+      const queue = next(target);
+      for (let path = queue.pop(); path !== undefined; path = queue.pop()) {
+        if (path === target) return true;
+        if (seen.has(path)) continue;
+        seen.add(path);
+        queue.push(...next(path));
+      }
+      return false;
+    };
+    for (const target of [...set.keys()].filter(loops)) {
+      problems.add("RF400", `${style.style}.set.${target}`, file);
+      set.delete(target);
     }
     return { name: style.style, file, set };
   });
+
+  /** Whether `from` reaches `to` by following authored references. */
+  const reaches = (from: Token, to: string, seen = new Set<string>()): boolean => {
+    const path = pathOf(from);
+    if (path === to) return true;
+    if (seen.has(path)) return false;
+    seen.add(path);
+    return referencesOf(from).some((step) => {
+      const token = byPath.get(step);
+      return token ? reaches(token, to, seen) : false;
+    });
+  };
 
   const targetPaths = [...new Set(styles.flatMap((style) => [...style.set.keys()]))].sort();
   const targets = targetPaths.flatMap((path) => byPath.get(path) ?? []);

@@ -75,7 +75,7 @@ exit=0
 $ bun run test
      ✓ reaches BeBop with the registry's remediation, and clears once the file is removed  412ms
  Test Files  26 passed (26)
-      Tests  551 passed (551)
+      Tests  553 passed (553)
    Duration  29.57s (transform 1.45s, setup 2.24s, import 6.25s, tests 83.82s, environment 3.08s)
 exit=0
 $ bun run bebop

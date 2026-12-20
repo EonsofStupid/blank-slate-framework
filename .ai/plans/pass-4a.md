@@ -27,7 +27,8 @@ How it works: [section styles](../specs/coldlight-section-styles.md). Outputs: [
 - **One configuration entry was added for an existing rule.** `style/authored-css` lists generated stylesheets in `fitness.config.json`; the new stylesheet was added as that rule's own "extend" text says. Biome's ignore list gained the two generated files for the same reason.
 - **One finding was a misread, fixed at the location.** `style/inline-style` reads text and took a field named `style` in the screen for a style prop. The field is named `sectionStyle`.
 - **The ColdLight spec passed its size cap** when the new output and rules were added. Its "Checks" section moved unchanged to [ColdLight checks](../specs/coldlight-checks.md). New parking-lot items went to [the ColdLight parking lot](../parking-lot-coldlight.md) for the same reason.
-- **Seven breaks, not five.** Two were added: the select's list no longer handed the style, and the build no longer declaring dependents again.
+- **Eight breaks, not five.** Two were added: the select's list no longer handed the style, and the build no longer declaring dependents again.
+- **A code review found a loop RF400 missed**: two tokens of one style pointed at each other built, and both variables became invalid. The check now follows each style's own re-pointings; with it disabled, three tests fail.
 - The existing tests that list recipe functions, count generated files and describe allowed value shapes were updated for `depth()` and the two new files.
 
 ## Rules broken on purpose
@@ -53,7 +54,7 @@ Each was restored; `tokens:check` then reported 9 files fresh.
 - `backdrop-filter: blur(0)` on every region as a containing block for fixed children: parking-lot 34. The hue lab's screenshot differed by 15,591 pixels after step 1, 208 of them by more than 2/255, all on the color wheel's edge; nothing visible.
 - Hover, pressed, focus and disabled states inside each style were not measured. The resting look was.
 - Dark surfaces: there is no dark theme, so the shadow and edge colors were seen on light surfaces only.
-- The GitHub run for this pass's commit, and for `b80ccb0`.
+- The GitHub run for this pass's commits. Runs 5 to 7, for `b80ccb0` and the two plan commits after it, each ended in success.
 
 ## Open, outside this pass
 

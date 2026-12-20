@@ -237,6 +237,29 @@ describe("renderforge: section styles become scoped blocks", () => {
     expect(() => p.read(OUT_CSS)).toThrow();
   });
 
+  it("RF400: two tokens of one style pointed at each other fail, both named", () => {
+    const p = project((files) => {
+      loud(files).set["shape.corner"] = "{shape.line}";
+      loud(files).set["shape.line"] = "{shape.corner}";
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif().sort()).toEqual([
+      `RF400 ${LOUD} Token loud.set.shape.corner breaks section-style-value-is-reference.`,
+      `RF400 ${LOUD} Token loud.set.shape.line breaks section-style-value-is-reference.`,
+    ]);
+    expect(() => p.read(OUT_CSS)).toThrow();
+  });
+
+  it("lets one token of a style point at another the same style re-points, when nothing loops", () => {
+    const p = project((files) => {
+      loud(files).set["shape.line"] = "{shape.corner}";
+    });
+    expect(p.cli("build").status).toBe(0);
+    const lines = block(p.read(OUT_CSS), "loud");
+    expect(lines).toContain("--cl-shape-line: var(--cl-shape-corner);");
+    expect(lines).toContain("--cl-shape-corner: var(--cl-radius-lg);");
+  });
+
   it.each([
     ["a token that does not exist", "shape.missing", "loud.set.shape.missing"],
     ["a component token", "card.radius", "loud.set.card.radius"],
