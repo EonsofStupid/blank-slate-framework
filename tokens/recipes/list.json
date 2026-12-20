@@ -1,0 +1,17 @@
+{
+  "component": "list",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{list.background}",
+        "color": "{list.text}",
+        "border-style": "solid",
+        "border-width": "{list.line-width}",
+        "border-color": "{list.line}",
+        "border-radius": "{list.radius}",
+        "padding": "{list.padding}",
+        "font-family": "{list.font}"
+      }
+    }
+  }
+}

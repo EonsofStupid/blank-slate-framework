@@ -1,0 +1,17 @@
+{
+  "component": "progress",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{progress.background}",
+        "color": "{progress.text}",
+        "border-style": "solid",
+        "border-width": "{progress.line-width}",
+        "border-color": "{progress.line}",
+        "border-radius": "{progress.radius}",
+        "padding": "{progress.padding}",
+        "font-family": "{progress.font}"
+      }
+    }
+  }
+}

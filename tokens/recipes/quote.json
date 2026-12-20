@@ -1,0 +1,17 @@
+{
+  "component": "quote",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{quote.background}",
+        "color": "{quote.text}",
+        "border-style": "solid",
+        "border-width": "{quote.line-width}",
+        "border-color": "{quote.line}",
+        "border-radius": "{quote.radius}",
+        "padding": "{quote.padding}",
+        "font-family": "{quote.font}"
+      }
+    }
+  }
+}

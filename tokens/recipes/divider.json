@@ -1,0 +1,17 @@
+{
+  "component": "divider",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{divider.background}",
+        "color": "{divider.text}",
+        "border-style": "solid",
+        "border-width": "{divider.line-width}",
+        "border-color": "{divider.line}",
+        "border-radius": "{divider.radius}",
+        "padding": "{divider.padding}",
+        "font-family": "{divider.font}"
+      }
+    }
+  }
+}

@@ -3,6 +3,20 @@ export type TokenName =
   | "cl-accent-base"
   | "cl-accent-hover"
   | "cl-accent-pressed"
+  | "cl-alert-background"
+  | "cl-alert-font"
+  | "cl-alert-line"
+  | "cl-alert-line-width"
+  | "cl-alert-padding"
+  | "cl-alert-radius"
+  | "cl-alert-text"
+  | "cl-avatar-background"
+  | "cl-avatar-font"
+  | "cl-avatar-line"
+  | "cl-avatar-line-width"
+  | "cl-avatar-padding"
+  | "cl-avatar-radius"
+  | "cl-avatar-text"
   | "cl-badge-background"
   | "cl-badge-font"
   | "cl-badge-line"
@@ -17,6 +31,13 @@ export type TokenName =
   | "cl-bounce-lively"
   | "cl-bounce-none"
   | "cl-bounce-soft"
+  | "cl-breadcrumb-background"
+  | "cl-breadcrumb-font"
+  | "cl-breadcrumb-line"
+  | "cl-breadcrumb-line-width"
+  | "cl-breadcrumb-padding"
+  | "cl-breadcrumb-radius"
+  | "cl-breadcrumb-text"
   | "cl-button-accent-background"
   | "cl-button-accent-background-hover"
   | "cl-button-accent-background-pressed"
@@ -78,6 +99,13 @@ export type TokenName =
   | "cl-cluster-gap-snug-inline"
   | "cl-cluster-gap-tight-block"
   | "cl-cluster-gap-tight-inline"
+  | "cl-code-background"
+  | "cl-code-font"
+  | "cl-code-line"
+  | "cl-code-line-width"
+  | "cl-code-padding"
+  | "cl-code-radius"
+  | "cl-code-text"
   | "cl-color-amber-100"
   | "cl-color-amber-200"
   | "cl-color-amber-25"
@@ -463,6 +491,13 @@ export type TokenName =
   | "cl-depth-color"
   | "cl-depth-offset-x"
   | "cl-depth-offset-y"
+  | "cl-divider-background"
+  | "cl-divider-font"
+  | "cl-divider-line"
+  | "cl-divider-line-width"
+  | "cl-divider-padding"
+  | "cl-divider-radius"
+  | "cl-divider-text"
   | "cl-duration-base"
   | "cl-duration-brisk"
   | "cl-duration-fast"
@@ -474,6 +509,13 @@ export type TokenName =
   | "cl-easing-linear"
   | "cl-easing-overshoot"
   | "cl-easing-standard"
+  | "cl-figure-background"
+  | "cl-figure-font"
+  | "cl-figure-line"
+  | "cl-figure-line-width"
+  | "cl-figure-padding"
+  | "cl-figure-radius"
+  | "cl-figure-text"
   | "cl-fluid-viewport-block-from"
   | "cl-fluid-viewport-block-to"
   | "cl-fluid-viewport-inline-from"
@@ -816,6 +858,13 @@ export type TokenName =
   | "cl-image-ratio-portrait"
   | "cl-image-ratio-square"
   | "cl-image-ratio-wide"
+  | "cl-kbd-background"
+  | "cl-kbd-font"
+  | "cl-kbd-line"
+  | "cl-kbd-line-width"
+  | "cl-kbd-padding"
+  | "cl-kbd-radius"
+  | "cl-kbd-text"
   | "cl-layer-overlay-level"
   | "cl-layer-overlay-padding"
   | "cl-leading-normal"
@@ -835,6 +884,13 @@ export type TokenName =
   | "cl-link-padding-inline"
   | "cl-link-radius"
   | "cl-link-weight"
+  | "cl-list-background"
+  | "cl-list-font"
+  | "cl-list-line"
+  | "cl-list-line-width"
+  | "cl-list-padding"
+  | "cl-list-radius"
+  | "cl-list-text"
   | "cl-material-blur"
   | "cl-material-edge"
   | "cl-material-edge-dark"
@@ -842,6 +898,13 @@ export type TokenName =
   | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-meter-background"
+  | "cl-meter-font"
+  | "cl-meter-line"
+  | "cl-meter-line-width"
+  | "cl-meter-padding"
+  | "cl-meter-radius"
+  | "cl-meter-text"
   | "cl-motion-emphasis-duration"
   | "cl-motion-emphasis-easing"
   | "cl-motion-enter-duration"
@@ -872,6 +935,13 @@ export type TokenName =
   | "cl-page-padding"
   | "cl-page-size"
   | "cl-page-text"
+  | "cl-pagination-background"
+  | "cl-pagination-font"
+  | "cl-pagination-line"
+  | "cl-pagination-line-width"
+  | "cl-pagination-padding"
+  | "cl-pagination-radius"
+  | "cl-pagination-text"
   | "cl-palette-amber-accent-base"
   | "cl-palette-amber-accent-hover"
   | "cl-palette-amber-accent-pressed"
@@ -1044,6 +1114,20 @@ export type TokenName =
   | "cl-presence-pressed"
   | "cl-presence-shown"
   | "cl-presence-shrunk"
+  | "cl-progress-background"
+  | "cl-progress-font"
+  | "cl-progress-line"
+  | "cl-progress-line-width"
+  | "cl-progress-padding"
+  | "cl-progress-radius"
+  | "cl-progress-text"
+  | "cl-quote-background"
+  | "cl-quote-font"
+  | "cl-quote-line"
+  | "cl-quote-line-width"
+  | "cl-quote-padding"
+  | "cl-quote-radius"
+  | "cl-quote-text"
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
@@ -1126,6 +1210,13 @@ export type TokenName =
   | "cl-size-5"
   | "cl-size-6"
   | "cl-size-8"
+  | "cl-skeleton-background"
+  | "cl-skeleton-font"
+  | "cl-skeleton-line"
+  | "cl-skeleton-line-width"
+  | "cl-skeleton-padding"
+  | "cl-skeleton-radius"
+  | "cl-skeleton-text"
   | "cl-space-block-base"
   | "cl-space-block-hair"
   | "cl-space-block-loose"
@@ -1187,6 +1278,13 @@ export type TokenName =
   | "cl-table-shadow-y"
   | "cl-table-size"
   | "cl-table-text"
+  | "cl-tag-background"
+  | "cl-tag-font"
+  | "cl-tag-line"
+  | "cl-tag-line-width"
+  | "cl-tag-padding"
+  | "cl-tag-radius"
+  | "cl-tag-text"
   | "cl-text-block-body-size"
   | "cl-text-block-bold"
   | "cl-text-block-caption-size"
@@ -1253,6 +1351,20 @@ export const TOKEN_NAMES = [
   "cl-accent-base",
   "cl-accent-hover",
   "cl-accent-pressed",
+  "cl-alert-background",
+  "cl-alert-font",
+  "cl-alert-line",
+  "cl-alert-line-width",
+  "cl-alert-padding",
+  "cl-alert-radius",
+  "cl-alert-text",
+  "cl-avatar-background",
+  "cl-avatar-font",
+  "cl-avatar-line",
+  "cl-avatar-line-width",
+  "cl-avatar-padding",
+  "cl-avatar-radius",
+  "cl-avatar-text",
   "cl-badge-background",
   "cl-badge-font",
   "cl-badge-line",
@@ -1267,6 +1379,13 @@ export const TOKEN_NAMES = [
   "cl-bounce-lively",
   "cl-bounce-none",
   "cl-bounce-soft",
+  "cl-breadcrumb-background",
+  "cl-breadcrumb-font",
+  "cl-breadcrumb-line",
+  "cl-breadcrumb-line-width",
+  "cl-breadcrumb-padding",
+  "cl-breadcrumb-radius",
+  "cl-breadcrumb-text",
   "cl-button-accent-background",
   "cl-button-accent-background-hover",
   "cl-button-accent-background-pressed",
@@ -1328,6 +1447,13 @@ export const TOKEN_NAMES = [
   "cl-cluster-gap-snug-inline",
   "cl-cluster-gap-tight-block",
   "cl-cluster-gap-tight-inline",
+  "cl-code-background",
+  "cl-code-font",
+  "cl-code-line",
+  "cl-code-line-width",
+  "cl-code-padding",
+  "cl-code-radius",
+  "cl-code-text",
   "cl-color-amber-100",
   "cl-color-amber-200",
   "cl-color-amber-25",
@@ -1713,6 +1839,13 @@ export const TOKEN_NAMES = [
   "cl-depth-color",
   "cl-depth-offset-x",
   "cl-depth-offset-y",
+  "cl-divider-background",
+  "cl-divider-font",
+  "cl-divider-line",
+  "cl-divider-line-width",
+  "cl-divider-padding",
+  "cl-divider-radius",
+  "cl-divider-text",
   "cl-duration-base",
   "cl-duration-brisk",
   "cl-duration-fast",
@@ -1724,6 +1857,13 @@ export const TOKEN_NAMES = [
   "cl-easing-linear",
   "cl-easing-overshoot",
   "cl-easing-standard",
+  "cl-figure-background",
+  "cl-figure-font",
+  "cl-figure-line",
+  "cl-figure-line-width",
+  "cl-figure-padding",
+  "cl-figure-radius",
+  "cl-figure-text",
   "cl-fluid-viewport-block-from",
   "cl-fluid-viewport-block-to",
   "cl-fluid-viewport-inline-from",
@@ -2066,6 +2206,13 @@ export const TOKEN_NAMES = [
   "cl-image-ratio-portrait",
   "cl-image-ratio-square",
   "cl-image-ratio-wide",
+  "cl-kbd-background",
+  "cl-kbd-font",
+  "cl-kbd-line",
+  "cl-kbd-line-width",
+  "cl-kbd-padding",
+  "cl-kbd-radius",
+  "cl-kbd-text",
   "cl-layer-overlay-level",
   "cl-layer-overlay-padding",
   "cl-leading-normal",
@@ -2085,6 +2232,13 @@ export const TOKEN_NAMES = [
   "cl-link-padding-inline",
   "cl-link-radius",
   "cl-link-weight",
+  "cl-list-background",
+  "cl-list-font",
+  "cl-list-line",
+  "cl-list-line-width",
+  "cl-list-padding",
+  "cl-list-radius",
+  "cl-list-text",
   "cl-material-blur",
   "cl-material-edge",
   "cl-material-edge-dark",
@@ -2092,6 +2246,13 @@ export const TOKEN_NAMES = [
   "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-meter-background",
+  "cl-meter-font",
+  "cl-meter-line",
+  "cl-meter-line-width",
+  "cl-meter-padding",
+  "cl-meter-radius",
+  "cl-meter-text",
   "cl-motion-emphasis-duration",
   "cl-motion-emphasis-easing",
   "cl-motion-enter-duration",
@@ -2122,6 +2283,13 @@ export const TOKEN_NAMES = [
   "cl-page-padding",
   "cl-page-size",
   "cl-page-text",
+  "cl-pagination-background",
+  "cl-pagination-font",
+  "cl-pagination-line",
+  "cl-pagination-line-width",
+  "cl-pagination-padding",
+  "cl-pagination-radius",
+  "cl-pagination-text",
   "cl-palette-amber-accent-base",
   "cl-palette-amber-accent-hover",
   "cl-palette-amber-accent-pressed",
@@ -2294,6 +2462,20 @@ export const TOKEN_NAMES = [
   "cl-presence-pressed",
   "cl-presence-shown",
   "cl-presence-shrunk",
+  "cl-progress-background",
+  "cl-progress-font",
+  "cl-progress-line",
+  "cl-progress-line-width",
+  "cl-progress-padding",
+  "cl-progress-radius",
+  "cl-progress-text",
+  "cl-quote-background",
+  "cl-quote-font",
+  "cl-quote-line",
+  "cl-quote-line-width",
+  "cl-quote-padding",
+  "cl-quote-radius",
+  "cl-quote-text",
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
@@ -2376,6 +2558,13 @@ export const TOKEN_NAMES = [
   "cl-size-5",
   "cl-size-6",
   "cl-size-8",
+  "cl-skeleton-background",
+  "cl-skeleton-font",
+  "cl-skeleton-line",
+  "cl-skeleton-line-width",
+  "cl-skeleton-padding",
+  "cl-skeleton-radius",
+  "cl-skeleton-text",
   "cl-space-block-base",
   "cl-space-block-hair",
   "cl-space-block-loose",
@@ -2437,6 +2626,13 @@ export const TOKEN_NAMES = [
   "cl-table-shadow-y",
   "cl-table-size",
   "cl-table-text",
+  "cl-tag-background",
+  "cl-tag-font",
+  "cl-tag-line",
+  "cl-tag-line-width",
+  "cl-tag-padding",
+  "cl-tag-radius",
+  "cl-tag-text",
   "cl-text-block-body-size",
   "cl-text-block-bold",
   "cl-text-block-caption-size",

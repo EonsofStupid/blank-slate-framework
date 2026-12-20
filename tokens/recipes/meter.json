@@ -1,0 +1,17 @@
+{
+  "component": "meter",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{meter.background}",
+        "color": "{meter.text}",
+        "border-style": "solid",
+        "border-width": "{meter.line-width}",
+        "border-color": "{meter.line}",
+        "border-radius": "{meter.radius}",
+        "padding": "{meter.padding}",
+        "font-family": "{meter.font}"
+      }
+    }
+  }
+}

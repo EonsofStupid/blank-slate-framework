@@ -1,0 +1,17 @@
+{
+  "component": "pagination",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{pagination.background}",
+        "color": "{pagination.text}",
+        "border-style": "solid",
+        "border-width": "{pagination.line-width}",
+        "border-color": "{pagination.line}",
+        "border-radius": "{pagination.radius}",
+        "padding": "{pagination.padding}",
+        "font-family": "{pagination.font}"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "component": "avatar",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{avatar.background}",
+        "color": "{avatar.text}",
+        "border-style": "solid",
+        "border-width": "{avatar.line-width}",
+        "border-color": "{avatar.line}",
+        "border-radius": "{avatar.radius}",
+        "padding": "{avatar.padding}",
+        "font-family": "{avatar.font}"
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "component": "alert",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{alert.background}",
+        "color": "{alert.text}",
+        "border-style": "solid",
+        "border-width": "{alert.line-width}",
+        "border-color": "{alert.line}",
+        "border-radius": "{alert.radius}",
+        "padding": "{alert.padding}",
+        "font-family": "{alert.font}"
+      }
+    }
+  }
+}
