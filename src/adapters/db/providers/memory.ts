@@ -39,5 +39,8 @@ export function createMemoryDbAdapter(): DbAdapter {
     async remove(collection, id) {
       return rows(collection).delete(id);
     },
+    async ping() {
+      return true;
+    },
   };
 }

@@ -1,0 +1,29 @@
+# systemd unit for the Node server. install.sh copies it to /etc/systemd/system/<app>.service
+# and fills in every name written between two @ signs.
+[Unit]
+Description=@APP_NAME@ (Node server)
+After=network-online.target postgresql.service
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=@APP_USER@
+Group=@APP_USER@
+WorkingDirectory=@APP_DIR@
+EnvironmentFile=@ENV_FILE@
+Environment=NODE_ENV=production
+ExecStart=@NODE_BIN@ @APP_DIR@/.output/server/index.mjs
+Restart=on-failure
+RestartSec=3
+
+# The service needs to read its own files and nothing else.
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=@APP_DIR@
+CapabilityBoundingSet=
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target

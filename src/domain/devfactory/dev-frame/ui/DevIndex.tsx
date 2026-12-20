@@ -11,12 +11,12 @@ export const DevIndex = defineUi({
   props: Props,
   render: ({ screens }) => (
     <div className="mx-auto flex max-w-5xl flex-col gap-6">
-      <header className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1">
         <Heading level="display">Developer screens</Heading>
         <Text tone="muted">
           Screens for the people building ColdLight. They are off in production.
         </Text>
-      </header>
+      </div>
       <Grid columns="three">
         {screens
           .filter((screen) => screen.path !== "/dev")

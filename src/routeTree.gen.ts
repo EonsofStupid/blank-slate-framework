@@ -15,6 +15,7 @@ import { Route as DevIndexRouteImport } from './routes/dev.index'
 import { Route as DevHuesRouteImport } from './routes/dev.hues'
 import { Route as DevKindsRouteImport } from './routes/dev.kinds'
 import { Route as DevSectionsRouteImport } from './routes/dev.sections'
+import { Route as ApiPublicHealthRouteImport } from './routes/api/public/health'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -46,6 +47,11 @@ const DevSectionsRoute = DevSectionsRouteImport.update({
   path: '/sections',
   getParentRoute: () => DevRoute,
 } as any)
+const ApiPublicHealthRoute = ApiPublicHealthRouteImport.update({
+  id: '/api/public/health',
+  path: '/api/public/health',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -54,6 +60,7 @@ export interface FileRoutesByFullPath {
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev/': typeof DevIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,6 +68,7 @@ export interface FileRoutesByTo {
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev': typeof DevIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,13 +78,26 @@ export interface FileRoutesById {
   '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev/': typeof DevIndexRoute
+  '/api/public/health': typeof ApiPublicHealthRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/dev' | '/dev/hues' | '/dev/kinds' | '/dev/sections' | '/dev/'
+    | '/'
+    | '/dev'
+    | '/dev/hues'
+    | '/dev/kinds'
+    | '/dev/sections'
+    | '/dev/'
+    | '/api/public/health'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/hues' | '/dev/kinds' | '/dev/sections' | '/dev'
+  to:
+    | '/'
+    | '/dev/hues'
+    | '/dev/kinds'
+    | '/dev/sections'
+    | '/dev'
+    | '/api/public/health'
   id:
     | '__root__'
     | '/'
@@ -85,11 +106,13 @@ export interface FileRouteTypes {
     | '/dev/kinds'
     | '/dev/sections'
     | '/dev/'
+    | '/api/public/health'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   DevRoute: typeof DevRouteWithChildren
+  ApiPublicHealthRoute: typeof ApiPublicHealthRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -136,6 +159,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevSectionsRouteImport
       parentRoute: typeof DevRoute
     }
+    '/api/public/health': {
+      id: '/api/public/health'
+      path: '/api/public/health'
+      fullPath: '/api/public/health'
+      preLoaderRoute: typeof ApiPublicHealthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -158,6 +188,7 @@ const DevRouteWithChildren = DevRoute._addFileChildren(DevRouteChildren)
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   DevRoute: DevRouteWithChildren,
+  ApiPublicHealthRoute: ApiPublicHealthRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

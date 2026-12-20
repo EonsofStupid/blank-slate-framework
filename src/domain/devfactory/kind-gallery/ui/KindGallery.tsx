@@ -43,12 +43,12 @@ function Examples({ unit }: { unit: Shown }) {
 function KindGalleryView() {
   return (
     <div className="mx-auto flex max-w-5xl flex-col gap-8">
-      <header className="flex flex-col gap-1">
+      <div className="flex flex-col gap-1">
         <Heading level="display">Kinds</Heading>
         <Text tone="muted">
           Every kind the token build knows, then every component drawn from its own examples.
         </Text>
-      </header>
+      </div>
       <Region label="Kinds table">
         <Heading level="section">What each recipe declares</Heading>
         <Table label="Kinds" columns={KIND_COLUMNS} rows={ROWS} filterLabel="Filter kinds" />

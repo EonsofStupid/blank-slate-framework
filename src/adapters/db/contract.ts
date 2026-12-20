@@ -2,6 +2,7 @@
  * dbAdapter contract: transactional application data.
  * Provisional and deliberately small until the architecture pass defines real needs.
  * Only app-owned types appear here; a vendor type in this file is a leak.
+ * A record holds JSON values only: text, numbers, booleans, null, lists and plain objects.
  */
 export type DbRecord = { readonly id: string } & Readonly<Record<string, unknown>>;
 
@@ -30,4 +31,6 @@ export interface DbAdapter {
   ): Promise<DbRecord | null>;
   /** Resolves true when a record was removed, false when there was none. */
   remove(collection: string, id: string): Promise<boolean>;
+  /** Resolves true when the store answers, false when it cannot be reached. Never rejects. */
+  ping(): Promise<boolean>;
 }

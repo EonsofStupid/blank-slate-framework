@@ -10,9 +10,15 @@ import { createRegistry, UnknownProviderError } from "@/adapters/shared";
 import { describeAiContract } from "./ai.contract";
 import { describeDbContract } from "./db.contract";
 import { describeKpiContract } from "./kpi.contract";
+import { createPgliteDbAdapter } from "./postgres.harness";
 
-// Registering a provider is enough to put it under its adapter's contract suite.
-for (const id of dbProviderIds) describeDbContract(id, () => createDbAdapter(id));
+// Registering a provider is enough to put it under its adapter's contract suite. A provider
+// that needs a server gets a stand-in here so the suite still runs wherever the gate runs:
+// the Postgres provider runs on an in-process Postgres built from the real migrations.
+const standIns: Readonly<Record<string, () => ReturnType<typeof createDbAdapter>>> = {
+  postgres: createPgliteDbAdapter,
+};
+for (const id of dbProviderIds) describeDbContract(id, standIns[id] ?? (() => createDbAdapter(id)));
 for (const id of kpiProviderIds) describeKpiContract(id, () => createKpiAdapter(id));
 for (const id of aiProviderIds) describeAiContract(id, () => createAiAdapter(id));
 

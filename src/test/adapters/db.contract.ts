@@ -67,6 +67,10 @@ export function describeDbContract(provider: string, create: () => DbAdapter) {
       expect(await db.get("notes", "n1")).toEqual({ id: "n1", tags: ["a"] });
     });
 
+    it("answers a ping when its store can be reached", async () => {
+      expect(await create().ping()).toBe(true);
+    });
+
     it("gives each instance its own data", async () => {
       const first = create();
       await first.insert("notes", { id: "n1" });
