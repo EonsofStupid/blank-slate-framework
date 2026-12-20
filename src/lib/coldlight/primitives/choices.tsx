@@ -126,7 +126,9 @@ export function CheckboxPrimitive({
           className="sr-only"
           checked={on}
           disabled={disabled}
-          onChange={() => setOn(!on)}
+          onChange={() => {
+            if (!disabled) setOn(!on);
+          }}
         />
         <span {...boxLook.dataAttrs} {...state} aria-hidden="true" className="inline-flex">
           {on ? mark("on") : mixed ? mark("mixed") : null}
@@ -201,7 +203,9 @@ function RadioItem({
         value={option.id}
         checked={checked}
         disabled={disabled}
-        onChange={onSelect}
+        onChange={() => {
+          if (!disabled) onSelect();
+        }}
       />
       <span {...dotLook.dataAttrs} {...state} aria-hidden="true" />
       <span {...textLook.dataAttrs} {...state}>
@@ -409,7 +413,10 @@ export function SliderPrimitive({
   const fraction = max > min ? (current - min) / (max - min) : 0;
 
   const rtl = isRightToLeft(thumb.current);
-  const { forward, back } = arrowKeys("both", rtl);
+  // Up raises a slider's value, where in a list Down is the next item.
+  const { forward, back } = arrowKeys("horizontal", rtl);
+  forward.push("ArrowUp");
+  back.push("ArrowDown");
   const keyMap: Record<string, () => void> = {
     PageUp: () => set(current + pageStep),
     PageDown: () => set(current - pageStep),

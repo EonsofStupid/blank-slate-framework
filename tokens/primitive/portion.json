@@ -1,0 +1,11 @@
+{
+  "portion": {
+    "$type": "number",
+    "none": {
+      "$value": 0
+    },
+    "whole": {
+      "$value": 1
+    }
+  }
+}

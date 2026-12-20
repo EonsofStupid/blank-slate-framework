@@ -1,0 +1,72 @@
+{
+  "accordion": {
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "trigger-size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "trigger-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "trigger-color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "trigger-hover": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    },
+    "panel-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "panel-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "heading-gap": {
+      "$type": "dimension",
+      "$value": "{offset.none}"
+    }
+  }
+}

@@ -1,0 +1,112 @@
+{
+  "textarea": {
+    "label-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "label-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "label-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-field}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.focus.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.focus.easing}"
+    },
+    "description-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "description-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "line-hover": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    }
+  }
+}

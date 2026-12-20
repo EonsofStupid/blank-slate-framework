@@ -3,6 +3,23 @@ export type TokenName =
   | "cl-accent-base"
   | "cl-accent-hover"
   | "cl-accent-pressed"
+  | "cl-accordion-disabled-strength"
+  | "cl-accordion-focus"
+  | "cl-accordion-focus-width"
+  | "cl-accordion-heading-gap"
+  | "cl-accordion-line"
+  | "cl-accordion-line-width"
+  | "cl-accordion-motion-duration"
+  | "cl-accordion-motion-easing"
+  | "cl-accordion-padding-block"
+  | "cl-accordion-padding-inline"
+  | "cl-accordion-panel-color"
+  | "cl-accordion-panel-size"
+  | "cl-accordion-radius"
+  | "cl-accordion-trigger-color"
+  | "cl-accordion-trigger-hover"
+  | "cl-accordion-trigger-size"
+  | "cl-accordion-trigger-weight"
   | "cl-blur-glass"
   | "cl-blur-glow"
   | "cl-blur-none"
@@ -61,6 +78,25 @@ export type TokenName =
   | "cl-card-shadow-x"
   | "cl-card-shadow-y"
   | "cl-card-text"
+  | "cl-checkbox-box-background"
+  | "cl-checkbox-box-line"
+  | "cl-checkbox-box-line-hover"
+  | "cl-checkbox-box-line-width"
+  | "cl-checkbox-box-on"
+  | "cl-checkbox-box-on-hover"
+  | "cl-checkbox-box-radius"
+  | "cl-checkbox-box-size"
+  | "cl-checkbox-description-color"
+  | "cl-checkbox-description-size"
+  | "cl-checkbox-disabled-strength"
+  | "cl-checkbox-focus"
+  | "cl-checkbox-focus-width"
+  | "cl-checkbox-label-color"
+  | "cl-checkbox-label-size"
+  | "cl-checkbox-label-weight"
+  | "cl-checkbox-mark"
+  | "cl-checkbox-motion-duration"
+  | "cl-checkbox-motion-easing"
   | "cl-cluster-gap-base-block"
   | "cl-cluster-gap-base-inline"
   | "cl-cluster-gap-loose-block"
@@ -1033,10 +1069,32 @@ export type TokenName =
   | "cl-palette-violet-focus-color"
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
+  | "cl-portion-none"
+  | "cl-portion-whole"
   | "cl-presence-hidden"
   | "cl-presence-pressed"
   | "cl-presence-shown"
   | "cl-presence-shrunk"
+  | "cl-radio-group-description-color"
+  | "cl-radio-group-description-size"
+  | "cl-radio-group-disabled-strength"
+  | "cl-radio-group-dot-background"
+  | "cl-radio-group-dot-line"
+  | "cl-radio-group-dot-line-hover"
+  | "cl-radio-group-dot-line-width"
+  | "cl-radio-group-dot-on"
+  | "cl-radio-group-dot-radius"
+  | "cl-radio-group-dot-ring"
+  | "cl-radio-group-dot-size"
+  | "cl-radio-group-focus"
+  | "cl-radio-group-focus-width"
+  | "cl-radio-group-item-color"
+  | "cl-radio-group-item-size"
+  | "cl-radio-group-label-color"
+  | "cl-radio-group-label-size"
+  | "cl-radio-group-label-weight"
+  | "cl-radio-group-motion-duration"
+  | "cl-radio-group-motion-easing"
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
@@ -1119,6 +1177,28 @@ export type TokenName =
   | "cl-size-5"
   | "cl-size-6"
   | "cl-size-8"
+  | "cl-slider-description-color"
+  | "cl-slider-description-size"
+  | "cl-slider-disabled-strength"
+  | "cl-slider-fill"
+  | "cl-slider-focus"
+  | "cl-slider-focus-width"
+  | "cl-slider-label-color"
+  | "cl-slider-label-size"
+  | "cl-slider-label-weight"
+  | "cl-slider-motion-duration"
+  | "cl-slider-motion-easing"
+  | "cl-slider-output-color"
+  | "cl-slider-position"
+  | "cl-slider-rail"
+  | "cl-slider-rail-height"
+  | "cl-slider-rail-radius"
+  | "cl-slider-remainder"
+  | "cl-slider-thumb-color"
+  | "cl-slider-thumb-line"
+  | "cl-slider-thumb-line-hover"
+  | "cl-slider-thumb-line-width"
+  | "cl-slider-thumb-size"
   | "cl-space-block-base"
   | "cl-space-block-hair"
   | "cl-space-block-loose"
@@ -1157,6 +1237,26 @@ export type TokenName =
   | "cl-surface-page"
   | "cl-surface-raised"
   | "cl-surface-sunken"
+  | "cl-switch-description-color"
+  | "cl-switch-description-size"
+  | "cl-switch-disabled-strength"
+  | "cl-switch-focus"
+  | "cl-switch-focus-width"
+  | "cl-switch-label-color"
+  | "cl-switch-label-size"
+  | "cl-switch-label-weight"
+  | "cl-switch-motion-duration"
+  | "cl-switch-motion-easing"
+  | "cl-switch-thumb-color"
+  | "cl-switch-thumb-size"
+  | "cl-switch-track-height"
+  | "cl-switch-track-off"
+  | "cl-switch-track-off-hover"
+  | "cl-switch-track-on"
+  | "cl-switch-track-on-hover"
+  | "cl-switch-track-padding"
+  | "cl-switch-track-radius"
+  | "cl-switch-track-width"
   | "cl-table-background"
   | "cl-table-cell-padding-block"
   | "cl-table-cell-padding-inline"
@@ -1180,6 +1280,22 @@ export type TokenName =
   | "cl-table-shadow-y"
   | "cl-table-size"
   | "cl-table-text"
+  | "cl-tabs-disabled-strength"
+  | "cl-tabs-focus"
+  | "cl-tabs-focus-width"
+  | "cl-tabs-indicator"
+  | "cl-tabs-indicator-width"
+  | "cl-tabs-line"
+  | "cl-tabs-line-width"
+  | "cl-tabs-motion-duration"
+  | "cl-tabs-motion-easing"
+  | "cl-tabs-panel-padding"
+  | "cl-tabs-tab-color"
+  | "cl-tabs-tab-color-selected"
+  | "cl-tabs-tab-padding-block"
+  | "cl-tabs-tab-padding-inline"
+  | "cl-tabs-tab-size"
+  | "cl-tabs-tab-weight"
   | "cl-text-block-body-size"
   | "cl-text-block-bold"
   | "cl-text-block-caption-size"
@@ -1233,6 +1349,33 @@ export type TokenName =
   | "cl-text-size-inline-lead"
   | "cl-text-size-inline-title"
   | "cl-text-warning"
+  | "cl-textarea-background"
+  | "cl-textarea-description-color"
+  | "cl-textarea-description-size"
+  | "cl-textarea-disabled-strength"
+  | "cl-textarea-edge"
+  | "cl-textarea-edge-dark"
+  | "cl-textarea-edge-light"
+  | "cl-textarea-focus"
+  | "cl-textarea-focus-width"
+  | "cl-textarea-label-color"
+  | "cl-textarea-label-size"
+  | "cl-textarea-label-weight"
+  | "cl-textarea-line"
+  | "cl-textarea-line-hover"
+  | "cl-textarea-line-width"
+  | "cl-textarea-material-strength"
+  | "cl-textarea-motion-duration"
+  | "cl-textarea-motion-easing"
+  | "cl-textarea-padding-block"
+  | "cl-textarea-padding-inline"
+  | "cl-textarea-radius"
+  | "cl-textarea-shadow-blur"
+  | "cl-textarea-shadow-color"
+  | "cl-textarea-shadow-x"
+  | "cl-textarea-shadow-y"
+  | "cl-textarea-size"
+  | "cl-textarea-text"
   | "cl-track-item-medium"
   | "cl-track-item-narrow"
   | "cl-track-item-wide"
@@ -1246,6 +1389,23 @@ export const TOKEN_NAMES = [
   "cl-accent-base",
   "cl-accent-hover",
   "cl-accent-pressed",
+  "cl-accordion-disabled-strength",
+  "cl-accordion-focus",
+  "cl-accordion-focus-width",
+  "cl-accordion-heading-gap",
+  "cl-accordion-line",
+  "cl-accordion-line-width",
+  "cl-accordion-motion-duration",
+  "cl-accordion-motion-easing",
+  "cl-accordion-padding-block",
+  "cl-accordion-padding-inline",
+  "cl-accordion-panel-color",
+  "cl-accordion-panel-size",
+  "cl-accordion-radius",
+  "cl-accordion-trigger-color",
+  "cl-accordion-trigger-hover",
+  "cl-accordion-trigger-size",
+  "cl-accordion-trigger-weight",
   "cl-blur-glass",
   "cl-blur-glow",
   "cl-blur-none",
@@ -1304,6 +1464,25 @@ export const TOKEN_NAMES = [
   "cl-card-shadow-x",
   "cl-card-shadow-y",
   "cl-card-text",
+  "cl-checkbox-box-background",
+  "cl-checkbox-box-line",
+  "cl-checkbox-box-line-hover",
+  "cl-checkbox-box-line-width",
+  "cl-checkbox-box-on",
+  "cl-checkbox-box-on-hover",
+  "cl-checkbox-box-radius",
+  "cl-checkbox-box-size",
+  "cl-checkbox-description-color",
+  "cl-checkbox-description-size",
+  "cl-checkbox-disabled-strength",
+  "cl-checkbox-focus",
+  "cl-checkbox-focus-width",
+  "cl-checkbox-label-color",
+  "cl-checkbox-label-size",
+  "cl-checkbox-label-weight",
+  "cl-checkbox-mark",
+  "cl-checkbox-motion-duration",
+  "cl-checkbox-motion-easing",
   "cl-cluster-gap-base-block",
   "cl-cluster-gap-base-inline",
   "cl-cluster-gap-loose-block",
@@ -2276,10 +2455,32 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-focus-color",
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
+  "cl-portion-none",
+  "cl-portion-whole",
   "cl-presence-hidden",
   "cl-presence-pressed",
   "cl-presence-shown",
   "cl-presence-shrunk",
+  "cl-radio-group-description-color",
+  "cl-radio-group-description-size",
+  "cl-radio-group-disabled-strength",
+  "cl-radio-group-dot-background",
+  "cl-radio-group-dot-line",
+  "cl-radio-group-dot-line-hover",
+  "cl-radio-group-dot-line-width",
+  "cl-radio-group-dot-on",
+  "cl-radio-group-dot-radius",
+  "cl-radio-group-dot-ring",
+  "cl-radio-group-dot-size",
+  "cl-radio-group-focus",
+  "cl-radio-group-focus-width",
+  "cl-radio-group-item-color",
+  "cl-radio-group-item-size",
+  "cl-radio-group-label-color",
+  "cl-radio-group-label-size",
+  "cl-radio-group-label-weight",
+  "cl-radio-group-motion-duration",
+  "cl-radio-group-motion-easing",
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
@@ -2362,6 +2563,28 @@ export const TOKEN_NAMES = [
   "cl-size-5",
   "cl-size-6",
   "cl-size-8",
+  "cl-slider-description-color",
+  "cl-slider-description-size",
+  "cl-slider-disabled-strength",
+  "cl-slider-fill",
+  "cl-slider-focus",
+  "cl-slider-focus-width",
+  "cl-slider-label-color",
+  "cl-slider-label-size",
+  "cl-slider-label-weight",
+  "cl-slider-motion-duration",
+  "cl-slider-motion-easing",
+  "cl-slider-output-color",
+  "cl-slider-position",
+  "cl-slider-rail",
+  "cl-slider-rail-height",
+  "cl-slider-rail-radius",
+  "cl-slider-remainder",
+  "cl-slider-thumb-color",
+  "cl-slider-thumb-line",
+  "cl-slider-thumb-line-hover",
+  "cl-slider-thumb-line-width",
+  "cl-slider-thumb-size",
   "cl-space-block-base",
   "cl-space-block-hair",
   "cl-space-block-loose",
@@ -2400,6 +2623,26 @@ export const TOKEN_NAMES = [
   "cl-surface-page",
   "cl-surface-raised",
   "cl-surface-sunken",
+  "cl-switch-description-color",
+  "cl-switch-description-size",
+  "cl-switch-disabled-strength",
+  "cl-switch-focus",
+  "cl-switch-focus-width",
+  "cl-switch-label-color",
+  "cl-switch-label-size",
+  "cl-switch-label-weight",
+  "cl-switch-motion-duration",
+  "cl-switch-motion-easing",
+  "cl-switch-thumb-color",
+  "cl-switch-thumb-size",
+  "cl-switch-track-height",
+  "cl-switch-track-off",
+  "cl-switch-track-off-hover",
+  "cl-switch-track-on",
+  "cl-switch-track-on-hover",
+  "cl-switch-track-padding",
+  "cl-switch-track-radius",
+  "cl-switch-track-width",
   "cl-table-background",
   "cl-table-cell-padding-block",
   "cl-table-cell-padding-inline",
@@ -2423,6 +2666,22 @@ export const TOKEN_NAMES = [
   "cl-table-shadow-y",
   "cl-table-size",
   "cl-table-text",
+  "cl-tabs-disabled-strength",
+  "cl-tabs-focus",
+  "cl-tabs-focus-width",
+  "cl-tabs-indicator",
+  "cl-tabs-indicator-width",
+  "cl-tabs-line",
+  "cl-tabs-line-width",
+  "cl-tabs-motion-duration",
+  "cl-tabs-motion-easing",
+  "cl-tabs-panel-padding",
+  "cl-tabs-tab-color",
+  "cl-tabs-tab-color-selected",
+  "cl-tabs-tab-padding-block",
+  "cl-tabs-tab-padding-inline",
+  "cl-tabs-tab-size",
+  "cl-tabs-tab-weight",
   "cl-text-block-body-size",
   "cl-text-block-bold",
   "cl-text-block-caption-size",
@@ -2476,6 +2735,33 @@ export const TOKEN_NAMES = [
   "cl-text-size-inline-lead",
   "cl-text-size-inline-title",
   "cl-text-warning",
+  "cl-textarea-background",
+  "cl-textarea-description-color",
+  "cl-textarea-description-size",
+  "cl-textarea-disabled-strength",
+  "cl-textarea-edge",
+  "cl-textarea-edge-dark",
+  "cl-textarea-edge-light",
+  "cl-textarea-focus",
+  "cl-textarea-focus-width",
+  "cl-textarea-label-color",
+  "cl-textarea-label-size",
+  "cl-textarea-label-weight",
+  "cl-textarea-line",
+  "cl-textarea-line-hover",
+  "cl-textarea-line-width",
+  "cl-textarea-material-strength",
+  "cl-textarea-motion-duration",
+  "cl-textarea-motion-easing",
+  "cl-textarea-padding-block",
+  "cl-textarea-padding-inline",
+  "cl-textarea-radius",
+  "cl-textarea-shadow-blur",
+  "cl-textarea-shadow-color",
+  "cl-textarea-shadow-x",
+  "cl-textarea-shadow-y",
+  "cl-textarea-size",
+  "cl-textarea-text",
   "cl-track-item-medium",
   "cl-track-item-narrow",
   "cl-track-item-wide",
