@@ -15,6 +15,8 @@ Practice elsewhere is a hand-written stylesheet per component that reads only va
 | `src/lib/coldlight/primitives/`           | Behavior and accessibility; no look                                  |
 | `src/lib/coldlight/components/<kind>.tsx` | The primitive plus the resolver's output, built with `defineUi`      |
 
+Start a kind with `bun run new kind <name>`: it writes these files, a test and the `index.ts` lines, and builds, so the kind is on `/dev/kinds` at once. Checks: `kind/complete` for missing files; [the conformance suite](../../src/test/coldlight/conformance.test.tsx) runs every kind.
+
 ## Shape
 
 ```json
@@ -94,4 +96,5 @@ An element's `style` prop is given `clStyle(...)` and nothing else. `clStyle` ac
 | The committed stylesheet holds variables and keywords only      | [`src/test/coldlight/generated.test.ts`](../../src/test/coldlight/generated.test.ts)                         |
 | The resolver is pure and refuses unknown names                  | [`src/test/coldlight/resolver.test.ts`](../../src/test/coldlight/resolver.test.ts)                           |
 | Every component passes the UI contract and sets no color inline | [`src/test/coldlight/components.test.tsx`](../../src/test/coldlight/components.test.tsx)                     |
+| Every kind is whole and passes one suite                        | `kind/complete`; [`conformance.test.tsx`](../../src/test/coldlight/conformance.test.tsx)                     |
 | A `style` prop carries variables only                           | `style/inline-style`; [`fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)               |

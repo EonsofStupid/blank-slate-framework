@@ -17,6 +17,7 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Adding a domain or a feature: .ai/specs/architecture.md, .ai/specs/contracts.md, .ai/specs/generation.md
 - Adding a provider or an external service: .ai/specs/adapters.md, .ai/specs/hosting-and-providers.md
 - Changing a token or a style: .ai/specs/coldlight.md, tokens/README.md
+- Adding a ColdLight kind: devtools/scaffold/README.md, .ai/specs/coldlight-recipes.md#the-four-files-of-a-kind
 - Adding or changing a component: .ai/specs/coldlight-recipes.md, src/lib/coldlight/README.md
 - Adding or changing a hue or a color: .ai/specs/coldlight-color.md, tokens/README.md
 - Adding or wrapping a borrowed library: .ai/specs/adapters.md, .ai/reference/biome.md

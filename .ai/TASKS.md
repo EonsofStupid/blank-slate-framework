@@ -14,6 +14,7 @@ A row holds links only, never the fact. The text for the Instructions box is gen
 | Adding a domain or a feature                       | [architecture](specs/architecture.md), [contracts](specs/contracts.md), [generation](specs/generation.md)                                         |
 | Adding a provider or an external service           | [adapters](specs/adapters.md), [hosting and providers](specs/hosting-and-providers.md)                                                            |
 | Changing a token or a style                        | [ColdLight](specs/coldlight.md), [tokens](../tokens/README.md)                                                                                    |
+| Adding a ColdLight kind                            | [the generator](../devtools/scaffold/README.md), [the four files of a kind](specs/coldlight-recipes.md#the-four-files-of-a-kind)                  |
 | Adding or changing a component                     | [recipes and the resolver](specs/coldlight-recipes.md), [the ColdLight library](../src/lib/coldlight/README.md)                                   |
 | Adding or changing a hue or a color                | [ColdLight color](specs/coldlight-color.md), [tokens](../tokens/README.md)                                                                        |
 | Adding or wrapping a borrowed library              | [adapters](specs/adapters.md), [Biome](reference/biome.md)                                                                                        |
