@@ -10,7 +10,10 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as DevRouteImport } from './routes/dev'
+import { Route as DevIndexRouteImport } from './routes/dev.index'
 import { Route as DevHuesRouteImport } from './routes/dev.hues'
+import { Route as DevKindsRouteImport } from './routes/dev.kinds'
 import { Route as DevSectionsRouteImport } from './routes/dev.sections'
 
 const IndexRoute = IndexRouteImport.update({
@@ -18,45 +21,75 @@ const IndexRoute = IndexRouteImport.update({
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
-const DevHuesRoute = DevHuesRouteImport.update({
-  id: '/dev/hues',
-  path: '/dev/hues',
+const DevRoute = DevRouteImport.update({
+  id: '/dev',
+  path: '/dev',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DevIndexRoute = DevIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => DevRoute,
+} as any)
+const DevHuesRoute = DevHuesRouteImport.update({
+  id: '/hues',
+  path: '/hues',
+  getParentRoute: () => DevRoute,
+} as any)
+const DevKindsRoute = DevKindsRouteImport.update({
+  id: '/kinds',
+  path: '/kinds',
+  getParentRoute: () => DevRoute,
+} as any)
 const DevSectionsRoute = DevSectionsRouteImport.update({
-  id: '/dev/sections',
-  path: '/dev/sections',
-  getParentRoute: () => rootRouteImport,
+  id: '/sections',
+  path: '/sections',
+  getParentRoute: () => DevRoute,
 } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/dev': typeof DevRouteWithChildren
   '/dev/hues': typeof DevHuesRoute
+  '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev/': typeof DevIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/dev/hues': typeof DevHuesRoute
+  '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev': typeof DevIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/dev': typeof DevRouteWithChildren
   '/dev/hues': typeof DevHuesRoute
+  '/dev/kinds': typeof DevKindsRoute
   '/dev/sections': typeof DevSectionsRoute
+  '/dev/': typeof DevIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/dev/hues' | '/dev/sections'
+  fullPaths:
+    '/' | '/dev' | '/dev/hues' | '/dev/kinds' | '/dev/sections' | '/dev/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/dev/hues' | '/dev/sections'
-  id: '__root__' | '/' | '/dev/hues' | '/dev/sections'
+  to: '/' | '/dev/hues' | '/dev/kinds' | '/dev/sections' | '/dev'
+  id:
+    | '__root__'
+    | '/'
+    | '/dev'
+    | '/dev/hues'
+    | '/dev/kinds'
+    | '/dev/sections'
+    | '/dev/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
-  DevHuesRoute: typeof DevHuesRoute
-  DevSectionsRoute: typeof DevSectionsRoute
+  DevRoute: typeof DevRouteWithChildren
 }
 
 declare module '@tanstack/react-router' {
@@ -68,27 +101,63 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/dev': {
+      id: '/dev'
+      path: '/dev'
+      fullPath: '/dev'
+      preLoaderRoute: typeof DevRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/dev/': {
+      id: '/dev/'
+      path: '/'
+      fullPath: '/dev/'
+      preLoaderRoute: typeof DevIndexRouteImport
+      parentRoute: typeof DevRoute
+    }
     '/dev/hues': {
       id: '/dev/hues'
-      path: '/dev/hues'
+      path: '/hues'
       fullPath: '/dev/hues'
       preLoaderRoute: typeof DevHuesRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DevRoute
+    }
+    '/dev/kinds': {
+      id: '/dev/kinds'
+      path: '/kinds'
+      fullPath: '/dev/kinds'
+      preLoaderRoute: typeof DevKindsRouteImport
+      parentRoute: typeof DevRoute
     }
     '/dev/sections': {
       id: '/dev/sections'
-      path: '/dev/sections'
+      path: '/sections'
       fullPath: '/dev/sections'
       preLoaderRoute: typeof DevSectionsRouteImport
-      parentRoute: typeof rootRouteImport
+      parentRoute: typeof DevRoute
     }
   }
 }
 
+interface DevRouteChildren {
+  DevHuesRoute: typeof DevHuesRoute
+  DevKindsRoute: typeof DevKindsRoute
+  DevSectionsRoute: typeof DevSectionsRoute
+  DevIndexRoute: typeof DevIndexRoute
+}
+
+const DevRouteChildren: DevRouteChildren = {
+  DevHuesRoute: DevHuesRoute,
+  DevKindsRoute: DevKindsRoute,
+  DevSectionsRoute: DevSectionsRoute,
+  DevIndexRoute: DevIndexRoute,
+}
+
+const DevRouteWithChildren = DevRoute._addFileChildren(DevRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
-  DevHuesRoute: DevHuesRoute,
-  DevSectionsRoute: DevSectionsRoute,
+  DevRoute: DevRouteWithChildren,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

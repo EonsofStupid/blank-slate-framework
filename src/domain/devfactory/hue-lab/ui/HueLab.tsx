@@ -8,15 +8,7 @@ import {
   type LightnessCurve,
 } from "@/lib/coldlight/color/chroma";
 import { NEAR_HUE_DEGREES, nearHues } from "@/lib/coldlight/color/hue-spacing";
-import {
-  Button,
-  ColorWheel,
-  Page,
-  Region,
-  Select,
-  Text,
-  TextField,
-} from "@/lib/coldlight/components";
+import { Button, ColorWheel, Region, Select, Text, TextField } from "@/lib/coldlight/components";
 import { HUE_REGISTRY } from "@/lib/coldlight/generated/hues";
 import { HuePreview } from "@/lib/coldlight/patterns";
 import { CHROMA_STEP, MAX_CHROMA } from "../schema";
@@ -69,100 +61,96 @@ function HueLabView() {
   const refused = refusal.fn({ name, spec });
 
   return (
-    <Page>
-      <div className="mx-auto flex max-w-5xl flex-col gap-6">
-        <header className="flex flex-col gap-1">
-          <Text level="title">Hue lab</Text>
-          <Text tone="muted">
-            Pick or edit a hue and see what the token build would write. Nothing is saved from here.
-          </Text>
-        </header>
-        <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
-          <Region label="Hue">
-            <div className="flex w-full flex-col gap-4">
-              <Select label="Hue to edit" options={HUE_OPTIONS} selected={picked} onSelect={pick} />
-              {isNew ? (
-                <TextField label="Name" value={newName} onChange={edit(setNewName)} />
-              ) : null}
-              <div className="flex justify-center">
-                <ColorWheel
-                  label="Hue"
-                  hue={hue}
-                  valueText={`${hue}°, nearest ${nearestHue.fn(hue, HUE_REGISTRY)}`}
-                  onHueChange={(next) => edit(setAngle)(String(next))}
-                />
-              </div>
-              <TextField
-                label="Hue angle"
-                value={angle}
-                onChange={edit(setAngle)}
-                numeric
-                min={0}
-                max={360}
-                step={0.5}
+    <div className="mx-auto flex max-w-5xl flex-col gap-6">
+      <header className="flex flex-col gap-1">
+        <Text level="title">Hue lab</Text>
+        <Text tone="muted">
+          Pick or edit a hue and see what the token build would write. Nothing is saved from here.
+        </Text>
+      </header>
+      <div className="grid items-start gap-6 lg:grid-cols-[20rem_minmax(0,1fr)]">
+        <Region label="Hue">
+          <div className="flex w-full flex-col gap-4">
+            <Select label="Hue to edit" options={HUE_OPTIONS} selected={picked} onSelect={pick} />
+            {isNew ? <TextField label="Name" value={newName} onChange={edit(setNewName)} /> : null}
+            <div className="flex justify-center">
+              <ColorWheel
+                label="Hue"
+                hue={hue}
+                valueText={`${hue}°, nearest ${nearestHue.fn(hue, HUE_REGISTRY)}`}
+                onHueChange={(next) => edit(setAngle)(String(next))}
               />
-              <TextField
-                label="Maximum chroma"
-                value={chromaText}
-                onChange={edit(setChromaText)}
-                numeric
-                min={0}
-                max={MAX_CHROMA}
-                step={CHROMA_STEP}
-              />
-              <Select
-                label="Lightness curve"
-                options={LIGHTNESS_OPTIONS}
-                selected={lightness}
-                onSelect={(id) => edit(setLightness)(id as LightnessCurve)}
-              />
-              <Select
-                label="Chroma curve"
-                options={CHROMA_OPTIONS}
-                selected={chroma}
-                onSelect={(id) => edit(setChroma)(id as ChromaCurve)}
-              />
-              {near.length > 0 ? (
-                <Text level="label" tone="warning" live>
-                  {`Within ${NEAR_HUE_DEGREES}° of ${near
-                    .map((other) => `${other.name} at ${other.hue}°`)
-                    .join(" and ")}`}
+            </div>
+            <TextField
+              label="Hue angle"
+              value={angle}
+              onChange={edit(setAngle)}
+              numeric
+              min={0}
+              max={360}
+              step={0.5}
+            />
+            <TextField
+              label="Maximum chroma"
+              value={chromaText}
+              onChange={edit(setChromaText)}
+              numeric
+              min={0}
+              max={MAX_CHROMA}
+              step={CHROMA_STEP}
+            />
+            <Select
+              label="Lightness curve"
+              options={LIGHTNESS_OPTIONS}
+              selected={lightness}
+              onSelect={(id) => edit(setLightness)(id as LightnessCurve)}
+            />
+            <Select
+              label="Chroma curve"
+              options={CHROMA_OPTIONS}
+              selected={chroma}
+              onSelect={(id) => edit(setChroma)(id as ChromaCurve)}
+            />
+            {near.length > 0 ? (
+              <Text level="label" tone="warning" live>
+                {`Within ${NEAR_HUE_DEGREES}° of ${near
+                  .map((other) => `${other.name} at ${other.hue}°`)
+                  .join(" and ")}`}
+              </Text>
+            ) : null}
+          </div>
+        </Region>
+        <div className="flex min-w-0 flex-col gap-6">
+          <HuePreview name={name || "unnamed"} spec={spec} />
+          <Region label="Proposed change">
+            <Text level="heading">Proposed change</Text>
+            <Text tone="muted">An entry for the hues in tokens/scale/chroma.json.</Text>
+            {refused ? (
+              <Text level="label" tone="warning" live>
+                {refused}
+              </Text>
+            ) : (
+              <Text level="code">{proposal}</Text>
+            )}
+            <div className="flex items-center gap-3">
+              <Button
+                isDisabled={refused !== null}
+                onPress={() => {
+                  void navigator.clipboard.writeText(proposal).then(() => setCopied(true));
+                }}
+              >
+                Copy
+              </Button>
+              {copied ? (
+                <Text level="label" live>
+                  Copied
                 </Text>
               ) : null}
             </div>
           </Region>
-          <div className="flex min-w-0 flex-col gap-6">
-            <HuePreview name={name || "unnamed"} spec={spec} />
-            <Region label="Proposed change">
-              <Text level="heading">Proposed change</Text>
-              <Text tone="muted">An entry for the hues in tokens/scale/chroma.json.</Text>
-              {refused ? (
-                <Text level="label" tone="warning" live>
-                  {refused}
-                </Text>
-              ) : (
-                <Text level="code">{proposal}</Text>
-              )}
-              <div className="flex items-center gap-3">
-                <Button
-                  isDisabled={refused !== null}
-                  onPress={() => {
-                    void navigator.clipboard.writeText(proposal).then(() => setCopied(true));
-                  }}
-                >
-                  Copy
-                </Button>
-                {copied ? (
-                  <Text level="label" live>
-                    Copied
-                  </Text>
-                ) : null}
-              </div>
-            </Region>
-          </div>
         </div>
       </div>
-    </Page>
+    </div>
   );
 }
 

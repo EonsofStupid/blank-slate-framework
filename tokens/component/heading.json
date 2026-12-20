@@ -1,0 +1,32 @@
+{
+  "heading": {
+    "color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.tight}"
+    },
+    "display-size": {
+      "$type": "dimension",
+      "$value": "{font-size.display}"
+    },
+    "title-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xl}"
+    },
+    "section-size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    }
+  }
+}

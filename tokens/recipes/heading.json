@@ -1,0 +1,40 @@
+{
+  "component": "heading",
+  "presets": {
+    "display": {
+      "level": "display"
+    },
+    "title": {
+      "level": "title"
+    },
+    "section": {
+      "level": "section"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "color": "{heading.color}",
+        "font-family": "{heading.font}",
+        "font-weight": "{heading.weight}",
+        "line-height": "{heading.leading}",
+        "font-size": "{heading.title-size}"
+      },
+      "variants": {
+        "level": {
+          "display": {
+            "base": {
+              "font-size": "{heading.display-size}"
+            }
+          },
+          "title": {},
+          "section": {
+            "base": {
+              "font-size": "{heading.section-size}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

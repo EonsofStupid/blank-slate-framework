@@ -1,0 +1,60 @@
+{
+  "frame": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.page}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{font-family.sans}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.md}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    },
+    "bar-background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "panel-background": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.hairline}"
+    },
+    "bar-padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.6}"
+    },
+    "bar-padding-block": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    },
+    "rail-padding": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "main-padding": {
+      "$type": "dimension",
+      "$value": "{size.8}"
+    },
+    "panel-padding": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    }
+  }
+}

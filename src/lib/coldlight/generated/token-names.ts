@@ -35,6 +35,21 @@ export type TokenName =
   | "cl-button-size"
   | "cl-button-text"
   | "cl-button-weight"
+  | "cl-card-background"
+  | "cl-card-edge"
+  | "cl-card-edge-dark"
+  | "cl-card-edge-light"
+  | "cl-card-font"
+  | "cl-card-line"
+  | "cl-card-line-width"
+  | "cl-card-material-strength"
+  | "cl-card-padding"
+  | "cl-card-radius"
+  | "cl-card-shadow-blur"
+  | "cl-card-shadow-color"
+  | "cl-card-shadow-x"
+  | "cl-card-shadow-y"
+  | "cl-card-text"
   | "cl-color-amber-100"
   | "cl-color-amber-200"
   | "cl-color-amber-25"
@@ -420,6 +435,7 @@ export type TokenName =
   | "cl-font-family-mono"
   | "cl-font-family-sans"
   | "cl-font-family-serif"
+  | "cl-font-size-display"
   | "cl-font-size-lg"
   | "cl-font-size-md"
   | "cl-font-size-sm"
@@ -428,7 +444,23 @@ export type TokenName =
   | "cl-font-weight-bold"
   | "cl-font-weight-medium"
   | "cl-font-weight-regular"
+  | "cl-frame-background"
+  | "cl-frame-bar-background"
+  | "cl-frame-bar-padding-block"
+  | "cl-frame-bar-padding-inline"
+  | "cl-frame-font"
+  | "cl-frame-leading"
+  | "cl-frame-line"
+  | "cl-frame-line-width"
+  | "cl-frame-main-padding"
+  | "cl-frame-panel-background"
+  | "cl-frame-panel-padding"
+  | "cl-frame-rail-padding"
+  | "cl-frame-size"
+  | "cl-frame-text"
   | "cl-glow-color"
+  | "cl-grid-gap"
+  | "cl-grid-gap-snug"
   | "cl-ground-amber-0"
   | "cl-ground-amber-100"
   | "cl-ground-amber-1000"
@@ -681,6 +713,13 @@ export type TokenName =
   | "cl-ground-violet-600"
   | "cl-ground-violet-800"
   | "cl-ground-violet-900"
+  | "cl-heading-color"
+  | "cl-heading-display-size"
+  | "cl-heading-font"
+  | "cl-heading-leading"
+  | "cl-heading-section-size"
+  | "cl-heading-title-size"
+  | "cl-heading-weight"
   | "cl-hue-preview-stage-background"
   | "cl-hue-preview-stage-padding"
   | "cl-hue-preview-stage-radius"
@@ -703,6 +742,17 @@ export type TokenName =
   | "cl-leading-normal"
   | "cl-leading-tight"
   | "cl-line-subtle"
+  | "cl-link-color"
+  | "cl-link-current-background"
+  | "cl-link-focus"
+  | "cl-link-focus-width"
+  | "cl-link-hover"
+  | "cl-link-line"
+  | "cl-link-line-width"
+  | "cl-link-padding-block"
+  | "cl-link-padding-inline"
+  | "cl-link-radius"
+  | "cl-link-weight"
   | "cl-material-blur"
   | "cl-material-edge"
   | "cl-material-edge-dark"
@@ -969,6 +1019,29 @@ export type TokenName =
   | "cl-surface-page"
   | "cl-surface-raised"
   | "cl-surface-sunken"
+  | "cl-table-background"
+  | "cl-table-cell-padding-block"
+  | "cl-table-cell-padding-inline"
+  | "cl-table-edge"
+  | "cl-table-edge-dark"
+  | "cl-table-edge-light"
+  | "cl-table-focus"
+  | "cl-table-focus-width"
+  | "cl-table-font"
+  | "cl-table-header-background"
+  | "cl-table-header-weight"
+  | "cl-table-line"
+  | "cl-table-line-width"
+  | "cl-table-material-strength"
+  | "cl-table-muted"
+  | "cl-table-radius"
+  | "cl-table-rule-width"
+  | "cl-table-shadow-blur"
+  | "cl-table-shadow-color"
+  | "cl-table-shadow-x"
+  | "cl-table-shadow-y"
+  | "cl-table-size"
+  | "cl-table-text"
   | "cl-text-block-body-size"
   | "cl-text-block-bold"
   | "cl-text-block-caption-size"
@@ -1048,6 +1121,21 @@ export const TOKEN_NAMES = [
   "cl-button-size",
   "cl-button-text",
   "cl-button-weight",
+  "cl-card-background",
+  "cl-card-edge",
+  "cl-card-edge-dark",
+  "cl-card-edge-light",
+  "cl-card-font",
+  "cl-card-line",
+  "cl-card-line-width",
+  "cl-card-material-strength",
+  "cl-card-padding",
+  "cl-card-radius",
+  "cl-card-shadow-blur",
+  "cl-card-shadow-color",
+  "cl-card-shadow-x",
+  "cl-card-shadow-y",
+  "cl-card-text",
   "cl-color-amber-100",
   "cl-color-amber-200",
   "cl-color-amber-25",
@@ -1433,6 +1521,7 @@ export const TOKEN_NAMES = [
   "cl-font-family-mono",
   "cl-font-family-sans",
   "cl-font-family-serif",
+  "cl-font-size-display",
   "cl-font-size-lg",
   "cl-font-size-md",
   "cl-font-size-sm",
@@ -1441,7 +1530,23 @@ export const TOKEN_NAMES = [
   "cl-font-weight-bold",
   "cl-font-weight-medium",
   "cl-font-weight-regular",
+  "cl-frame-background",
+  "cl-frame-bar-background",
+  "cl-frame-bar-padding-block",
+  "cl-frame-bar-padding-inline",
+  "cl-frame-font",
+  "cl-frame-leading",
+  "cl-frame-line",
+  "cl-frame-line-width",
+  "cl-frame-main-padding",
+  "cl-frame-panel-background",
+  "cl-frame-panel-padding",
+  "cl-frame-rail-padding",
+  "cl-frame-size",
+  "cl-frame-text",
   "cl-glow-color",
+  "cl-grid-gap",
+  "cl-grid-gap-snug",
   "cl-ground-amber-0",
   "cl-ground-amber-100",
   "cl-ground-amber-1000",
@@ -1694,6 +1799,13 @@ export const TOKEN_NAMES = [
   "cl-ground-violet-600",
   "cl-ground-violet-800",
   "cl-ground-violet-900",
+  "cl-heading-color",
+  "cl-heading-display-size",
+  "cl-heading-font",
+  "cl-heading-leading",
+  "cl-heading-section-size",
+  "cl-heading-title-size",
+  "cl-heading-weight",
   "cl-hue-preview-stage-background",
   "cl-hue-preview-stage-padding",
   "cl-hue-preview-stage-radius",
@@ -1716,6 +1828,17 @@ export const TOKEN_NAMES = [
   "cl-leading-normal",
   "cl-leading-tight",
   "cl-line-subtle",
+  "cl-link-color",
+  "cl-link-current-background",
+  "cl-link-focus",
+  "cl-link-focus-width",
+  "cl-link-hover",
+  "cl-link-line",
+  "cl-link-line-width",
+  "cl-link-padding-block",
+  "cl-link-padding-inline",
+  "cl-link-radius",
+  "cl-link-weight",
   "cl-material-blur",
   "cl-material-edge",
   "cl-material-edge-dark",
@@ -1982,6 +2105,29 @@ export const TOKEN_NAMES = [
   "cl-surface-page",
   "cl-surface-raised",
   "cl-surface-sunken",
+  "cl-table-background",
+  "cl-table-cell-padding-block",
+  "cl-table-cell-padding-inline",
+  "cl-table-edge",
+  "cl-table-edge-dark",
+  "cl-table-edge-light",
+  "cl-table-focus",
+  "cl-table-focus-width",
+  "cl-table-font",
+  "cl-table-header-background",
+  "cl-table-header-weight",
+  "cl-table-line",
+  "cl-table-line-width",
+  "cl-table-material-strength",
+  "cl-table-muted",
+  "cl-table-radius",
+  "cl-table-rule-width",
+  "cl-table-shadow-blur",
+  "cl-table-shadow-color",
+  "cl-table-shadow-x",
+  "cl-table-shadow-y",
+  "cl-table-size",
+  "cl-table-text",
   "cl-text-block-body-size",
   "cl-text-block-bold",
   "cl-text-block-caption-size",

@@ -1,0 +1,55 @@
+{
+  "component": "link",
+  "presets": {
+    "inline": {
+      "standing": "inline"
+    },
+    "navigation": {
+      "standing": "navigation"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "color": "{link.color}",
+        "font-weight": "{link.weight}",
+        "text-decoration-line": "none",
+        "border-block-end-style": "solid",
+        "border-block-end-width": "{link.line-width}",
+        "border-block-end-color": "{link.line}",
+        "cursor": "pointer",
+        "outline-style": "none"
+      },
+      "states": {
+        "hovered": {
+          "color": "{link.hover}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{link.focus-width}",
+          "outline-color": "{link.focus}",
+          "outline-offset": "{link.focus-width}"
+        }
+      },
+      "variants": {
+        "standing": {
+          "inline": {},
+          "navigation": {
+            "base": {
+              "border-block-end-color": "transparent",
+              "border-radius": "{link.radius}",
+              "padding-inline": "{link.padding-inline}",
+              "padding-block": "{link.padding-block}"
+            },
+            "states": {
+              "current": {
+                "background-color": "{link.current-background}",
+                "border-block-end-color": "{link.line}"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

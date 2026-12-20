@@ -2,8 +2,11 @@
 export const NUMBERS = {
   "cl-button-disabled-strength": 0.5,
   "cl-button-material-strength": 1,
+  "cl-card-material-strength": 1,
   "cl-color-wheel-inner-radius": 80,
   "cl-color-wheel-outer-radius": 112,
+  "cl-frame-leading": 1.5,
+  "cl-heading-leading": 1.2,
   "cl-leading-normal": 1.5,
   "cl-leading-tight": 1.2,
   "cl-material-strength": 1,
@@ -18,6 +21,7 @@ export const NUMBERS = {
   "cl-strength-glass": 0.55,
   "cl-strength-line": 0.6,
   "cl-strength-solid": 1,
+  "cl-table-material-strength": 1,
   "cl-text-block-leading": 1.5,
   "cl-text-block-leading-tight": 1.2,
   "cl-text-field-material-strength": 1

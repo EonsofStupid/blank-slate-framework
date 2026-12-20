@@ -1,0 +1,96 @@
+{
+  "table": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "rule-width": {
+      "$type": "dimension",
+      "$value": "{stroke.hairline}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "header-background": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "header-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "cell-padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "cell-padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    }
+  }
+}

@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Page, Region, Select, Text, TextField } from "@/lib/coldlight/components";
+import { Button, Region, Select, Text, TextField } from "@/lib/coldlight/components";
 import { DEFAULT_SIZE, SectionPanel, SIZES } from "../schema";
 
 const Props = type({});
@@ -41,25 +41,23 @@ function Panel({ panel, label }: { panel: SectionPanel; label: string }) {
 
 function SectionLabView() {
   return (
-    <Page>
-      <div className="mx-auto flex max-w-5xl flex-col gap-8">
-        <header className="flex flex-col gap-1">
-          <Text level="title">Section styles</Text>
-          <Text tone="muted">
-            One set of components, restyled by the section it sits in. Nothing is saved from here.
-          </Text>
-        </header>
-        <Panel panel={RETRO} label="Retro section" />
-        <Region label="Split section">
-          <Text level="heading">Split</Text>
-          <div className="grid w-full items-start gap-6 md:grid-cols-2">
-            <Panel panel={SPLIT_LEFT} label="Split left, retro" />
-            <Panel panel={SPLIT_RIGHT} label="Split right, glass" />
-          </div>
-        </Region>
-        <Panel panel={FLAT} label="Flat section" />
-      </div>
-    </Page>
+    <div className="mx-auto flex max-w-5xl flex-col gap-8">
+      <header className="flex flex-col gap-1">
+        <Text level="title">Section styles</Text>
+        <Text tone="muted">
+          One set of components, restyled by the section it sits in. Nothing is saved from here.
+        </Text>
+      </header>
+      <Panel panel={RETRO} label="Retro section" />
+      <Region label="Split section">
+        <Text level="heading">Split</Text>
+        <div className="grid w-full items-start gap-6 md:grid-cols-2">
+          <Panel panel={SPLIT_LEFT} label="Split left, retro" />
+          <Panel panel={SPLIT_RIGHT} label="Split right, glass" />
+        </div>
+      </Region>
+      <Panel panel={FLAT} label="Flat section" />
+    </div>
   );
 }
 

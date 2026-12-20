@@ -1,0 +1,28 @@
+{
+  "component": "grid",
+  "presets": {
+    "roomy": {
+      "density": "roomy"
+    },
+    "snug": {
+      "density": "snug"
+    }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "gap": "{grid.gap}"
+      },
+      "variants": {
+        "density": {
+          "roomy": {},
+          "snug": {
+            "base": {
+              "gap": "{grid.gap-snug}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

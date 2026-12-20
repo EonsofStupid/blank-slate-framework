@@ -1,12 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
+import { developerScreens } from "@/lib/stage";
+
 const title = "Hue lab";
 const description = "Developer screen: preview the ramp and accent a hue would produce.";
 
-// Development only. Outside development the screen's code is never loaded and the path
-// answers not-found (.ai/decisions/0019-development-only-screens.md).
-const Screen = import.meta.env.DEV
+// On in development and staging. In production the screen's code is never loaded and the path
+// answers not-found (.ai/decisions/0023-stages.md).
+const Screen = developerScreens
   ? lazy(() =>
       import("@/domain/devfactory").then((domain) => ({
         default: domain.hueLab.HueLab.Component,
@@ -16,7 +18,7 @@ const Screen = import.meta.env.DEV
 
 export const Route = createFileRoute("/dev/hues")({
   beforeLoad: () => {
-    if (!import.meta.env.DEV) throw notFound();
+    if (!developerScreens) throw notFound();
   },
   head: () => ({
     meta: [
@@ -29,10 +31,10 @@ export const Route = createFileRoute("/dev/hues")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: HueLabRoute,
+  component: ScreenRoute,
 });
 
-function HueLabRoute() {
+function ScreenRoute() {
   return Screen ? (
     <Suspense fallback={null}>
       <Screen />

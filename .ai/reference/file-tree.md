@@ -191,8 +191,10 @@ src/
       README.md
     state/
       README.md
+      index.ts
     table/
       README.md
+      index.ts
     AGENTS.md
     README.md
     shared.ts
@@ -210,9 +212,27 @@ src/
     README.md
   domain/
     devfactory/
+      dev-frame/
+        ui/
+          DevFrame.tsx
+          DevIndex.tsx
+        README.md
+        feature.ts
+        hooks.ts
+        index.ts
+        schema.ts
+        utils.ts
       hue-lab/
         ui/
           HueLab.tsx
+        README.md
+        feature.ts
+        index.ts
+        schema.ts
+        utils.ts
+      kind-gallery/
+        ui/
+          KindGallery.tsx
         README.md
         feature.ts
         index.ts
@@ -249,11 +269,17 @@ src/
       components/
         README.md
         button.tsx
+        card.tsx
         color-wheel.tsx
+        frame.tsx
+        grid.tsx
+        heading.tsx
         index.ts
+        link.tsx
         page.tsx
         region.tsx
         select.tsx
+        table.tsx
         text-field.tsx
         text.tsx
       generated/
@@ -278,6 +304,8 @@ src/
         index.ts
       templates/
         README.md
+        index.ts
+        showcase.tsx
       AGENTS.md
       README.md
     schemas/
@@ -285,10 +313,14 @@ src/
     error-capture.ts
     error-page.ts
     lovable-error-reporting.ts
+    stage.ts
   routes/
     __root.tsx
     dev.hues.tsx
+    dev.index.tsx
+    dev.kinds.tsx
     dev.sections.tsx
+    dev.tsx
     index.tsx
   styles/
     README.md
@@ -356,6 +388,7 @@ src/
     app-routing.test.tsx
     schemas.test.ts
     setup.ts
+  env.d.ts
   routeTree.gen.ts
   router.tsx
   server.ts
@@ -367,11 +400,17 @@ tokens/
   component/
     README.md
     button.json
+    card.json
     color-wheel.json
+    frame.json
+    grid.json
+    heading.json
     hue-preview.json
+    link.json
     page.json
     region.json
     select.json
+    table.json
     text-block.json
     text-field.json
   primitive/
@@ -382,11 +421,17 @@ tokens/
   recipes/
     README.md
     button.json
+    card.json
     color-wheel.json
+    frame.json
+    grid.json
+    heading.json
     hue-preview.json
+    link.json
     page.json
     region.json
     select.json
+    table.json
     text-block.json
     text-field.json
   scale/

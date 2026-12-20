@@ -1,12 +1,14 @@
 import { createFileRoute, notFound } from "@tanstack/react-router";
 import { lazy, Suspense } from "react";
 
+import { developerScreens } from "@/lib/stage";
+
 const title = "Section styles";
 const description = "Developer screen: the same components inside each section style.";
 
-// Development only. Outside development the screen's code is never loaded and the path
-// answers not-found (.ai/decisions/0019-development-only-screens.md).
-const Screen = import.meta.env.DEV
+// On in development and staging. In production the screen's code is never loaded and the path
+// answers not-found (.ai/decisions/0023-stages.md).
+const Screen = developerScreens
   ? lazy(() =>
       import("@/domain/devfactory").then((domain) => ({
         default: domain.sectionLab.SectionLab.Component,
@@ -16,7 +18,7 @@ const Screen = import.meta.env.DEV
 
 export const Route = createFileRoute("/dev/sections")({
   beforeLoad: () => {
-    if (!import.meta.env.DEV) throw notFound();
+    if (!developerScreens) throw notFound();
   },
   head: () => ({
     meta: [
@@ -29,10 +31,10 @@ export const Route = createFileRoute("/dev/sections")({
       { name: "twitter:card", content: "summary" },
     ],
   }),
-  component: SectionLabRoute,
+  component: ScreenRoute,
 });
 
-function SectionLabRoute() {
+function ScreenRoute() {
   return Screen ? (
     <Suspense fallback={null}>
       <Screen />

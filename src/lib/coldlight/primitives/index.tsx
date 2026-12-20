@@ -7,9 +7,11 @@ import {
   AriaInput,
   type AriaKey,
   AriaLabel,
+  AriaLink,
   AriaListBox,
   AriaListBoxItem,
   AriaPopover,
+  AriaRouterProvider,
   AriaSelect,
   AriaSelectValue,
   AriaTextField,
@@ -30,7 +32,22 @@ export const paint = (resolved: Resolved) => ({
   style: clStyle(resolved.cssVars),
 });
 
-type Tag = "div" | "section" | "main" | "p" | "span" | "h1" | "h2" | "h3" | "pre" | "ul" | "li";
+type Tag =
+  | "div"
+  | "section"
+  | "main"
+  | "header"
+  | "nav"
+  | "aside"
+  | "article"
+  | "p"
+  | "span"
+  | "h1"
+  | "h2"
+  | "h3"
+  | "pre"
+  | "ul"
+  | "li";
 
 /** A plain element with a resolved look. */
 export function Box({
@@ -221,5 +238,128 @@ export function SelectPrimitive({
         </AriaListBox>
       </AriaPopover>
     </AriaSelect>
+  );
+}
+
+/** Tells every link inside how to move between screens without reloading the page. */
+export function NavigationProvider({
+  navigate,
+  children,
+}: {
+  navigate: (href: string) => void;
+  children: ReactNode;
+}) {
+  return <AriaRouterProvider navigate={navigate}>{children}</AriaRouterProvider>;
+}
+
+/** A link to another screen or another site. `current` marks the screen being shown. */
+export function LinkPrimitive({
+  look,
+  layout,
+  href,
+  current,
+  children,
+}: {
+  look: Resolved;
+  layout?: string | undefined;
+  href: string;
+  current?: boolean | undefined;
+  children: ReactNode;
+}) {
+  return (
+    <AriaLink
+      {...paint(look)}
+      {...(layout ? { className: layout } : {})}
+      href={href}
+      {...(current ? { "aria-current": "page" as const } : {})}
+    >
+      {children}
+    </AriaLink>
+  );
+}
+
+export interface TableHeader {
+  id: string;
+  label: string;
+  direction: "ascending" | "descending" | "none";
+}
+
+export interface TableLine {
+  id: string;
+  cells: readonly { id: string; text: string }[];
+}
+
+const SORT_MARK = { ascending: "▲", descending: "▼", none: "" } as const;
+
+/** A data table whose column headers are buttons that change the order. */
+export function TablePrimitive({
+  look,
+  headerLook,
+  sortLook,
+  cellLook,
+  emptyLook,
+  label,
+  headers,
+  lines,
+  empty,
+  onSort,
+}: {
+  look: Resolved;
+  headerLook: Resolved;
+  sortLook: Resolved;
+  cellLook: Resolved;
+  emptyLook: Resolved;
+  label: string;
+  headers: readonly TableHeader[];
+  lines: readonly TableLine[];
+  /** Shown in place of the rows when there are none. */
+  empty: string;
+  onSort: (column: string) => void;
+}) {
+  return (
+    <div {...paint(look)} className="w-full overflow-x-auto">
+      <table aria-label={label} className="w-full border-collapse text-left">
+        <thead>
+          <tr>
+            {headers.map((header) => (
+              <th
+                key={header.id}
+                scope="col"
+                aria-sort={header.direction}
+                {...headerLook.dataAttrs}
+              >
+                <AriaButton
+                  {...sortLook.dataAttrs}
+                  className="inline-flex items-center gap-2"
+                  onPress={() => onSort(header.id)}
+                >
+                  {header.label}
+                  <span aria-hidden="true">{SORT_MARK[header.direction]}</span>
+                </AriaButton>
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {lines.length === 0 ? (
+            <tr>
+              <td colSpan={headers.length} {...emptyLook.dataAttrs}>
+                {empty}
+              </td>
+            </tr>
+          ) : (
+            lines.map((line) => (
+              <tr key={line.id}>
+                {line.cells.map((cell) => (
+                  <td key={cell.id} {...cellLook.dataAttrs}>
+                    {cell.text}
+                  </td>
+                ))}
+              </tr>
+            ))
+          )}
+        </tbody>
+      </table>
+    </div>
   );
 }

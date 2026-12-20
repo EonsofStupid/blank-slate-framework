@@ -1,0 +1,12 @@
+{
+  "grid": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.6}"
+    },
+    "gap-snug": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    }
+  }
+}

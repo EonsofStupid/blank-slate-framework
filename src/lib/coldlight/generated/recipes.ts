@@ -26,6 +26,15 @@ export const RECIPES = {
     ],
     "fallbacks": {}
   },
+  "card": {
+    "parts": [
+      "root"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [],
+    "fallbacks": {}
+  },
   "color-wheel": {
     "parts": [
       "root",
@@ -37,6 +46,65 @@ export const RECIPES = {
     "states": [
       "focus-visible"
     ],
+    "fallbacks": {}
+  },
+  "frame": {
+    "parts": [
+      "root",
+      "header",
+      "navigation",
+      "main",
+      "side"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [],
+    "fallbacks": {}
+  },
+  "grid": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "density": [
+        "roomy",
+        "snug"
+      ]
+    },
+    "presets": {
+      "roomy": {
+        "density": "roomy"
+      },
+      "snug": {
+        "density": "snug"
+      }
+    },
+    "states": [],
+    "fallbacks": {}
+  },
+  "heading": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "level": [
+        "display",
+        "section",
+        "title"
+      ]
+    },
+    "presets": {
+      "display": {
+        "level": "display"
+      },
+      "title": {
+        "level": "title"
+      },
+      "section": {
+        "level": "section"
+      }
+    },
+    "states": [],
     "fallbacks": {}
   },
   "hue-preview": {
@@ -51,6 +119,31 @@ export const RECIPES = {
     "fallbacks": {
       "cl-hue-preview-swatch-color": "cl-hue-preview-step-500"
     }
+  },
+  "link": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "standing": [
+        "inline",
+        "navigation"
+      ]
+    },
+    "presets": {
+      "inline": {
+        "standing": "inline"
+      },
+      "navigation": {
+        "standing": "navigation"
+      }
+    },
+    "states": [
+      "current",
+      "focus-visible",
+      "hovered"
+    ],
+    "fallbacks": {}
   },
   "page": {
     "parts": [
@@ -96,6 +189,21 @@ export const RECIPES = {
       "focus-visible",
       "focused",
       "selected"
+    ],
+    "fallbacks": {}
+  },
+  "table": {
+    "parts": [
+      "root",
+      "header",
+      "sort",
+      "cell",
+      "empty"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [
+      "focus-visible"
     ],
     "fallbacks": {}
   },

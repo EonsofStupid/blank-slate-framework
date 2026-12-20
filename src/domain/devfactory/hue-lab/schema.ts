@@ -1,5 +1,6 @@
 import { type } from "arktype";
 import { HueSpecProps } from "@/lib/coldlight/patterns";
+import { ScreenLink } from "../dev-frame";
 
 /** The largest chroma the field accepts, and its step. */
 export const MAX_CHROMA = 0.37;
@@ -14,3 +15,6 @@ export const HueDraft = type({
   spec: HueSpecProps,
 });
 export type HueDraft = typeof HueDraft.infer;
+
+/** Where this screen lives and what the navigation calls it. */
+export const screen = ScreenLink.assert({ path: "/dev/hues", title: "Hue lab" });

@@ -27,6 +27,9 @@
     },
     "xl": {
       "$value": "1.75rem"
+    },
+    "display": {
+      "$value": "2.5rem"
     }
   },
   "font-weight": {

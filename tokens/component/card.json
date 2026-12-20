@@ -1,0 +1,64 @@
+{
+  "card": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    }
+  }
+}

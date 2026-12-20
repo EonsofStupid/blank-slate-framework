@@ -3,24 +3,25 @@ import {
   createRootRouteWithContext,
   type ErrorComponentProps,
   HeadContent,
-  Link,
   Outlet,
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { Button, Heading, Page, Link as ScreenLink, Text } from "@/lib/coldlight/components";
+import { NavigationProvider } from "@/lib/coldlight/primitives";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 
 function NotFoundComponent() {
   return (
-    <main>
-      <h1>Page not found</h1>
-      <p>The page you're looking for doesn't exist or has been moved.</p>
-      <p>
-        <Link to="/">Go home</Link>
-      </p>
-    </main>
+    <Page>
+      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
+        <Heading level="display">Page not found</Heading>
+        <Text>The page you're looking for doesn't exist or has been moved.</Text>
+        <ScreenLink href="/">Go home</ScreenLink>
+      </div>
+    </Page>
   );
 }
 
@@ -32,22 +33,23 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   }, [error]);
 
   return (
-    <main>
-      <h1>This page didn't load</h1>
-      <p>Something went wrong on our end. You can try again or head back home.</p>
-      <p>
-        <button
-          type="button"
-          onClick={() => {
-            router.invalidate();
-            reset();
-          }}
-        >
-          Try again
-        </button>{" "}
-        <a href="/">Go home</a>
-      </p>
-    </main>
+    <Page>
+      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
+        <Heading level="display">This page didn't load</Heading>
+        <Text>Something went wrong on our end. You can try again or head back home.</Text>
+        <div className="flex flex-wrap items-center gap-5">
+          <Button
+            onPress={() => {
+              router.invalidate();
+              reset();
+            }}
+          >
+            Try again
+          </Button>
+          <ScreenLink href="/">Go home</ScreenLink>
+        </div>
+      </div>
+    </Page>
   );
 }
 
@@ -58,10 +60,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Blank foundation" },
+      { title: "ColdLight" },
       {
         name: "description",
-        content: "An empty starting point with structure and governance in place.",
+        content: "ColdLight: a design system built from tokens, shown in three section styles.",
       },
     ],
     links: [
@@ -94,11 +96,15 @@ function RootShell({ children }: { children: ReactNode }) {
 
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
+  const router = useRouter();
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {/* A ColdLight link changes screen through the router instead of reloading the page. */}
+      <NavigationProvider navigate={(href) => router.history.push(href)}>
+        {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
+        <Outlet />
+      </NavigationProvider>
     </QueryClientProvider>
   );
 }

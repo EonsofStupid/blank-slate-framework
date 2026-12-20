@@ -1,0 +1,61 @@
+{
+  "component": "table",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({table.background}, {table.material-strength})",
+        "color": "{table.text}",
+        "border-style": "solid",
+        "border-width": "{table.line-width}",
+        "border-color": "{table.line}",
+        "border-radius": "{table.radius}",
+        "font-family": "{table.font}",
+        "font-size": "{table.size}",
+        "overflow": "hidden",
+        "box-shadow": "depth({table.edge}, {table.edge-light}, {table.edge-dark}, {table.shadow-x}, {table.shadow-y}, {table.shadow-blur}, {table.shadow-color})"
+      }
+    },
+    "header": {
+      "base": {
+        "background-color": "{table.header-background}",
+        "font-weight": "{table.header-weight}",
+        "padding-inline": "{table.cell-padding-inline}",
+        "padding-block": "{table.cell-padding-block}"
+      }
+    },
+    "sort": {
+      "base": {
+        "background-color": "transparent",
+        "color": "inherit",
+        "font-weight": "inherit",
+        "border-style": "none",
+        "cursor": "pointer",
+        "outline-style": "none"
+      },
+      "states": {
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{table.focus-width}",
+          "outline-color": "{table.focus}",
+          "outline-offset": "{table.focus-width}"
+        }
+      }
+    },
+    "cell": {
+      "base": {
+        "padding-inline": "{table.cell-padding-inline}",
+        "padding-block": "{table.cell-padding-block}",
+        "border-block-start-style": "solid",
+        "border-block-start-width": "{table.rule-width}",
+        "border-block-start-color": "{table.line}"
+      }
+    },
+    "empty": {
+      "base": {
+        "color": "{table.muted}",
+        "padding-inline": "{table.cell-padding-inline}",
+        "padding-block": "{table.cell-padding-block}"
+      }
+    }
+  }
+}

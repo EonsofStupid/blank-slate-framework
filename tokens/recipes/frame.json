@@ -1,0 +1,47 @@
+{
+  "component": "frame",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{frame.background}",
+        "color": "{frame.text}",
+        "font-family": "{frame.font}",
+        "font-size": "{frame.size}",
+        "line-height": "{frame.leading}"
+      }
+    },
+    "header": {
+      "base": {
+        "background-color": "{frame.bar-background}",
+        "border-block-end-style": "solid",
+        "border-block-end-width": "{frame.line-width}",
+        "border-block-end-color": "{frame.line}",
+        "padding-inline": "{frame.bar-padding-inline}",
+        "padding-block": "{frame.bar-padding-block}"
+      }
+    },
+    "navigation": {
+      "base": {
+        "background-color": "{frame.bar-background}",
+        "border-inline-end-style": "solid",
+        "border-inline-end-width": "{frame.line-width}",
+        "border-inline-end-color": "{frame.line}",
+        "padding": "{frame.rail-padding}"
+      }
+    },
+    "main": {
+      "base": {
+        "padding": "{frame.main-padding}"
+      }
+    },
+    "side": {
+      "base": {
+        "background-color": "{frame.panel-background}",
+        "border-inline-start-style": "solid",
+        "border-inline-start-width": "{frame.line-width}",
+        "border-inline-start-color": "{frame.line}",
+        "padding": "{frame.panel-padding}"
+      }
+    }
+  }
+}

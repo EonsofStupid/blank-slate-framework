@@ -1,0 +1,18 @@
+{
+  "component": "card",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({card.background}, {card.material-strength})",
+        "color": "{card.text}",
+        "border-style": "solid",
+        "border-width": "{card.line-width}",
+        "border-color": "{card.line}",
+        "border-radius": "{card.radius}",
+        "padding": "{card.padding}",
+        "font-family": "{card.font}",
+        "box-shadow": "depth({card.edge}, {card.edge-light}, {card.edge-dark}, {card.shadow-x}, {card.shadow-y}, {card.shadow-blur}, {card.shadow-color})"
+      }
+    }
+  }
+}
