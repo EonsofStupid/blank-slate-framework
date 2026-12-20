@@ -1,0 +1,86 @@
+{
+  "component": "slider",
+  "bindable": [],
+  "parts": {
+    "root": {
+      "states": {
+        "disabled": {
+          "opacity": "{slider.disabled-strength}"
+        }
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{slider.label-size}",
+        "font-weight": "{slider.label-weight}",
+        "color": "{slider.label-color}"
+      }
+    },
+    "output": {
+      "base": {
+        "font-size": "{slider.label-size}",
+        "color": "{slider.output-color}"
+      }
+    },
+    "track": {
+      "base": {
+        "display": "flex",
+        "align-items": "center",
+        "block-size": "{slider.thumb-size}",
+        "cursor": "pointer",
+        "touch-action": "none"
+      },
+      "states": {
+        "disabled": {
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "fill": {
+      "base": {
+        "flex-grow": "{slider.position}",
+        "block-size": "{slider.rail-height}",
+        "border-radius": "{slider.rail-radius}",
+        "background-color": "{slider.fill}"
+      }
+    },
+    "rest": {
+      "base": {
+        "flex-grow": "{slider.remainder}",
+        "block-size": "{slider.rail-height}",
+        "border-radius": "{slider.rail-radius}",
+        "background-color": "{slider.rail}"
+      }
+    },
+    "thumb": {
+      "base": {
+        "inline-size": "{slider.thumb-size}",
+        "block-size": "{slider.thumb-size}",
+        "border-radius": "{slider.rail-radius}",
+        "background-color": "{slider.thumb-color}",
+        "border-style": "solid",
+        "border-width": "{slider.thumb-line-width}",
+        "border-color": "{slider.thumb-line}",
+        "cursor": "grab",
+        "outline-style": "none",
+        "transition-property": "border-color",
+        "transition-duration": "{slider.motion-duration}",
+        "transition-timing-function": "{slider.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "border-color": "{slider.thumb-line-hover}"
+        },
+        "dragging": {
+          "border-color": "{slider.thumb-line-hover}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{slider.focus-width}",
+          "outline-color": "{slider.focus}",
+          "outline-offset": "{slider.focus-width}"
+        }
+      }
+    }
+  }
+}

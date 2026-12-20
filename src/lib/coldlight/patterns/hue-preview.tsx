@@ -68,6 +68,7 @@ export const huePreviewUi = defineUi({
                   part: "swatch",
                   bind: { "cl-hue-preview-swatch-color": `cl-hue-preview-step-${step}` },
                 })}
+                role="img"
                 label={`Step ${step}: ${css(steps[step])}`}
                 title={css(steps[step])}
               />

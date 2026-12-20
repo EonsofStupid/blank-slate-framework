@@ -12,6 +12,7 @@ What is being built, what was built, and what is waiting for the owner. An appro
 - [Agents: layout (fluid scales, layout kinds, frame regions)](agents-layout.md)
 - [Agents: motion-native, ColdLight's own motion engine replaces the motion package](agents-motion-native.md)
 - [Agents: the devtools overlay (Ctrl+Shift+Q, role-gated tabs)](agents-devtools.md)
+- [Agents: interactions (ColdLight's own press, focus and keyboard core; seven controls)](agents-interactions.md)
 - [Pass 5a: the showcase, the frame, stages, a Node server and Postgres](pass-5a.md), and [its proof](pass-5a-proof.md)
 - [Pass 4a: section styles](pass-4a.md), and [its proof](pass-4a-proof.md) and [browser run](pass-4a-browser.md)
 - [Pass 3d: verify the gate beyond the sandbox](pass-3d.md), and [its proof](pass-3d-proof.md)

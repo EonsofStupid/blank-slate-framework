@@ -689,6 +689,8 @@
   --cl-presence-shrunk: 0.96;
   --cl-presence-pressed: 0.97;
   --cl-presence-shown: 1;
+  --cl-portion-none: 0;
+  --cl-portion-whole: 1;
   --cl-ratio-wide: 1.7778;
   --cl-ratio-landscape: 1.5;
   --cl-ratio-square: 1;

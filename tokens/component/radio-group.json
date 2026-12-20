@@ -1,0 +1,84 @@
+{
+  "radio-group": {
+    "label-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "label-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "label-color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "description-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "description-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "dot-size": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "dot-ring": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "dot-line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "dot-radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "dot-background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "dot-line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "dot-line-hover": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "dot-on": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "item-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "item-color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "component": "switch",
+  "parts": {
+    "root": {
+      "base": {
+        "cursor": "pointer",
+        "color": "{switch.label-color}",
+        "align-items": "center",
+        "outline-style": "none"
+      },
+      "states": {
+        "disabled": {
+          "opacity": "{switch.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "track": {
+      "base": {
+        "inline-size": "{switch.track-width}",
+        "block-size": "{switch.track-height}",
+        "padding": "{switch.track-padding}",
+        "border-radius": "{switch.track-radius}",
+        "background-color": "{switch.track-off}",
+        "justify-content": "start",
+        "align-items": "center",
+        "transition-property": "background-color",
+        "transition-duration": "{switch.motion-duration}",
+        "transition-timing-function": "{switch.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "{switch.track-off-hover}"
+        },
+        "selected": {
+          "background-color": "{switch.track-on}",
+          "justify-content": "end"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{switch.focus-width}",
+          "outline-color": "{switch.focus}",
+          "outline-offset": "{switch.focus-width}"
+        }
+      }
+    },
+    "thumb": {
+      "base": {
+        "inline-size": "{switch.thumb-size}",
+        "block-size": "{switch.thumb-size}",
+        "border-radius": "{switch.track-radius}",
+        "background-color": "{switch.thumb-color}"
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{switch.label-size}",
+        "font-weight": "{switch.label-weight}"
+      }
+    }
+  }
+}
