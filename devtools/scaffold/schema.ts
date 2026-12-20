@@ -55,6 +55,17 @@ export const Config = type({
     /** Lines written above the tree. */
     preamble: "string[]",
   },
+  "kind?": {
+    /** One authored file per entry: a template inside the templates folder, and where it goes. */
+    files: type({ template: "string > 0", to: "string > 0" }).array().atLeastLength(1),
+    /** The library's entry: each line is added to the run of lines its pattern matches. */
+    index: {
+      path: "string > 0",
+      lines: type({ line: "string > 0", run: "string > 0" }).array().atLeastLength(1),
+    },
+    /** Commands run in order once the files are written, such as the token build. */
+    after: type("string[] >= 1").array(),
+  },
   "dependencies?": {
     /** The package manifest: its `dependencies` and `devDependencies` are the rows. */
     manifest: "string > 0",
