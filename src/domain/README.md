@@ -9,7 +9,14 @@ The shape of a domain is in the architecture spec; what goes in each file is in 
 ## Domains
 
 - [devfactory](devfactory/README.md) ([local rules](devfactory/AGENTS.md))
+  - [dependency-register](devfactory/dependency-register/README.md): Show the generated dependency register: every package, its version, owner folder, use and plan.
   - [dev-frame](devfactory/dev-frame/README.md): Draw the app frame around every developer screen and list the screens there are.
+  - [devtools-overlay](devfactory/devtools-overlay/README.md): Float the ColdLight devtools over any page on Ctrl+Shift+Q, showing each role only the tabs it may see.
   - [hue-lab](devfactory/hue-lab/README.md): Preview the ramp and accent a hue would produce, and propose it for the chroma scale.
   - [kind-gallery](devfactory/kind-gallery/README.md): Render every ColdLight kind from its own examples, with a table of the kinds.
+  - [kind-inspector](devfactory/kind-inspector/README.md): List every kind with its presets, variants and states, and show a kind's recipe JSON.
+  - [rule-browser](devfactory/rule-browser/README.md): List BeBop's rules with their fix text, and the last run's findings when the dev server has them.
+  - [section-inspector](devfactory/section-inspector/README.md): Show each section style drawn on a sample, with the tokens its authored file sets.
   - [section-lab](devfactory/section-lab/README.md): Show the same components inside each section style, alone and side by side.
+  - [stage-routes](devfactory/stage-routes/README.md): Show the stage, the setting it came from, the viewer's role and every route in the route tree.
+  - [token-browser](devfactory/token-browser/README.md): Search every generated token and copy its name or CSS variable, with its tier and source file.
