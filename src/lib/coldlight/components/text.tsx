@@ -28,12 +28,11 @@ export const textUi = defineUi({
   render: ({ children, level = "body", tone, live }) => {
     const look = renderForge({ kind: "text-block", variants: { level, tone } });
     const layout = level === "code" ? "overflow-x-auto whitespace-pre-wrap" : undefined;
-    const text = (
-      <Box as={ELEMENT[level]} look={look} layout={layout}>
+    return (
+      <Box as={ELEMENT[level]} look={look} layout={layout} role={live ? "status" : undefined}>
         {children}
       </Box>
     );
-    return live ? <div role="status">{text}</div> : text;
   },
   examples: [
     { children: "Body text" },
