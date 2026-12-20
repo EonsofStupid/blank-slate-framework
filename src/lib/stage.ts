@@ -23,8 +23,17 @@ export function resolveStage(setting: string | undefined, devServer: boolean): S
   return stage;
 }
 
-/** The stage this build runs as. */
-export const stage: Stage = resolveStage(import.meta.env.VITE_APP_STAGE, import.meta.env.DEV);
+// Both values are put into the code as plain text when the app is built (vite.config.ts makes
+// sure the setting is always there, even when empty).
+const setting = import.meta.env.VITE_APP_STAGE;
+const devServer = import.meta.env.DEV;
 
-/** Developer screens are on in development and staging, off in production. */
-export const developerScreens: boolean = stage !== "production";
+/** The stage this build runs as. */
+export const stage: Stage = resolveStage(setting, devServer);
+
+/**
+ * Developer screens are on in development and staging, off in production. Written as one plain
+ * expression so the bundler can work it out while building and leave the screens' code out of
+ * a production build; the stage test proves it agrees with `stage` for every setting.
+ */
+export const developerScreens: boolean = setting ? setting !== "production" : devServer;

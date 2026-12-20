@@ -10,9 +10,18 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { bebop } from "./devtools/bebop/vite";
 
+const { VITE_APP_STAGE: stageSetting = "" } = process.env;
+
 export default defineConfig({
-  // BeBop runs the rule tools at the start of every build and fails it with one XML message.
-  vite: { plugins: [bebop()] },
+  vite: {
+    // BeBop runs the rule tools at the start of every build and fails it with one XML message.
+    plugins: [bebop()],
+    // The stage setting is always written into the code, empty when unset, so the bundler can
+    // tell at build time whether the developer screens are on (src/lib/stage.ts).
+    define: {
+      "import.meta.env.VITE_APP_STAGE": JSON.stringify(stageSetting),
+    },
+  },
   tanstackStart: {
     // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
     // nitro/vite builds from this

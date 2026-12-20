@@ -74,6 +74,7 @@ describe("stage: developer screens", () => {
     ] as const) {
       const result = await load(module, setting, devServer);
       expect(result.developerScreens).toBe(true);
+      expect(result.developerScreens).toBe(result.stage !== "production");
       expect(result.thrown).toBeUndefined();
     }
   });
@@ -88,6 +89,7 @@ describe("stage: developer screens", () => {
       ] as const) {
         const result = await load(module, setting, devServer);
         expect(result.stage).toBe("production");
+        expect(result.developerScreens).toBe(false);
         expect(result.thrown).toMatchObject({ isNotFound: true });
         expect(result.imported).not.toHaveBeenCalled();
       }
