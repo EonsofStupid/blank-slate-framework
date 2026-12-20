@@ -1,0 +1,28 @@
+{
+  "icon": {
+    "size-small": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "size-medium": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "size-large": {
+      "$type": "dimension",
+      "$value": "{size.8}"
+    },
+    "stroke-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    }
+  }
+}

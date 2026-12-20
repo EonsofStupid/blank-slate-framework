@@ -1,6 +1,6 @@
 // Primitives: behavior and accessibility, no styling. Each takes the data attributes and CSS
 // variables the resolver returned and a class name for layout, and paints nothing itself.
-import type { ReactNode } from "react";
+import { createElement, type ReactNode } from "react";
 import {
   AriaButton,
   AriaColorWheel,
@@ -361,5 +361,99 @@ export function TablePrimitive({
         </tbody>
       </table>
     </div>
+  );
+}
+
+/** One shape of a drawing: an SVG tag and its geometry. */
+export type Shape = readonly [tag: string, attributes: Readonly<Record<string, string>>];
+
+/**
+ * A line drawing. With no label it is decoration and hidden from screen readers; with one it is
+ * an image with that name. Its colour is the text colour around it and its size is the recipe's.
+ */
+export function IconPrimitive({
+  look,
+  box,
+  shapes,
+  label,
+}: {
+  look: Resolved;
+  box: number;
+  shapes: readonly Shape[];
+  label?: string | undefined;
+}) {
+  // A drawing's shapes are a fixed list, so their order is their identity.
+  const drawn = shapes.map(([tag, attributes], index) =>
+    createElement(tag, { key: `${tag}-${index}`, ...attributes }),
+  );
+  const viewBox = `0 0 ${box} ${box}`;
+  return label ? (
+    <svg {...paint(look)} viewBox={viewBox} focusable="false" role="img" aria-label={label}>
+      {drawn}
+    </svg>
+  ) : (
+    <svg {...paint(look)} viewBox={viewBox} focusable="false" aria-hidden="true">
+      {drawn}
+    </svg>
+  );
+}
+
+/** One modern encoding of a picture, offered before the fallback. */
+export interface PictureSource {
+  type: string;
+  srcSet: string;
+}
+
+/**
+ * A picture: each modern source in order, then a plain image every browser reads. Width and
+ * height are always set so the page keeps the space before the file arrives.
+ */
+export function PicturePrimitive({
+  look,
+  layout,
+  sources,
+  src,
+  srcSet,
+  sizes,
+  width,
+  height,
+  alt,
+  eager,
+}: {
+  look: Resolved;
+  layout?: string | undefined;
+  sources: readonly PictureSource[];
+  src: string;
+  srcSet?: string | undefined;
+  sizes?: string | undefined;
+  width: number;
+  height: number;
+  alt: string;
+  eager?: boolean | undefined;
+}) {
+  return (
+    <picture>
+      {sources.map((source) => (
+        <source
+          key={source.type}
+          type={source.type}
+          srcSet={source.srcSet}
+          {...(sizes ? { sizes } : {})}
+        />
+      ))}
+      <img
+        {...paint(look)}
+        {...(layout ? { className: layout } : {})}
+        src={src}
+        {...(srcSet ? { srcSet } : {})}
+        {...(sizes ? { sizes } : {})}
+        width={width}
+        height={height}
+        alt={alt}
+        loading={eager ? "eager" : "lazy"}
+        decoding={eager ? "auto" : "async"}
+        {...(eager ? { fetchPriority: "high" as const } : {})}
+      />
+    </picture>
   );
 }

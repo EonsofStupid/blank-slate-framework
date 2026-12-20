@@ -1,0 +1,26 @@
+{
+  "component": "image",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{image.placeholder}",
+        "border-radius": "{image.radius-soft}",
+        "object-fit": "cover"
+      },
+      "variants": {
+        "ratio": {
+          "natural": {},
+          "wide": { "base": { "aspect-ratio": "{image.ratio-wide}" } },
+          "landscape": { "base": { "aspect-ratio": "{image.ratio-landscape}" } },
+          "square": { "base": { "aspect-ratio": "{image.ratio-square}" } },
+          "portrait": { "base": { "aspect-ratio": "{image.ratio-portrait}" } }
+        },
+        "corner": {
+          "square": { "base": { "border-radius": "{image.radius-square}" } },
+          "soft": {},
+          "round": { "base": { "border-radius": "{image.radius-round}" } }
+        }
+      }
+    }
+  }
+}

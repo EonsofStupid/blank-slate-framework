@@ -3,7 +3,7 @@
   "images": {
     "dawn": {
       "source": "dawn.svg",
-      "sha256": "0d903817e2a11bb082ca1c99a140bd20235e9cd05ac0f14489621efdbb9f9586",
+      "sha256": "593edb3895c7c217b83e584230acd2d88f779432ace98d194115e34e52b6559c",
       "outputs": [
         {
           "file": "dawn-320.avif",
@@ -141,7 +141,7 @@
     },
     "tiles": {
       "source": "tiles.svg",
-      "sha256": "03c34443acb396b431089dfa585ae146c3c5649733b98979b200350fed23c8f9",
+      "sha256": "f069656102f6ae2ba7b36fb64786050d74d2cac71ec64c13ceecf6e668bfacc8",
       "outputs": [
         {
           "file": "tiles-320.avif",

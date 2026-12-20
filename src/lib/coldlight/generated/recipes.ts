@@ -120,6 +120,58 @@ export const RECIPES = {
       "cl-hue-preview-swatch-color": "cl-hue-preview-step-500"
     }
   },
+  "icon": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "size": [
+        "large",
+        "medium",
+        "small"
+      ],
+      "tone": [
+        "accent",
+        "inherit",
+        "muted"
+      ]
+    },
+    "presets": {
+      "small": {
+        "size": "small"
+      },
+      "medium": {
+        "size": "medium"
+      },
+      "large": {
+        "size": "large"
+      }
+    },
+    "states": [],
+    "fallbacks": {}
+  },
+  "image": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "ratio": [
+        "landscape",
+        "natural",
+        "portrait",
+        "square",
+        "wide"
+      ],
+      "corner": [
+        "round",
+        "soft",
+        "square"
+      ]
+    },
+    "presets": {},
+    "states": [],
+    "fallbacks": {}
+  },
   "link": {
     "parts": [
       "root"

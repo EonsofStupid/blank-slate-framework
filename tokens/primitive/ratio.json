@@ -1,0 +1,17 @@
+{
+  "ratio": {
+    "$type": "number",
+    "wide": {
+      "$value": 1.7778
+    },
+    "landscape": {
+      "$value": 1.5
+    },
+    "square": {
+      "$value": 1
+    },
+    "portrait": {
+      "$value": 0.75
+    }
+  }
+}

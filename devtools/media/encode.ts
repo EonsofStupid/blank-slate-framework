@@ -25,7 +25,7 @@ export interface Encoder {
 
 /** Loads sharp and wraps it. Throws a MediaError naming the package when it cannot be loaded. */
 export async function loadEncoder(): Promise<Encoder> {
-  let sharp: typeof import("sharp");
+  let sharp: typeof import("sharp").default;
   try {
     sharp = (await import("sharp")).default;
   } catch (error) {

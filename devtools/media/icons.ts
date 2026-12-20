@@ -3,7 +3,7 @@
 // takes colour from the text around it and size from a token.
 import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { basename, join } from "node:path";
-import { type Config as SvgoConfig, optimize } from "svgo";
+import { optimize, type Config as SvgoConfig } from "svgo";
 import { type Config, type Finding, NAME } from "./schema.ts";
 
 /** The shapes an icon may be drawn with, and the attributes each may keep. */
@@ -46,24 +46,27 @@ interface Node {
   children?: Node[];
 }
 
+const attribute = (node: Node, name: string) => node.attributes?.[name];
+
 /** Reads the optimised markup into shapes, and lists what breaks the drawing rules. */
 function shapesOf(markup: string, box: number): { shapes: IconShape[]; problems: string[] } {
   const shapes: IconShape[] = [];
   const problems: string[] = [];
-  let root: Node | undefined;
+  const found: { root?: Node | undefined } = {};
   optimize(markup, {
     plugins: [
       {
         name: "media/read",
         fn: (tree) => {
-          root = (tree as Node).children?.find((child) => child.type === "element");
+          found.root = (tree as Node).children?.find((child) => child.type === "element");
           return null;
         },
       },
     ],
   });
-  if (!root || root.name !== "svg") return { shapes, problems: ["it is not an SVG drawing"] };
-  if (root.attributes?.viewBox !== `0 0 ${box} ${box}`)
+  const { root } = found;
+  if (root?.name !== "svg") return { shapes, problems: ["it is not an SVG drawing"] };
+  if (attribute(root, "viewBox") !== `0 0 ${box} ${box}`)
     problems.push(`its viewBox is not "0 0 ${box} ${box}"`);
   const paint = (node: Node, where: string) => {
     for (const name of PAINT) {
@@ -71,7 +74,7 @@ function shapesOf(markup: string, box: number): { shapes: IconShape[]; problems:
       if (value !== undefined && paintOf(value) === undefined)
         problems.push(`${where} sets ${name}="${value}"; only currentColor and none are allowed`);
     }
-    if (node.attributes?.style !== undefined) problems.push(`${where} carries a style attribute`);
+    if (attribute(node, "style") !== undefined) problems.push(`${where} carries a style attribute`);
   };
   paint(root, "the root");
   for (const child of root.children ?? []) {

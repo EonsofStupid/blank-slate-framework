@@ -6,6 +6,8 @@ import { colorWheelUi } from "./color-wheel";
 import { frameUi } from "./frame";
 import { gridUi } from "./grid";
 import { headingUi } from "./heading";
+import { iconUi } from "./icon";
+import { imageUi } from "./image";
 import { linkUi } from "./link";
 import { pageUi } from "./page";
 import { regionUi } from "./region";
@@ -20,6 +22,8 @@ export { ColorWheel } from "./color-wheel";
 export { Frame } from "./frame";
 export { Grid } from "./grid";
 export { Heading } from "./heading";
+export { Icon } from "./icon";
+export { Image } from "./image";
 export { Link } from "./link";
 export { Page } from "./page";
 export { Region } from "./region";
@@ -35,6 +39,8 @@ export const UNITS = {
   frameUi,
   gridUi,
   headingUi,
+  iconUi,
+  imageUi,
   linkUi,
   pageUi,
   regionUi,

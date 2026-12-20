@@ -739,6 +739,20 @@ export type TokenName =
   | "cl-hue-preview-swatch-color"
   | "cl-hue-preview-swatch-radius"
   | "cl-hue-preview-swatch-size"
+  | "cl-icon-accent"
+  | "cl-icon-muted"
+  | "cl-icon-size-large"
+  | "cl-icon-size-medium"
+  | "cl-icon-size-small"
+  | "cl-icon-stroke-width"
+  | "cl-image-placeholder"
+  | "cl-image-radius-round"
+  | "cl-image-radius-soft"
+  | "cl-image-radius-square"
+  | "cl-image-ratio-landscape"
+  | "cl-image-ratio-portrait"
+  | "cl-image-ratio-square"
+  | "cl-image-ratio-wide"
   | "cl-leading-normal"
   | "cl-leading-tight"
   | "cl-line-subtle"
@@ -943,6 +957,10 @@ export type TokenName =
   | "cl-radius-none"
   | "cl-radius-sm"
   | "cl-radius-xl"
+  | "cl-ratio-landscape"
+  | "cl-ratio-portrait"
+  | "cl-ratio-square"
+  | "cl-ratio-wide"
   | "cl-region-background"
   | "cl-region-edge"
   | "cl-region-edge-dark"
@@ -1825,6 +1843,20 @@ export const TOKEN_NAMES = [
   "cl-hue-preview-swatch-color",
   "cl-hue-preview-swatch-radius",
   "cl-hue-preview-swatch-size",
+  "cl-icon-accent",
+  "cl-icon-muted",
+  "cl-icon-size-large",
+  "cl-icon-size-medium",
+  "cl-icon-size-small",
+  "cl-icon-stroke-width",
+  "cl-image-placeholder",
+  "cl-image-radius-round",
+  "cl-image-radius-soft",
+  "cl-image-radius-square",
+  "cl-image-ratio-landscape",
+  "cl-image-ratio-portrait",
+  "cl-image-ratio-square",
+  "cl-image-ratio-wide",
   "cl-leading-normal",
   "cl-leading-tight",
   "cl-line-subtle",
@@ -2029,6 +2061,10 @@ export const TOKEN_NAMES = [
   "cl-radius-none",
   "cl-radius-sm",
   "cl-radius-xl",
+  "cl-ratio-landscape",
+  "cl-ratio-portrait",
+  "cl-ratio-square",
+  "cl-ratio-wide",
   "cl-region-background",
   "cl-region-edge",
   "cl-region-edge-dark",

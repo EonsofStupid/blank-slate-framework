@@ -41,7 +41,11 @@ export class MediaError extends Error {
 }
 
 /** Every rule id this tool can report. The registry must hold an entry for each. */
-export const RULE_IDS = ["media/icon-source", "media/image-source", "media/generated-fresh"] as const;
+export const RULE_IDS = [
+  "media/icon-source",
+  "media/image-source",
+  "media/generated-fresh",
+] as const;
 export type RuleId = (typeof RULE_IDS)[number];
 
 export interface Finding {
