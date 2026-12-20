@@ -60,20 +60,20 @@
     "@biomejs/biome": "2.6.11",
     "@electric-sql/pglite": "0.6.3",
     "@lovable.dev/vite-tanstack-config": "2.31.0",
-    "@testing-library/jest-dom": "^6.6.0",
-    "@testing-library/react": "^16.0.0",
-    "@types/node": "^22.16.5",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
+    "@testing-library/jest-dom": "6.10.0",
+    "@testing-library/react": "16.3.3",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^5.2.0",
     "drizzle-kit": "0.x",
     "drizzle-orm": "0.x",
-    "jsdom": "^20.0.3",
+    "jsdom": "20.0.3",
     "nitro": "3.0.260603-beta",
     "style-dictionary": "5.8.1",
-    "typescript": "^5.8.3",
+    "typescript": "5.9.3",
     "vite": "8.1.7",
-    "vitest": "^4.1.12"
+    "vitest": "4.1.12"
   }
 }
