@@ -54,15 +54,15 @@ interface Entry {
 
 const STATIC_LENGTH = /^\d+(\.\d+)?rem$/;
 
-const escape = (text: string) => text.replace(/[.+?^${}()|[\]\\-]/g, "\\$&");
+const escapeRegExp = (text: string) => text.replace(/[.+?^${}()|[\]\\-]/g, "\\$&");
 
 /** Turns a pattern into a regular expression whose groups are what each `*` matched. */
 function matcher(pattern: string): RegExp {
-  return new RegExp(`^${pattern.split("*").map(escape).join("([a-z0-9.-]+)")}$`);
+  return new RegExp(`^${pattern.split("*").map(escapeRegExp).join("([a-z0-9.-]+)")}$`);
 }
 
 const typeOf = (token: Token) => token.$type ?? token.type;
-const valueOf = (token: Token) => String(token.$value ?? token.value ?? "");
+const resolvedOf = (token: Token) => String(token.$value ?? token.value ?? "");
 
 /** Every theme variable the mappings make, checked; throws the RF500 violations. */
 export function tailwindTheme(tokens: readonly Token[], options: TailwindThemeOptions): Entry[] {
@@ -99,7 +99,7 @@ export function tailwindTheme(tokens: readonly Token[], options: TailwindThemeOp
         continue;
       }
       if (owner) continue;
-      const value = mapping.static ? valueOf(token) : `var(--${token.name})`;
+      const value = mapping.static ? resolvedOf(token) : `var(--${token.name})`;
       if (mapping.static && !STATIC_LENGTH.test(value)) {
         violations.push({ rule: "RF500", path: token.path.join("."), file });
         continue;
