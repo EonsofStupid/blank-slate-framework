@@ -36,7 +36,7 @@ describe("renderforge: springs as CSS curves", () => {
 
   it("the committed stylesheet holds every spring in the tokens, from the same maths", () => {
     const css = readFileSync("src/styles/springs.css", "utf8");
-    for (const name of ["spring", "layout"]) {
+    for (const name of ["spring", "layout"] as const) {
       const timing = {
         seconds: DURATIONS[`cl-motion-${name}-duration`],
         bounce: NUMBERS[`cl-motion-${name}-bounce`],
