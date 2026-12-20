@@ -19,7 +19,7 @@ export const StageRoutes = defineUi({
       { id: "role", cells: { fact: "Your role here", value: viewerRole } },
     ];
     return (
-      <Stack gap="base">
+      <Stack gap="base" align="stretch">
         <Table label="Stage" columns={FACT_COLUMNS} rows={facts} />
         <Text level="caption" tone="muted">
           The stage is fixed when the app is built (.ai/decisions/0023-stages.md).

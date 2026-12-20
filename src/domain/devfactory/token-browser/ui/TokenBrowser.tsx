@@ -23,7 +23,7 @@ function TokenBrowserView({ tokens = ALL }: typeof Props.infer) {
   const { message, copy } = useCopy.use();
   const { shown, total } = searchTokens.fn(tokens, query, SHOWN_AT_ONCE);
   return (
-    <Stack gap="snug">
+    <Stack gap="snug" align="stretch">
       <TextField label="Search tokens" value={query} onChange={setQuery} />
       <Text level="caption" tone="muted">
         {`${total} of ${tokens.length} tokens match; ${shown.length} shown. Press a name or a variable to copy it.`}

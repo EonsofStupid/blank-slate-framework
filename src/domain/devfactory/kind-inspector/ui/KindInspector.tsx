@@ -21,7 +21,7 @@ const Props = type({
 function KindInspectorView({ initial }: typeof Props.infer) {
   const [kind, setKind] = useState(initial ?? OPTIONS[0]?.id ?? "");
   return (
-    <Stack gap="base">
+    <Stack gap="base" align="stretch">
       <Table
         label="Kinds and their recipes"
         columns={SUMMARY_COLUMNS}

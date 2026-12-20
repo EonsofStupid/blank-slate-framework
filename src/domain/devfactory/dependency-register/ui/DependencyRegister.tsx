@@ -27,7 +27,7 @@ export const DependencyRegister = defineUi({
   render: ({ register = REGISTER }) => {
     const rows = parseRegister.fn(register);
     return (
-      <Stack gap="base">
+      <Stack gap="base" align="stretch">
         <Text level="caption" tone="muted">
           {`${rows.length} packages, from .ai/reference/dependencies.md (written by bun run gen).`}
         </Text>

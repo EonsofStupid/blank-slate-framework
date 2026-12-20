@@ -42,7 +42,7 @@ function Findings({ state }: { state: FindingsState }) {
     cells: { rule: finding.ruleId, where: `${finding.file}:${finding.line}`, tool: finding.tool },
   }));
   return (
-    <Stack gap="snug">
+    <Stack gap="snug" align="stretch">
       <Text level="caption">{`Last run ${run.at}: ${run.ok ? "passed" : "failed"}, ${run.findings.length} findings.`}</Text>
       {rows.length > 0 ? (
         <Table label="Last run's findings" columns={FINDING_COLUMNS} rows={rows} />
@@ -56,7 +56,7 @@ function RuleBrowserView({ rules = ALL, findingsUrl = FINDINGS_URL }: typeof Pro
   const findings = useFindings.use(findingsUrl);
   const shown = filterRules.fn(rules, query);
   return (
-    <Stack gap="base">
+    <Stack gap="base" align="stretch">
       <Region label="Recent findings">
         <Text level="heading">Recent findings</Text>
         <Findings state={findings} />

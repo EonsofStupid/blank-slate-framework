@@ -107,30 +107,32 @@ function DevtoolsOverlayView(props: typeof Props.infer) {
       data-testid="devtools-overlay"
     >
       <Region label="Devtools" material="flat">
-        <Stack gap="base">
-          <Cluster justify="space-between">
-            <Text level="label">{`ColdLight devtools · ${stage} · ${role}`}</Text>
-            <Cluster gap="tight">
-              <Text level="caption" tone="muted">{`${SHORTCUT_LABEL} or Escape closes`}</Text>
-              <Button onPress={close}>Close</Button>
+        <div className="w-full">
+          <Stack gap="base" align="stretch">
+            <Cluster justify="space-between">
+              <Text level="label">{`ColdLight devtools · ${stage} · ${role}`}</Text>
+              <Cluster gap="tight">
+                <Text level="caption" tone="muted">{`${SHORTCUT_LABEL} or Escape closes`}</Text>
+                <Button onPress={close}>Close</Button>
+              </Cluster>
             </Cluster>
-          </Cluster>
-          <DevtoolsTabs.Component
-            label="Devtools tabs"
-            tabs={tabs}
-            selected={selected}
-            onSelect={setChosen}
-            idBase={idBase}
-          />
-          <div
-            role="tabpanel"
-            id={`${idBase}-panel-${selected}`}
-            aria-labelledby={`${idBase}-tab-${selected}`}
-            className="w-full"
-          >
-            {panelFor(selected, props)}
-          </div>
-        </Stack>
+            <DevtoolsTabs.Component
+              label="Devtools tabs"
+              tabs={tabs}
+              selected={selected}
+              onSelect={setChosen}
+              idBase={idBase}
+            />
+            <div
+              role="tabpanel"
+              id={`${idBase}-panel-${selected}`}
+              aria-labelledby={`${idBase}-tab-${selected}`}
+              className="w-full"
+            >
+              {panelFor(selected, props)}
+            </div>
+          </Stack>
+        </div>
       </Region>
     </div>
   );

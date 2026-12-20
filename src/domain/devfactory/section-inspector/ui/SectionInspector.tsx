@@ -17,7 +17,7 @@ const Props = type({
 
 function SectionInspectorView({ styles = [...SECTION_STYLES] }: typeof Props.infer) {
   return (
-    <Stack gap="base">
+    <Stack gap="base" align="stretch">
       <Text level="caption" tone="muted">
         A section style restyles everything inside it. Each sample below is the same text and
         button.
