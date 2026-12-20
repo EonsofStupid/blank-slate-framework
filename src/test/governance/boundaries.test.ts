@@ -157,8 +157,6 @@ describe("governance: layer order is enforced by lint", () => {
 
 describe("governance: a borrowed library has one owning folder", () => {
   const LIBRARIES = [
-    ["motion", "motion/react", "motion"],
-    ["motion", "motion", "animate"],
     ["flow", "@xyflow/react", "ReactFlow"],
     ["table", "@tanstack/react-table", "useReactTable"],
     ["state", "zustand", "create"],
@@ -173,7 +171,7 @@ describe("governance: a borrowed library has one owning folder", () => {
   ] as const;
 
   it.each(LIBRARIES)("blocks %s's package %s everywhere outside its folder", (owner, pkg, name) => {
-    const other = owner === "motion" ? "flow" : "motion";
+    const other = owner === "flow" ? "table" : "flow";
     for (const path of [
       "src/routes/page.tsx",
       "src/lib/coldlight/components/Thing.tsx",
@@ -197,7 +195,7 @@ describe("governance: a borrowed library has one owning folder", () => {
 
   it("lets the UI library and a domain import a library adapter by its entry", () => {
     for (const path of ["src/lib/coldlight/components/Thing.tsx", "src/domain/a/b/ui/C.tsx"]) {
-      const result = lint(path, use("motion", "@/adapters/motion"));
+      const result = lint(path, use("state", "@/adapters/state"));
       expect(result.output, path).not.toContain("noRestrictedImports");
       expect(result.passed, path).toBe(true);
     }

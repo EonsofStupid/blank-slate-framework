@@ -2,6 +2,6 @@
 
 Primitives: units that own keyboard, pointer, focus and screen-reader behavior and paint nothing. Each takes what the resolver returned and a class name for layout. Behavior comes from [the React Aria adapter](../../../adapters/aria/README.md).
 
-`motion.tsx` holds the motion CSS cannot play, a spring in and out and a move to a new place, timed by generated tokens through [the motion adapter](../../../adapters/motion/README.md).
+`motion.tsx` holds the motion CSS cannot play, a spring in and out and a move to a new place, timed by generated tokens and played by [ColdLight's motion engine](../motion/README.md).
 
 `style.ts` holds `clStyle()`, the only thing a `style` prop may be given. Spec: [recipes and the resolver](../../../../.ai/specs/coldlight-recipes.md). Back to [ColdLight](../README.md).

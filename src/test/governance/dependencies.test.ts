@@ -137,16 +137,16 @@ describe("governance: the dependency register fails when it should", () => {
   });
 
   it("the real plan file breaks when a real package loses its entry or its pin", () => {
-    const { motion: _motion, ...rest } = plan.packages;
-    expect(problems(pkg, { ...plan, packages: rest }).map((item) => item.name)).toEqual(["motion"]);
-    const loose = { ...pkg, dependencies: { ...pkg.dependencies, motion: "^15.0.3" } };
+    const { jotai: _jotai, ...rest } = plan.packages;
+    expect(problems(pkg, { ...plan, packages: rest }).map((item) => item.name)).toEqual(["jotai"]);
+    const loose = { ...pkg, dependencies: { ...pkg.dependencies, jotai: "^3.1.0" } };
     expect(problems(loose, plan).map((item) => `${item.rule} ${item.name}`)).toEqual([
-      "exact motion",
+      "exact jotai",
     ]);
-    const name = "motion";
-    const motion = plan.packages[name];
-    if (!motion) throw new Error("motion has no plan entry");
-    const removed = { ...plan.packages, [name]: { ...motion, plan: "remove" } };
+    const name = "jotai";
+    const jotai = plan.packages[name];
+    if (!jotai) throw new Error("jotai has no plan entry");
+    const removed = { ...plan.packages, [name]: { ...jotai, plan: "remove" } };
     expect(problems(pkg, { ...plan, packages: removed }).map((item) => item.rule)).toEqual([
       "removed",
     ]);

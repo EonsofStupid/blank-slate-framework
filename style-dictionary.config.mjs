@@ -4,22 +4,26 @@
 //
 // The colour arithmetic is the project's own module, handed to the chroma scale here. The
 // browser imports the same file, so a preview cannot show a colour the build would not write.
+// The spring maths is handed over the same way: CSS springs and the motion engine are one curve.
 import {
   chromaScale,
   componentRulesFormat,
   fluidClampTransform,
   fluidScaleParser,
+  HEADER,
   manifestFormat,
   numbersFormat,
   recipesFormat,
   sectionStyleNamesFormat,
   sectionStylesFormat,
+  springCurvesFormat,
   tailwindThemeFormat,
   tierOf,
   tokenNamesFormat,
   validateTokens,
 } from "./devtools/renderforge/index.ts";
 import * as chroma from "./src/lib/coldlight/color/chroma.ts";
+import * as spring from "./src/lib/coldlight/motion/spring.ts";
 
 const scale = chromaScale(chroma);
 const recipes = { recipes: "tokens/recipes" };
@@ -97,6 +101,7 @@ export default {
       "renderforge/section-styles": sectionStylesFormat,
       "renderforge/section-style-names": sectionStyleNamesFormat,
       "renderforge/tailwind-theme": tailwindThemeFormat,
+      "renderforge/spring-curves": springCurvesFormat(spring, HEADER),
     },
   },
   parsers: ["renderforge/chroma-scale", "renderforge/fluid-scale"],
@@ -121,6 +126,7 @@ export default {
           options: sectionStyles,
         },
         { destination: "theme.css", format: "renderforge/tailwind-theme", options: tailwind },
+        { destination: "springs.css", format: "renderforge/spring-curves" },
       ],
     },
     "web-code": {

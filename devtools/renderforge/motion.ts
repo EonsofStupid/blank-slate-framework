@@ -77,3 +77,47 @@ export function motionTimings(tokens: readonly Token[]) {
   }
   return { durations, easings };
 }
+
+/** The spring maths the build is handed: ColdLight's own, so CSS and code play one spring. */
+export interface SpringMaths {
+  springCurve(timing: { seconds: number; bounce: number }): { seconds: number; curve: string };
+}
+
+/**
+ * Every spring in the tokens: a group holding a `duration` token and a `bounce` number token.
+ * Returns its CSS name (the group's) and its timing, sorted by name.
+ */
+export function springsOf(tokens: readonly Token[]) {
+  const byPath = new Map(tokens.map((token) => [token.path.join("."), token]));
+  const springs: { name: string; seconds: number; bounce: number }[] = [];
+  for (const token of tokens) {
+    if (token.path.at(-1) !== "duration" || typeOf(token) !== "duration") continue;
+    const group = token.path.slice(0, -1);
+    const bounce = byPath.get([...group, "bounce"].join("."));
+    const time = seconds(token.$value);
+    if (!bounce || typeOf(bounce) !== "number" || time === undefined) continue;
+    springs.push({
+      name: token.name.replace(/-duration$/, ""),
+      seconds: time,
+      bounce: Number(bounce.$value),
+    });
+  }
+  return springs.sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ * springs.css: each spring as a CSS `linear()` curve and the time it must play for to come to
+ * rest, so a CSS transition can spring as well: `--<spring>-curve` and `--<spring>-settle`.
+ * The curve is sampled by the maths handed in, the same file the browser's engine uses.
+ */
+export function springCurvesFormat(maths: SpringMaths, header: string) {
+  return ({ dictionary }: { dictionary: { allTokens: Token[] } }): string => {
+    const lines = springsOf(dictionary.allTokens).flatMap((spring) => {
+      const { seconds: settle, curve } = maths.springCurve(spring);
+      return [`    --${spring.name}-curve: ${curve};`, `    --${spring.name}-settle: ${settle}s;`];
+    });
+    return [`/* ${header} */`, "@layer coldlight {", "  :root {", ...lines, "  }", "}", ""].join(
+      "\n",
+    );
+  };
+}
