@@ -7,3 +7,4 @@ Adds to the root rules; repeats none of them. Write here only what is true in th
 - A screen is drawn inside the frame, so it adds no page landmark of its own.
 - Nothing here writes to `tokens/` or to any file. A screen shows a proposed change for a person to copy.
 - A screen arranges ColdLight components and never paints: no color, size or type value of its own.
+- A devtools overlay tab is a feature with no `screen`; the overlay lists it in `ACCESS` (`devtools-overlay/schema.ts`), which decides which roles see it.
