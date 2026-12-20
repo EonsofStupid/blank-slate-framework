@@ -72,6 +72,10 @@
         "exempt": true
       },
       {
+        "match": "^\\.ai/reference/dependencies\\.md$",
+        "exempt": true
+      },
+      {
         "match": "^\\.ai/reference/instructions\\.md$",
         "maxBytes": 10000
       },
