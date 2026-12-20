@@ -12,10 +12,13 @@ export {
 } from "./fluid.ts";
 export { HEADER, manifestFormat, numbersFormat, tokenNamesFormat } from "./formats.ts";
 export { containerBelow, LAYOUT_FUNCTIONS, LAYOUT_KEYWORDS } from "./layout.ts";
+export type { SpringMaths } from "./motion.ts";
 export {
   MOTION_PROPERTY_TYPES,
   motionTimings,
   REDUCED_MOTION_TOKEN,
+  springCurvesFormat,
+  springsOf,
   TRANSITION_PROPERTY,
 } from "./motion.ts";
 export type { LoadedRecipe } from "./recipes.ts";

@@ -256,7 +256,10 @@ describe("motion engine: FLIP in React", () => {
     expect(calls).toHaveLength(0);
     rerender(list(["B", "C", "A"]));
     const moves = Object.fromEntries(
-      calls.map((call) => [call.element.textContent, call.keyframes.map((key) => transformOf(key))]),
+      calls.map((call) => [
+        call.element.textContent,
+        call.keyframes.map((key) => transformOf(key)),
+      ]),
     );
     expect(moves).toEqual({
       A: ["translate(0px, -200px) scale(1, 1)", "translate(0px, 0px) scale(1, 1)"],

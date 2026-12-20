@@ -175,7 +175,8 @@
     "generated": [
       "src/styles/tokens.css",
       "src/styles/components.css",
-      "src/styles/section-styles.css"
+      "src/styles/section-styles.css",
+      "src/styles/springs.css"
     ],
     "entryAllows": ["@import", "@source"],
     "inline": {
