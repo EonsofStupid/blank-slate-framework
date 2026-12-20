@@ -14,178 +14,445 @@ export type Database = {
   }
   public: {
     Tables: {
-      site_pages: {
+      cl_authors: {
+        Row: {
+          bio: string
+          created_at: string
+          id: string
+          name: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          bio?: string
+          created_at?: string
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          bio?: string
+          created_at?: string
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      cl_content_types: {
         Row: {
           created_at: string
           id: string
-          path: string
-          position: number
-          site_id: string
-          title: string
-          updated_at: string
+          name: string
+          plural: string
+          slug: string
         }
         ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
-          path: string
-          position?: number
-          site_id: string
-          title: string
-          updated_at?: string
+          name: string
+          plural: string
+          slug: string
         }
         Update: {
           created_at?: string
           id?: string
-          path?: string
-          position?: number
-          site_id?: string
+          name?: string
+          plural?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      cl_entries: {
+        Row: {
+          author_id: string | null
+          body: string
+          content_type_id: string
+          created_at: string
+          excerpt: string
+          featured: boolean
+          fields: NonNullable<Json>
+          id: string
+          media_id: string | null
+          published_at: string | null
+          slug: string
+          status: string
+          title: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          author_id?: string | null
+          body?: string
+          content_type_id: string
+          created_at?: string
+          excerpt?: string
+          featured?: boolean
+          fields?: NonNullable<Json>
+          id?: string
+          media_id?: string | null
+          published_at?: string | null
+          slug: string
+          status?: string
+          title: string
+          updated_at?: string
+        }
+        Update: {
+          author_id?: string | null
+          body?: string
+          content_type_id?: string
+          created_at?: string
+          excerpt?: string
+          featured?: boolean
+          fields?: NonNullable<Json>
+          id?: string
+          media_id?: string | null
+          published_at?: string | null
+          slug?: string
+          status?: string
           title?: string
           updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "site_pages_site_id_fkey"
-            columns: ["site_id"]
+            foreignKeyName: "cl_entries_author_id_fkey"
+            columns: ["author_id"]
             isOneToOne: false
-            referencedRelation: "sites"
+            referencedRelation: "cl_authors"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cl_entries_content_type_id_fkey"
+            columns: ["content_type_id"]
+            isOneToOne: false
+            referencedRelation: "cl_content_types"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cl_entries_media_id_fkey"
+            columns: ["media_id"]
+            isOneToOne: false
+            referencedRelation: "cl_media"
             referencedColumns: ["id"]
           },
         ]
       }
-      site_sections: {
+      cl_entry_terms: {
         Row: {
-          content: NonNullable<Json>
-          created_at: string
-          enabled: boolean
-          id: string
-          owner: string
-          page_id: string
-          position: number
-          updated_at: string
+          entry_id: string
+          term_id: string
         }
         ComputedFields: never
         Insert: {
-          content?: NonNullable<Json>
-          created_at?: string
-          enabled?: boolean
-          id?: string
-          owner: string
-          page_id: string
-          position?: number
-          updated_at?: string
+          entry_id: string
+          term_id: string
         }
         Update: {
-          content?: NonNullable<Json>
-          created_at?: string
-          enabled?: boolean
-          id?: string
-          owner?: string
-          page_id?: string
-          position?: number
-          updated_at?: string
+          entry_id?: string
+          term_id?: string
         }
         Relationships: [
           {
-            foreignKeyName: "site_sections_page_id_fkey"
-            columns: ["page_id"]
+            foreignKeyName: "cl_entry_terms_entry_id_fkey"
+            columns: ["entry_id"]
             isOneToOne: false
-            referencedRelation: "site_pages"
+            referencedRelation: "cl_entries"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "cl_entry_terms_term_id_fkey"
+            columns: ["term_id"]
+            isOneToOne: false
+            referencedRelation: "cl_terms"
             referencedColumns: ["id"]
           },
         ]
       }
-      sites: {
+      cl_field_groups: {
         Row: {
-          created_at: string
+          content_type_id: string
           id: string
           name: string
-          owner_id: string
+          position: number
           slug: string
-          template_id: string | null
-          theme: string
-          updated_at: string
         }
         ComputedFields: never
         Insert: {
-          created_at?: string
+          content_type_id: string
           id?: string
           name: string
-          owner_id: string
+          position?: number
           slug: string
-          template_id?: string | null
-          theme: string
-          updated_at?: string
         }
         Update: {
-          created_at?: string
+          content_type_id?: string
           id?: string
           name?: string
-          owner_id?: string
+          position?: number
           slug?: string
-          template_id?: string | null
-          theme?: string
-          updated_at?: string
         }
         Relationships: [
           {
-            foreignKeyName: "sites_template_id_fkey"
-            columns: ["template_id"]
+            foreignKeyName: "cl_field_groups_content_type_id_fkey"
+            columns: ["content_type_id"]
             isOneToOne: false
-            referencedRelation: "templates"
+            referencedRelation: "cl_content_types"
             referencedColumns: ["id"]
           },
         ]
       }
-      templates: {
+      cl_fields: {
         Row: {
-          created_at: string
-          description: string | null
+          group_id: string
+          help: string
           id: string
           key: string
-          manifest: NonNullable<Json>
-          name: string
-          theme: string
-          updated_at: string
+          label: string
+          options: NonNullable<Json>
+          position: number
+          required: boolean
+          type: string
         }
         ComputedFields: never
         Insert: {
-          created_at?: string
-          description?: string | null
+          group_id: string
+          help?: string
           id?: string
           key: string
-          manifest: NonNullable<Json>
-          name: string
-          theme: string
-          updated_at?: string
+          label: string
+          options?: NonNullable<Json>
+          position?: number
+          required?: boolean
+          type: string
         }
         Update: {
-          created_at?: string
-          description?: string | null
+          group_id?: string
+          help?: string
           id?: string
           key?: string
-          manifest?: NonNullable<Json>
+          label?: string
+          options?: NonNullable<Json>
+          position?: number
+          required?: boolean
+          type?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cl_fields_group_id_fkey"
+            columns: ["group_id"]
+            isOneToOne: false
+            referencedRelation: "cl_field_groups"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cl_layouts: {
+        Row: {
+          id: string
+          name: string
+          page_type: string
+          sections: NonNullable<Json>
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          name: string
+          page_type: string
+          sections?: NonNullable<Json>
+          updated_at?: string
+        }
+        Update: {
+          id?: string
           name?: string
-          theme?: string
+          page_type?: string
+          sections?: NonNullable<Json>
           updated_at?: string
         }
         Relationships: []
       }
-      user_roles: {
+      cl_media: {
+        Row: {
+          alt: string
+          caption: string
+          created_at: string
+          id: string
+          url: string
+        }
+        ComputedFields: never
+        Insert: {
+          alt?: string
+          caption?: string
+          created_at?: string
+          id?: string
+          url: string
+        }
+        Update: {
+          alt?: string
+          caption?: string
+          created_at?: string
+          id?: string
+          url?: string
+        }
+        Relationships: []
+      }
+      cl_menu_items: {
         Row: {
           id: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
+          label: string
+          menu_id: string
+          position: number
+          url: string
         }
         ComputedFields: never
         Insert: {
           id?: string
-          role: Database["public"]["Enums"]["app_role"]
-          user_id: string
+          label: string
+          menu_id: string
+          position?: number
+          url: string
         }
         Update: {
           id?: string
-          role?: Database["public"]["Enums"]["app_role"]
+          label?: string
+          menu_id?: string
+          position?: number
+          url?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cl_menu_items_menu_id_fkey"
+            columns: ["menu_id"]
+            isOneToOne: false
+            referencedRelation: "cl_menus"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cl_menus: {
+        Row: {
+          id: string
+          name: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          name: string
+          slug: string
+        }
+        Update: {
+          id?: string
+          name?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      cl_settings: {
+        Row: {
+          footer_text: string
+          id: number
+          posts_per_page: number
+          site_name: string
+          tagline: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          footer_text?: string
+          id?: number
+          posts_per_page?: number
+          site_name: string
+          tagline?: string
+          updated_at?: string
+        }
+        Update: {
+          footer_text?: string
+          id?: number
+          posts_per_page?: number
+          site_name?: string
+          tagline?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      cl_taxonomies: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          plural: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          plural: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          plural?: string
+          slug?: string
+        }
+        Relationships: []
+      }
+      cl_terms: {
+        Row: {
+          description: string
+          id: string
+          name: string
+          position: number
+          slug: string
+          taxonomy_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          description?: string
+          id?: string
+          name: string
+          position?: number
+          slug: string
+          taxonomy_id: string
+        }
+        Update: {
+          description?: string
+          id?: string
+          name?: string
+          position?: number
+          slug?: string
+          taxonomy_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cl_terms_taxonomy_id_fkey"
+            columns: ["taxonomy_id"]
+            isOneToOne: false
+            referencedRelation: "cl_taxonomies"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      cl_user_roles: {
+        Row: {
+          created_at: string
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          role: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string
+          role?: string
           user_id?: string
         }
         Relationships: []
@@ -195,18 +462,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
-      has_role: {
-        Args: {
-          _role: Database["public"]["Enums"]["app_role"]
-          _user_id: string
-        }
-        Returns: boolean
-      }
-      owns_page: { Args: { _page_id: string }; Returns: boolean }
-      owns_site: { Args: { _site_id: string }; Returns: boolean }
+      cl_can_edit: { Args: Record<PropertyKey, never>; Returns: boolean }
     }
     Enums: {
-      app_role: "admin" | "moderator" | "user"
+      [_ in never]: never
     }
     CompositeTypes: {
       [_ in never]: never
@@ -333,8 +592,6 @@ export type CompositeTypes<
 
 export const Constants = {
   public: {
-    Enums: {
-      app_role: ["admin", "moderator", "user"],
-    },
+    Enums: {},
   },
 } as const
