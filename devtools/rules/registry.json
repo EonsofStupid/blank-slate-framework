@@ -310,6 +310,34 @@
       "extend": "A library that must receive a style object is wrapped in its adapter folder, which is listed as exempt in fitness.config.json."
     },
     {
+      "id": "style/tailwind-layout-only",
+      "version": 1,
+      "source": "fitness",
+      "scope": "className and layout strings in src/lib/coldlight/**/*.{ts,tsx} and src/domain/**/*.{ts,tsx}",
+      "author": "project",
+      "problem": "A Tailwind class in ColdLight or domain code sets a colour, type, shadow, other look or motion, or carries an arbitrary value in brackets.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-tailwind.md#layout-only",
+        "summary": "Tailwind is for layout in ColdLight and domain code; every look comes from a recipe that reads a token, and no class carries a raw value."
+      },
+      "remediation": "Remove the class. Give the look to the kind's recipe in tokens/recipes/<kind>.json, reading a token from tokens/component/<kind>.json, or use a ColdLight component that already has it. For a layout an arbitrary value was standing in for, use a layout kind (Stack, Cluster, Grid) or a utility named after a token, such as gap-inline-base or max-w-wide.",
+      "extend": "The folders and attributes checked are the tailwind entry of the style section in fitness.config.json; the refused categories are in devtools/fitness/checks/style.ts."
+    },
+    {
+      "id": "kind/complete",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every ColdLight kind: tokens/component, tokens/recipes, and the components and patterns that draw kinds",
+      "author": "project",
+      "problem": "A kind is missing one of its files: its component tokens, its recipe, or a component that draws it.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#the-four-files-of-a-kind",
+        "summary": "A kind is whole: tokens/component/<kind>.json, tokens/recipes/<kind>.json and a component built with defineUi that draws it with renderForge({ kind: \"<kind>\" })."
+      },
+      "remediation": "Start a kind with `bun run new kind <name>`, which writes every file. For a kind that already exists, add the file the message names, then run `bun run tokens:build`. To remove a kind, delete all of its files together.",
+      "extend": "A file every kind must have is one more entry in the kinds section of fitness.config.json and one more template in the kind section of scaffold.config.json."
+    },
+    {
       "id": "RF001",
       "version": 1,
       "source": "renderforge",
@@ -450,6 +478,34 @@
       "extend": "A new field is added to the Recipe schema in devtools/renderforge/recipes.ts and to the spec together."
     },
     {
+      "id": "RF302",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "A recipe's transition-property names a property the part never sets, names one twice, or is not a list of property names.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A transition animates only what the recipe itself changes: every name in transition-property is a property the same part sets in its base, a state, a variant, enter or exit."
+      },
+      "remediation": "List in transition-property only properties this part sets in its base, a state, a variant, enter or exit, separated by commas and each named once. Set the missing property in the recipe or take its name out of the list.",
+      "extend": "A new way for a part to set a property is added to propertiesOf in devtools/renderforge/recipes.ts with a test."
+    },
+    {
+      "id": "RF303",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "A recipe times a transition with a token of the wrong type, or a kind holds a duration with no reduced-motion token to fall back to.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "Time is a duration token and a curve is a cubicBezier token; every duration a kind holds is pointed at motion.reduced.duration under prefers-reduced-motion."
+      },
+      "remediation": "Point transition-duration and transition-delay at a component token whose $type is duration, and transition-timing-function at one whose $type is cubicBezier. A kind that holds a duration token also needs the semantic token motion.reduced.duration, which its durations are pointed at under reduced motion.",
+      "extend": "A new timed property is added to MOTION_PROPERTY_TYPES in devtools/renderforge/motion.ts with a test."
+    },
+    {
       "id": "RF400",
       "version": 1,
       "source": "renderforge",
@@ -492,6 +548,20 @@
       "extend": "The required categories and their token groups are the `categories` option in style-dictionary.config.mjs."
     },
     {
+      "id": "RF500",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "style-dictionary.config.mjs (tailwind option) and src/styles/theme.css",
+      "author": "project",
+      "problem": "A mapping from tokens onto Tailwind's theme matches no token, gives two tokens the same Tailwind variable, or marks static a token that is not a rem length.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-tailwind.md#theme",
+        "summary": "Tailwind's theme is written from the tokens: its defaults are cleared and every variable reads one ColdLight token, so every utility class resolves to a token."
+      },
+      "remediation": "Each entry of the tailwind option in style-dictionary.config.mjs must match at least one token, give each Tailwind variable one token only, and mark static only a token whose value is a rem length. Correct the pattern, narrow it with tier or type, or rename the token.",
+      "extend": "A new Tailwind namespace is one entry in the tailwind option of style-dictionary.config.mjs."
+    },
+    {
       "id": "RF900",
       "version": 1,
       "source": "renderforge",
@@ -504,6 +574,48 @@
       },
       "remediation": "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",
       "extend": "A new output file is a new format registered in style-dictionary.config.mjs."
+    },
+    {
+      "id": "media/icon-source",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/media/icons/*.svg",
+      "author": "project",
+      "problem": "An authored icon is badly named, is not on the shared square, uses a colour other than currentColor, carries a style, or holds something other than a plain shape.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#icons",
+        "summary": "An icon is lines on a 24 by 24 square, named in words, coloured only by the text around it."
+      },
+      "remediation": "Name the file in lowercase words joined by hyphens, give it viewBox=\"0 0 24 24\", draw it with path, circle, ellipse, rect, line, polyline or polygon only, and use no fill or stroke but currentColor or none. Size and colour come from the Icon recipe, never from the file.",
+      "extend": "The allowed shapes and paint are in devtools/media/icons.ts; the square is `icons.box` in media.config.json."
+    },
+    {
+      "id": "media/image-source",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/media/images/*",
+      "author": "project",
+      "problem": "An authored image is badly named, is a file type the image build cannot read, or shares its name with another source.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#images",
+        "summary": "One source file per image, named in words, in a type the build reads."
+      },
+      "remediation": "Name the file in lowercase words joined by hyphens, keep one file per name, and use .png, .jpg, .jpeg, .webp or .svg.",
+      "extend": "The readable types are SOURCE_TYPES in devtools/media/images.ts."
+    },
+    {
+      "id": "media/generated-fresh",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/generated/icons.ts, images.ts, images.lock.json and public/media/**",
+      "author": "project",
+      "problem": "A generated icon registry, image manifest, image lock or encoded image differs from what the media build writes, or is left over with nothing to produce it.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#freshness",
+        "summary": "Generated media output is committed and always equals what `bun run assets:build` writes from the authored sources."
+      },
+      "remediation": "Run `bun run assets:build` and commit the result. Never edit or add a generated media file by hand; change the authored icon or image it is built from.",
+      "extend": "A new output is written by devtools/media and named in media.config.json."
     }
   ]
 }

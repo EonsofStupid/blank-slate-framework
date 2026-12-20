@@ -1,0 +1,37 @@
+{
+  "component": "list",
+  "parts": {
+    "root": {
+      "base": {
+        "color": "{list.text}",
+        "font-family": "{list.font}",
+        "line-height": "{list.leading}",
+        "gap": "{list.gap}",
+        "padding-inline-start": "{list.indent}",
+        "margin": "{list.flush}",
+        "list-style-type": "disc"
+      },
+      "variants": {
+        "marker": {
+          "bullet": {},
+          "number": {
+            "base": {
+              "list-style-type": "decimal"
+            }
+          },
+          "none": {
+            "base": {
+              "list-style-type": "none",
+              "padding-inline-start": "{list.flush}"
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "base": {
+        "padding-inline-start": "{list.flush}"
+      }
+    }
+  }
+}

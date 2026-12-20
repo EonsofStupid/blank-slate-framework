@@ -9,7 +9,7 @@
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { loadEnv } from "vite";
-import { bebop } from "./devtools/bebop/vite";
+import { bebop, bebopFindings } from "./devtools/bebop/vite";
 
 // The stage comes from the process environment first, then from a Vite .env file for the mode
 // being built, the same places Vite itself looks. Unset, it is written as empty.
@@ -23,7 +23,8 @@ const { VITE_APP_STAGE: stageSetting = fromFile } = process.env;
 export default defineConfig({
   vite: {
     // BeBop runs the rule tools at the start of every build and fails it with one XML message.
-    plugins: [bebop()],
+    // On the dev server only, it also serves its last findings to the devtools overlay.
+    plugins: [bebop(), bebopFindings()],
     // The stage setting is always written into the code, empty when unset, so the bundler can
     // tell at build time whether the developer screens are on (src/lib/stage.ts).
     define: {

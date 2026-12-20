@@ -139,8 +139,10 @@ describe("coldlight: Region and Text", () => {
       "title",
     );
     expect(screen.getByRole("heading", { level: 2, name: "Second" })).toBeInTheDocument();
+    // Live text is its own status region, so the element announced is the one with the look.
     const status = screen.getByRole("status");
-    expect(within(status).getByText("Careful")).toHaveAttribute("data-tone", "warning");
+    expect(status).toHaveTextContent("Careful");
+    expect(status).toHaveAttribute("data-tone", "warning");
   });
 });
 

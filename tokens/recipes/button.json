@@ -23,14 +23,20 @@
         "font-weight": "{button.weight}",
         "cursor": "pointer",
         "outline-style": "none",
-        "box-shadow": "depth({button.edge}, {button.edge-light}, {button.edge-dark}, {button.shadow-x}, {button.shadow-y}, {button.shadow-blur}, {button.shadow-color})"
+        "box-shadow": "depth({button.edge}, {button.edge-light}, {button.edge-dark}, {button.shadow-x}, {button.shadow-y}, {button.shadow-blur}, {button.shadow-color})",
+        "transition-property": "background-color, color, border-color, box-shadow, opacity, scale",
+        "transition-duration": "{button.motion-duration}",
+        "transition-timing-function": "{button.motion-easing}"
       },
       "states": {
         "hovered": {
           "background-color": "mix({button.background-hover}, {button.material-strength})"
         },
         "pressed": {
-          "background-color": "mix({button.background-pressed}, {button.material-strength})"
+          "background-color": "mix({button.background-pressed}, {button.material-strength})",
+          "scale": "{button.press-scale}",
+          "transition-duration": "{button.press-duration}",
+          "transition-timing-function": "{button.press-easing}"
         },
         "focus-visible": {
           "outline-style": "solid",

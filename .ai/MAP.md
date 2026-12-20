@@ -22,6 +22,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | How does a hue become colors, and where is the maths?            | [`.ai/specs/coldlight-color.md`](specs/coldlight-color.md)                   | enforced  |
 | How does a component get its look without CSS?                   | [`.ai/specs/coldlight-recipes.md`](specs/coldlight-recipes.md)               | enforced  |
 | How does a region restyle everything inside it?                  | [`.ai/specs/coldlight-section-styles.md`](specs/coldlight-section-styles.md) | enforced  |
+| Which Tailwind classes exist, and where may they be used?        | [`.ai/specs/coldlight-tailwind.md`](specs/coldlight-tailwind.md)             | enforced  |
 | Which check enforces which ColdLight rule?                       | [`.ai/specs/coldlight-checks.md`](specs/coldlight-checks.md)                 | partial   |
 | Which ColdLight milestone is next?                               | [`.ai/specs/coldlight-milestones.md`](specs/coldlight-milestones.md)         | partial   |
 | How does a broken rule reach the AI?                             | [`.ai/specs/bebop.md`](specs/bebop.md)                                       | enforced  |
@@ -33,6 +34,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | What do I run on the server?                                     | [`deploy/README.md`](../deploy/README.md)                                    | partial   |
 | How is Biome configured?                                         | [`.ai/reference/biome.md`](reference/biome.md)                               | enforced  |
 | How is ArkType used?                                             | [`.ai/reference/arktype.md`](reference/arktype.md)                           | guidance  |
+| Which packages are installed and what is planned for each?       | [`.ai/reference/dependencies.md`](reference/dependencies.md)                 | generated |
 | What did the platform scaffold and what was removed?             | [`.ai/reference/scaffold-inventory.md`](reference/scaffold-inventory.md)     | enforced  |
 | What files exist?                                                | [`.ai/reference/file-tree.md`](reference/file-tree.md)                       | generated |
 | What does Lovable fix, and what do we do about it?               | [`.ai/reference/lovable-constraints.md`](reference/lovable-constraints.md)   | partial   |

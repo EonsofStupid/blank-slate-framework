@@ -1,0 +1,108 @@
+{
+  "tooltip": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.inverse}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "level": {
+      "$type": "number",
+      "$value": "{level.float}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    },
+    "enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "enter-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.exit.duration}"
+    },
+    "exit-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.exit.easing}"
+    },
+    "hidden-strength": {
+      "$type": "number",
+      "$value": "{motion.hidden.strength}"
+    },
+    "hidden-scale": {
+      "$type": "number",
+      "$value": "{motion.hidden.scale}"
+    },
+    "offset": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{track.item-medium}"
+    },
+    "delay": {
+      "$type": "duration",
+      "$value": "{motion.hint.delay}"
+    }
+  }
+}

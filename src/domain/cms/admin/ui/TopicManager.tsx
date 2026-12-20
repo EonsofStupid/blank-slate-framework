@@ -32,7 +32,7 @@ function TopicCard({
       <Text level="caption" tone="muted">
         {`Address: /${kind}/${topic.slug} · ${topic.posts} ${topic.posts === 1 ? "post" : "posts"}`}
       </Text>
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-inline-base">
         <Button
           isDisabled={busy}
           onPress={() => onSave({ id: topic.id, kind, name, slug: topic.slug, description })}
@@ -73,7 +73,7 @@ function TopicsView({ kind, topics, message, busy, onSave, onRemove }: Props) {
       <Text level="label" tone="warning" live>
         {message}
       </Text>
-      <ul className="flex w-full flex-col gap-3">
+      <ul className="flex w-full flex-col gap-block-base">
         {topics.map((topic) => (
           <li key={topic.id}>
             <TopicCard topic={topic} kind={kind} busy={busy} onSave={onSave} onRemove={onRemove} />

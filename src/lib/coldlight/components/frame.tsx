@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import { defineUi } from "@/core/contracts";
 import { Box } from "../primitives";
 import { renderForge } from "../resolver";
+import { sampleCards } from "./samples";
 
 const Node = type("unknown").as<ReactNode>();
 const Props = type({
@@ -17,15 +18,32 @@ const Props = type({
   /** A panel beside the screen. Left out, no panel is drawn. */
   "side?": Node,
   "sideLabel?": "string > 0",
+  /** Drawn over the whole frame, against its bottom end corner: notices, a running task. */
+  "overlay?": Node,
+  "overlayLabel?": "string > 0",
   /** Drawn inside another screen: no page landmarks and no full-height surface. */
   "embedded?": "boolean",
 });
 
-/** The app frame: a header, a navigation rail, the screen and an optional side panel. */
+/**
+ * The app frame: a header, a navigation rail, the screen, an optional side panel and an
+ * optional overlay. Its parts sit in named grid areas from the recipe. The frame is its own
+ * container: narrower than its fold width, the parts stack in one column.
+ */
 export const frameUi = defineUi({
   name: "Frame",
   props: Props,
-  render: ({ header, navigation, navigationLabel, children, side, sideLabel, embedded }) => {
+  render: ({
+    header,
+    navigation,
+    navigationLabel,
+    children,
+    side,
+    sideLabel,
+    overlay,
+    overlayLabel,
+    embedded,
+  }) => {
     const part = (name: string) => renderForge({ kind: "frame", part: name });
     const plain = embedded === true;
     return (
@@ -33,36 +51,41 @@ export const frameUi = defineUi({
         look={renderForge({ kind: "frame" })}
         layout={plain ? "flex flex-col" : "flex min-h-screen flex-col"}
       >
-        <Box
-          as={plain ? "div" : "header"}
-          look={part("header")}
-          layout="flex flex-wrap items-center justify-between gap-3"
-        >
-          {header}
-        </Box>
-        <div className="grid min-w-0 flex-1 grid-cols-1 md:grid-cols-[auto_minmax(0,1fr)_auto]">
+        <Box look={part("shell")} layout="flex-1">
+          <Box
+            as={plain ? "div" : "header"}
+            look={part("header")}
+            layout="flex flex-wrap items-center justify-between gap-inline-base"
+          >
+            {header}
+          </Box>
           <Box
             as={plain ? "div" : "nav"}
             look={part("navigation")}
-            layout="flex flex-col gap-1 md:w-56"
+            layout="flex flex-col gap-block-tight"
             label={navigationLabel}
           >
             {navigation}
           </Box>
-          <Box as={plain ? "div" : "main"} look={part("main")} layout="min-w-0">
+          <Box as={plain ? "div" : "main"} look={part("main")} layout="min-w-inline-none">
             {children}
           </Box>
           {side === undefined ? null : (
             <Box
               as={plain ? "div" : "aside"}
               look={part("side")}
-              layout="flex flex-col gap-3 md:w-72"
+              layout="flex flex-col gap-block-base"
               label={sideLabel}
             >
               {side}
             </Box>
           )}
-        </div>
+          {overlay === undefined ? null : (
+            <Box as={plain ? "div" : "section"} look={part("overlay")} label={overlayLabel}>
+              {overlay}
+            </Box>
+          )}
+        </Box>
       </Box>
     );
   },
@@ -74,6 +97,8 @@ export const frameUi = defineUi({
       children: "The screen",
       side: "A side panel",
       sideLabel: "Example panel",
+      overlay: sampleCards(["An overlay"]),
+      overlayLabel: "Example overlay",
       embedded: true,
     },
     {

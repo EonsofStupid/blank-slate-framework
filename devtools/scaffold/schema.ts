@@ -55,8 +55,51 @@ export const Config = type({
     /** Lines written above the tree. */
     preamble: "string[]",
   },
+  "kind?": {
+    /** One authored file per entry: a template inside the templates folder, and where it goes. */
+    files: type({ template: "string > 0", to: "string > 0" }).array().atLeastLength(1),
+    /** The library's entry: each line is added to the run of lines its pattern matches. */
+    index: {
+      path: "string > 0",
+      lines: type({ line: "string > 0", run: "string > 0" }).array().atLeastLength(1),
+    },
+    /** Commands run in order once the files are written, such as the token build. */
+    after: type("string[] >= 1").array(),
+  },
+  "dependencies?": {
+    /** The package manifest: its `dependencies` and `devDependencies` are the rows. */
+    manifest: "string > 0",
+    /** The authored file holding each package's plan, place and reason. */
+    plan: "string > 0",
+    /** Where installed packages live; each one's own manifest gives its version and licence. */
+    modules: "string > 0",
+    output: "string > 0",
+    /** Folders and files whose imports are counted. */
+    scan: "string[] >= 1",
+    /** Words a package's `where` may hold instead of a path. */
+    places: "string[]",
+    /** Lines written above the table. */
+    preamble: "string[]",
+  },
 });
 export type Config = typeof Config.infer;
+
+/** The authored dependency plan. The generator prints it; it decides nothing. */
+export const DependencyPlan = type({
+  /** Packages whose version the platform writes and may rewrite, each with the reason. */
+  platformManaged: { "[string]": "string > 0" },
+  packages: {
+    "[string]": {
+      /** What is planned for the package. The allowed words belong to the check, not to this tool. */
+      plan: "string > 0",
+      /** The one folder that may import it, or one of the configured words. */
+      where: "string > 0",
+      /** One line: why this plan. */
+      reason: "string > 0",
+    },
+  },
+});
+export type DependencyPlan = typeof DependencyPlan.infer;
 
 export class ScaffoldError extends Error {
   constructor(message: string) {

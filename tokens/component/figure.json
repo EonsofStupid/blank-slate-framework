@@ -1,0 +1,24 @@
+{
+  "figure": {
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "caption": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "caption-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    }
+  }
+}

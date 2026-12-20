@@ -17,6 +17,7 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Adding a domain or a feature: .ai/specs/architecture.md, .ai/specs/contracts.md, .ai/specs/generation.md
 - Adding a provider or an external service: .ai/specs/adapters.md, .ai/specs/hosting-and-providers.md
 - Changing a token or a style: .ai/specs/coldlight.md, tokens/README.md
+- Adding a ColdLight kind: devtools/scaffold/README.md, .ai/specs/coldlight-recipes.md#the-four-files-of-a-kind
 - Adding or changing a component: .ai/specs/coldlight-recipes.md, src/lib/coldlight/README.md
 - Adding or changing a hue or a color: .ai/specs/coldlight-color.md, tokens/README.md
 - Adding or wrapping a borrowed library: .ai/specs/adapters.md, .ai/reference/biome.md
@@ -24,6 +25,7 @@ The rules are in AGENTS.md and are not repeated here. Before starting a task, fi
 - Writing or moving a knowledge-base file: .ai/specs/knowledge-base.md, .ai/MAP.md
 - Changing a rule or making a decision: .ai/decisions/README.md, .ai/plans/proposed-decisions.md, .ai/PHILOSOPHY.md
 - Changing a script, a dependency or the workflow: .ai/decisions/0021-portable-gate.md, .ai/specs/pass-protocol.md
+- Adding, pinning or removing a package: .ai/reference/dependencies.md, dependencies.plan.json, .ai/decisions/0021-portable-gate.md
 - Self-hosting, the server build, stages or Postgres: .ai/specs/self-hosting.md, deploy/README.md, .ai/specs/adapters.md
 - Recording a change: .ai/ledger/README.md
 - Planning a pass: .ai/specs/pass-protocol.md, .ai/reference/file-tree.md, .ai/parking-lot.md, .ai/plans/README.md

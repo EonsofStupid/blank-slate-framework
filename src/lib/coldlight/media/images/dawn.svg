@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 600" width="960" height="600">
+  <title>Mountains at dawn</title>
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1d2a5c"/>
+      <stop offset="0.55" stop-color="#c3577a"/>
+      <stop offset="1" stop-color="#f4b26a"/>
+    </linearGradient>
+  </defs>
+  <rect width="960" height="600" fill="url(#sky)"/>
+  <circle cx="480" cy="430" r="110" fill="#ffd9a0" opacity="0.9"/>
+  <path d="M0 470 L180 380 L320 450 L500 340 L680 440 L820 390 L960 450 V600 H0 Z" fill="#2b1f3f"/>
+  <path d="M0 530 L240 470 L470 520 L700 480 L960 530 V600 H0 Z" fill="#170f24"/>
+</svg>

@@ -11,7 +11,12 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { css, groundRamp, onAccentStep, RECIPE, ramp } from "@/lib/coldlight/color/chroma";
 import { runBebop } from "../../../devtools/bebop";
-import { FUNCTIONS, KEYWORDS } from "../../../devtools/renderforge";
+import {
+  FUNCTIONS,
+  KEYWORDS,
+  LAYOUT_FUNCTIONS,
+  LAYOUT_KEYWORDS,
+} from "../../../devtools/renderforge";
 
 const CLI = resolve("devtools/renderforge/cli.ts");
 const HOOKS = pathToFileURL(resolve("devtools/renderforge/index.ts")).href;
@@ -405,6 +410,192 @@ describe("renderforge: recipes become component rules", () => {
   });
 });
 
+describe("renderforge: layout in recipes", () => {
+  const ROOT = '[data-cl-component="card"]:not([data-cl-part])';
+  const BADGE = '[data-cl-component="card"][data-cl-part="badge"]';
+  /** Adds layout tokens to the card: a fold width, a track, a count and a fluid-looking length. */
+  interface LayoutRoot {
+    base: Record<string, string>;
+    variants: { tone?: Record<string, unknown> };
+    queries?: unknown;
+  }
+  interface Primitive {
+    size?: Json;
+    count?: Json;
+  }
+  interface CardTokens {
+    fold?: Json;
+    rail?: Json;
+    columns?: Json;
+    fluid?: Json;
+  }
+  const withLayout =
+    (edit: (root: LayoutRoot, files: Record<string, Json>) => void) =>
+    (files: Record<string, Json>) => {
+      const primitive = files["tokens/primitive/size.json"] as Primitive;
+      primitive.size = {
+        ...(primitive.size as Json),
+        fold: { $value: "40rem" },
+        rail: { $value: "12rem" },
+      };
+      primitive.count = { $type: "number", three: { $value: 3 } };
+      const card = (files[CARD] as { card: CardTokens }).card;
+      card.fold = { $type: "dimension", $value: "{size.fold}" };
+      card.rail = { $type: "dimension", $value: "{size.rail}" };
+      card.columns = { $type: "number", $value: "{count.three}" };
+      card.fluid = { $type: "dimension", $value: "{card.padding}" };
+      edit(rootOf(files) as unknown as LayoutRoot, files);
+    };
+
+  it("writes areas, tracks, column formulas and layout words from names only", () => {
+    const p = project(
+      withLayout((root) => {
+        Object.assign(root.base, {
+          display: "grid",
+          "container-type": "inline-size",
+          "grid-template-areas": "areas(head head / rail main)",
+          "grid-template-columns": "tracks({card.rail}, fill, fit)",
+          "align-items": "stretch",
+        });
+      }),
+    );
+    expect(p.cli("build").err).toBe("");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain("    display: grid;");
+    expect(out).toContain("    container-type: inline-size;");
+    expect(out).toContain('    grid-template-areas: "head head" "rail main";');
+    expect(out).toContain("    grid-template-columns: var(--cl-card-rail) minmax(0, 1fr) auto;");
+  });
+
+  it("writes an auto-fit track list and a capped column count, every length a variable", () => {
+    const p = project(
+      withLayout((root) => {
+        root.base["grid-template-columns"] = "fit({card.rail})";
+        root.base["grid-auto-columns"] = "columns({card.columns}, {card.rail}, {card.padding})";
+      }),
+    );
+    expect(p.cli("build").err).toBe("");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain(
+      "    grid-template-columns: repeat(auto-fit, minmax(min(100%, var(--cl-card-rail)), 1fr));",
+    );
+    expect(out).toContain(
+      "    grid-auto-columns: repeat(auto-fill, minmax(min(100%, max(var(--cl-card-rail), (100% - (var(--cl-card-columns) - 1) * var(--cl-card-padding)) / var(--cl-card-columns))), 1fr));",
+    );
+  });
+
+  it("writes a query as an @container block holding the token's own length, after the part's base", () => {
+    const p = project(
+      withLayout((_root, files) => {
+        recipeOf(files).parts.badge = {
+          base: { "grid-area": "area(main)", "grid-row": "whole()" },
+          queries: {
+            narrow: { below: "{card.fold}", base: { "grid-area": "area(head)" } },
+          },
+        } as never;
+      }),
+    );
+    expect(p.cli("build").err).toBe("");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain(`  ${BADGE} {\n    grid-area: main;\n    grid-row: 1 / -1;\n  }`);
+    expect(out).toContain(
+      `  @container (inline-size < 40rem) {\n    ${BADGE} {\n      grid-area: head;\n    }\n  }`,
+    );
+    expect(out.indexOf("@container")).toBeGreaterThan(out.indexOf(`${BADGE} {`));
+  });
+
+  it("writes a variant's query with the variant's selector", () => {
+    const p = project(
+      withLayout((root) => {
+        root.variants.tone = {
+          loud: {
+            base: {},
+            queries: { narrow: { below: "{card.fold}", base: { display: "flex" } } },
+          },
+        };
+      }),
+    );
+    expect(p.cli("build").err).toBe("");
+    expect(p.read(RULES_CSS)).toContain(
+      `  @container (inline-size < 40rem) {\n    ${ROOT}[data-tone="loud"] {\n      display: flex;\n    }\n  }`,
+    );
+  });
+
+  it.each([
+    ["areas with uneven rows", "grid-template-areas", "areas(a b / c)"],
+    ["areas with a number", "grid-template-areas", "areas(a 1)"],
+    ["an area with a raw value", "grid-area", "area(2 / 3)"],
+    ["tracks with a length", "grid-template-columns", "tracks(12rem, fill)"],
+    ["tracks with another kind's token", "grid-template-columns", "tracks({accent.base})"],
+    ["fit with a length", "grid-template-columns", "fit(10rem)"],
+    ["columns with too few arguments", "grid-template-columns", "columns({card.columns})"],
+    ["whole with an argument", "grid-row", "whole(2)"],
+  ])("RF300: %s fails", (_label, property, value) => {
+    const p = project(
+      withLayout((root) => {
+        root.base[property] = value;
+      }),
+    );
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toEqual([
+      `RF300 ${RECIPE_FILE} Token card.root.base.${property} breaks recipe-value-is-component-token.`,
+    ]);
+  });
+
+  it.each([
+    ["a raw length", "40rem"],
+    ["a token that is not a rem length", "{card.columns}"],
+    ["a token whose value is not plain", "{card.background}"],
+    ["another kind's token", "{size.fold}"],
+  ])("RF300: a query below %s fails, as no variable can stand in a query", (_label, below) => {
+    const p = project(
+      withLayout((root) => {
+        root.queries = { narrow: { below, base: { display: "flex" } } };
+      }),
+    );
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toEqual([
+      `RF300 ${RECIPE_FILE} Token card.root.queries.narrow.below breaks recipe-value-is-component-token.`,
+    ]);
+  });
+
+  it("RF301: a query with no base or a misnamed query fails", () => {
+    const missing = project(
+      withLayout((root) => {
+        root.queries = { narrow: { below: "{card.fold}" } };
+      }),
+    );
+    expect(missing.cli("build").status).toBe(1);
+    expect(missing.sarif()[0]).toContain("RF301");
+    const misnamed = project(
+      withLayout((root) => {
+        root.queries = { Narrow: { below: "{card.fold}", base: { display: "flex" } } };
+      }),
+    );
+    expect(misnamed.sarif()).toEqual([
+      `RF301 ${RECIPE_FILE} Token card.root.queries.Narrow breaks recipe-shape.`,
+    ]);
+  });
+
+  it("keeps the layout words and functions free of numbers and colors", () => {
+    for (const word of LAYOUT_KEYWORDS) {
+      expect(word).toMatch(/^[a-z-]+$/);
+      expect(KEYWORDS).toContain(word);
+    }
+    expect(Object.keys(LAYOUT_FUNCTIONS).sort()).toEqual([
+      "area",
+      "areas",
+      "columns",
+      "fit",
+      "tracks",
+      "whole",
+    ]);
+    const none = () => undefined;
+    for (const [name, fn] of Object.entries(LAYOUT_FUNCTIONS))
+      if (name !== "whole") expect(fn("", none), name).toBeUndefined();
+  });
+});
+
 describe("renderforge recipes: through BeBop", () => {
   it("fails the run with the registry's remediation for a raw value in a recipe", () => {
     const p = project((files) => {
@@ -425,5 +616,157 @@ describe("renderforge recipes: through BeBop", () => {
     expect(result.findings.map((item) => item.finding.ruleId)).toEqual(["RF300"]);
     expect(result.xml).toContain(`<location file="${RECIPE_FILE}"`);
     expect(result.xml).toContain("it never holds a number or a color");
+  });
+});
+
+/** The throwaway project with motion tokens, and a card that transitions and enters. */
+const withMotion = (files: Record<string, Json>) => {
+  files["tokens/primitive/motion.json"] = {
+    duration: { $type: "duration", none: { $value: "0ms" }, quick: { $value: "120ms" } },
+    easing: { $type: "cubicBezier", out: { $value: [0, 0, 0, 1] } },
+  };
+  files["tokens/semantic/motion.json"] = {
+    motion: {
+      reduced: { duration: { $type: "duration", $value: "{duration.none}" } },
+      enter: {
+        duration: { $type: "duration", $value: "{duration.quick}" },
+        easing: { $type: "cubicBezier", $value: "{easing.out}" },
+      },
+    },
+  };
+  const card = (files[CARD] as { card: Json }).card;
+  Object.assign(card, {
+    time: { $type: "duration", $value: "{motion.enter.duration}" },
+    curve: { $type: "cubicBezier", $value: "{motion.enter.easing}" },
+  });
+  const recipe = recipeOf(files);
+  const root = recipe.parts.root as Part & { enter?: Json; exit?: Json };
+  Object.assign(root.base, {
+    "transition-property": "background-color, padding",
+    "transition-duration": "{card.time}",
+    "transition-timing-function": "{card.curve}",
+  });
+  root.enter = { padding: "{card.padding}" };
+  root.exit = { "background-color": "{card.background}" };
+};
+
+describe("renderforge recipes: motion", () => {
+  const root = '[data-cl-component="card"]:not([data-cl-part])';
+  const menu = '[data-cl-component="card"][data-cl-part="menu"]';
+
+  it("writes the transition as names and token variables, inside the one layer", () => {
+    const p = project(withMotion);
+    expect(p.cli("build").err).toBe("");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain("    transition-property: background-color, padding;");
+    expect(out).toContain("    transition-duration: var(--cl-card-time);");
+    expect(out).toContain("    transition-timing-function: var(--cl-card-curve);");
+    expect(out.match(/@layer/g)?.length).toBe(1);
+    expect(out.trimEnd().endsWith("}")).toBe(true);
+  });
+
+  it("writes enter as a [data-entering] rule and an @starting-style block, exit as [data-exiting]", () => {
+    const out = (() => {
+      const p = project(withMotion);
+      p.cli("build");
+      return p.read(RULES_CSS);
+    })();
+    expect(out).toContain(`  ${root}[data-entering] {\n    padding: var(--cl-card-padding);\n  }`);
+    expect(out).toContain(
+      `  @starting-style {\n    ${root} {\n      padding: var(--cl-card-padding);\n    }\n  }`,
+    );
+    expect(out).toContain(
+      `  ${root}[data-exiting] {\n    background-color: var(--cl-card-background);\n  }`,
+    );
+    // Enter and exit come after the base, so they win while they apply.
+    expect(out.indexOf(`  ${root} {`)).toBeLessThan(out.indexOf(`${root}[data-entering]`));
+  });
+
+  it("points every duration of the kind at the reduced-motion token under prefers-reduced-motion", () => {
+    const p = project(withMotion);
+    p.cli("build");
+    const out = p.read(RULES_CSS);
+    expect(out).toContain(
+      `  @media (prefers-reduced-motion: reduce) {\n    ${root},\n    ${menu} {\n      --cl-card-time: var(--cl-motion-reduced-duration);\n    }\n  }`,
+    );
+    // Only durations: the curve is left alone.
+    const block = out.slice(out.indexOf("@media"));
+    expect(block).not.toContain("--cl-card-curve");
+    // The reduced block is last, so it wins over the declarations it re-points.
+    expect(out.lastIndexOf("--cl-card-time: var(--cl-motion-enter-duration)")).toBeLessThan(
+      out.indexOf("@media"),
+    );
+  });
+
+  it("writes no reduced-motion block for a project that times nothing", () => {
+    const p = project();
+    p.cli("build");
+    expect(p.read(RULES_CSS)).not.toContain("prefers-reduced-motion");
+  });
+
+  it.each([
+    ["a property the part never sets", "background-color, margin"],
+    ["a property named twice", "padding, padding"],
+    ["a value that is not a list of names", "all 120ms"],
+    ["a token reference", "{card.padding}"],
+  ])("RF302: transition-property with %s fails with its path", (_label, value) => {
+    const p = project((files) => {
+      withMotion(files);
+      rootOf(files).base["transition-property"] = value;
+    });
+    const run = p.cli("build");
+    expect(run.status).toBe(1);
+    expect(run.err).toContain("[RF302] recipe-transition-property-is-set");
+    expect(p.sarif()).toEqual([
+      `RF302 ${RECIPE_FILE} Token card.root.base.transition-property breaks recipe-transition-property-is-set.`,
+    ]);
+    expect(() => p.read(RULES_CSS)).toThrow();
+  });
+
+  it.each([
+    ["a duration read from a dimension token", "transition-duration", "{card.padding}"],
+    ["a curve read from a duration token", "transition-timing-function", "{card.time}"],
+  ])("RF303: %s fails with its path", (_label, property, value) => {
+    const p = project((files) => {
+      withMotion(files);
+      rootOf(files).base[property] = value;
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toEqual([
+      `RF303 ${RECIPE_FILE} Token card.root.base.${property} breaks recipe-motion-token-typed.`,
+    ]);
+  });
+
+  it("RF300: a raw duration or curve in a recipe fails", () => {
+    for (const value of ["120ms", "0.2s", "ease-in-out", "cubic-bezier(0, 0, 1, 1)"]) {
+      const p = project((files) => {
+        withMotion(files);
+        rootOf(files).base["transition-duration"] = value;
+      });
+      expect(p.sarif(), value).toEqual([
+        `RF300 ${RECIPE_FILE} Token card.root.base.transition-duration breaks recipe-value-is-component-token.`,
+      ]);
+    }
+  });
+
+  it("RF303: a kind that holds a duration with no reduced-motion token fails", () => {
+    const p = project((files) => {
+      withMotion(files);
+      const semantic = files["tokens/semantic/motion.json"] as { motion: { reduced?: Json } };
+      delete semantic.motion.reduced;
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toContain(
+      `RF303 ${RECIPE_FILE} Token card.reduced-motion breaks recipe-motion-token-typed.`,
+    );
+  });
+
+  it("RF301: enter that is not an object of declarations fails", () => {
+    const p = project((files) => {
+      withMotion(files);
+      (rootOf(files) as Part & { enter: unknown }).enter = "fade";
+    });
+    expect(p.cli("build").status).toBe(1);
+    expect(p.sarif()).toContain(`RF301 ${RECIPE_FILE} Token card breaks recipe-shape.`);
   });
 });

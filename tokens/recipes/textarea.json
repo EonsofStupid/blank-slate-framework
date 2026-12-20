@@ -1,0 +1,56 @@
+{
+  "component": "textarea",
+  "parts": {
+    "root": {
+      "states": {
+        "disabled": {
+          "opacity": "{textarea.disabled-strength}"
+        }
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{textarea.label-size}",
+        "font-weight": "{textarea.label-weight}",
+        "color": "{textarea.label-color}"
+      }
+    },
+    "control": {
+      "base": {
+        "background-color": "mix({textarea.background}, {textarea.material-strength})",
+        "color": "{textarea.text}",
+        "font-size": "{textarea.size}",
+        "border-style": "solid",
+        "border-width": "{textarea.line-width}",
+        "border-color": "{textarea.line}",
+        "border-radius": "{textarea.radius}",
+        "padding-inline": "{textarea.padding-inline}",
+        "padding-block": "{textarea.padding-block}",
+        "outline-style": "none",
+        "box-shadow": "depth({textarea.edge}, {textarea.edge-light}, {textarea.edge-dark}, {textarea.shadow-x}, {textarea.shadow-y}, {textarea.shadow-blur}, {textarea.shadow-color})",
+        "transition-property": "background-color, border-color, outline-color, box-shadow",
+        "transition-duration": "{textarea.motion-duration}",
+        "transition-timing-function": "{textarea.motion-easing}"
+      },
+      "states": {
+        "focused": {
+          "border-color": "{textarea.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{textarea.focus-width}",
+          "outline-color": "{textarea.focus}"
+        },
+        "hovered": {
+          "border-color": "{textarea.line-hover}"
+        }
+      }
+    },
+    "description": {
+      "base": {
+        "font-size": "{textarea.description-size}",
+        "color": "{textarea.description-color}"
+      }
+    }
+  }
+}

@@ -26,7 +26,7 @@ function TableView({ label, columns, rows, filterLabel = "Filter" }: typeof Prop
   const view = useTableView({ columns, rows, sort, filter });
   const part = (name: string) => renderForge({ kind: "table", part: name });
   return (
-    <div className="flex w-full flex-col gap-3">
+    <div className="flex w-full flex-col gap-block-base">
       <TextField label={filterLabel} value={filter} onChange={setFilter} />
       <TablePrimitive
         look={renderForge({ kind: "table" })}

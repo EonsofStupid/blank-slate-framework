@@ -12,6 +12,7 @@ const screens = devFrame.screensOf.fn(registry);
 
 describe("dev frame: screens from the registry", () => {
   it("lists every devfactory feature that exports a screen, with its own summary", () => {
+    // Not every devfactory feature is a screen (the overlay's tabs are not), so narrow first.
     const withScreen = Object.values(registry).flatMap((module) =>
       "screen" in module ? [module] : [],
     );

@@ -13,7 +13,7 @@ import {
   ramp,
   STEPS,
 } from "../color/chroma";
-import { Button, Region, Text } from "../components";
+import { Button, Grid, Region, Text } from "../components";
 import type { TokenName } from "../generated/token-names";
 import { Box } from "../primitives";
 import { type ClVars, renderForge } from "../resolver";
@@ -56,18 +56,19 @@ export const huePreviewUi = defineUi({
         as="section"
         look={renderForge({ kind: "hue-preview" })}
         vars={hueVars(spec)}
-        layout="flex flex-col gap-4"
+        layout="flex flex-col gap-block-base"
         label={`Preview of ${name}`}
       >
-        <ul className="grid grid-cols-13 gap-1" aria-label="Ramp">
+        <ul className="grid grid-cols-13 gap-inline-tight" aria-label="Ramp">
           {STEPS.map((step) => (
-            <li key={step} className="flex flex-col gap-1">
+            <li key={step} className="flex flex-col gap-block-tight">
               <Box
                 look={renderForge({
                   kind: "hue-preview",
                   part: "swatch",
                   bind: { "cl-hue-preview-swatch-color": `cl-hue-preview-step-${step}` },
                 })}
+                role="img"
                 label={`Step ${step}: ${css(steps[step])}`}
                 title={css(steps[step])}
               />
@@ -75,18 +76,17 @@ export const huePreviewUi = defineUi({
             </li>
           ))}
         </ul>
-        <Box
-          look={renderForge({ kind: "hue-preview", part: "stage" })}
-          layout="grid gap-4 sm:grid-cols-2"
-        >
-          <Region label="Glass" material="glass">
-            <Text level="label">Glass</Text>
-            <Button tone="accent">Accent on glass</Button>
-          </Region>
-          <Region label="Flat" material="flat">
-            <Text level="label">Flat</Text>
-            <Button tone="accent">Accent on flat</Button>
-          </Region>
+        <Box look={renderForge({ kind: "hue-preview", part: "stage" })}>
+          <Grid columns="two" density="snug">
+            <Region label="Glass" material="glass">
+              <Text level="label">Glass</Text>
+              <Button tone="accent">Accent on glass</Button>
+            </Region>
+            <Region label="Flat" material="flat">
+              <Text level="label">Flat</Text>
+              <Button tone="accent">Accent on flat</Button>
+            </Region>
+          </Grid>
         </Box>
         {failure ? (
           <Text level="label" tone="warning" live>

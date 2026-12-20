@@ -72,6 +72,10 @@
         "exempt": true
       },
       {
+        "match": "^\\.ai/reference/dependencies\\.md$",
+        "exempt": true
+      },
+      {
         "match": "^\\.ai/reference/instructions\\.md$",
         "maxBytes": 10000
       },
@@ -171,7 +175,9 @@
     "generated": [
       "src/styles/tokens.css",
       "src/styles/components.css",
-      "src/styles/section-styles.css"
+      "src/styles/section-styles.css",
+      "src/styles/theme.css",
+      "src/styles/springs.css"
     ],
     "entryAllows": ["@import", "@source"],
     "inline": {
@@ -179,6 +185,17 @@
       "roots": ["src"],
       "helper": "clStyle",
       "exempt": ["src/adapters/aria/", "src/test/"]
+    },
+    "tailwind": {
+      "extensions": [".tsx", ".ts"],
+      "roots": ["src/lib/coldlight", "src/domain"],
+      "attributes": ["className", "layout"]
     }
+  },
+  "kinds": {
+    "sources": ["tokens/component", "tokens/recipes"],
+    "files": ["tokens/component/{kind}.json", "tokens/recipes/{kind}.json"],
+    "drawnIn": ["src/lib/coldlight/components", "src/lib/coldlight/patterns"],
+    "extensions": [".tsx", ".ts"]
   }
 }

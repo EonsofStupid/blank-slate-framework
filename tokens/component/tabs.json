@@ -1,0 +1,68 @@
+{
+  "tabs": {
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "indicator": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "indicator-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "tab-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "tab-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "tab-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "tab-color-selected": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "tab-padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "tab-padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "panel-padding": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    }
+  }
+}

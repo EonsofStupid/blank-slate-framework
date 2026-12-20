@@ -1,0 +1,61 @@
+{
+  "status": {
+    "$type": "color",
+    "info": {
+      "background": {
+        "$value": "{color.azure.50}"
+      },
+      "line": {
+        "$value": "{color.azure.300}"
+      },
+      "strong": {
+        "$value": "{color.azure.600}"
+      },
+      "text": {
+        "$value": "{color.azure.800}"
+      }
+    },
+    "success": {
+      "background": {
+        "$value": "{color.emerald.50}"
+      },
+      "line": {
+        "$value": "{color.emerald.300}"
+      },
+      "strong": {
+        "$value": "{color.emerald.600}"
+      },
+      "text": {
+        "$value": "{color.emerald.800}"
+      }
+    },
+    "warning": {
+      "background": {
+        "$value": "{color.amber.50}"
+      },
+      "line": {
+        "$value": "{color.amber.300}"
+      },
+      "strong": {
+        "$value": "{color.amber.600}"
+      },
+      "text": {
+        "$value": "{color.amber.800}"
+      }
+    },
+    "danger": {
+      "background": {
+        "$value": "{color.crimson.50}"
+      },
+      "line": {
+        "$value": "{color.crimson.300}"
+      },
+      "strong": {
+        "$value": "{color.crimson.600}"
+      },
+      "text": {
+        "$value": "{color.crimson.800}"
+      }
+    }
+  }
+}

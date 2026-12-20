@@ -38,7 +38,7 @@ describe("fitness: style/authored-css", () => {
 
   it.each([
     ["src/components/card.css", ".card { color: red; }\n"],
-    ["src/styles/theme.css", ":root { --brand: #f00; }\n"],
+    ["src/styles/brand.css", ":root { --brand: #f00; }\n"],
     ["src/routes/page.module.scss", ".page { margin: 0; }\n"],
     ["public/extra.less", "@c: red;\n"],
   ])("fires for the hand-written stylesheet %s", (path, text) => {
@@ -176,5 +176,72 @@ describe("fitness: style/inline-style", () => {
     expect(result.findings.filter((finding) => finding.ruleId === "style/inline-style")).toEqual(
       [],
     );
+  });
+});
+
+describe("fitness: style/tailwind-layout-only", () => {
+  const FILE = "src/lib/coldlight/components/thing.tsx";
+  const DOMAIN = "src/domain/shop/cart/ui/Cart.tsx";
+  const view = (classes: string, attribute = "className") =>
+    `export const Thing = () => (\n  <div\n    ${attribute}="${classes}"\n  />\n);\n`;
+
+  it("passes for layout utilities, including ones named after tokens", () => {
+    const layout =
+      "mx-auto flex min-w-inline-none max-w-wide flex-col items-start justify-between gap-block-base grid-cols-13 w-full overflow-x-auto text-left border-collapse outline-hidden @compact:flex-row";
+    expect(project({ [FILE]: view(layout), [DOMAIN]: view(layout, "layout") }).fired()).toEqual([]);
+  });
+
+  it.each([
+    ["a background colour", "bg-blue-500"],
+    ["a token colour", "bg-surface-page"],
+    ["a text colour", "text-text-muted"],
+    ["a text size", "text-sm"],
+    ["a font weight", "font-bold"],
+    ["a line height", "leading-tight"],
+    ["a case change", "uppercase"],
+    ["a shadow", "shadow-md"],
+    ["a drop shadow", "drop-shadow"],
+    ["a border colour", "border-line-subtle"],
+    ["a radius", "rounded-control"],
+    ["an opacity", "opacity-50"],
+    ["a duration", "duration-150"],
+    ["a colour behind a variant", "hover:bg-accent-hover"],
+    ["an important colour", "!text-red-600"],
+    ["an arbitrary value", "w-[13px]"],
+    ["an arbitrary layout", "lg:grid-cols-[20rem_minmax(0,1fr)]"],
+    ["an arbitrary property", "[mask-type:luminance]"],
+    ["an arbitrary variant", "[&>*]:flex"],
+  ])("fires for %s, at its line", (_name, name) => {
+    const result = project({ [FILE]: view(`flex ${name}`) }).run();
+    expect(
+      result.findings.map((finding) => `${finding.ruleId} ${finding.file}:${finding.line}`),
+    ).toEqual([`style/tailwind-layout-only ${FILE}:3`]);
+    expect(result.findings[0]?.message).toContain(name);
+  });
+
+  it("reads a layout prop, a class list in braces and domain code too", () => {
+    const fired = project({
+      [FILE]: view("flex font-bold", "layout"),
+      [DOMAIN]: "export const A = () => <a className={'shadow-md'} />;\n",
+    }).fired();
+    expect(fired.sort()).toEqual(
+      [`style/tailwind-layout-only ${DOMAIN}`, `style/tailwind-layout-only ${FILE}`].sort(),
+    );
+  });
+
+  it("leaves routes, adapters and tests to other rules", () => {
+    const fired = project({
+      "src/routes/page.tsx": view("bg-blue-500"),
+      "src/adapters/motion/index.tsx": view("shadow-md"),
+      "src/test/thing.test.tsx": view("text-red-600"),
+    }).fired();
+    expect(fired).toEqual([]);
+  });
+
+  it("has no look or arbitrary value in a Tailwind class in this repository", () => {
+    const result = runFitness({ cwd: process.cwd() });
+    expect(
+      result.findings.filter((finding) => finding.ruleId === "style/tailwind-layout-only"),
+    ).toEqual([]);
   });
 });

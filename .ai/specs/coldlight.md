@@ -2,7 +2,7 @@
 
 # ColdLight and RenderForge
 
-ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Regions: [section styles](coldlight-section-styles.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
+ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Regions: [section styles](coldlight-section-styles.md). Icons and images: [media](coldlight-media.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
 
 ## What RenderForge is
 
@@ -50,19 +50,19 @@ A token has `$value`; `$type` is set on the token or inherited from its group. A
 | Semantic  | `tokens/semantic/`  | Always a reference to another token                                |
 | Component | `tokens/component/` | Scoped to one kind, named by its top-level key. Always a reference |
 
-| Id           | Name                       | Enforced by                                         |
-| ------------ | -------------------------- | --------------------------------------------------- |
-| RF001        | primitive-no-reference     | the `renderforge/validate` preprocessor             |
-| RF002        | semantic-must-reference    | same                                                |
-| RF003        | token-has-type             | same                                                |
-| RF004        | token-name-format          | same                                                |
-| RF005        | primitive-color-oklch      | same                                                |
-| RF006        | component-must-reference   | same                                                |
-| RF100        | token-build-failed         | Style Dictionary: a collision or a broken reference |
-| RF200        | palette-contrast-holds     | the chroma scale parser                             |
-| RF300, RF301 | recipe value, recipe shape | the component-rules and recipes formats             |
-| RF400 to 402 | section-style rules        | the section-style formats                           |
-| RF900        | generated-tokens-fresh     | `tokens:check`                                      |
+| Id           | Name                        | Enforced by                                         |
+| ------------ | --------------------------- | --------------------------------------------------- |
+| RF001        | primitive-no-reference      | the `renderforge/validate` preprocessor             |
+| RF002        | semantic-must-reference     | same                                                |
+| RF003        | token-has-type              | same                                                |
+| RF004        | token-name-format           | same                                                |
+| RF005        | primitive-color-oklch       | same                                                |
+| RF006        | component-must-reference    | same                                                |
+| RF100        | token-build-failed          | Style Dictionary: a collision or a broken reference |
+| RF200        | palette-contrast-holds      | the chroma scale parser                             |
+| RF300 to 303 | recipe value, shape, motion | the component-rules and recipes formats             |
+| RF400 to 402 | section-style rules         | the section-style formats                           |
+| RF900        | generated-tokens-fresh      | `tokens:check`                                      |
 
 Every failure names the rule id, the token or file, and the fix. The fixes are in [the rule registry](../../devtools/rules/registry.json).
 
@@ -77,7 +77,7 @@ The goal: the AI never writes CSS. Style values are authored as tokens and Style
 | No stylesheet exists except the entry file and generated output; the entry file holds only imports | fitness rule `style/authored-css` | enforced |
 | Component rules are generated from recipes that hold names only                                    | RF300, RF301                      | enforced |
 | A `style` prop carries ColdLight variables only                                                    | fitness rule `style/inline-style` | enforced |
-| Tailwind classes are for layout only: no color, type or shadow                                     | none yet                          | guidance |
+| Tailwind classes are for layout only: no color, type or shadow ([Tailwind](coldlight-tailwind.md)) | `style/tailwind-layout-only`      | enforced |
 
 ## Checks
 

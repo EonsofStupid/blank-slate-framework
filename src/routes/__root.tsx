@@ -7,12 +7,47 @@ import {
   Scripts,
   useRouter,
 } from "@tanstack/react-router";
-import { type ReactNode, useEffect } from "react";
+import { lazy, type ReactNode, Suspense, useEffect, useState } from "react";
 import { content, site } from "@/domain/cms";
 import { Button, Heading, Page, Link as ScreenLink, Text } from "@/lib/coldlight/components";
 import { NavigationProvider } from "@/lib/coldlight/primitives";
+import { developerScreens, stage, stageSetting } from "@/lib/stage";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
+
+// The devtools overlay (Ctrl+Shift+Q). On in development and staging; in production this is
+// null, so the bundler drops the import and the overlay's code is never loaded
+// (.ai/decisions/0023-stages.md). Who may open it is decided inside, by role.
+const Devtools = developerScreens
+  ? lazy(() =>
+      import("@/domain/devfactory").then(({ devtoolsOverlay }) => ({
+        default: function DevtoolsMount() {
+          const role = devtoolsOverlay.useViewerRole.use(stage);
+          const router = useRouter();
+          const Overlay = devtoolsOverlay.DevtoolsOverlay.Component;
+          return (
+            <Overlay
+              stage={stage}
+              viewerRole={role}
+              setting={stageSetting}
+              routes={Object.keys(router.routesByPath)}
+            />
+          );
+        },
+      })),
+    )
+  : null;
+
+/** Loads the overlay in the browser only, after the page has hydrated. */
+function DevtoolsSlot() {
+  const [hydrated, setHydrated] = useState(false);
+  useEffect(() => setHydrated(true), []);
+  return Devtools && hydrated ? (
+    <Suspense fallback={null}>
+      <Devtools />
+    </Suspense>
+  ) : null;
+}
 
 // Any address that is no page, and any page that is not there: the site's own not-found
 // layout, with the answer already marked 404 by the router.
@@ -36,10 +71,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <Page>
-      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
+      <div className="mx-auto flex max-w-wide flex-col items-start gap-block-base">
         <Heading level="display">This page didn't load</Heading>
         <Text>Something went wrong on our end. You can try again or head back home.</Text>
-        <div className="flex flex-wrap items-center gap-5">
+        <div className="flex flex-wrap items-center gap-inline-roomy">
           <Button
             onPress={() => {
               router.invalidate();
@@ -106,6 +141,7 @@ function RootComponent() {
       <NavigationProvider navigate={(href) => router.history.push(href)}>
         {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
         <Outlet />
+        <DevtoolsSlot />
       </NavigationProvider>
     </QueryClientProvider>
   );

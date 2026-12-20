@@ -18,7 +18,7 @@ export const cardUi = defineUi({
     <Box
       as="article"
       look={renderForge({ kind: "card" })}
-      layout="flex min-w-0 flex-col items-start gap-3"
+      layout="flex min-w-inline-none flex-col items-start gap-block-base"
       label={label}
     >
       {children}

@@ -3,10 +3,149 @@ export type TokenName =
   | "cl-accent-base"
   | "cl-accent-hover"
   | "cl-accent-pressed"
+  | "cl-accordion-disabled-strength"
+  | "cl-accordion-focus"
+  | "cl-accordion-focus-width"
+  | "cl-accordion-heading-gap"
+  | "cl-accordion-line"
+  | "cl-accordion-line-width"
+  | "cl-accordion-motion-duration"
+  | "cl-accordion-motion-easing"
+  | "cl-accordion-padding-block"
+  | "cl-accordion-padding-inline"
+  | "cl-accordion-panel-color"
+  | "cl-accordion-panel-size"
+  | "cl-accordion-radius"
+  | "cl-accordion-trigger-color"
+  | "cl-accordion-trigger-hover"
+  | "cl-accordion-trigger-size"
+  | "cl-accordion-trigger-weight"
+  | "cl-alert-background"
+  | "cl-alert-danger-background"
+  | "cl-alert-danger-edge"
+  | "cl-alert-danger-line"
+  | "cl-alert-danger-text"
+  | "cl-alert-dialog-accent-background"
+  | "cl-alert-dialog-accent-background-hover"
+  | "cl-alert-dialog-accent-text"
+  | "cl-alert-dialog-backdrop"
+  | "cl-alert-dialog-backdrop-strength"
+  | "cl-alert-dialog-background"
+  | "cl-alert-dialog-control-background"
+  | "cl-alert-dialog-control-background-hover"
+  | "cl-alert-dialog-control-line"
+  | "cl-alert-dialog-control-padding-block"
+  | "cl-alert-dialog-control-padding-inline"
+  | "cl-alert-dialog-control-radius"
+  | "cl-alert-dialog-control-weight"
+  | "cl-alert-dialog-edge"
+  | "cl-alert-dialog-edge-dark"
+  | "cl-alert-dialog-edge-light"
+  | "cl-alert-dialog-enter-duration"
+  | "cl-alert-dialog-enter-easing"
+  | "cl-alert-dialog-exit-duration"
+  | "cl-alert-dialog-exit-easing"
+  | "cl-alert-dialog-focus"
+  | "cl-alert-dialog-focus-width"
+  | "cl-alert-dialog-font"
+  | "cl-alert-dialog-gap"
+  | "cl-alert-dialog-hidden-scale"
+  | "cl-alert-dialog-hidden-strength"
+  | "cl-alert-dialog-level"
+  | "cl-alert-dialog-line"
+  | "cl-alert-dialog-line-width"
+  | "cl-alert-dialog-material-blur"
+  | "cl-alert-dialog-material-strength"
+  | "cl-alert-dialog-motion-duration"
+  | "cl-alert-dialog-motion-easing"
+  | "cl-alert-dialog-muted"
+  | "cl-alert-dialog-none"
+  | "cl-alert-dialog-padding"
+  | "cl-alert-dialog-press-duration"
+  | "cl-alert-dialog-press-easing"
+  | "cl-alert-dialog-press-scale"
+  | "cl-alert-dialog-radius"
+  | "cl-alert-dialog-shadow-blur"
+  | "cl-alert-dialog-shadow-color"
+  | "cl-alert-dialog-shadow-x"
+  | "cl-alert-dialog-shadow-y"
+  | "cl-alert-dialog-size"
+  | "cl-alert-dialog-text"
+  | "cl-alert-dialog-title-size"
+  | "cl-alert-dialog-title-weight"
+  | "cl-alert-dialog-width"
+  | "cl-alert-edge"
+  | "cl-alert-edge-width"
+  | "cl-alert-font"
+  | "cl-alert-gap"
+  | "cl-alert-line"
+  | "cl-alert-line-width"
+  | "cl-alert-padding"
+  | "cl-alert-radius"
+  | "cl-alert-success-background"
+  | "cl-alert-success-edge"
+  | "cl-alert-success-line"
+  | "cl-alert-success-text"
+  | "cl-alert-text"
+  | "cl-alert-title-weight"
+  | "cl-alert-warning-background"
+  | "cl-alert-warning-edge"
+  | "cl-alert-warning-line"
+  | "cl-alert-warning-text"
+  | "cl-avatar-background"
+  | "cl-avatar-font"
+  | "cl-avatar-large-font-size"
+  | "cl-avatar-large-size"
+  | "cl-avatar-line"
+  | "cl-avatar-line-width"
+  | "cl-avatar-medium-font-size"
+  | "cl-avatar-medium-size"
+  | "cl-avatar-radius"
+  | "cl-avatar-small-font-size"
+  | "cl-avatar-small-size"
+  | "cl-avatar-text"
+  | "cl-avatar-weight"
+  | "cl-badge-accent-background"
+  | "cl-badge-accent-text"
+  | "cl-badge-background"
+  | "cl-badge-danger-background"
+  | "cl-badge-danger-line"
+  | "cl-badge-danger-text"
+  | "cl-badge-font"
+  | "cl-badge-leading"
+  | "cl-badge-line"
+  | "cl-badge-line-width"
+  | "cl-badge-padding-block"
+  | "cl-badge-padding-inline"
+  | "cl-badge-radius"
+  | "cl-badge-size"
+  | "cl-badge-success-background"
+  | "cl-badge-success-line"
+  | "cl-badge-success-text"
+  | "cl-badge-text"
+  | "cl-badge-warning-background"
+  | "cl-badge-warning-line"
+  | "cl-badge-warning-text"
+  | "cl-badge-weight"
   | "cl-blur-glass"
   | "cl-blur-glow"
   | "cl-blur-none"
   | "cl-blur-soft"
+  | "cl-bounce-lively"
+  | "cl-bounce-none"
+  | "cl-bounce-soft"
+  | "cl-breadcrumb-current"
+  | "cl-breadcrumb-current-weight"
+  | "cl-breadcrumb-focus"
+  | "cl-breadcrumb-focus-width"
+  | "cl-breadcrumb-font"
+  | "cl-breadcrumb-gap"
+  | "cl-breadcrumb-hover"
+  | "cl-breadcrumb-motion-duration"
+  | "cl-breadcrumb-motion-easing"
+  | "cl-breadcrumb-radius"
+  | "cl-breadcrumb-size"
+  | "cl-breadcrumb-text"
   | "cl-button-accent-background"
   | "cl-button-accent-background-hover"
   | "cl-button-accent-background-pressed"
@@ -25,8 +164,13 @@ export type TokenName =
   | "cl-button-line"
   | "cl-button-line-width"
   | "cl-button-material-strength"
+  | "cl-button-motion-duration"
+  | "cl-button-motion-easing"
   | "cl-button-padding-block"
   | "cl-button-padding-inline"
+  | "cl-button-press-duration"
+  | "cl-button-press-easing"
+  | "cl-button-press-scale"
   | "cl-button-radius"
   | "cl-button-shadow-blur"
   | "cl-button-shadow-color"
@@ -40,9 +184,12 @@ export type TokenName =
   | "cl-card-edge-dark"
   | "cl-card-edge-light"
   | "cl-card-font"
+  | "cl-card-hidden-strength"
   | "cl-card-line"
   | "cl-card-line-width"
   | "cl-card-material-strength"
+  | "cl-card-motion-duration"
+  | "cl-card-motion-easing"
   | "cl-card-padding"
   | "cl-card-radius"
   | "cl-card-shadow-blur"
@@ -50,6 +197,46 @@ export type TokenName =
   | "cl-card-shadow-x"
   | "cl-card-shadow-y"
   | "cl-card-text"
+  | "cl-checkbox-box-background"
+  | "cl-checkbox-box-line"
+  | "cl-checkbox-box-line-hover"
+  | "cl-checkbox-box-line-width"
+  | "cl-checkbox-box-on"
+  | "cl-checkbox-box-on-hover"
+  | "cl-checkbox-box-radius"
+  | "cl-checkbox-box-size"
+  | "cl-checkbox-description-color"
+  | "cl-checkbox-description-size"
+  | "cl-checkbox-disabled-strength"
+  | "cl-checkbox-focus"
+  | "cl-checkbox-focus-width"
+  | "cl-checkbox-label-color"
+  | "cl-checkbox-label-size"
+  | "cl-checkbox-label-weight"
+  | "cl-checkbox-mark"
+  | "cl-checkbox-motion-duration"
+  | "cl-checkbox-motion-easing"
+  | "cl-cluster-gap-base-block"
+  | "cl-cluster-gap-base-inline"
+  | "cl-cluster-gap-loose-block"
+  | "cl-cluster-gap-loose-inline"
+  | "cl-cluster-gap-roomy-block"
+  | "cl-cluster-gap-roomy-inline"
+  | "cl-cluster-gap-snug-block"
+  | "cl-cluster-gap-snug-inline"
+  | "cl-cluster-gap-tight-block"
+  | "cl-cluster-gap-tight-inline"
+  | "cl-code-background"
+  | "cl-code-flush"
+  | "cl-code-focus"
+  | "cl-code-focus-width"
+  | "cl-code-font"
+  | "cl-code-leading"
+  | "cl-code-padding"
+  | "cl-code-padding-inline"
+  | "cl-code-radius"
+  | "cl-code-size"
+  | "cl-code-text"
   | "cl-color-amber-100"
   | "cl-color-amber-200"
   | "cl-color-amber-25"
@@ -425,12 +612,93 @@ export type TokenName =
   | "cl-color-wheel-thumb-size"
   | "cl-color-wheel-track-background"
   | "cl-color-white"
+  | "cl-container-compact"
+  | "cl-container-narrow"
+  | "cl-container-page"
+  | "cl-container-wide"
+  | "cl-count-four"
+  | "cl-count-one"
+  | "cl-count-three"
+  | "cl-count-two"
   | "cl-depth-blur"
   | "cl-depth-color"
   | "cl-depth-offset-x"
   | "cl-depth-offset-y"
+  | "cl-dialog-accent-background"
+  | "cl-dialog-accent-background-hover"
+  | "cl-dialog-accent-text"
+  | "cl-dialog-backdrop"
+  | "cl-dialog-backdrop-strength"
+  | "cl-dialog-background"
+  | "cl-dialog-control-background"
+  | "cl-dialog-control-background-hover"
+  | "cl-dialog-control-line"
+  | "cl-dialog-control-padding-block"
+  | "cl-dialog-control-padding-inline"
+  | "cl-dialog-control-radius"
+  | "cl-dialog-control-weight"
+  | "cl-dialog-edge"
+  | "cl-dialog-edge-dark"
+  | "cl-dialog-edge-light"
+  | "cl-dialog-enter-duration"
+  | "cl-dialog-enter-easing"
+  | "cl-dialog-exit-duration"
+  | "cl-dialog-exit-easing"
+  | "cl-dialog-focus"
+  | "cl-dialog-focus-width"
+  | "cl-dialog-font"
+  | "cl-dialog-gap"
+  | "cl-dialog-hidden-scale"
+  | "cl-dialog-hidden-strength"
+  | "cl-dialog-level"
+  | "cl-dialog-line"
+  | "cl-dialog-line-width"
+  | "cl-dialog-material-blur"
+  | "cl-dialog-material-strength"
+  | "cl-dialog-motion-duration"
+  | "cl-dialog-motion-easing"
+  | "cl-dialog-muted"
+  | "cl-dialog-none"
+  | "cl-dialog-padding"
+  | "cl-dialog-press-duration"
+  | "cl-dialog-press-easing"
+  | "cl-dialog-press-scale"
+  | "cl-dialog-radius"
+  | "cl-dialog-shadow-blur"
+  | "cl-dialog-shadow-color"
+  | "cl-dialog-shadow-x"
+  | "cl-dialog-shadow-y"
+  | "cl-dialog-size"
+  | "cl-dialog-text"
+  | "cl-dialog-title-size"
+  | "cl-dialog-title-weight"
+  | "cl-dialog-width"
+  | "cl-divider-flush"
+  | "cl-divider-line"
+  | "cl-divider-line-width"
+  | "cl-divider-space"
   | "cl-duration-base"
+  | "cl-duration-brisk"
+  | "cl-duration-dwell"
   | "cl-duration-fast"
+  | "cl-duration-long"
+  | "cl-duration-none"
+  | "cl-duration-slow"
+  | "cl-duration-wait"
+  | "cl-easing-accelerate"
+  | "cl-easing-decelerate"
+  | "cl-easing-linear"
+  | "cl-easing-overshoot"
+  | "cl-easing-standard"
+  | "cl-figure-caption"
+  | "cl-figure-caption-size"
+  | "cl-figure-flush"
+  | "cl-figure-font"
+  | "cl-figure-gap"
+  | "cl-fluid-viewport-block-from"
+  | "cl-fluid-viewport-block-to"
+  | "cl-fluid-viewport-inline-from"
+  | "cl-fluid-viewport-inline-to"
   | "cl-focus-color"
   | "cl-font-family-mono"
   | "cl-font-family-sans"
@@ -448,19 +716,35 @@ export type TokenName =
   | "cl-frame-bar-background"
   | "cl-frame-bar-padding-block"
   | "cl-frame-bar-padding-inline"
+  | "cl-frame-fold-below"
   | "cl-frame-font"
   | "cl-frame-leading"
   | "cl-frame-line"
   | "cl-frame-line-width"
   | "cl-frame-main-padding"
+  | "cl-frame-overlay-level"
+  | "cl-frame-overlay-padding"
   | "cl-frame-panel-background"
   | "cl-frame-panel-padding"
+  | "cl-frame-panel-width"
   | "cl-frame-rail-padding"
+  | "cl-frame-rail-width"
   | "cl-frame-size"
   | "cl-frame-text"
   | "cl-glow-color"
-  | "cl-grid-gap"
-  | "cl-grid-gap-snug"
+  | "cl-grid-aside-width"
+  | "cl-grid-count-four"
+  | "cl-grid-count-three"
+  | "cl-grid-count-two"
+  | "cl-grid-figure-width"
+  | "cl-grid-fold-below"
+  | "cl-grid-gap-roomy-block"
+  | "cl-grid-gap-roomy-inline"
+  | "cl-grid-gap-snug-block"
+  | "cl-grid-gap-snug-inline"
+  | "cl-grid-item-medium"
+  | "cl-grid-item-narrow"
+  | "cl-grid-item-wide"
   | "cl-ground-amber-0"
   | "cl-ground-amber-100"
   | "cl-ground-amber-1000"
@@ -739,8 +1023,39 @@ export type TokenName =
   | "cl-hue-preview-swatch-color"
   | "cl-hue-preview-swatch-radius"
   | "cl-hue-preview-swatch-size"
+  | "cl-icon-accent"
+  | "cl-icon-muted"
+  | "cl-icon-size-large"
+  | "cl-icon-size-medium"
+  | "cl-icon-size-small"
+  | "cl-icon-stroke-width"
+  | "cl-image-placeholder"
+  | "cl-image-radius-round"
+  | "cl-image-radius-soft"
+  | "cl-image-radius-square"
+  | "cl-image-ratio-landscape"
+  | "cl-image-ratio-portrait"
+  | "cl-image-ratio-square"
+  | "cl-image-ratio-wide"
+  | "cl-kbd-background"
+  | "cl-kbd-edge"
+  | "cl-kbd-font"
+  | "cl-kbd-gap"
+  | "cl-kbd-joiner"
+  | "cl-kbd-line"
+  | "cl-kbd-line-width"
+  | "cl-kbd-padding-block"
+  | "cl-kbd-padding-inline"
+  | "cl-kbd-radius"
+  | "cl-kbd-size"
+  | "cl-kbd-text"
+  | "cl-layer-overlay-level"
+  | "cl-layer-overlay-padding"
   | "cl-leading-normal"
   | "cl-leading-tight"
+  | "cl-level-float"
+  | "cl-level-notice"
+  | "cl-level-overlay"
   | "cl-line-subtle"
   | "cl-link-color"
   | "cl-link-current-background"
@@ -749,10 +1064,18 @@ export type TokenName =
   | "cl-link-hover"
   | "cl-link-line"
   | "cl-link-line-width"
+  | "cl-link-motion-duration"
+  | "cl-link-motion-easing"
   | "cl-link-padding-block"
   | "cl-link-padding-inline"
   | "cl-link-radius"
   | "cl-link-weight"
+  | "cl-list-flush"
+  | "cl-list-font"
+  | "cl-list-gap"
+  | "cl-list-indent"
+  | "cl-list-leading"
+  | "cl-list-text"
   | "cl-material-blur"
   | "cl-material-edge"
   | "cl-material-edge-dark"
@@ -760,6 +1083,91 @@ export type TokenName =
   | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-menu-accent-background"
+  | "cl-menu-accent-background-hover"
+  | "cl-menu-accent-text"
+  | "cl-menu-background"
+  | "cl-menu-control-background"
+  | "cl-menu-control-background-hover"
+  | "cl-menu-control-line"
+  | "cl-menu-control-padding-block"
+  | "cl-menu-control-padding-inline"
+  | "cl-menu-control-radius"
+  | "cl-menu-control-weight"
+  | "cl-menu-disabled-strength"
+  | "cl-menu-edge"
+  | "cl-menu-edge-dark"
+  | "cl-menu-edge-light"
+  | "cl-menu-enter-duration"
+  | "cl-menu-enter-easing"
+  | "cl-menu-exit-duration"
+  | "cl-menu-exit-easing"
+  | "cl-menu-focus"
+  | "cl-menu-focus-width"
+  | "cl-menu-font"
+  | "cl-menu-hidden-scale"
+  | "cl-menu-hidden-strength"
+  | "cl-menu-item-background-focus"
+  | "cl-menu-item-padding-block"
+  | "cl-menu-item-padding-inline"
+  | "cl-menu-level"
+  | "cl-menu-line"
+  | "cl-menu-line-width"
+  | "cl-menu-material-blur"
+  | "cl-menu-material-strength"
+  | "cl-menu-motion-duration"
+  | "cl-menu-motion-easing"
+  | "cl-menu-muted"
+  | "cl-menu-offset"
+  | "cl-menu-padding"
+  | "cl-menu-press-duration"
+  | "cl-menu-press-easing"
+  | "cl-menu-press-scale"
+  | "cl-menu-radius"
+  | "cl-menu-shadow-blur"
+  | "cl-menu-shadow-color"
+  | "cl-menu-shadow-x"
+  | "cl-menu-shadow-y"
+  | "cl-menu-size"
+  | "cl-menu-text"
+  | "cl-menu-width"
+  | "cl-meter-amount"
+  | "cl-meter-basis"
+  | "cl-meter-fair"
+  | "cl-meter-fill"
+  | "cl-meter-font"
+  | "cl-meter-gap"
+  | "cl-meter-label-size"
+  | "cl-meter-label-text"
+  | "cl-meter-motion-duration"
+  | "cl-meter-motion-easing"
+  | "cl-meter-poor"
+  | "cl-meter-radius"
+  | "cl-meter-thickness"
+  | "cl-meter-track"
+  | "cl-motion-emphasis-duration"
+  | "cl-motion-emphasis-easing"
+  | "cl-motion-enter-duration"
+  | "cl-motion-enter-easing"
+  | "cl-motion-exit-duration"
+  | "cl-motion-exit-easing"
+  | "cl-motion-focus-duration"
+  | "cl-motion-focus-easing"
+  | "cl-motion-hidden-scale"
+  | "cl-motion-hidden-strength"
+  | "cl-motion-hint-delay"
+  | "cl-motion-hover-duration"
+  | "cl-motion-hover-easing"
+  | "cl-motion-layout-bounce"
+  | "cl-motion-layout-duration"
+  | "cl-motion-notice-dwell"
+  | "cl-motion-press-duration"
+  | "cl-motion-press-easing"
+  | "cl-motion-press-scale"
+  | "cl-motion-reduced-duration"
+  | "cl-motion-shown-strength"
+  | "cl-motion-spring-bounce"
+  | "cl-motion-spring-duration"
   | "cl-offset-lg"
   | "cl-offset-none"
   | "cl-offset-sm"
@@ -769,6 +1177,22 @@ export type TokenName =
   | "cl-page-padding"
   | "cl-page-size"
   | "cl-page-text"
+  | "cl-pagination-current-background"
+  | "cl-pagination-current-text"
+  | "cl-pagination-focus"
+  | "cl-pagination-focus-width"
+  | "cl-pagination-font"
+  | "cl-pagination-gap"
+  | "cl-pagination-hover"
+  | "cl-pagination-motion-duration"
+  | "cl-pagination-motion-easing"
+  | "cl-pagination-muted"
+  | "cl-pagination-padding-block"
+  | "cl-pagination-padding-inline"
+  | "cl-pagination-radius"
+  | "cl-pagination-size"
+  | "cl-pagination-text"
+  | "cl-pagination-weight"
   | "cl-palette-amber-accent-base"
   | "cl-palette-amber-accent-hover"
   | "cl-palette-amber-accent-pressed"
@@ -937,12 +1361,116 @@ export type TokenName =
   | "cl-palette-violet-focus-color"
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
+  | "cl-popover-accent-background"
+  | "cl-popover-accent-background-hover"
+  | "cl-popover-accent-text"
+  | "cl-popover-background"
+  | "cl-popover-control-background"
+  | "cl-popover-control-background-hover"
+  | "cl-popover-control-line"
+  | "cl-popover-control-padding-block"
+  | "cl-popover-control-padding-inline"
+  | "cl-popover-control-radius"
+  | "cl-popover-control-weight"
+  | "cl-popover-edge"
+  | "cl-popover-edge-dark"
+  | "cl-popover-edge-light"
+  | "cl-popover-enter-duration"
+  | "cl-popover-enter-easing"
+  | "cl-popover-exit-duration"
+  | "cl-popover-exit-easing"
+  | "cl-popover-focus"
+  | "cl-popover-focus-width"
+  | "cl-popover-font"
+  | "cl-popover-gap"
+  | "cl-popover-hidden-scale"
+  | "cl-popover-hidden-strength"
+  | "cl-popover-level"
+  | "cl-popover-line"
+  | "cl-popover-line-width"
+  | "cl-popover-material-blur"
+  | "cl-popover-material-strength"
+  | "cl-popover-motion-duration"
+  | "cl-popover-motion-easing"
+  | "cl-popover-muted"
+  | "cl-popover-none"
+  | "cl-popover-offset"
+  | "cl-popover-padding"
+  | "cl-popover-press-duration"
+  | "cl-popover-press-easing"
+  | "cl-popover-press-scale"
+  | "cl-popover-radius"
+  | "cl-popover-shadow-blur"
+  | "cl-popover-shadow-color"
+  | "cl-popover-shadow-x"
+  | "cl-popover-shadow-y"
+  | "cl-popover-size"
+  | "cl-popover-text"
+  | "cl-popover-title-size"
+  | "cl-popover-title-weight"
+  | "cl-popover-width"
+  | "cl-portion-none"
+  | "cl-portion-whole"
+  | "cl-presence-hidden"
+  | "cl-presence-pressed"
+  | "cl-presence-shown"
+  | "cl-presence-shrunk"
+  | "cl-progress-amount"
+  | "cl-progress-basis"
+  | "cl-progress-busy-amount"
+  | "cl-progress-busy-strength"
+  | "cl-progress-fill"
+  | "cl-progress-font"
+  | "cl-progress-gap"
+  | "cl-progress-label-size"
+  | "cl-progress-label-text"
+  | "cl-progress-motion-duration"
+  | "cl-progress-motion-easing"
+  | "cl-progress-radius"
+  | "cl-progress-thickness"
+  | "cl-progress-track"
+  | "cl-quote-flush"
+  | "cl-quote-font"
+  | "cl-quote-gap"
+  | "cl-quote-leading"
+  | "cl-quote-line"
+  | "cl-quote-line-width"
+  | "cl-quote-padding-inline"
+  | "cl-quote-size"
+  | "cl-quote-source"
+  | "cl-quote-source-font"
+  | "cl-quote-source-size"
+  | "cl-quote-text"
+  | "cl-radio-group-description-color"
+  | "cl-radio-group-description-size"
+  | "cl-radio-group-disabled-strength"
+  | "cl-radio-group-dot-background"
+  | "cl-radio-group-dot-line"
+  | "cl-radio-group-dot-line-hover"
+  | "cl-radio-group-dot-line-width"
+  | "cl-radio-group-dot-on"
+  | "cl-radio-group-dot-radius"
+  | "cl-radio-group-dot-ring"
+  | "cl-radio-group-dot-size"
+  | "cl-radio-group-focus"
+  | "cl-radio-group-focus-width"
+  | "cl-radio-group-item-color"
+  | "cl-radio-group-item-size"
+  | "cl-radio-group-label-color"
+  | "cl-radio-group-label-size"
+  | "cl-radio-group-label-weight"
+  | "cl-radio-group-motion-duration"
+  | "cl-radio-group-motion-easing"
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
   | "cl-radius-none"
   | "cl-radius-sm"
   | "cl-radius-xl"
+  | "cl-ratio-landscape"
+  | "cl-ratio-portrait"
+  | "cl-ratio-square"
+  | "cl-ratio-wide"
   | "cl-region-background"
   | "cl-region-edge"
   | "cl-region-edge-dark"
@@ -977,10 +1505,18 @@ export type TokenName =
   | "cl-select-line-width"
   | "cl-select-material-blur"
   | "cl-select-material-strength"
+  | "cl-select-motion-duration"
+  | "cl-select-motion-easing"
   | "cl-select-padding-block"
   | "cl-select-padding-inline"
   | "cl-select-popover-background"
+  | "cl-select-popover-enter-duration"
+  | "cl-select-popover-enter-easing"
+  | "cl-select-popover-exit-duration"
+  | "cl-select-popover-exit-easing"
   | "cl-select-popover-font"
+  | "cl-select-popover-hidden-scale"
+  | "cl-select-popover-hidden-strength"
   | "cl-select-popover-padding"
   | "cl-select-popover-radius"
   | "cl-select-radius"
@@ -1007,6 +1543,76 @@ export type TokenName =
   | "cl-size-5"
   | "cl-size-6"
   | "cl-size-8"
+  | "cl-skeleton-background"
+  | "cl-skeleton-block"
+  | "cl-skeleton-line"
+  | "cl-skeleton-radius"
+  | "cl-skeleton-round"
+  | "cl-skeleton-strength"
+  | "cl-slider-description-color"
+  | "cl-slider-description-size"
+  | "cl-slider-disabled-strength"
+  | "cl-slider-fill"
+  | "cl-slider-focus"
+  | "cl-slider-focus-width"
+  | "cl-slider-label-color"
+  | "cl-slider-label-size"
+  | "cl-slider-label-weight"
+  | "cl-slider-motion-duration"
+  | "cl-slider-motion-easing"
+  | "cl-slider-output-color"
+  | "cl-slider-position"
+  | "cl-slider-rail"
+  | "cl-slider-rail-height"
+  | "cl-slider-rail-radius"
+  | "cl-slider-remainder"
+  | "cl-slider-thumb-color"
+  | "cl-slider-thumb-line"
+  | "cl-slider-thumb-line-hover"
+  | "cl-slider-thumb-line-width"
+  | "cl-slider-thumb-size"
+  | "cl-space-block-base"
+  | "cl-space-block-hair"
+  | "cl-space-block-loose"
+  | "cl-space-block-none"
+  | "cl-space-block-roomy"
+  | "cl-space-block-snug"
+  | "cl-space-block-tight"
+  | "cl-space-block-vast"
+  | "cl-space-inline-base"
+  | "cl-space-inline-hair"
+  | "cl-space-inline-loose"
+  | "cl-space-inline-none"
+  | "cl-space-inline-roomy"
+  | "cl-space-inline-snug"
+  | "cl-space-inline-tight"
+  | "cl-space-inline-vast"
+  | "cl-stack-gap-base-block"
+  | "cl-stack-gap-base-inline"
+  | "cl-stack-gap-loose-block"
+  | "cl-stack-gap-loose-inline"
+  | "cl-stack-gap-roomy-block"
+  | "cl-stack-gap-roomy-inline"
+  | "cl-stack-gap-snug-block"
+  | "cl-stack-gap-snug-inline"
+  | "cl-stack-gap-tight-block"
+  | "cl-stack-gap-tight-inline"
+  | "cl-status-danger-background"
+  | "cl-status-danger-line"
+  | "cl-status-danger-strong"
+  | "cl-status-danger-text"
+  | "cl-status-info-background"
+  | "cl-status-info-line"
+  | "cl-status-info-strong"
+  | "cl-status-info-text"
+  | "cl-status-success-background"
+  | "cl-status-success-line"
+  | "cl-status-success-strong"
+  | "cl-status-success-text"
+  | "cl-status-warning-background"
+  | "cl-status-warning-line"
+  | "cl-status-warning-strong"
+  | "cl-status-warning-text"
   | "cl-strength-disabled"
   | "cl-strength-glass"
   | "cl-strength-line"
@@ -1019,6 +1625,26 @@ export type TokenName =
   | "cl-surface-page"
   | "cl-surface-raised"
   | "cl-surface-sunken"
+  | "cl-switch-description-color"
+  | "cl-switch-description-size"
+  | "cl-switch-disabled-strength"
+  | "cl-switch-focus"
+  | "cl-switch-focus-width"
+  | "cl-switch-label-color"
+  | "cl-switch-label-size"
+  | "cl-switch-label-weight"
+  | "cl-switch-motion-duration"
+  | "cl-switch-motion-easing"
+  | "cl-switch-thumb-color"
+  | "cl-switch-thumb-size"
+  | "cl-switch-track-height"
+  | "cl-switch-track-off"
+  | "cl-switch-track-off-hover"
+  | "cl-switch-track-on"
+  | "cl-switch-track-on-hover"
+  | "cl-switch-track-padding"
+  | "cl-switch-track-radius"
+  | "cl-switch-track-width"
   | "cl-table-background"
   | "cl-table-cell-padding-block"
   | "cl-table-cell-padding-inline"
@@ -1042,6 +1668,44 @@ export type TokenName =
   | "cl-table-shadow-y"
   | "cl-table-size"
   | "cl-table-text"
+  | "cl-tabs-disabled-strength"
+  | "cl-tabs-focus"
+  | "cl-tabs-focus-width"
+  | "cl-tabs-indicator"
+  | "cl-tabs-indicator-width"
+  | "cl-tabs-line"
+  | "cl-tabs-line-width"
+  | "cl-tabs-motion-duration"
+  | "cl-tabs-motion-easing"
+  | "cl-tabs-panel-padding"
+  | "cl-tabs-tab-color"
+  | "cl-tabs-tab-color-selected"
+  | "cl-tabs-tab-padding-block"
+  | "cl-tabs-tab-padding-inline"
+  | "cl-tabs-tab-size"
+  | "cl-tabs-tab-weight"
+  | "cl-tag-accent-background"
+  | "cl-tag-accent-text"
+  | "cl-tag-background"
+  | "cl-tag-danger-background"
+  | "cl-tag-danger-line"
+  | "cl-tag-danger-text"
+  | "cl-tag-font"
+  | "cl-tag-leading"
+  | "cl-tag-line"
+  | "cl-tag-line-width"
+  | "cl-tag-padding-block"
+  | "cl-tag-padding-inline"
+  | "cl-tag-radius"
+  | "cl-tag-size"
+  | "cl-tag-success-background"
+  | "cl-tag-success-line"
+  | "cl-tag-success-text"
+  | "cl-tag-text"
+  | "cl-tag-warning-background"
+  | "cl-tag-warning-line"
+  | "cl-tag-warning-text"
+  | "cl-tag-weight"
   | "cl-text-block-body-size"
   | "cl-text-block-bold"
   | "cl-text-block-caption-size"
@@ -1068,6 +1732,8 @@ export type TokenName =
   | "cl-text-field-line"
   | "cl-text-field-line-width"
   | "cl-text-field-material-strength"
+  | "cl-text-field-motion-duration"
+  | "cl-text-field-motion-easing"
   | "cl-text-field-padding-block"
   | "cl-text-field-padding-inline"
   | "cl-text-field-radius"
@@ -1080,7 +1746,126 @@ export type TokenName =
   | "cl-text-muted"
   | "cl-text-on-accent"
   | "cl-text-primary"
+  | "cl-text-size-block-body"
+  | "cl-text-size-block-caption"
+  | "cl-text-size-block-display"
+  | "cl-text-size-block-headline"
+  | "cl-text-size-block-lead"
+  | "cl-text-size-block-title"
+  | "cl-text-size-inline-body"
+  | "cl-text-size-inline-caption"
+  | "cl-text-size-inline-display"
+  | "cl-text-size-inline-headline"
+  | "cl-text-size-inline-lead"
+  | "cl-text-size-inline-title"
   | "cl-text-warning"
+  | "cl-textarea-background"
+  | "cl-textarea-description-color"
+  | "cl-textarea-description-size"
+  | "cl-textarea-disabled-strength"
+  | "cl-textarea-edge"
+  | "cl-textarea-edge-dark"
+  | "cl-textarea-edge-light"
+  | "cl-textarea-focus"
+  | "cl-textarea-focus-width"
+  | "cl-textarea-label-color"
+  | "cl-textarea-label-size"
+  | "cl-textarea-label-weight"
+  | "cl-textarea-line"
+  | "cl-textarea-line-hover"
+  | "cl-textarea-line-width"
+  | "cl-textarea-material-strength"
+  | "cl-textarea-motion-duration"
+  | "cl-textarea-motion-easing"
+  | "cl-textarea-padding-block"
+  | "cl-textarea-padding-inline"
+  | "cl-textarea-radius"
+  | "cl-textarea-shadow-blur"
+  | "cl-textarea-shadow-color"
+  | "cl-textarea-shadow-x"
+  | "cl-textarea-shadow-y"
+  | "cl-textarea-size"
+  | "cl-textarea-text"
+  | "cl-toast-accent-background"
+  | "cl-toast-accent-background-hover"
+  | "cl-toast-accent-text"
+  | "cl-toast-background"
+  | "cl-toast-control-background"
+  | "cl-toast-control-background-hover"
+  | "cl-toast-control-line"
+  | "cl-toast-control-padding-block"
+  | "cl-toast-control-padding-inline"
+  | "cl-toast-control-radius"
+  | "cl-toast-control-weight"
+  | "cl-toast-dwell"
+  | "cl-toast-edge"
+  | "cl-toast-edge-dark"
+  | "cl-toast-edge-light"
+  | "cl-toast-enter-duration"
+  | "cl-toast-enter-easing"
+  | "cl-toast-exit-duration"
+  | "cl-toast-exit-easing"
+  | "cl-toast-focus"
+  | "cl-toast-focus-width"
+  | "cl-toast-font"
+  | "cl-toast-gap"
+  | "cl-toast-hidden-scale"
+  | "cl-toast-hidden-strength"
+  | "cl-toast-inset"
+  | "cl-toast-level"
+  | "cl-toast-line"
+  | "cl-toast-line-width"
+  | "cl-toast-material-blur"
+  | "cl-toast-material-strength"
+  | "cl-toast-motion-duration"
+  | "cl-toast-motion-easing"
+  | "cl-toast-muted"
+  | "cl-toast-none"
+  | "cl-toast-padding"
+  | "cl-toast-press-duration"
+  | "cl-toast-press-easing"
+  | "cl-toast-press-scale"
+  | "cl-toast-radius"
+  | "cl-toast-shadow-blur"
+  | "cl-toast-shadow-color"
+  | "cl-toast-shadow-x"
+  | "cl-toast-shadow-y"
+  | "cl-toast-size"
+  | "cl-toast-text"
+  | "cl-toast-urgent-line"
+  | "cl-toast-visible"
+  | "cl-toast-width"
+  | "cl-tooltip-background"
+  | "cl-tooltip-delay"
+  | "cl-tooltip-edge"
+  | "cl-tooltip-edge-dark"
+  | "cl-tooltip-edge-light"
+  | "cl-tooltip-enter-duration"
+  | "cl-tooltip-enter-easing"
+  | "cl-tooltip-exit-duration"
+  | "cl-tooltip-exit-easing"
+  | "cl-tooltip-font"
+  | "cl-tooltip-hidden-scale"
+  | "cl-tooltip-hidden-strength"
+  | "cl-tooltip-level"
+  | "cl-tooltip-line"
+  | "cl-tooltip-line-width"
+  | "cl-tooltip-material-strength"
+  | "cl-tooltip-offset"
+  | "cl-tooltip-padding"
+  | "cl-tooltip-radius"
+  | "cl-tooltip-shadow-blur"
+  | "cl-tooltip-shadow-color"
+  | "cl-tooltip-shadow-x"
+  | "cl-tooltip-shadow-y"
+  | "cl-tooltip-size"
+  | "cl-tooltip-text"
+  | "cl-tooltip-width"
+  | "cl-track-item-medium"
+  | "cl-track-item-narrow"
+  | "cl-track-item-wide"
+  | "cl-track-panel"
+  | "cl-track-rail"
   | "cl-type-family"
   | "cl-type-weight-control"
   | "cl-wheel-ring";
@@ -1089,10 +1874,149 @@ export const TOKEN_NAMES = [
   "cl-accent-base",
   "cl-accent-hover",
   "cl-accent-pressed",
+  "cl-accordion-disabled-strength",
+  "cl-accordion-focus",
+  "cl-accordion-focus-width",
+  "cl-accordion-heading-gap",
+  "cl-accordion-line",
+  "cl-accordion-line-width",
+  "cl-accordion-motion-duration",
+  "cl-accordion-motion-easing",
+  "cl-accordion-padding-block",
+  "cl-accordion-padding-inline",
+  "cl-accordion-panel-color",
+  "cl-accordion-panel-size",
+  "cl-accordion-radius",
+  "cl-accordion-trigger-color",
+  "cl-accordion-trigger-hover",
+  "cl-accordion-trigger-size",
+  "cl-accordion-trigger-weight",
+  "cl-alert-background",
+  "cl-alert-danger-background",
+  "cl-alert-danger-edge",
+  "cl-alert-danger-line",
+  "cl-alert-danger-text",
+  "cl-alert-dialog-accent-background",
+  "cl-alert-dialog-accent-background-hover",
+  "cl-alert-dialog-accent-text",
+  "cl-alert-dialog-backdrop",
+  "cl-alert-dialog-backdrop-strength",
+  "cl-alert-dialog-background",
+  "cl-alert-dialog-control-background",
+  "cl-alert-dialog-control-background-hover",
+  "cl-alert-dialog-control-line",
+  "cl-alert-dialog-control-padding-block",
+  "cl-alert-dialog-control-padding-inline",
+  "cl-alert-dialog-control-radius",
+  "cl-alert-dialog-control-weight",
+  "cl-alert-dialog-edge",
+  "cl-alert-dialog-edge-dark",
+  "cl-alert-dialog-edge-light",
+  "cl-alert-dialog-enter-duration",
+  "cl-alert-dialog-enter-easing",
+  "cl-alert-dialog-exit-duration",
+  "cl-alert-dialog-exit-easing",
+  "cl-alert-dialog-focus",
+  "cl-alert-dialog-focus-width",
+  "cl-alert-dialog-font",
+  "cl-alert-dialog-gap",
+  "cl-alert-dialog-hidden-scale",
+  "cl-alert-dialog-hidden-strength",
+  "cl-alert-dialog-level",
+  "cl-alert-dialog-line",
+  "cl-alert-dialog-line-width",
+  "cl-alert-dialog-material-blur",
+  "cl-alert-dialog-material-strength",
+  "cl-alert-dialog-motion-duration",
+  "cl-alert-dialog-motion-easing",
+  "cl-alert-dialog-muted",
+  "cl-alert-dialog-none",
+  "cl-alert-dialog-padding",
+  "cl-alert-dialog-press-duration",
+  "cl-alert-dialog-press-easing",
+  "cl-alert-dialog-press-scale",
+  "cl-alert-dialog-radius",
+  "cl-alert-dialog-shadow-blur",
+  "cl-alert-dialog-shadow-color",
+  "cl-alert-dialog-shadow-x",
+  "cl-alert-dialog-shadow-y",
+  "cl-alert-dialog-size",
+  "cl-alert-dialog-text",
+  "cl-alert-dialog-title-size",
+  "cl-alert-dialog-title-weight",
+  "cl-alert-dialog-width",
+  "cl-alert-edge",
+  "cl-alert-edge-width",
+  "cl-alert-font",
+  "cl-alert-gap",
+  "cl-alert-line",
+  "cl-alert-line-width",
+  "cl-alert-padding",
+  "cl-alert-radius",
+  "cl-alert-success-background",
+  "cl-alert-success-edge",
+  "cl-alert-success-line",
+  "cl-alert-success-text",
+  "cl-alert-text",
+  "cl-alert-title-weight",
+  "cl-alert-warning-background",
+  "cl-alert-warning-edge",
+  "cl-alert-warning-line",
+  "cl-alert-warning-text",
+  "cl-avatar-background",
+  "cl-avatar-font",
+  "cl-avatar-large-font-size",
+  "cl-avatar-large-size",
+  "cl-avatar-line",
+  "cl-avatar-line-width",
+  "cl-avatar-medium-font-size",
+  "cl-avatar-medium-size",
+  "cl-avatar-radius",
+  "cl-avatar-small-font-size",
+  "cl-avatar-small-size",
+  "cl-avatar-text",
+  "cl-avatar-weight",
+  "cl-badge-accent-background",
+  "cl-badge-accent-text",
+  "cl-badge-background",
+  "cl-badge-danger-background",
+  "cl-badge-danger-line",
+  "cl-badge-danger-text",
+  "cl-badge-font",
+  "cl-badge-leading",
+  "cl-badge-line",
+  "cl-badge-line-width",
+  "cl-badge-padding-block",
+  "cl-badge-padding-inline",
+  "cl-badge-radius",
+  "cl-badge-size",
+  "cl-badge-success-background",
+  "cl-badge-success-line",
+  "cl-badge-success-text",
+  "cl-badge-text",
+  "cl-badge-warning-background",
+  "cl-badge-warning-line",
+  "cl-badge-warning-text",
+  "cl-badge-weight",
   "cl-blur-glass",
   "cl-blur-glow",
   "cl-blur-none",
   "cl-blur-soft",
+  "cl-bounce-lively",
+  "cl-bounce-none",
+  "cl-bounce-soft",
+  "cl-breadcrumb-current",
+  "cl-breadcrumb-current-weight",
+  "cl-breadcrumb-focus",
+  "cl-breadcrumb-focus-width",
+  "cl-breadcrumb-font",
+  "cl-breadcrumb-gap",
+  "cl-breadcrumb-hover",
+  "cl-breadcrumb-motion-duration",
+  "cl-breadcrumb-motion-easing",
+  "cl-breadcrumb-radius",
+  "cl-breadcrumb-size",
+  "cl-breadcrumb-text",
   "cl-button-accent-background",
   "cl-button-accent-background-hover",
   "cl-button-accent-background-pressed",
@@ -1111,8 +2035,13 @@ export const TOKEN_NAMES = [
   "cl-button-line",
   "cl-button-line-width",
   "cl-button-material-strength",
+  "cl-button-motion-duration",
+  "cl-button-motion-easing",
   "cl-button-padding-block",
   "cl-button-padding-inline",
+  "cl-button-press-duration",
+  "cl-button-press-easing",
+  "cl-button-press-scale",
   "cl-button-radius",
   "cl-button-shadow-blur",
   "cl-button-shadow-color",
@@ -1126,9 +2055,12 @@ export const TOKEN_NAMES = [
   "cl-card-edge-dark",
   "cl-card-edge-light",
   "cl-card-font",
+  "cl-card-hidden-strength",
   "cl-card-line",
   "cl-card-line-width",
   "cl-card-material-strength",
+  "cl-card-motion-duration",
+  "cl-card-motion-easing",
   "cl-card-padding",
   "cl-card-radius",
   "cl-card-shadow-blur",
@@ -1136,6 +2068,46 @@ export const TOKEN_NAMES = [
   "cl-card-shadow-x",
   "cl-card-shadow-y",
   "cl-card-text",
+  "cl-checkbox-box-background",
+  "cl-checkbox-box-line",
+  "cl-checkbox-box-line-hover",
+  "cl-checkbox-box-line-width",
+  "cl-checkbox-box-on",
+  "cl-checkbox-box-on-hover",
+  "cl-checkbox-box-radius",
+  "cl-checkbox-box-size",
+  "cl-checkbox-description-color",
+  "cl-checkbox-description-size",
+  "cl-checkbox-disabled-strength",
+  "cl-checkbox-focus",
+  "cl-checkbox-focus-width",
+  "cl-checkbox-label-color",
+  "cl-checkbox-label-size",
+  "cl-checkbox-label-weight",
+  "cl-checkbox-mark",
+  "cl-checkbox-motion-duration",
+  "cl-checkbox-motion-easing",
+  "cl-cluster-gap-base-block",
+  "cl-cluster-gap-base-inline",
+  "cl-cluster-gap-loose-block",
+  "cl-cluster-gap-loose-inline",
+  "cl-cluster-gap-roomy-block",
+  "cl-cluster-gap-roomy-inline",
+  "cl-cluster-gap-snug-block",
+  "cl-cluster-gap-snug-inline",
+  "cl-cluster-gap-tight-block",
+  "cl-cluster-gap-tight-inline",
+  "cl-code-background",
+  "cl-code-flush",
+  "cl-code-focus",
+  "cl-code-focus-width",
+  "cl-code-font",
+  "cl-code-leading",
+  "cl-code-padding",
+  "cl-code-padding-inline",
+  "cl-code-radius",
+  "cl-code-size",
+  "cl-code-text",
   "cl-color-amber-100",
   "cl-color-amber-200",
   "cl-color-amber-25",
@@ -1511,12 +2483,93 @@ export const TOKEN_NAMES = [
   "cl-color-wheel-thumb-size",
   "cl-color-wheel-track-background",
   "cl-color-white",
+  "cl-container-compact",
+  "cl-container-narrow",
+  "cl-container-page",
+  "cl-container-wide",
+  "cl-count-four",
+  "cl-count-one",
+  "cl-count-three",
+  "cl-count-two",
   "cl-depth-blur",
   "cl-depth-color",
   "cl-depth-offset-x",
   "cl-depth-offset-y",
+  "cl-dialog-accent-background",
+  "cl-dialog-accent-background-hover",
+  "cl-dialog-accent-text",
+  "cl-dialog-backdrop",
+  "cl-dialog-backdrop-strength",
+  "cl-dialog-background",
+  "cl-dialog-control-background",
+  "cl-dialog-control-background-hover",
+  "cl-dialog-control-line",
+  "cl-dialog-control-padding-block",
+  "cl-dialog-control-padding-inline",
+  "cl-dialog-control-radius",
+  "cl-dialog-control-weight",
+  "cl-dialog-edge",
+  "cl-dialog-edge-dark",
+  "cl-dialog-edge-light",
+  "cl-dialog-enter-duration",
+  "cl-dialog-enter-easing",
+  "cl-dialog-exit-duration",
+  "cl-dialog-exit-easing",
+  "cl-dialog-focus",
+  "cl-dialog-focus-width",
+  "cl-dialog-font",
+  "cl-dialog-gap",
+  "cl-dialog-hidden-scale",
+  "cl-dialog-hidden-strength",
+  "cl-dialog-level",
+  "cl-dialog-line",
+  "cl-dialog-line-width",
+  "cl-dialog-material-blur",
+  "cl-dialog-material-strength",
+  "cl-dialog-motion-duration",
+  "cl-dialog-motion-easing",
+  "cl-dialog-muted",
+  "cl-dialog-none",
+  "cl-dialog-padding",
+  "cl-dialog-press-duration",
+  "cl-dialog-press-easing",
+  "cl-dialog-press-scale",
+  "cl-dialog-radius",
+  "cl-dialog-shadow-blur",
+  "cl-dialog-shadow-color",
+  "cl-dialog-shadow-x",
+  "cl-dialog-shadow-y",
+  "cl-dialog-size",
+  "cl-dialog-text",
+  "cl-dialog-title-size",
+  "cl-dialog-title-weight",
+  "cl-dialog-width",
+  "cl-divider-flush",
+  "cl-divider-line",
+  "cl-divider-line-width",
+  "cl-divider-space",
   "cl-duration-base",
+  "cl-duration-brisk",
+  "cl-duration-dwell",
   "cl-duration-fast",
+  "cl-duration-long",
+  "cl-duration-none",
+  "cl-duration-slow",
+  "cl-duration-wait",
+  "cl-easing-accelerate",
+  "cl-easing-decelerate",
+  "cl-easing-linear",
+  "cl-easing-overshoot",
+  "cl-easing-standard",
+  "cl-figure-caption",
+  "cl-figure-caption-size",
+  "cl-figure-flush",
+  "cl-figure-font",
+  "cl-figure-gap",
+  "cl-fluid-viewport-block-from",
+  "cl-fluid-viewport-block-to",
+  "cl-fluid-viewport-inline-from",
+  "cl-fluid-viewport-inline-to",
   "cl-focus-color",
   "cl-font-family-mono",
   "cl-font-family-sans",
@@ -1534,19 +2587,35 @@ export const TOKEN_NAMES = [
   "cl-frame-bar-background",
   "cl-frame-bar-padding-block",
   "cl-frame-bar-padding-inline",
+  "cl-frame-fold-below",
   "cl-frame-font",
   "cl-frame-leading",
   "cl-frame-line",
   "cl-frame-line-width",
   "cl-frame-main-padding",
+  "cl-frame-overlay-level",
+  "cl-frame-overlay-padding",
   "cl-frame-panel-background",
   "cl-frame-panel-padding",
+  "cl-frame-panel-width",
   "cl-frame-rail-padding",
+  "cl-frame-rail-width",
   "cl-frame-size",
   "cl-frame-text",
   "cl-glow-color",
-  "cl-grid-gap",
-  "cl-grid-gap-snug",
+  "cl-grid-aside-width",
+  "cl-grid-count-four",
+  "cl-grid-count-three",
+  "cl-grid-count-two",
+  "cl-grid-figure-width",
+  "cl-grid-fold-below",
+  "cl-grid-gap-roomy-block",
+  "cl-grid-gap-roomy-inline",
+  "cl-grid-gap-snug-block",
+  "cl-grid-gap-snug-inline",
+  "cl-grid-item-medium",
+  "cl-grid-item-narrow",
+  "cl-grid-item-wide",
   "cl-ground-amber-0",
   "cl-ground-amber-100",
   "cl-ground-amber-1000",
@@ -1825,8 +2894,39 @@ export const TOKEN_NAMES = [
   "cl-hue-preview-swatch-color",
   "cl-hue-preview-swatch-radius",
   "cl-hue-preview-swatch-size",
+  "cl-icon-accent",
+  "cl-icon-muted",
+  "cl-icon-size-large",
+  "cl-icon-size-medium",
+  "cl-icon-size-small",
+  "cl-icon-stroke-width",
+  "cl-image-placeholder",
+  "cl-image-radius-round",
+  "cl-image-radius-soft",
+  "cl-image-radius-square",
+  "cl-image-ratio-landscape",
+  "cl-image-ratio-portrait",
+  "cl-image-ratio-square",
+  "cl-image-ratio-wide",
+  "cl-kbd-background",
+  "cl-kbd-edge",
+  "cl-kbd-font",
+  "cl-kbd-gap",
+  "cl-kbd-joiner",
+  "cl-kbd-line",
+  "cl-kbd-line-width",
+  "cl-kbd-padding-block",
+  "cl-kbd-padding-inline",
+  "cl-kbd-radius",
+  "cl-kbd-size",
+  "cl-kbd-text",
+  "cl-layer-overlay-level",
+  "cl-layer-overlay-padding",
   "cl-leading-normal",
   "cl-leading-tight",
+  "cl-level-float",
+  "cl-level-notice",
+  "cl-level-overlay",
   "cl-line-subtle",
   "cl-link-color",
   "cl-link-current-background",
@@ -1835,10 +2935,18 @@ export const TOKEN_NAMES = [
   "cl-link-hover",
   "cl-link-line",
   "cl-link-line-width",
+  "cl-link-motion-duration",
+  "cl-link-motion-easing",
   "cl-link-padding-block",
   "cl-link-padding-inline",
   "cl-link-radius",
   "cl-link-weight",
+  "cl-list-flush",
+  "cl-list-font",
+  "cl-list-gap",
+  "cl-list-indent",
+  "cl-list-leading",
+  "cl-list-text",
   "cl-material-blur",
   "cl-material-edge",
   "cl-material-edge-dark",
@@ -1846,6 +2954,91 @@ export const TOKEN_NAMES = [
   "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-menu-accent-background",
+  "cl-menu-accent-background-hover",
+  "cl-menu-accent-text",
+  "cl-menu-background",
+  "cl-menu-control-background",
+  "cl-menu-control-background-hover",
+  "cl-menu-control-line",
+  "cl-menu-control-padding-block",
+  "cl-menu-control-padding-inline",
+  "cl-menu-control-radius",
+  "cl-menu-control-weight",
+  "cl-menu-disabled-strength",
+  "cl-menu-edge",
+  "cl-menu-edge-dark",
+  "cl-menu-edge-light",
+  "cl-menu-enter-duration",
+  "cl-menu-enter-easing",
+  "cl-menu-exit-duration",
+  "cl-menu-exit-easing",
+  "cl-menu-focus",
+  "cl-menu-focus-width",
+  "cl-menu-font",
+  "cl-menu-hidden-scale",
+  "cl-menu-hidden-strength",
+  "cl-menu-item-background-focus",
+  "cl-menu-item-padding-block",
+  "cl-menu-item-padding-inline",
+  "cl-menu-level",
+  "cl-menu-line",
+  "cl-menu-line-width",
+  "cl-menu-material-blur",
+  "cl-menu-material-strength",
+  "cl-menu-motion-duration",
+  "cl-menu-motion-easing",
+  "cl-menu-muted",
+  "cl-menu-offset",
+  "cl-menu-padding",
+  "cl-menu-press-duration",
+  "cl-menu-press-easing",
+  "cl-menu-press-scale",
+  "cl-menu-radius",
+  "cl-menu-shadow-blur",
+  "cl-menu-shadow-color",
+  "cl-menu-shadow-x",
+  "cl-menu-shadow-y",
+  "cl-menu-size",
+  "cl-menu-text",
+  "cl-menu-width",
+  "cl-meter-amount",
+  "cl-meter-basis",
+  "cl-meter-fair",
+  "cl-meter-fill",
+  "cl-meter-font",
+  "cl-meter-gap",
+  "cl-meter-label-size",
+  "cl-meter-label-text",
+  "cl-meter-motion-duration",
+  "cl-meter-motion-easing",
+  "cl-meter-poor",
+  "cl-meter-radius",
+  "cl-meter-thickness",
+  "cl-meter-track",
+  "cl-motion-emphasis-duration",
+  "cl-motion-emphasis-easing",
+  "cl-motion-enter-duration",
+  "cl-motion-enter-easing",
+  "cl-motion-exit-duration",
+  "cl-motion-exit-easing",
+  "cl-motion-focus-duration",
+  "cl-motion-focus-easing",
+  "cl-motion-hidden-scale",
+  "cl-motion-hidden-strength",
+  "cl-motion-hint-delay",
+  "cl-motion-hover-duration",
+  "cl-motion-hover-easing",
+  "cl-motion-layout-bounce",
+  "cl-motion-layout-duration",
+  "cl-motion-notice-dwell",
+  "cl-motion-press-duration",
+  "cl-motion-press-easing",
+  "cl-motion-press-scale",
+  "cl-motion-reduced-duration",
+  "cl-motion-shown-strength",
+  "cl-motion-spring-bounce",
+  "cl-motion-spring-duration",
   "cl-offset-lg",
   "cl-offset-none",
   "cl-offset-sm",
@@ -1855,6 +3048,22 @@ export const TOKEN_NAMES = [
   "cl-page-padding",
   "cl-page-size",
   "cl-page-text",
+  "cl-pagination-current-background",
+  "cl-pagination-current-text",
+  "cl-pagination-focus",
+  "cl-pagination-focus-width",
+  "cl-pagination-font",
+  "cl-pagination-gap",
+  "cl-pagination-hover",
+  "cl-pagination-motion-duration",
+  "cl-pagination-motion-easing",
+  "cl-pagination-muted",
+  "cl-pagination-padding-block",
+  "cl-pagination-padding-inline",
+  "cl-pagination-radius",
+  "cl-pagination-size",
+  "cl-pagination-text",
+  "cl-pagination-weight",
   "cl-palette-amber-accent-base",
   "cl-palette-amber-accent-hover",
   "cl-palette-amber-accent-pressed",
@@ -2023,12 +3232,116 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-focus-color",
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
+  "cl-popover-accent-background",
+  "cl-popover-accent-background-hover",
+  "cl-popover-accent-text",
+  "cl-popover-background",
+  "cl-popover-control-background",
+  "cl-popover-control-background-hover",
+  "cl-popover-control-line",
+  "cl-popover-control-padding-block",
+  "cl-popover-control-padding-inline",
+  "cl-popover-control-radius",
+  "cl-popover-control-weight",
+  "cl-popover-edge",
+  "cl-popover-edge-dark",
+  "cl-popover-edge-light",
+  "cl-popover-enter-duration",
+  "cl-popover-enter-easing",
+  "cl-popover-exit-duration",
+  "cl-popover-exit-easing",
+  "cl-popover-focus",
+  "cl-popover-focus-width",
+  "cl-popover-font",
+  "cl-popover-gap",
+  "cl-popover-hidden-scale",
+  "cl-popover-hidden-strength",
+  "cl-popover-level",
+  "cl-popover-line",
+  "cl-popover-line-width",
+  "cl-popover-material-blur",
+  "cl-popover-material-strength",
+  "cl-popover-motion-duration",
+  "cl-popover-motion-easing",
+  "cl-popover-muted",
+  "cl-popover-none",
+  "cl-popover-offset",
+  "cl-popover-padding",
+  "cl-popover-press-duration",
+  "cl-popover-press-easing",
+  "cl-popover-press-scale",
+  "cl-popover-radius",
+  "cl-popover-shadow-blur",
+  "cl-popover-shadow-color",
+  "cl-popover-shadow-x",
+  "cl-popover-shadow-y",
+  "cl-popover-size",
+  "cl-popover-text",
+  "cl-popover-title-size",
+  "cl-popover-title-weight",
+  "cl-popover-width",
+  "cl-portion-none",
+  "cl-portion-whole",
+  "cl-presence-hidden",
+  "cl-presence-pressed",
+  "cl-presence-shown",
+  "cl-presence-shrunk",
+  "cl-progress-amount",
+  "cl-progress-basis",
+  "cl-progress-busy-amount",
+  "cl-progress-busy-strength",
+  "cl-progress-fill",
+  "cl-progress-font",
+  "cl-progress-gap",
+  "cl-progress-label-size",
+  "cl-progress-label-text",
+  "cl-progress-motion-duration",
+  "cl-progress-motion-easing",
+  "cl-progress-radius",
+  "cl-progress-thickness",
+  "cl-progress-track",
+  "cl-quote-flush",
+  "cl-quote-font",
+  "cl-quote-gap",
+  "cl-quote-leading",
+  "cl-quote-line",
+  "cl-quote-line-width",
+  "cl-quote-padding-inline",
+  "cl-quote-size",
+  "cl-quote-source",
+  "cl-quote-source-font",
+  "cl-quote-source-size",
+  "cl-quote-text",
+  "cl-radio-group-description-color",
+  "cl-radio-group-description-size",
+  "cl-radio-group-disabled-strength",
+  "cl-radio-group-dot-background",
+  "cl-radio-group-dot-line",
+  "cl-radio-group-dot-line-hover",
+  "cl-radio-group-dot-line-width",
+  "cl-radio-group-dot-on",
+  "cl-radio-group-dot-radius",
+  "cl-radio-group-dot-ring",
+  "cl-radio-group-dot-size",
+  "cl-radio-group-focus",
+  "cl-radio-group-focus-width",
+  "cl-radio-group-item-color",
+  "cl-radio-group-item-size",
+  "cl-radio-group-label-color",
+  "cl-radio-group-label-size",
+  "cl-radio-group-label-weight",
+  "cl-radio-group-motion-duration",
+  "cl-radio-group-motion-easing",
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
   "cl-radius-none",
   "cl-radius-sm",
   "cl-radius-xl",
+  "cl-ratio-landscape",
+  "cl-ratio-portrait",
+  "cl-ratio-square",
+  "cl-ratio-wide",
   "cl-region-background",
   "cl-region-edge",
   "cl-region-edge-dark",
@@ -2063,10 +3376,18 @@ export const TOKEN_NAMES = [
   "cl-select-line-width",
   "cl-select-material-blur",
   "cl-select-material-strength",
+  "cl-select-motion-duration",
+  "cl-select-motion-easing",
   "cl-select-padding-block",
   "cl-select-padding-inline",
   "cl-select-popover-background",
+  "cl-select-popover-enter-duration",
+  "cl-select-popover-enter-easing",
+  "cl-select-popover-exit-duration",
+  "cl-select-popover-exit-easing",
   "cl-select-popover-font",
+  "cl-select-popover-hidden-scale",
+  "cl-select-popover-hidden-strength",
   "cl-select-popover-padding",
   "cl-select-popover-radius",
   "cl-select-radius",
@@ -2093,6 +3414,76 @@ export const TOKEN_NAMES = [
   "cl-size-5",
   "cl-size-6",
   "cl-size-8",
+  "cl-skeleton-background",
+  "cl-skeleton-block",
+  "cl-skeleton-line",
+  "cl-skeleton-radius",
+  "cl-skeleton-round",
+  "cl-skeleton-strength",
+  "cl-slider-description-color",
+  "cl-slider-description-size",
+  "cl-slider-disabled-strength",
+  "cl-slider-fill",
+  "cl-slider-focus",
+  "cl-slider-focus-width",
+  "cl-slider-label-color",
+  "cl-slider-label-size",
+  "cl-slider-label-weight",
+  "cl-slider-motion-duration",
+  "cl-slider-motion-easing",
+  "cl-slider-output-color",
+  "cl-slider-position",
+  "cl-slider-rail",
+  "cl-slider-rail-height",
+  "cl-slider-rail-radius",
+  "cl-slider-remainder",
+  "cl-slider-thumb-color",
+  "cl-slider-thumb-line",
+  "cl-slider-thumb-line-hover",
+  "cl-slider-thumb-line-width",
+  "cl-slider-thumb-size",
+  "cl-space-block-base",
+  "cl-space-block-hair",
+  "cl-space-block-loose",
+  "cl-space-block-none",
+  "cl-space-block-roomy",
+  "cl-space-block-snug",
+  "cl-space-block-tight",
+  "cl-space-block-vast",
+  "cl-space-inline-base",
+  "cl-space-inline-hair",
+  "cl-space-inline-loose",
+  "cl-space-inline-none",
+  "cl-space-inline-roomy",
+  "cl-space-inline-snug",
+  "cl-space-inline-tight",
+  "cl-space-inline-vast",
+  "cl-stack-gap-base-block",
+  "cl-stack-gap-base-inline",
+  "cl-stack-gap-loose-block",
+  "cl-stack-gap-loose-inline",
+  "cl-stack-gap-roomy-block",
+  "cl-stack-gap-roomy-inline",
+  "cl-stack-gap-snug-block",
+  "cl-stack-gap-snug-inline",
+  "cl-stack-gap-tight-block",
+  "cl-stack-gap-tight-inline",
+  "cl-status-danger-background",
+  "cl-status-danger-line",
+  "cl-status-danger-strong",
+  "cl-status-danger-text",
+  "cl-status-info-background",
+  "cl-status-info-line",
+  "cl-status-info-strong",
+  "cl-status-info-text",
+  "cl-status-success-background",
+  "cl-status-success-line",
+  "cl-status-success-strong",
+  "cl-status-success-text",
+  "cl-status-warning-background",
+  "cl-status-warning-line",
+  "cl-status-warning-strong",
+  "cl-status-warning-text",
   "cl-strength-disabled",
   "cl-strength-glass",
   "cl-strength-line",
@@ -2105,6 +3496,26 @@ export const TOKEN_NAMES = [
   "cl-surface-page",
   "cl-surface-raised",
   "cl-surface-sunken",
+  "cl-switch-description-color",
+  "cl-switch-description-size",
+  "cl-switch-disabled-strength",
+  "cl-switch-focus",
+  "cl-switch-focus-width",
+  "cl-switch-label-color",
+  "cl-switch-label-size",
+  "cl-switch-label-weight",
+  "cl-switch-motion-duration",
+  "cl-switch-motion-easing",
+  "cl-switch-thumb-color",
+  "cl-switch-thumb-size",
+  "cl-switch-track-height",
+  "cl-switch-track-off",
+  "cl-switch-track-off-hover",
+  "cl-switch-track-on",
+  "cl-switch-track-on-hover",
+  "cl-switch-track-padding",
+  "cl-switch-track-radius",
+  "cl-switch-track-width",
   "cl-table-background",
   "cl-table-cell-padding-block",
   "cl-table-cell-padding-inline",
@@ -2128,6 +3539,44 @@ export const TOKEN_NAMES = [
   "cl-table-shadow-y",
   "cl-table-size",
   "cl-table-text",
+  "cl-tabs-disabled-strength",
+  "cl-tabs-focus",
+  "cl-tabs-focus-width",
+  "cl-tabs-indicator",
+  "cl-tabs-indicator-width",
+  "cl-tabs-line",
+  "cl-tabs-line-width",
+  "cl-tabs-motion-duration",
+  "cl-tabs-motion-easing",
+  "cl-tabs-panel-padding",
+  "cl-tabs-tab-color",
+  "cl-tabs-tab-color-selected",
+  "cl-tabs-tab-padding-block",
+  "cl-tabs-tab-padding-inline",
+  "cl-tabs-tab-size",
+  "cl-tabs-tab-weight",
+  "cl-tag-accent-background",
+  "cl-tag-accent-text",
+  "cl-tag-background",
+  "cl-tag-danger-background",
+  "cl-tag-danger-line",
+  "cl-tag-danger-text",
+  "cl-tag-font",
+  "cl-tag-leading",
+  "cl-tag-line",
+  "cl-tag-line-width",
+  "cl-tag-padding-block",
+  "cl-tag-padding-inline",
+  "cl-tag-radius",
+  "cl-tag-size",
+  "cl-tag-success-background",
+  "cl-tag-success-line",
+  "cl-tag-success-text",
+  "cl-tag-text",
+  "cl-tag-warning-background",
+  "cl-tag-warning-line",
+  "cl-tag-warning-text",
+  "cl-tag-weight",
   "cl-text-block-body-size",
   "cl-text-block-bold",
   "cl-text-block-caption-size",
@@ -2154,6 +3603,8 @@ export const TOKEN_NAMES = [
   "cl-text-field-line",
   "cl-text-field-line-width",
   "cl-text-field-material-strength",
+  "cl-text-field-motion-duration",
+  "cl-text-field-motion-easing",
   "cl-text-field-padding-block",
   "cl-text-field-padding-inline",
   "cl-text-field-radius",
@@ -2166,7 +3617,126 @@ export const TOKEN_NAMES = [
   "cl-text-muted",
   "cl-text-on-accent",
   "cl-text-primary",
+  "cl-text-size-block-body",
+  "cl-text-size-block-caption",
+  "cl-text-size-block-display",
+  "cl-text-size-block-headline",
+  "cl-text-size-block-lead",
+  "cl-text-size-block-title",
+  "cl-text-size-inline-body",
+  "cl-text-size-inline-caption",
+  "cl-text-size-inline-display",
+  "cl-text-size-inline-headline",
+  "cl-text-size-inline-lead",
+  "cl-text-size-inline-title",
   "cl-text-warning",
+  "cl-textarea-background",
+  "cl-textarea-description-color",
+  "cl-textarea-description-size",
+  "cl-textarea-disabled-strength",
+  "cl-textarea-edge",
+  "cl-textarea-edge-dark",
+  "cl-textarea-edge-light",
+  "cl-textarea-focus",
+  "cl-textarea-focus-width",
+  "cl-textarea-label-color",
+  "cl-textarea-label-size",
+  "cl-textarea-label-weight",
+  "cl-textarea-line",
+  "cl-textarea-line-hover",
+  "cl-textarea-line-width",
+  "cl-textarea-material-strength",
+  "cl-textarea-motion-duration",
+  "cl-textarea-motion-easing",
+  "cl-textarea-padding-block",
+  "cl-textarea-padding-inline",
+  "cl-textarea-radius",
+  "cl-textarea-shadow-blur",
+  "cl-textarea-shadow-color",
+  "cl-textarea-shadow-x",
+  "cl-textarea-shadow-y",
+  "cl-textarea-size",
+  "cl-textarea-text",
+  "cl-toast-accent-background",
+  "cl-toast-accent-background-hover",
+  "cl-toast-accent-text",
+  "cl-toast-background",
+  "cl-toast-control-background",
+  "cl-toast-control-background-hover",
+  "cl-toast-control-line",
+  "cl-toast-control-padding-block",
+  "cl-toast-control-padding-inline",
+  "cl-toast-control-radius",
+  "cl-toast-control-weight",
+  "cl-toast-dwell",
+  "cl-toast-edge",
+  "cl-toast-edge-dark",
+  "cl-toast-edge-light",
+  "cl-toast-enter-duration",
+  "cl-toast-enter-easing",
+  "cl-toast-exit-duration",
+  "cl-toast-exit-easing",
+  "cl-toast-focus",
+  "cl-toast-focus-width",
+  "cl-toast-font",
+  "cl-toast-gap",
+  "cl-toast-hidden-scale",
+  "cl-toast-hidden-strength",
+  "cl-toast-inset",
+  "cl-toast-level",
+  "cl-toast-line",
+  "cl-toast-line-width",
+  "cl-toast-material-blur",
+  "cl-toast-material-strength",
+  "cl-toast-motion-duration",
+  "cl-toast-motion-easing",
+  "cl-toast-muted",
+  "cl-toast-none",
+  "cl-toast-padding",
+  "cl-toast-press-duration",
+  "cl-toast-press-easing",
+  "cl-toast-press-scale",
+  "cl-toast-radius",
+  "cl-toast-shadow-blur",
+  "cl-toast-shadow-color",
+  "cl-toast-shadow-x",
+  "cl-toast-shadow-y",
+  "cl-toast-size",
+  "cl-toast-text",
+  "cl-toast-urgent-line",
+  "cl-toast-visible",
+  "cl-toast-width",
+  "cl-tooltip-background",
+  "cl-tooltip-delay",
+  "cl-tooltip-edge",
+  "cl-tooltip-edge-dark",
+  "cl-tooltip-edge-light",
+  "cl-tooltip-enter-duration",
+  "cl-tooltip-enter-easing",
+  "cl-tooltip-exit-duration",
+  "cl-tooltip-exit-easing",
+  "cl-tooltip-font",
+  "cl-tooltip-hidden-scale",
+  "cl-tooltip-hidden-strength",
+  "cl-tooltip-level",
+  "cl-tooltip-line",
+  "cl-tooltip-line-width",
+  "cl-tooltip-material-strength",
+  "cl-tooltip-offset",
+  "cl-tooltip-padding",
+  "cl-tooltip-radius",
+  "cl-tooltip-shadow-blur",
+  "cl-tooltip-shadow-color",
+  "cl-tooltip-shadow-x",
+  "cl-tooltip-shadow-y",
+  "cl-tooltip-size",
+  "cl-tooltip-text",
+  "cl-tooltip-width",
+  "cl-track-item-medium",
+  "cl-track-item-narrow",
+  "cl-track-item-wide",
+  "cl-track-panel",
+  "cl-track-rail",
   "cl-type-family",
   "cl-type-weight-control",
   "cl-wheel-ring"

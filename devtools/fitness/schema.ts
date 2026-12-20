@@ -86,8 +86,29 @@ export const StyleConfig = type({
     /** Path prefixes left out, each with a reason recorded in the spec. */
     exempt: "string[]",
   },
+  /** Tailwind classes in code: where only layout utilities may be written. */
+  "tailwind?": {
+    /** File endings that hold class names. */
+    extensions: "string[] >= 1",
+    /** Folders to look in. */
+    roots: "string[] >= 1",
+    /** Attributes and keys whose string value is a list of classes, such as `className`. */
+    attributes: "string[] >= 1",
+  },
 });
 export type StyleConfig = typeof StyleConfig.infer;
+
+export const KindConfig = type({
+  /** Folders whose `.json` file names are kind names: the component tokens and the recipes. */
+  sources: "string[] >= 1",
+  /** Files every kind must have; `{kind}` is the kind's name. */
+  files: "string[] >= 1",
+  /** Folders whose code draws kinds; a kind must be drawn by at least one file in them. */
+  drawnIn: "string[] >= 1",
+  /** File endings of the code that draws kinds. */
+  extensions: "string[] >= 1",
+});
+export type KindConfig = typeof KindConfig.infer;
 
 export const Config = type({
   /** Folder names never walked. */
@@ -95,6 +116,7 @@ export const Config = type({
   kb: KbConfig,
   "domain?": DomainConfig,
   "style?": StyleConfig,
+  "kinds?": KindConfig,
 });
 export type Config = typeof Config.infer;
 

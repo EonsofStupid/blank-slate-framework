@@ -1,0 +1,216 @@
+{
+  "platformManaged": {
+    "@supabase/supabase-js": "Written by Lovable's Supabase connection, which owns its version.",
+    "drizzle-kit": "Written as 0.x by Lovable's Supabase connection, which owns its version.",
+    "drizzle-orm": "Written as 0.x by Lovable's Supabase connection, which owns its version.",
+    "@tailwindcss/vite": "From the Lovable template; a peer of @lovable.dev/vite-tanstack-config, kept in step by the platform.",
+    "@vitejs/plugin-react": "From the Lovable template; a peer of @lovable.dev/vite-tanstack-config, kept in step by the platform.",
+    "vite-tsconfig-paths": "From the Lovable template; a peer of @lovable.dev/vite-tanstack-config, kept in step by the platform.",
+    "tailwindcss": "From the Lovable template; moves with @tailwindcss/vite.",
+    "@tanstack/react-query": "From the Lovable template; wired by the platform's router setup.",
+    "react": "From the Lovable template; the platform's TanStack Start setup moves it.",
+    "react-dom": "From the Lovable template; moves with react."
+  },
+  "packages": {
+    "@biomejs/biome": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "The only linter and formatter; run as a binary by the gate and BeBop."
+    },
+    "@electric-sql/pglite": {
+      "plan": "keep",
+      "where": "src/test/",
+      "reason": "In-process Postgres for the db contract suite (decision 0025); tests only."
+    },
+    "@lovable.dev/vite-tanstack-config": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Lovable's Vite wrapper, read by vite.config.ts; hosting on Lovable depends on it."
+    },
+    "@supabase/supabase-js": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Imported only by the platform-generated files in src/integrations/supabase/; a db provider would be its only other caller (decision 0014)."
+    },
+    "@tailwindcss/vite": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Template build plugin; Tailwind is used for layout only."
+    },
+    "@tanstack/react-hotkeys": {
+      "plan": "wrap",
+      "where": "src/adapters/hotkeys/",
+      "reason": "Installed and unused; the wrapper is written when the first component needs it (decision 0013)."
+    },
+    "@tanstack/react-pacer": {
+      "plan": "wrap",
+      "where": "src/adapters/pacing/",
+      "reason": "Installed and unused; the wrapper is written when the first component needs it (decision 0013)."
+    },
+    "@tanstack/react-query": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Template data cache, wired in the router and root route."
+    },
+    "@tanstack/react-router": {
+      "plan": "keep",
+      "where": "anywhere",
+      "reason": "The framework's router; routes and the router import it."
+    },
+    "@tanstack/react-start": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "The framework itself; the server entry, start file and server functions import it."
+    },
+    "@tanstack/react-table": {
+      "plan": "keep",
+      "where": "src/adapters/table/",
+      "reason": "Used only inside its adapter (decision 0027)."
+    },
+    "@tanstack/router-plugin": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Builds the route tree; loaded by the platform's Vite config."
+    },
+    "@testing-library/jest-dom": {
+      "plan": "keep",
+      "where": "src/test/",
+      "reason": "Test matchers, loaded by the test setup."
+    },
+    "@testing-library/react": {
+      "plan": "keep",
+      "where": "src/test/",
+      "reason": "Renders components in tests."
+    },
+    "@types/node": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "Types for Node built-ins used by devtools, tests and server code."
+    },
+    "@types/react": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "Types for React."
+    },
+    "@types/react-dom": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "Types for React DOM."
+    },
+    "@typescript/native-preview": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "Provides tsgo, the gate's type checker, pinned so it runs the same everywhere (decision 0021)."
+    },
+    "@vitejs/plugin-react": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "React transform for Vite and the test runner config."
+    },
+    "@xyflow/react": {
+      "plan": "wrap",
+      "where": "src/adapters/flow/",
+      "reason": "Installed and unused; the wrapper is written when the first component needs it (decision 0013)."
+    },
+    "arktype": {
+      "plan": "keep",
+      "where": "anywhere",
+      "reason": "The only runtime validation library; schemas sit beside the code they check."
+    },
+    "axe-core": {
+      "plan": "keep",
+      "where": "src/test/",
+      "reason": "Accessibility smoke check run against every kind's examples; tests only."
+    },
+    "drizzle-kit": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Added by the platform's Supabase connection and unused; removing it is the platform's change, proposed in the dependencies plan."
+    },
+    "drizzle-orm": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Added by the platform's Supabase connection and unused; removing it is the platform's change, proposed in the dependencies plan."
+    },
+    "jotai": {
+      "plan": "keep",
+      "where": "src/adapters/state/",
+      "reason": "Component atoms; used only inside its adapter (decision 0027)."
+    },
+    "jsdom": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "The browser environment the test runner loads."
+    },
+    "nitro": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Server build behind TanStack Start, for Lovable and for the Node server build."
+    },
+    "postgres": {
+      "plan": "keep",
+      "where": "src/adapters/db/providers/",
+      "reason": "Driver for the Postgres provider (decision 0025)."
+    },
+    "react": {
+      "plan": "keep",
+      "where": "anywhere",
+      "reason": "The UI runtime."
+    },
+    "react-aria-components": {
+      "plan": "keep",
+      "where": "src/adapters/aria/",
+      "reason": "Accessible behavior for ColdLight; used only inside its adapter (decision 0018)."
+    },
+    "react-dom": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Rendered by the framework; imported directly once, for createPortal in the ColdLight overlay portal."
+    },
+    "sharp": {
+      "plan": "keep",
+      "where": "devtools/media/",
+      "reason": "Encodes AVIF, WebP and fallback images at build time; pinned exactly because the freshness check hashes its output."
+    },
+    "style-dictionary": {
+      "plan": "keep",
+      "where": "devtools/renderforge/",
+      "reason": "Token build; imported only by RenderForge, which the root Style Dictionary config calls."
+    },
+    "svgo": {
+      "plan": "keep",
+      "where": "devtools/media/",
+      "reason": "Optimises the authored icon SVGs at build time; never shipped to the browser or the server."
+    },
+    "tailwindcss": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Imported by the stylesheet entry; layout utilities only."
+    },
+    "typescript": {
+      "plan": "keep",
+      "where": "tooling",
+      "reason": "Kept for editors and tools that read it; tsgo does the gate's type check (decision 0021)."
+    },
+    "vite": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "The dev server and build; BeBop's build hook imports its types."
+    },
+    "vite-tsconfig-paths": {
+      "plan": "keep",
+      "where": "platform",
+      "reason": "Resolves the @/ alias; loaded by the platform's Vite config."
+    },
+    "vitest": {
+      "plan": "keep",
+      "where": "src/test/",
+      "reason": "The test runner; its root config imports it too."
+    },
+    "zustand": {
+      "plan": "keep",
+      "where": "src/adapters/state/",
+      "reason": "Global state; used only inside its adapter (decision 0027)."
+    }
+  }
+}

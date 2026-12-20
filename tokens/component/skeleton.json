@@ -1,0 +1,28 @@
+{
+  "skeleton": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-field}"
+    },
+    "round": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "line": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "block": {
+      "$type": "dimension",
+      "$value": "{size.10}"
+    },
+    "strength": {
+      "$type": "number",
+      "$value": "{strength.glass}"
+    }
+  }
+}

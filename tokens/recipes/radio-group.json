@@ -1,0 +1,63 @@
+{
+  "component": "radio-group",
+  "parts": {
+    "root": {
+      "states": {
+        "disabled": {
+          "opacity": "{radio-group.disabled-strength}"
+        }
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{radio-group.label-size}",
+        "font-weight": "{radio-group.label-weight}",
+        "color": "{radio-group.label-color}"
+      }
+    },
+    "item": {
+      "base": {
+        "cursor": "pointer",
+        "font-size": "{radio-group.item-size}",
+        "color": "{radio-group.item-color}"
+      },
+      "states": {
+        "disabled": {
+          "opacity": "{radio-group.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "dot": {
+      "base": {
+        "inline-size": "{radio-group.dot-size}",
+        "block-size": "{radio-group.dot-size}",
+        "border-style": "solid",
+        "border-width": "{radio-group.dot-line-width}",
+        "border-color": "{radio-group.dot-line}",
+        "border-radius": "{radio-group.dot-radius}",
+        "background-color": "{radio-group.dot-background}",
+        "outline-style": "none",
+        "transition-property": "border-color, border-width",
+        "transition-duration": "{radio-group.motion-duration}",
+        "transition-timing-function": "{radio-group.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "border-color": "{radio-group.dot-line-hover}"
+        },
+        "selected": {
+          "border-color": "{radio-group.dot-on}",
+          "border-width": "{radio-group.dot-ring}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{radio-group.focus-width}",
+          "outline-color": "{radio-group.focus}",
+          "outline-offset": "{radio-group.focus-width}"
+        }
+      }
+    },
+    "text": {}
+  }
+}

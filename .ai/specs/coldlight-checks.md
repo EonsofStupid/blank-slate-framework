@@ -11,6 +11,6 @@ Every "must" of [the ColdLight spec](coldlight.md) and the check that enforces i
 | No hand-written stylesheet, no inline style but variables          | [`src/test/devtools/fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)                         |
 | Style Dictionary is imported only by RenderForge                   | lint rule `boundary/library-owner`                                                                                 |
 
-Recipes and section styles have their own tables: [recipes](coldlight-recipes.md#checks), [section styles](coldlight-section-styles.md#checks).
+Recipes, section styles and Tailwind have their own tables: [Tailwind](coldlight-tailwind.md#checks), [recipes](coldlight-recipes.md#checks), [section styles](coldlight-section-styles.md#checks).
 
 A rule with no check is labelled guidance in the table of [the ColdLight spec](coldlight.md#no-authored-css).

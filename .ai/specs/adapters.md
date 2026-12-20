@@ -4,12 +4,13 @@
 
 An adapter is a contract the app owns plus interchangeable providers.
 
-| Adapter       | Purpose                                | Candidate providers                        |
-| ------------- | -------------------------------------- | ------------------------------------------ |
-| `dbAdapter`   | Transactional application data         | Supabase, Postgres, Neon                   |
-| `authAdapter` | Who a person is: accounts and sessions | Supabase Auth                              |
-| `kpiAdapter`  | Analytical events and metric queries   | ClickHouse, DuckDB                         |
-| `aiAdapter`   | Model calls                            | Anthropic (Claude), OpenAI (ChatGPT/Codex) |
+| Adapter        | Purpose                                | Candidate providers                              |
+| -------------- | -------------------------------------- | ------------------------------------------------ |
+| `dbAdapter`    | Transactional application data         | Supabase, Postgres, Neon                         |
+| `authAdapter`  | Who a person is: accounts and sessions | Supabase Auth                                    |
+| `kpiAdapter`   | Analytical events and metric queries   | ClickHouse, DuckDB                               |
+| `aiAdapter`    | Model calls                            | Anthropic (Claude), OpenAI (ChatGPT/Codex)       |
+| `imageAdapter` | Image sources by name                  | static (the media build), an upload store, a CDN |
 
 ## Shape
 
@@ -43,18 +44,19 @@ src/adapters/<name>/
 
 The contracts are intentionally small so the boundary, registry and test harness are real before the product is defined. They are expected to change in Pass 2.
 
-| Adapter       | Operations                                                                                |
-| ------------- | ----------------------------------------------------------------------------------------- |
-| `dbAdapter`   | `select`, `insert`, `update`, `remove` on the tables in `schema.ts`; `ping`; `withAccess` |
-| `authAdapter` | `signUp`, `signIn`, `verify`, `refresh`, `signOut`                                        |
-| `kpiAdapter`  | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive      |
-| `aiAdapter`   | `complete({ messages })` returning text and token usage                                   |
+| Adapter        | Operations                                                                                |
+| -------------- | ----------------------------------------------------------------------------------------- |
+| `dbAdapter`    | `select`, `insert`, `update`, `remove` on the tables in `schema.ts`; `ping`; `withAccess` |
+| `authAdapter`  | `signUp`, `signIn`, `verify`, `refresh`, `signOut`                                        |
+| `kpiAdapter`   | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive      |
+| `aiAdapter`    | `complete({ messages })` returning text and token usage                                   |
+| `imageAdapter` | `resolve(name)` returning sizes, modern sources and a fallback, or undefined; `list()`    |
 
 [`src/adapters/shared.ts`](../../src/adapters/shared.ts) holds `createRegistry`, used by every adapter's `index.ts`.
 
 ## Library adapters
 
-A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. Written so far: `aria`, `table` and `state` ([0027](../decisions/0027-table-and-state-adapters.md)). The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
+A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. Written so far: `aria`, `table` and `state` ([0027](../decisions/0027-table-and-state-adapters.md)). Motion was one until ColdLight wrote [its own engine](../../src/lib/coldlight/motion/README.md); the package is no longer installed. The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
 
 Check: lint rule `boundary/library-owner`. Style Dictionary is fenced the same way, to [`devtools/renderforge/`](../../devtools/renderforge/README.md).
 
@@ -66,4 +68,4 @@ Check: lint rule `boundary/platform-generated`. The Supabase providers do not im
 
 ## Providers today
 
-`dbAdapter` has `memory`, `postgres` and `supabase`; `authAdapter` has `memory` and `supabase`; the other two have `memory` only. Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts) and its sign-in provider from [`src/lib/auth.server.ts`](../../src/lib/auth.server.ts). The Supabase providers use plain `fetch`, so no SDK is imported. Tables, access and stand-ins: [the content model](content-model.md), decisions [0028](../decisions/0028-content-model-and-table-contract.md) and [0029](../decisions/0029-auth-adapter-and-site-owner.md).
+`dbAdapter` has `memory`, `postgres` and `supabase`; `authAdapter` has `memory` and `supabase`; `imageAdapter` has `memory` and `static` ([media](coldlight-media.md)); the other two have `memory` only. Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts) and its sign-in provider from [`src/lib/auth.server.ts`](../../src/lib/auth.server.ts). The Supabase providers use plain `fetch`, so no SDK is imported. Tables, access and stand-ins: [the content model](content-model.md), decisions [0028](../decisions/0028-content-model-and-table-contract.md) and [0029](../decisions/0029-auth-adapter-and-site-owner.md).

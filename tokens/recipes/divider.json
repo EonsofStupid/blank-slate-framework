@@ -1,0 +1,35 @@
+{
+  "component": "divider",
+  "parts": {
+    "root": {
+      "base": {
+        "border-style": "none",
+        "border-block-start-style": "solid",
+        "border-block-start-width": "{divider.line-width}",
+        "border-block-start-color": "{divider.line}",
+        "margin-block": "{divider.space}",
+        "margin-inline": "{divider.flush}",
+        "inline-size": "auto",
+        "block-size": "{divider.flush}"
+      },
+      "variants": {
+        "orientation": {
+          "horizontal": {},
+          "vertical": {
+            "base": {
+              "border-block-start-style": "none",
+              "border-inline-start-style": "solid",
+              "border-inline-start-width": "{divider.line-width}",
+              "border-inline-start-color": "{divider.line}",
+              "margin-block": "{divider.flush}",
+              "margin-inline": "{divider.space}",
+              "block-size": "auto",
+              "inline-size": "{divider.flush}",
+              "align-self": "stretch"
+            }
+          }
+        }
+      }
+    }
+  }
+}

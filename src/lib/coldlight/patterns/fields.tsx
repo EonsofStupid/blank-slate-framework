@@ -30,7 +30,7 @@ export const longTextFieldUi = defineUi({
     return (
       <AriaTextField
         {...paint(look.field)}
-        className="flex w-full flex-col gap-1"
+        className="flex w-full flex-col gap-block-tight"
         value={value}
         onChange={onChange}
       >
@@ -58,7 +58,7 @@ export const secretFieldUi = defineUi({
     return (
       <AriaTextField
         {...paint(look.field)}
-        className="flex flex-col gap-1"
+        className="flex flex-col gap-block-tight"
         value={value}
         onChange={onChange}
       >

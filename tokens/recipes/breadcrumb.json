@@ -1,0 +1,56 @@
+{
+  "component": "breadcrumb",
+  "parts": {
+    "root": {
+      "base": {
+        "font-family": "{breadcrumb.font}",
+        "font-size": "{breadcrumb.size}",
+        "color": "{breadcrumb.text}"
+      }
+    },
+    "list": {
+      "base": {
+        "gap": "{breadcrumb.gap}"
+      }
+    },
+    "item": {
+      "base": {
+        "gap": "{breadcrumb.gap}"
+      }
+    },
+    "link": {
+      "base": {
+        "color": "{breadcrumb.text}",
+        "text-decoration-line": "none",
+        "border-radius": "{breadcrumb.radius}",
+        "outline-style": "none",
+        "cursor": "pointer",
+        "transition-property": "color",
+        "transition-duration": "{breadcrumb.motion-duration}",
+        "transition-timing-function": "{breadcrumb.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "color": "{breadcrumb.hover}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{breadcrumb.focus-width}",
+          "outline-color": "{breadcrumb.focus}",
+          "outline-offset": "{breadcrumb.focus-width}"
+        }
+      }
+    },
+    "current": {
+      "base": {
+        "color": "{breadcrumb.current}",
+        "font-weight": "{breadcrumb.current-weight}"
+      }
+    },
+    "separator": {
+      "base": {
+        "color": "{breadcrumb.text}"
+      }
+    }
+  }
+}

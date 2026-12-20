@@ -2,6 +2,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { type } from "arktype";
+import { scaffoldKind } from "./kind.ts";
 import { planAll, readTemplate, render } from "./plan.ts";
 import { Config, KEBAB, pascal, ScaffoldError } from "./schema.ts";
 
@@ -106,6 +107,29 @@ export function scaffoldFeature(options: {
   };
   if (!existsSync(join(cwd, domainPath))) copy("domain", domainPath);
   copy("feature", featurePath);
+  const generated = generate({
+    cwd,
+    write: true,
+    ...(options.configPath ? { configPath: options.configPath } : {}),
+  });
+  return [...written, ...generated.drift.map((item) => item.file)];
+}
+
+/** Writes a ColdLight kind's starting files and entry lines, builds, then regenerates. */
+export function newKind(options: {
+  cwd: string;
+  kind: string;
+  configPath?: string;
+  run?: (command: readonly string[]) => void;
+}): string[] {
+  const { cwd } = options;
+  const config = loadConfig(cwd, options.configPath);
+  const written = scaffoldKind({
+    cwd,
+    config,
+    kind: options.kind,
+    ...(options.run ? { run: options.run } : {}),
+  });
   const generated = generate({
     cwd,
     write: true,

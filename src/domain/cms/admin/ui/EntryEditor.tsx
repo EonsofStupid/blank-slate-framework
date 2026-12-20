@@ -85,9 +85,9 @@ function Picker({
 }) {
   if (choices.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
+    <div className="flex flex-col gap-block-snug">
       <Text level="label">{label}</Text>
-      <div className="flex flex-wrap gap-2">
+      <div className="flex flex-wrap gap-inline-snug">
         {choices.map((choice) => {
           const on = chosen.includes(choice.id);
           return (
@@ -184,7 +184,7 @@ function EditorView({ data, message, busy, onSave, onRemove }: typeof Props.infe
           {data.fields
             .filter((field) => field.group === group)
             .map((field) => (
-              <div key={field.key} className="flex w-full flex-col gap-1">
+              <div key={field.key} className="flex w-full flex-col gap-block-tight">
                 <CustomField
                   field={field}
                   value={draft.fields[field.key]}
@@ -199,7 +199,7 @@ function EditorView({ data, message, busy, onSave, onRemove }: typeof Props.infe
             ))}
         </Region>
       ))}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-inline-base">
         <Button tone="accent" isDisabled={busy} onPress={() => onSave(draft)}>
           Save
         </Button>

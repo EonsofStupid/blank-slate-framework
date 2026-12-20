@@ -1,0 +1,107 @@
+{
+  "component": "toast",
+  "parts": {
+    "root": {
+      "base": {
+        "z-index": "{toast.level}",
+        "padding": "{toast.inset}",
+        "pointer-events": "none"
+      }
+    },
+    "list": {
+      "base": {
+        "display": "flex",
+        "flex-direction": "column",
+        "align-items": "end",
+        "gap": "{toast.gap}",
+        "margin": "{toast.none}",
+        "padding": "{toast.none}"
+      }
+    },
+    "item": {
+      "base": {
+        "background-color": "mix({toast.background}, {toast.material-strength})",
+        "color": "{toast.text}",
+        "font-family": "{toast.font}",
+        "font-size": "{toast.size}",
+        "border-style": "solid",
+        "border-width": "{toast.line-width}",
+        "border-color": "{toast.line}",
+        "border-radius": "{toast.radius}",
+        "padding": "{toast.padding}",
+        "backdrop-filter": "blur({toast.material-blur})",
+        "box-shadow": "depth({toast.edge}, {toast.edge-light}, {toast.edge-dark}, {toast.shadow-x}, {toast.shadow-y}, {toast.shadow-blur}, {toast.shadow-color})",
+        "outline-style": "none",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{toast.enter-duration}",
+        "transition-timing-function": "{toast.enter-easing}",
+        "inline-size": "{toast.width}",
+        "display": "flex",
+        "align-items": "start",
+        "justify-content": "space-between",
+        "gap": "{toast.gap}",
+        "pointer-events": "auto"
+      },
+      "enter": {
+        "opacity": "{toast.hidden-strength}",
+        "scale": "{toast.hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{toast.hidden-strength}",
+        "scale": "{toast.hidden-scale}",
+        "transition-duration": "{toast.exit-duration}",
+        "transition-timing-function": "{toast.exit-easing}"
+      },
+      "variants": {
+        "tone": {
+          "neutral": {},
+          "urgent": {
+            "base": {
+              "border-color": "{toast.urgent-line}"
+            }
+          }
+        }
+      }
+    },
+    "message": {
+      "base": {
+        "color": "{toast.text}"
+      }
+    },
+    "close": {
+      "base": {
+        "background-color": "mix({toast.control-background}, {toast.material-strength})",
+        "color": "{toast.text}",
+        "font-size": "{toast.size}",
+        "font-weight": "{toast.control-weight}",
+        "border-style": "solid",
+        "border-width": "{toast.line-width}",
+        "border-color": "{toast.control-line}",
+        "border-radius": "{toast.control-radius}",
+        "padding-inline": "{toast.control-padding-inline}",
+        "padding-block": "{toast.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{toast.motion-duration}",
+        "transition-timing-function": "{toast.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({toast.control-background-hover}, {toast.material-strength})"
+        },
+        "pressed": {
+          "scale": "{toast.press-scale}",
+          "transition-duration": "{toast.press-duration}",
+          "transition-timing-function": "{toast.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{toast.focus-width}",
+          "outline-color": "{toast.focus}",
+          "outline-offset": "{toast.focus-width}"
+        }
+      }
+    }
+  }
+}

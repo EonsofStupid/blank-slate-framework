@@ -1,0 +1,66 @@
+{
+  "component": "checkbox",
+  "parts": {
+    "root": {
+      "base": {
+        "cursor": "pointer"
+      },
+      "states": {
+        "disabled": {
+          "opacity": "{checkbox.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "box": {
+      "base": {
+        "inline-size": "{checkbox.box-size}",
+        "block-size": "{checkbox.box-size}",
+        "align-items": "center",
+        "justify-content": "center",
+        "border-style": "solid",
+        "border-width": "{checkbox.box-line-width}",
+        "border-color": "{checkbox.box-line}",
+        "border-radius": "{checkbox.box-radius}",
+        "background-color": "{checkbox.box-background}",
+        "color": "{checkbox.mark}",
+        "outline-style": "none",
+        "transition-property": "background-color, border-color",
+        "transition-duration": "{checkbox.motion-duration}",
+        "transition-timing-function": "{checkbox.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "border-color": "{checkbox.box-line-hover}"
+        },
+        "selected": {
+          "background-color": "{checkbox.box-on}",
+          "border-color": "{checkbox.box-on}"
+        },
+        "indeterminate": {
+          "background-color": "{checkbox.box-on}",
+          "border-color": "{checkbox.box-on}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{checkbox.focus-width}",
+          "outline-color": "{checkbox.focus}",
+          "outline-offset": "{checkbox.focus-width}"
+        }
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{checkbox.label-size}",
+        "font-weight": "{checkbox.label-weight}",
+        "color": "{checkbox.label-color}"
+      }
+    },
+    "description": {
+      "base": {
+        "font-size": "{checkbox.description-size}",
+        "color": "{checkbox.description-color}"
+      }
+    }
+  }
+}

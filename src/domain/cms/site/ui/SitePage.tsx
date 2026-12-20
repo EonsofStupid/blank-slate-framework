@@ -17,7 +17,7 @@ import { EXAMPLE_PAGE, SECTION_NAMES, SitePageProps } from "../schema";
 function Byline({ post }: { post: PostCard }) {
   const day = dayOf.fn(post.date);
   return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+    <div className="flex flex-wrap items-center gap-x-inline-base gap-y-block-tight">
       {post.categories.map((category) => (
         <Link key={category.slug} href={`/category/${category.slug}`}>
           {category.name}
@@ -53,7 +53,7 @@ function Body({ text }: { text: string }) {
     .map((block) => block.trim())
     .filter(Boolean);
   return (
-    <div className="flex max-w-3xl flex-col gap-4">
+    <div className="flex max-w-narrow flex-col gap-block-base">
       {blocks.map((block, index) =>
         block.startsWith("## ") ? (
           // biome-ignore lint/suspicious/noArrayIndexKey: the blocks of one text never reorder
@@ -72,7 +72,7 @@ function Body({ text }: { text: string }) {
 function SearchForm({ query, onSearch }: { query: string; onSearch: (query: string) => void }) {
   const [text, setText] = useState(query);
   return (
-    <div className="flex flex-wrap items-end gap-3">
+    <div className="flex flex-wrap items-end gap-inline-base">
       <TextField label="Search for" value={text} onChange={setText} />
       <Button tone="accent" onPress={() => onSearch(text.trim())}>
         Search
@@ -122,7 +122,7 @@ function sectionBody(section: SectionView, onSearch: (query: string) => void) {
           <Heading level="display">{entry.title}</Heading>
           {entry.subtitle ? <Text level="heading">{entry.subtitle}</Text> : null}
           {entry.kind === "post" ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-inline-base gap-y-block-tight">
               {entry.categories.map((category) => (
                 <Link key={category.slug} href={`/category/${category.slug}`}>
                   {category.name}
@@ -144,7 +144,7 @@ function sectionBody(section: SectionView, onSearch: (query: string) => void) {
         <>
           <Body text={entry.body} />
           {entry.tags.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-inline-base">
               <Text level="label">Tags</Text>
               {entry.tags.map((tag) => (
                 <Link key={tag.slug} href={`/tag/${tag.slug}`}>
@@ -162,7 +162,7 @@ function sectionBody(section: SectionView, onSearch: (query: string) => void) {
           {heading}
           <Grid columns="four" density="snug">
             {section.details.map((detail) => (
-              <div key={detail.label} className="flex flex-col gap-1">
+              <div key={detail.label} className="flex flex-col gap-block-tight">
                 <Text level="label">{detail.label}</Text>
                 <Text>{detail.value}</Text>
               </div>
@@ -210,13 +210,13 @@ function Section({
 function SitePageView({ page, onSearch = () => {} }: SitePageProps) {
   return (
     <Page>
-      <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <header className="flex flex-col items-start gap-3">
+      <div className="mx-auto flex max-w-page flex-col gap-block-loose">
+        <header className="flex flex-col items-start gap-block-base">
           <Link href="/">
             <Text level="heading">{page.siteName}</Text>
           </Link>
           {page.tagline ? <Text tone="muted">{page.tagline}</Text> : null}
-          <nav aria-label="Main menu" className="flex flex-wrap gap-x-5 gap-y-2">
+          <nav aria-label="Main menu" className="flex flex-wrap gap-x-inline-roomy gap-y-block-snug">
             {page.mainMenu.map((item) => (
               <Link key={`${item.label}:${item.url}`} href={item.url}>
                 {item.label}
@@ -229,8 +229,8 @@ function SitePageView({ page, onSearch = () => {} }: SitePageProps) {
           <Section key={section.id} section={section} onSearch={onSearch} />
         ))}
 
-        <footer className="flex flex-col gap-3">
-          <nav aria-label="Footer menu" className="flex flex-wrap gap-x-5 gap-y-2">
+        <footer className="flex flex-col gap-block-base">
+          <nav aria-label="Footer menu" className="flex flex-wrap gap-x-inline-roomy gap-y-block-snug">
             {page.footerMenu.map((item) => (
               <Link key={`${item.label}:${item.url}`} href={item.url}>
                 {item.label}

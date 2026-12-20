@@ -48,7 +48,9 @@ describe("coldlight: heading, card, grid", () => {
     const grid = card.parentElement as HTMLElement;
     expect(kind(grid)).toBe("grid");
     expect(grid).toHaveAttribute("data-density", "snug");
-    expect(grid.className).toContain("md:grid-cols-3");
+    // The column count now comes from the recipe, not from a breakpoint class.
+    expect(part(grid)).toBe("cells");
+    expect(grid).toHaveAttribute("data-columns", "three");
     expect(within(grid).getAllByRole("article")).toHaveLength(2);
   });
 
@@ -149,7 +151,8 @@ describe("coldlight: frame", () => {
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.queryByRole("banner")).toBeNull();
     expect(screen.queryByRole("navigation")).toBeNull();
-    expect(document.querySelectorAll('[data-cl-component="frame"][data-cl-part]')).toHaveLength(4);
+    // header, navigation, main and side, inside the shell that lays them out.
+    expect(document.querySelectorAll('[data-cl-component="frame"][data-cl-part]')).toHaveLength(5);
   });
 });
 

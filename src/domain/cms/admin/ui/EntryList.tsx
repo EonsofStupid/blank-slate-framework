@@ -18,7 +18,7 @@ export const EntryList = defineUi({
         <Heading level="display">{words.many}</Heading>
         <Link href={`${base}/new`}>{`Write a new ${words.one}`}</Link>
         {items.length === 0 ? <Text tone="muted">{`No ${words.segment} yet.`}</Text> : null}
-        <ul className="flex w-full flex-col gap-3">
+        <ul className="flex w-full flex-col gap-block-base">
           {items.map((item) => (
             <li key={item.id}>
               <Card label={item.title}>

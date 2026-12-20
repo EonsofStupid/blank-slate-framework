@@ -1,0 +1,80 @@
+{
+  "checkbox": {
+    "label-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "label-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "label-color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "description-size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "description-color": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "box-size": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "box-radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-field}"
+    },
+    "box-background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "box-line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "box-line-hover": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "box-line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "box-on": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "box-on-hover": {
+      "$type": "color",
+      "$value": "{accent.hover}"
+    },
+    "mark": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
+    }
+  }
+}

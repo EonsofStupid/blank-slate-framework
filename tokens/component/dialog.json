@@ -1,0 +1,200 @@
+{
+  "dialog": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "muted": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "level": {
+      "$type": "number",
+      "$value": "{level.float}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "material-blur": {
+      "$type": "dimension",
+      "$value": "{material.blur}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    },
+    "enter-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "enter-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "exit-duration": {
+      "$type": "duration",
+      "$value": "{motion.exit.duration}"
+    },
+    "exit-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.exit.easing}"
+    },
+    "hidden-strength": {
+      "$type": "number",
+      "$value": "{motion.hidden.strength}"
+    },
+    "hidden-scale": {
+      "$type": "number",
+      "$value": "{motion.hidden.scale}"
+    },
+    "control-background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "control-background-hover": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "control-line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "control-radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "control-padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "control-padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "control-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "press-duration": {
+      "$type": "duration",
+      "$value": "{motion.press.duration}"
+    },
+    "press-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.press.easing}"
+    },
+    "press-scale": {
+      "$type": "number",
+      "$value": "{motion.press.scale}"
+    },
+    "accent-background": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "accent-background-hover": {
+      "$type": "color",
+      "$value": "{accent.hover}"
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
+    },
+    "width": {
+      "$type": "dimension",
+      "$value": "{container.compact}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    },
+    "title-size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    },
+    "title-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "none": {
+      "$type": "dimension",
+      "$value": "{offset.none}"
+    },
+    "backdrop": {
+      "$type": "color",
+      "$value": "{surface.inverse}"
+    },
+    "backdrop-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    }
+  }
+}

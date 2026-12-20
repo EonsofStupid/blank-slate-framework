@@ -7,7 +7,26 @@
         "color": "{frame.text}",
         "font-family": "{frame.font}",
         "font-size": "{frame.size}",
-        "line-height": "{frame.leading}"
+        "line-height": "{frame.leading}",
+        "container-type": "inline-size"
+      }
+    },
+    "shell": {
+      "base": {
+        "display": "grid",
+        "grid-template-areas": "areas(header header header / navigation main side)",
+        "grid-template-columns": "tracks(fit, fill, fit)",
+        "grid-template-rows": "tracks(fit, fill)"
+      },
+      "queries": {
+        "narrow": {
+          "below": "{frame.fold-below}",
+          "base": {
+            "grid-template-areas": "areas(header / navigation / main / side)",
+            "grid-template-columns": "tracks(fill)",
+            "grid-template-rows": "tracks(fit, fit, fill, fit)"
+          }
+        }
       }
     },
     "header": {
@@ -17,7 +36,8 @@
         "border-block-end-width": "{frame.line-width}",
         "border-block-end-color": "{frame.line}",
         "padding-inline": "{frame.bar-padding-inline}",
-        "padding-block": "{frame.bar-padding-block}"
+        "padding-block": "{frame.bar-padding-block}",
+        "grid-area": "area(header)"
       }
     },
     "navigation": {
@@ -26,12 +46,27 @@
         "border-inline-end-style": "solid",
         "border-inline-end-width": "{frame.line-width}",
         "border-inline-end-color": "{frame.line}",
-        "padding": "{frame.rail-padding}"
+        "padding": "{frame.rail-padding}",
+        "grid-area": "area(navigation)",
+        "inline-size": "{frame.rail-width}"
+      },
+      "queries": {
+        "narrow": {
+          "below": "{frame.fold-below}",
+          "base": {
+            "inline-size": "auto",
+            "border-inline-end-style": "none",
+            "border-block-end-style": "solid",
+            "border-block-end-width": "{frame.line-width}",
+            "border-block-end-color": "{frame.line}"
+          }
+        }
       }
     },
     "main": {
       "base": {
-        "padding": "{frame.main-padding}"
+        "padding": "{frame.main-padding}",
+        "grid-area": "area(main)"
       }
     },
     "side": {
@@ -40,7 +75,31 @@
         "border-inline-start-style": "solid",
         "border-inline-start-width": "{frame.line-width}",
         "border-inline-start-color": "{frame.line}",
-        "padding": "{frame.panel-padding}"
+        "padding": "{frame.panel-padding}",
+        "grid-area": "area(side)",
+        "inline-size": "{frame.panel-width}"
+      },
+      "queries": {
+        "narrow": {
+          "below": "{frame.fold-below}",
+          "base": {
+            "inline-size": "auto",
+            "border-inline-start-style": "none",
+            "border-block-start-style": "solid",
+            "border-block-start-width": "{frame.line-width}",
+            "border-block-start-color": "{frame.line}"
+          }
+        }
+      }
+    },
+    "overlay": {
+      "base": {
+        "grid-row": "whole()",
+        "grid-column": "whole()",
+        "z-index": "{frame.overlay-level}",
+        "padding": "{frame.overlay-padding}",
+        "align-self": "end",
+        "justify-self": "end"
       }
     }
   }
