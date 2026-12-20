@@ -3,7 +3,8 @@
 // and reads only its own tokens, the code that draws it holds no style value, it has examples,
 // every example renders with ColdLight's attribute on its root, and it shows on /dev/kinds.
 import { readdirSync, readFileSync } from "node:fs";
-import { render } from "@testing-library/react";
+import { act, render } from "@testing-library/react";
+import { type } from "arktype";
 import type { ReactNode } from "react";
 import { describe, expect, it } from "vitest";
 
@@ -70,15 +71,33 @@ let roots: Set<string> | undefined;
 function drawnRoots(): Set<string> {
   if (roots) return roots;
   roots = new Set<string>();
+  const collect = () => {
+    // Overlays draw into a portal on document.body, not inside the render container.
+    for (const element of document.body.querySelectorAll("[data-cl-component]:not([data-cl-part])"))
+      roots.add(element.getAttribute("data-cl-component") ?? "");
+  };
   for (const unit of SHOWN) {
     const Component = unit.Component as (props: unknown) => ReactNode;
+    const accepts = (props: object) => !(unit.props(props) instanceof type.errors);
     for (const example of unit.examples) {
-      const view = render(<Component {...(example as object)} />);
-      for (const element of view.container.querySelectorAll(
-        "[data-cl-component]:not([data-cl-part])",
-      ))
-        roots.add(element.getAttribute("data-cl-component") ?? "");
-      view.unmount();
+      // An overlay is closed in its example; open it the ways its props allow.
+      const tries = [
+        example as object,
+        { ...(example as object), defaultOpen: true },
+        { ...(example as object), open: true },
+      ].filter(accepts);
+      for (const props of tries) {
+        const view = render(<Component {...props} />);
+        collect();
+        // A tooltip opens on focus: focus each control in turn.
+        for (const control of view.container.querySelectorAll<HTMLElement>(
+          "button, a[href], [tabindex]",
+        )) {
+          act(() => control.focus());
+          collect();
+        }
+        view.unmount();
+      }
     }
   }
   return roots;
@@ -124,8 +143,6 @@ describe.each(KINDS)("conformance: %s", (kind) => {
  * The list only shrinks: a listed component that passes fails here until it is taken off.
  */
 const NOT_YET: Readonly<Record<string, string>> = {
-  // React Aria puts a hidden <template> before the select; the select moves off React Aria.
-  Select: "React Aria writes a hidden element first",
   // The filter field and the table sit in an unpainted layout wrapper; the table kind should own it.
   Table: "an unpainted layout wrapper around the filter and the table",
 };

@@ -36,8 +36,8 @@ export const radioGroupUi = defineUi({
       itemLook={renderForge({ kind: "radio-group", part: "item" })}
       dotLook={renderForge({ kind: "radio-group", part: "dot" })}
       textLook={renderForge({ kind: "radio-group", part: "text" })}
-      layout="flex flex-col gap-2"
-      itemsLayout={orientation === "vertical" ? "flex flex-col gap-2" : "flex flex-wrap gap-4"}
+      layout="flex flex-col gap-block-snug"
+      itemsLayout={orientation === "vertical" ? "flex flex-col gap-block-snug" : "flex flex-wrap gap-inline-base"}
       label={label}
       options={options}
       value={value}

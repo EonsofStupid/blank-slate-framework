@@ -122,7 +122,7 @@ export function MenuPrimitive({
       <TriggerButton
         look={triggerLook}
         buttonRef={triggerRef}
-        layout="inline-flex items-center justify-center gap-2"
+        layout="inline-flex items-center justify-center gap-inline-snug"
         popup="menu"
         open={open}
         controls={overlay.mounted ? `${id}-menu` : undefined}

@@ -103,7 +103,7 @@ function DevtoolsOverlayView(props: typeof Props.infer) {
       aria-modal="false"
       aria-label="ColdLight devtools"
       onKeyDown={onKeyDown}
-      className="fixed inset-x-4 bottom-4 z-50 mx-auto max-h-dvh max-w-wide overflow-y-auto"
+      className="fixed inset-x-inline-base bottom-block-base z-50 mx-auto max-h-dvh max-w-wide overflow-y-auto"
       data-testid="devtools-overlay"
     >
       <Region label="Devtools" material="flat">

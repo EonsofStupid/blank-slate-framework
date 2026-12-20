@@ -117,7 +117,7 @@ export function CheckboxPrimitive({
   });
   return (
     <div {...paint(look)} {...state} className={layout}>
-      <label {...mergeProps(pressProps, hoverProps)} className="inline-flex items-center gap-2">
+      <label {...mergeProps(pressProps, hoverProps)} className="inline-flex items-center gap-inline-snug">
         <input
           ref={input}
           {...mergeProps(focusProps, space.keyProps)}
@@ -192,7 +192,7 @@ function RadioItem({
       {...mergeProps(pressProps, hoverProps)}
       {...paint(itemLook)}
       {...state}
-      className="inline-flex items-center gap-2"
+      className="inline-flex items-center gap-inline-snug"
     >
       <input
         ref={ref}
@@ -479,7 +479,7 @@ export function SliderPrimitive({
   } as ClVars;
   return (
     <div {...paint(look, vars)} {...state} className={layout}>
-      <div className="flex items-baseline justify-between gap-2">
+      <div className="flex items-baseline justify-between gap-inline-snug">
         <span {...labelLook.dataAttrs} id={ids.labelId}>
           {label}
         </span>

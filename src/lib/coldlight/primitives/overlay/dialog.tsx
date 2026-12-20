@@ -20,7 +20,7 @@ export interface DialogLooks {
 }
 
 /** Centered in the viewport, as tall as its content and never taller than the viewport. */
-const CENTERED = "fixed inset-0 m-auto h-fit max-h-full overflow-auto";
+const CENTERED = "fixed inset-block-none m-auto h-fit max-h-full overflow-auto";
 
 export function DialogPrimitive({
   look,
@@ -79,7 +79,7 @@ export function DialogPrimitive({
       {overlay.mounted ? (
         <Portal>
           {modal ? (
-            <div {...paintLook(backdropLook)} {...overlay.attrs} className="fixed inset-0" />
+            <div {...paintLook(backdropLook)} {...overlay.attrs} className="fixed inset-block-none" />
           ) : null}
           <div
             ref={panel}
@@ -192,7 +192,7 @@ export function AlertDialogPrimitive({
       </TriggerButton>
       {overlay.mounted ? (
         <Portal>
-          <div {...paintLook(backdropLook)} {...overlay.attrs} className="fixed inset-0" />
+          <div {...paintLook(backdropLook)} {...overlay.attrs} className="fixed inset-block-none" />
           <div
             ref={panel}
             id={`${id}-dialog`}

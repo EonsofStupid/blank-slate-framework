@@ -31,9 +31,9 @@ function TokenBrowserView({ tokens = ALL }: typeof Props.infer) {
       <Text level="label" live>
         {message}
       </Text>
-      <ul aria-label="Tokens" className="flex w-full flex-col gap-3">
+      <ul aria-label="Tokens" className="flex w-full flex-col gap-block-base">
         {shown.map((token) => (
-          <li key={token.name} className="flex flex-col gap-1">
+          <li key={token.name} className="flex flex-col gap-block-tight">
             <Cluster gap="tight" justify="start">
               <Button onPress={() => copy(token.name)}>{token.name}</Button>
               <Button onPress={() => copy(`var(${token.cssVar})`)}>{`var(${token.cssVar})`}</Button>

@@ -63,9 +63,9 @@ function RuleBrowserView({ rules = ALL, findingsUrl = FINDINGS_URL }: typeof Pro
       </Region>
       <TextField label="Filter rules" value={query} onChange={setQuery} />
       <Text level="caption" tone="muted">{`${shown.length} of ${rules.length} rules.`}</Text>
-      <ul aria-label="Rules" className="flex w-full flex-col gap-4">
+      <ul aria-label="Rules" className="flex w-full flex-col gap-block-base">
         {shown.map((rule) => (
-          <li key={rule.id} className="flex flex-col gap-1">
+          <li key={rule.id} className="flex flex-col gap-block-tight">
             <Text level="label">{rule.id}</Text>
             <Text level="caption" tone="muted">{`${rule.source} · ${rule.scope}`}</Text>
             <Text>{rule.problem}</Text>

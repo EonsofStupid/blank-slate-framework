@@ -194,7 +194,7 @@ function AccordionHeader({
       {...mergeProps(control.props, keys)}
       {...paint(looks.trigger)}
       {...state}
-      className="flex w-full items-center justify-between gap-2"
+      className="flex w-full items-center justify-between gap-inline-snug"
       id={ids.trigger}
       aria-expanded={expanded}
       aria-controls={ids.panel}

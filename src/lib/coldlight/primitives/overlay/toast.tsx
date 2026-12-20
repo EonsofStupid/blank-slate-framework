@@ -155,22 +155,25 @@ export function ToastRegionPrimitive({
       aria-label={label}
       {...paintLook(look)}
       {...{ [LIVE_ATTRIBUTE]: "" }}
-      className="fixed right-0 bottom-0"
+      className="fixed right-inline-none bottom-block-none"
     >
-      <ol role="status" aria-live="polite" {...listLook.dataAttrs}>
-        {toasts.map((toast) => (
-          <ToastView
-            key={toast.id}
-            toast={toast}
-            queue={queue}
-            look={itemLook(toast.tone)}
-            messageLook={messageLook}
-            closeLook={closeLook}
-            closeLabel={closeLabel}
-            dwell={dwell}
-          />
-        ))}
-      </ol>
+      {/* The live region is a plain element: a list may not take the status role. */}
+      <div role="status" aria-live="polite">
+        <ol {...listLook.dataAttrs}>
+          {toasts.map((toast) => (
+            <ToastView
+              key={toast.id}
+              toast={toast}
+              queue={queue}
+              look={itemLook(toast.tone)}
+              messageLook={messageLook}
+              closeLook={closeLook}
+              closeLabel={closeLabel}
+              dwell={dwell}
+            />
+          ))}
+        </ol>
+      </div>
     </section>
   );
 }

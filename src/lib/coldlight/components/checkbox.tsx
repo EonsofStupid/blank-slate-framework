@@ -37,7 +37,7 @@ export const checkboxUi = defineUi({
       boxLook={renderForge({ kind: "checkbox", part: "box" })}
       labelLook={renderForge({ kind: "checkbox", part: "label" })}
       descriptionLook={renderForge({ kind: "checkbox", part: "description" })}
-      layout="flex flex-col gap-1"
+      layout="flex flex-col gap-block-tight"
       label={label}
       description={description}
       mark={(state) => (
