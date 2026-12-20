@@ -6,6 +6,7 @@ import { basename, join } from "node:path";
 import { type } from "arktype";
 import { formattedVariables } from "style-dictionary/utils";
 import { HEADER } from "./formats.ts";
+import { containerBelow, LAYOUT_FUNCTIONS, LAYOUT_KEYWORDS } from "./layout.ts";
 import {
   isMotionProperty,
   MOTION_PROPERTY_TYPES,
@@ -37,6 +38,7 @@ export const KEYWORDS = [
   "cover",
   "contain",
   "round",
+  ...LAYOUT_KEYWORDS,
 ] as const;
 
 /** Functions a recipe may call. Every argument is a token reference. */
@@ -58,11 +60,18 @@ export const FUNCTIONS: Record<string, (args: string[]) => string | undefined> =
 };
 
 const Declarations = type({ "[string]": "string" });
-const Block = type({ "base?": Declarations, "states?": { "[string]": Declarations } });
+// A query restyles a part while the nearest container is narrower than a component token.
+const Queries = type({ "[string]": { below: "string", base: Declarations } });
+const Block = type({
+  "base?": Declarations,
+  "states?": { "[string]": Declarations },
+  "queries?": Queries,
+});
 const Part = type({
   "detached?": "boolean",
   "base?": Declarations,
   "states?": { "[string]": Declarations },
+  "queries?": Queries,
   "variants?": { "[string]": { "[string]": Block } },
   // What the part looks like before it has entered and once it is leaving. A transition on the
   // part plays between these and its base.
@@ -83,6 +92,8 @@ interface Token {
   filePath?: string;
   $type?: string;
   type?: string;
+  $value?: unknown;
+  value?: unknown;
   original?: { $value?: unknown };
 }
 interface Dictionary {
@@ -147,6 +158,8 @@ function cssOf(value: string, vars: Map<string, string>): string | undefined {
   if (REFERENCE.test(value)) return reference(value);
   if ((KEYWORDS as readonly string[]).includes(value)) return value;
   const call = CALL.exec(value);
+  const layout = call ? LAYOUT_FUNCTIONS[call[1] ?? ""] : undefined;
+  if (call && layout) return layout(call[2] ?? "", reference);
   const fn = call ? FUNCTIONS[call[1] ?? ""] : undefined;
   if (!call || !fn) return undefined;
   const args = (call[2] ?? "").split(",").map(reference);
@@ -196,6 +209,17 @@ export function componentRulesFormat({
     (token) => token.path.join(".") === reducedPath && tierOf(token.filePath) !== "component",
   );
   const reducedMotion: string[] = [];
+  // A query's rule sits one level deeper, inside its @container block.
+  const nestedAt = (at: string, selector: string, lines: string[]) => {
+    if (lines.length > 0)
+      out.push(
+        `  ${at} {`,
+        `    ${selector} {`,
+        ...lines.map((line) => `  ${line}`),
+        "    }",
+        "  }",
+      );
+  };
 
   for (const { file, recipe } of recipes) {
     const { component } = recipe;
@@ -224,6 +248,23 @@ export function componentRulesFormat({
           problems.add("RF303", at, file);
         return css === undefined ? [] : [`    ${property}: ${css};`];
       });
+    // A container query cannot read a variable, so the token's resolved length is written.
+    const queries = (
+      selector: string,
+      block: { queries?: Record<string, { below: string; base: Record<string, string> }> },
+      path: string,
+      set: ReadonlySet<string>,
+    ) => {
+      for (const [name, query] of Object.entries(block.queries ?? {})) {
+        const where = `${path}.queries.${name}`;
+        if (!NAME.test(name)) problems.add("RF301", where, file);
+        const target = REFERENCE.exec(query.below.trim())?.[1];
+        const token = tokens.find((candidate) => candidate.path.join(".") === target);
+        const at = containerBelow(token?.$value ?? token?.value);
+        if (at === undefined) problems.add("RF300", `${where}.below`, file);
+        else nestedAt(at, selector, declare(query.base, `${where}.base`, set));
+      }
+    };
     const stateOf = (state: string, path: string) => {
       if (!NAME.test(state)) problems.add("RF301", path, file);
       return `[data-${state}]`;
@@ -266,6 +307,7 @@ export function componentRulesFormat({
               variant + stateOf(state, `${where}.states.${state}`),
               declare(declarations, `${where}.states.${state}`, set),
             );
+          queries(variant, block, where, set);
         }
       }
       // Entering: React Aria marks the element while it prepares, and @starting-style covers an
@@ -274,6 +316,8 @@ export function componentRulesFormat({
       rule(`${selector}[data-entering]`, enter);
       rule(`${selector}[data-exiting]`, declare(shape.exit, `${at}.exit`, set));
       if (enter.length > 0) out.push("  @starting-style {", ...nested(selector, enter), "  }");
+      // A part's own queries come last, so a narrow container wins over its base.
+      queries(selector, shape, at, set);
     }
 
     // Less motion: every duration the kind holds is pointed at the reduced-motion token, on the

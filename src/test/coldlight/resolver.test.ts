@@ -92,7 +92,10 @@ describe("resolver: renderForge", () => {
   });
 
   it.each([
-    [{ kind: "nope" as Kind }, /Unknown kind "nope"\. Valid kinds: button, card, color-wheel, /],
+    [
+      { kind: "nope" as Kind },
+      /Unknown kind "nope"\. Valid kinds: button, card, cluster, color-wheel, /,
+    ],
     [
       { kind: "button", preset: "loud" },
       /Unknown preset "loud" for button\. Valid names: neutral, accent\./,

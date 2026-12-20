@@ -1,0 +1,56 @@
+{
+  "cluster": {
+    "gap": {
+      "tight": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.tight}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.tight}"
+        }
+      },
+      "snug": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.snug}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.snug}"
+        }
+      },
+      "base": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.base}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.base}"
+        }
+      },
+      "roomy": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.roomy}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.roomy}"
+        }
+      },
+      "loose": {
+        "inline": {
+          "$type": "dimension",
+          "$value": "{space.inline.loose}"
+        },
+        "block": {
+          "$type": "dimension",
+          "$value": "{space.block.loose}"
+        }
+      }
+    }
+  }
+}

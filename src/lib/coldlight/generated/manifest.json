@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1159,
+  "count": 1241,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -657,6 +657,116 @@
       "source": "tokens/component/card.json",
       "references": [
         "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-base-block",
+      "cssVar": "--cl-cluster-gap-base-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.base.block",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.block.base}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-base-inline",
+      "cssVar": "--cl-cluster-gap-base-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.base.inline",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.inline.base}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-loose-block",
+      "cssVar": "--cl-cluster-gap-loose-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.loose.block",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.block.loose}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-loose-inline",
+      "cssVar": "--cl-cluster-gap-loose-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.loose.inline",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.inline.loose}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-roomy-block",
+      "cssVar": "--cl-cluster-gap-roomy-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.roomy.block",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.block.roomy}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-roomy-inline",
+      "cssVar": "--cl-cluster-gap-roomy-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.roomy.inline",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.inline.roomy}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-snug-block",
+      "cssVar": "--cl-cluster-gap-snug-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.snug.block",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.block.snug}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-snug-inline",
+      "cssVar": "--cl-cluster-gap-snug-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.snug.inline",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.inline.snug}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-tight-block",
+      "cssVar": "--cl-cluster-gap-tight-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.tight.block",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.block.tight}"
+      ]
+    },
+    {
+      "name": "cl-cluster-gap-tight-inline",
+      "cssVar": "--cl-cluster-gap-tight-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "cluster.gap.tight.inline",
+      "source": "tokens/component/cluster.json",
+      "references": [
+        "{space.inline.tight}"
       ]
     },
     {
@@ -4055,6 +4165,60 @@
       "references": []
     },
     {
+      "name": "cl-container-compact",
+      "cssVar": "--cl-container-compact",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "container.compact",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-container-narrow",
+      "cssVar": "--cl-container-narrow",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "container.narrow",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-count-four",
+      "cssVar": "--cl-count-four",
+      "type": "number",
+      "tier": "primitive",
+      "path": "count.four",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-count-one",
+      "cssVar": "--cl-count-one",
+      "type": "number",
+      "tier": "primitive",
+      "path": "count.one",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-count-three",
+      "cssVar": "--cl-count-three",
+      "type": "number",
+      "tier": "primitive",
+      "path": "count.three",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-count-two",
+      "cssVar": "--cl-count-two",
+      "type": "number",
+      "tier": "primitive",
+      "path": "count.two",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
       "name": "cl-depth-blur",
       "cssVar": "--cl-depth-blur",
       "type": "dimension",
@@ -4195,6 +4359,42 @@
       "tier": "primitive",
       "path": "easing.standard",
       "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-fluid-viewport-block-from",
+      "cssVar": "--cl-fluid-viewport-block-from",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "fluid.viewport.block.from",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-fluid-viewport-block-to",
+      "cssVar": "--cl-fluid-viewport-block-to",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "fluid.viewport.block.to",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-fluid-viewport-inline-from",
+      "cssVar": "--cl-fluid-viewport-inline-from",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "fluid.viewport.inline.from",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-fluid-viewport-inline-to",
+      "cssVar": "--cl-fluid-viewport-inline-to",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "fluid.viewport.inline.to",
+      "source": "tokens/scale/fluid/steps.json",
       "references": []
     },
     {
@@ -4361,6 +4561,17 @@
       ]
     },
     {
+      "name": "cl-frame-fold-below",
+      "cssVar": "--cl-frame-fold-below",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.fold-below",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{container.narrow}"
+      ]
+    },
+    {
       "name": "cl-frame-font",
       "cssVar": "--cl-frame-font",
       "type": "fontFamily",
@@ -4412,7 +4623,29 @@
       "path": "frame.main-padding",
       "source": "tokens/component/frame.json",
       "references": [
-        "{size.8}"
+        "{space.inline.loose}"
+      ]
+    },
+    {
+      "name": "cl-frame-overlay-level",
+      "cssVar": "--cl-frame-overlay-level",
+      "type": "number",
+      "tier": "component",
+      "path": "frame.overlay-level",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{level.overlay}"
+      ]
+    },
+    {
+      "name": "cl-frame-overlay-padding",
+      "cssVar": "--cl-frame-overlay-padding",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.overlay-padding",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{space.inline.roomy}"
       ]
     },
     {
@@ -4438,6 +4671,17 @@
       ]
     },
     {
+      "name": "cl-frame-panel-width",
+      "cssVar": "--cl-frame-panel-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.panel-width",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{track.panel}"
+      ]
+    },
+    {
       "name": "cl-frame-rail-padding",
       "cssVar": "--cl-frame-rail-padding",
       "type": "dimension",
@@ -4446,6 +4690,17 @@
       "source": "tokens/component/frame.json",
       "references": [
         "{size.4}"
+      ]
+    },
+    {
+      "name": "cl-frame-rail-width",
+      "cssVar": "--cl-frame-rail-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.rail-width",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{track.rail}"
       ]
     },
     {
@@ -4482,25 +4737,146 @@
       ]
     },
     {
-      "name": "cl-grid-gap",
-      "cssVar": "--cl-grid-gap",
+      "name": "cl-grid-aside-width",
+      "cssVar": "--cl-grid-aside-width",
       "type": "dimension",
       "tier": "component",
-      "path": "grid.gap",
+      "path": "grid.aside-width",
       "source": "tokens/component/grid.json",
       "references": [
-        "{size.6}"
+        "{track.panel}"
       ]
     },
     {
-      "name": "cl-grid-gap-snug",
-      "cssVar": "--cl-grid-gap-snug",
-      "type": "dimension",
+      "name": "cl-grid-count-four",
+      "cssVar": "--cl-grid-count-four",
+      "type": "number",
       "tier": "component",
-      "path": "grid.gap-snug",
+      "path": "grid.count.four",
       "source": "tokens/component/grid.json",
       "references": [
-        "{size.3}"
+        "{count.four}"
+      ]
+    },
+    {
+      "name": "cl-grid-count-three",
+      "cssVar": "--cl-grid-count-three",
+      "type": "number",
+      "tier": "component",
+      "path": "grid.count.three",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{count.three}"
+      ]
+    },
+    {
+      "name": "cl-grid-count-two",
+      "cssVar": "--cl-grid-count-two",
+      "type": "number",
+      "tier": "component",
+      "path": "grid.count.two",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{count.two}"
+      ]
+    },
+    {
+      "name": "cl-grid-figure-width",
+      "cssVar": "--cl-grid-figure-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.figure-width",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{track.item-medium}"
+      ]
+    },
+    {
+      "name": "cl-grid-fold-below",
+      "cssVar": "--cl-grid-fold-below",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.fold-below",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{container.compact}"
+      ]
+    },
+    {
+      "name": "cl-grid-gap-roomy-block",
+      "cssVar": "--cl-grid-gap-roomy-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.gap.roomy.block",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{space.block.roomy}"
+      ]
+    },
+    {
+      "name": "cl-grid-gap-roomy-inline",
+      "cssVar": "--cl-grid-gap-roomy-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.gap.roomy.inline",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{space.inline.roomy}"
+      ]
+    },
+    {
+      "name": "cl-grid-gap-snug-block",
+      "cssVar": "--cl-grid-gap-snug-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.gap.snug.block",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{space.block.snug}"
+      ]
+    },
+    {
+      "name": "cl-grid-gap-snug-inline",
+      "cssVar": "--cl-grid-gap-snug-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.gap.snug.inline",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{space.inline.snug}"
+      ]
+    },
+    {
+      "name": "cl-grid-item-medium",
+      "cssVar": "--cl-grid-item-medium",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.item.medium",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{track.item-medium}"
+      ]
+    },
+    {
+      "name": "cl-grid-item-narrow",
+      "cssVar": "--cl-grid-item-narrow",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.item.narrow",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{track.item-narrow}"
+      ]
+    },
+    {
+      "name": "cl-grid-item-wide",
+      "cssVar": "--cl-grid-item-wide",
+      "type": "dimension",
+      "tier": "component",
+      "path": "grid.item.wide",
+      "source": "tokens/component/grid.json",
+      "references": [
+        "{track.item-wide}"
       ]
     },
     {
@@ -7212,6 +7588,28 @@
       ]
     },
     {
+      "name": "cl-layer-overlay-level",
+      "cssVar": "--cl-layer-overlay-level",
+      "type": "number",
+      "tier": "component",
+      "path": "layer.overlay-level",
+      "source": "tokens/component/layer.json",
+      "references": [
+        "{level.overlay}"
+      ]
+    },
+    {
+      "name": "cl-layer-overlay-padding",
+      "cssVar": "--cl-layer-overlay-padding",
+      "type": "dimension",
+      "tier": "component",
+      "path": "layer.overlay-padding",
+      "source": "tokens/component/layer.json",
+      "references": [
+        "{space.inline.base}"
+      ]
+    },
+    {
       "name": "cl-leading-normal",
       "cssVar": "--cl-leading-normal",
       "type": "number",
@@ -7227,6 +7625,15 @@
       "tier": "primitive",
       "path": "leading.tight",
       "source": "tokens/primitive/type.json",
+      "references": []
+    },
+    {
+      "name": "cl-level-overlay",
+      "cssVar": "--cl-level-overlay",
+      "type": "number",
+      "tier": "primitive",
+      "path": "level.overlay",
+      "source": "tokens/primitive/layout.json",
       "references": []
     },
     {
@@ -10521,6 +10928,260 @@
       "references": []
     },
     {
+      "name": "cl-space-block-base",
+      "cssVar": "--cl-space-block-base",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.base",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-hair",
+      "cssVar": "--cl-space-block-hair",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.hair",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-loose",
+      "cssVar": "--cl-space-block-loose",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.loose",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-none",
+      "cssVar": "--cl-space-block-none",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.none",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-roomy",
+      "cssVar": "--cl-space-block-roomy",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.roomy",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-snug",
+      "cssVar": "--cl-space-block-snug",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.snug",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-tight",
+      "cssVar": "--cl-space-block-tight",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.tight",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-block-vast",
+      "cssVar": "--cl-space-block-vast",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.block.vast",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-base",
+      "cssVar": "--cl-space-inline-base",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.base",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-hair",
+      "cssVar": "--cl-space-inline-hair",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.hair",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-loose",
+      "cssVar": "--cl-space-inline-loose",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.loose",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-none",
+      "cssVar": "--cl-space-inline-none",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.none",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-roomy",
+      "cssVar": "--cl-space-inline-roomy",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.roomy",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-snug",
+      "cssVar": "--cl-space-inline-snug",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.snug",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-tight",
+      "cssVar": "--cl-space-inline-tight",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.tight",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-space-inline-vast",
+      "cssVar": "--cl-space-inline-vast",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "space.inline.vast",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-stack-gap-base-block",
+      "cssVar": "--cl-stack-gap-base-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.base.block",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.block.base}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-base-inline",
+      "cssVar": "--cl-stack-gap-base-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.base.inline",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.inline.base}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-loose-block",
+      "cssVar": "--cl-stack-gap-loose-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.loose.block",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.block.loose}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-loose-inline",
+      "cssVar": "--cl-stack-gap-loose-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.loose.inline",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.inline.loose}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-roomy-block",
+      "cssVar": "--cl-stack-gap-roomy-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.roomy.block",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.block.roomy}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-roomy-inline",
+      "cssVar": "--cl-stack-gap-roomy-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.roomy.inline",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.inline.roomy}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-snug-block",
+      "cssVar": "--cl-stack-gap-snug-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.snug.block",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.block.snug}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-snug-inline",
+      "cssVar": "--cl-stack-gap-snug-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.snug.inline",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.inline.snug}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-tight-block",
+      "cssVar": "--cl-stack-gap-tight-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.tight.block",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.block.tight}"
+      ]
+    },
+    {
+      "name": "cl-stack-gap-tight-inline",
+      "cssVar": "--cl-stack-gap-tight-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "stack.gap.tight.inline",
+      "source": "tokens/component/stack.json",
+      "references": [
+        "{space.inline.tight}"
+      ]
+    },
+    {
       "name": "cl-strength-disabled",
       "cssVar": "--cl-strength-disabled",
       "type": "number",
@@ -11330,6 +11991,114 @@
       ]
     },
     {
+      "name": "cl-text-size-block-body",
+      "cssVar": "--cl-text-size-block-body",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.body",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-block-caption",
+      "cssVar": "--cl-text-size-block-caption",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.caption",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-block-display",
+      "cssVar": "--cl-text-size-block-display",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.display",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-block-headline",
+      "cssVar": "--cl-text-size-block-headline",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.headline",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-block-lead",
+      "cssVar": "--cl-text-size-block-lead",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.lead",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-block-title",
+      "cssVar": "--cl-text-size-block-title",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.block.title",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-body",
+      "cssVar": "--cl-text-size-inline-body",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.body",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-caption",
+      "cssVar": "--cl-text-size-inline-caption",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.caption",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-display",
+      "cssVar": "--cl-text-size-inline-display",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.display",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-headline",
+      "cssVar": "--cl-text-size-inline-headline",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.headline",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-lead",
+      "cssVar": "--cl-text-size-inline-lead",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.lead",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
+      "name": "cl-text-size-inline-title",
+      "cssVar": "--cl-text-size-inline-title",
+      "type": "dimension",
+      "tier": "scale",
+      "path": "text-size.inline.title",
+      "source": "tokens/scale/fluid/steps.json",
+      "references": []
+    },
+    {
       "name": "cl-text-warning",
       "cssVar": "--cl-text-warning",
       "type": "color",
@@ -11339,6 +12108,51 @@
       "references": [
         "{color.amber.800}"
       ]
+    },
+    {
+      "name": "cl-track-item-medium",
+      "cssVar": "--cl-track-item-medium",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "track.item-medium",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-track-item-narrow",
+      "cssVar": "--cl-track-item-narrow",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "track.item-narrow",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-track-item-wide",
+      "cssVar": "--cl-track-item-wide",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "track.item-wide",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-track-panel",
+      "cssVar": "--cl-track-panel",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "track.panel",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-track-rail",
+      "cssVar": "--cl-track-rail",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "track.rail",
+      "source": "tokens/primitive/layout.json",
+      "references": []
     },
     {
       "name": "cl-type-family",

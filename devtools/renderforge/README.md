@@ -1,6 +1,6 @@
 # RenderForge (build side)
 
-Configures Style Dictionary; it does not replace it. Style Dictionary finds and merges the token files, resolves references, transforms and writes. RenderForge registers one parser, one preprocessor and eight formats, and adds the freshness check.
+Configures Style Dictionary; it does not replace it. Style Dictionary finds and merges the token files, resolves references, transforms and writes. RenderForge registers two parsers, one preprocessor, one transform and eight formats, and adds the freshness check.
 
 | Command                | Does                                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -17,6 +17,8 @@ Configures Style Dictionary; it does not replace it. Style Dictionary finds and 
 | `chroma-scale.ts`   | The chroma scale parser and the hue registry format. The colour maths is handed in, not imported |
 | `recipes.ts`        | Recipes: their schema, the component stylesheet format and the resolver's table                  |
 | `motion.ts`         | What a recipe may say about time: transition lists, timed properties, the reduced-motion block   |
+| `layout.ts`         | The layout words and functions a recipe may use, and the container-query condition               |
+| `fluid.ts`          | The fluid scale parser and the `renderforge/fluid-clamp` transform that writes `clamp()`         |
 | `section-styles.ts` | Section styles: their schema, the scoped-block format and the name list for the resolver         |
 | `formats.ts`        | The manifest, token-names and numbers formats; numbers also holds durations and curves           |
 | `run.ts`            | `build`, `check`, SARIF                                                                          |

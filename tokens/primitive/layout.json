@@ -1,0 +1,26 @@
+{
+  "track": {
+    "$type": "dimension",
+    "rail": { "$value": "14rem" },
+    "panel": { "$value": "18rem" },
+    "item-narrow": { "$value": "10rem" },
+    "item-medium": { "$value": "16rem" },
+    "item-wide": { "$value": "22rem" }
+  },
+  "container": {
+    "$type": "dimension",
+    "compact": { "$value": "36rem" },
+    "narrow": { "$value": "48rem" }
+  },
+  "count": {
+    "$type": "number",
+    "one": { "$value": 1 },
+    "two": { "$value": 2 },
+    "three": { "$value": 3 },
+    "four": { "$value": 4 }
+  },
+  "level": {
+    "$type": "number",
+    "overlay": { "$value": 1 }
+  }
+}

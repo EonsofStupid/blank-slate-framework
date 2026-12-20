@@ -167,10 +167,20 @@
       "where": "platform",
       "reason": "Rendered by the framework; nothing imports it directly."
     },
+    "sharp": {
+      "plan": "keep",
+      "where": "devtools/media/",
+      "reason": "Encodes AVIF, WebP and fallback images at build time; pinned exactly because the freshness check hashes its output."
+    },
     "style-dictionary": {
       "plan": "keep",
       "where": "devtools/renderforge/",
       "reason": "Token build; imported only by RenderForge, which the root Style Dictionary config calls."
+    },
+    "svgo": {
+      "plan": "keep",
+      "where": "devtools/media/",
+      "reason": "Optimises the authored icon SVGs at build time; never shipped to the browser or the server."
     },
     "tailwindcss": {
       "plan": "keep",

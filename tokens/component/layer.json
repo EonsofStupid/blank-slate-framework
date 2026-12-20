@@ -1,0 +1,12 @@
+{
+  "layer": {
+    "overlay-padding": {
+      "$type": "dimension",
+      "$value": "{space.inline.base}"
+    },
+    "overlay-level": {
+      "$type": "number",
+      "$value": "{level.overlay}"
+    }
+  }
+}

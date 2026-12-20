@@ -35,6 +35,36 @@ export const RECIPES = {
     "states": [],
     "fallbacks": {}
   },
+  "cluster": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "gap": [
+        "base",
+        "loose",
+        "roomy",
+        "snug",
+        "tight"
+      ],
+      "align": [
+        "baseline",
+        "center",
+        "end",
+        "start",
+        "stretch"
+      ],
+      "justify": [
+        "center",
+        "end",
+        "space-between",
+        "start"
+      ]
+    },
+    "presets": {},
+    "states": [],
+    "fallbacks": {}
+  },
   "color-wheel": {
     "parts": [
       "root",
@@ -51,10 +81,12 @@ export const RECIPES = {
   "frame": {
     "parts": [
       "root",
+      "shell",
       "header",
       "navigation",
       "main",
-      "side"
+      "side",
+      "overlay"
     ],
     "axes": {},
     "presets": {},
@@ -63,12 +95,34 @@ export const RECIPES = {
   },
   "grid": {
     "parts": [
-      "root"
+      "root",
+      "cells",
+      "area"
     ],
     "axes": {
       "density": [
         "roomy",
         "snug"
+      ],
+      "columns": [
+        "four",
+        "three",
+        "two"
+      ],
+      "item": [
+        "medium",
+        "narrow",
+        "wide"
+      ],
+      "template": [
+        "media",
+        "split"
+      ],
+      "place": [
+        "aside",
+        "figure",
+        "lead",
+        "main"
       ]
     },
     "presets": {
@@ -172,6 +226,26 @@ export const RECIPES = {
     "states": [],
     "fallbacks": {}
   },
+  "layer": {
+    "parts": [
+      "root",
+      "content",
+      "overlay"
+    ],
+    "axes": {
+      "anchor": [
+        "bottom-end",
+        "bottom-start",
+        "center",
+        "fill",
+        "top-end",
+        "top-start"
+      ]
+    },
+    "presets": {},
+    "states": [],
+    "fallbacks": {}
+  },
   "link": {
     "parts": [
       "root"
@@ -242,6 +316,40 @@ export const RECIPES = {
       "focused",
       "selected"
     ],
+    "fallbacks": {}
+  },
+  "stack": {
+    "parts": [
+      "root"
+    ],
+    "axes": {
+      "direction": [
+        "block",
+        "inline"
+      ],
+      "gap": [
+        "base",
+        "loose",
+        "roomy",
+        "snug",
+        "tight"
+      ],
+      "align": [
+        "baseline",
+        "center",
+        "end",
+        "start",
+        "stretch"
+      ],
+      "justify": [
+        "center",
+        "end",
+        "space-between",
+        "start"
+      ]
+    },
+    "presets": {},
+    "states": [],
     "fallbacks": {}
   },
   "table": {

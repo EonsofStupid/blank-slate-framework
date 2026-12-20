@@ -1,6 +1,17 @@
 export type { ChromaMaths } from "./chroma-scale.ts";
 export { chromaScale } from "./chroma-scale.ts";
+export type { Fluid, FluidAxis } from "./fluid.ts";
+export {
+  FLUID_AXES,
+  FLUID_EXTENSION,
+  fluidClamp,
+  fluidClampTransform,
+  fluidOf,
+  fluidScaleParser,
+  parseFluidScale,
+} from "./fluid.ts";
 export { HEADER, manifestFormat, numbersFormat, tokenNamesFormat } from "./formats.ts";
+export { containerBelow, LAYOUT_FUNCTIONS, LAYOUT_KEYWORDS } from "./layout.ts";
 export {
   MOTION_PROPERTY_TYPES,
   motionTimings,
