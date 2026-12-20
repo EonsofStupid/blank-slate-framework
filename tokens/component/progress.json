@@ -1,0 +1,60 @@
+{
+  "progress": {
+    "track": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "fill": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "thickness": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{radius.full}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "label-text": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "label-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "amount": {
+      "$type": "number",
+      "$value": "{presence.hidden}"
+    },
+    "basis": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "busy-amount": {
+      "$type": "number",
+      "$value": "{presence.shown}"
+    },
+    "busy-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    }
+  }
+}

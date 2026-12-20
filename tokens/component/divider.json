@@ -1,0 +1,20 @@
+{
+  "divider": {
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "space": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    }
+  }
+}

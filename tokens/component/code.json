@@ -1,0 +1,48 @@
+{
+  "code": {
+    "background": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-field}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{font-family.mono}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    }
+  }
+}

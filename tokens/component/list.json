@@ -1,0 +1,28 @@
+{
+  "list": {
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "indent": {
+      "$type": "dimension",
+      "$value": "{size.5}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    }
+  }
+}

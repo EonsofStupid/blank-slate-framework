@@ -23,6 +23,7 @@ import {
 import type { ClVars, Resolved } from "../resolver";
 import { clStyle } from "./style";
 
+export { PortraitPrimitive, ValuePrimitive } from "./catalog";
 export {
   HIDDEN,
   LAYOUT_SPRING,
@@ -57,7 +58,17 @@ type Tag =
   | "h3"
   | "pre"
   | "ul"
-  | "li";
+  | "ol"
+  | "li"
+  | "hr"
+  | "figure"
+  | "figcaption"
+  | "blockquote"
+  | "kbd"
+  | "code";
+
+/** Roles a plain element may take when its tag alone does not say what it is. */
+export type BoxRole = "status" | "list" | "img" | "separator" | "note" | "region";
 
 /** A plain element with a resolved look. */
 export function Box({
@@ -67,6 +78,14 @@ export function Box({
   layout,
   label,
   title,
+  role,
+  id,
+  labelledBy,
+  hidden,
+  orientation,
+  current,
+  cite,
+  focusable,
   children,
 }: {
   as?: Tag;
@@ -76,6 +95,19 @@ export function Box({
   layout?: string | undefined;
   label?: string | undefined;
   title?: string | undefined;
+  role?: BoxRole | undefined;
+  id?: string | undefined;
+  /** The id of the element whose text names this one. */
+  labelledBy?: string | undefined;
+  /** Hidden from screen readers: decoration, or a stand-in for content still loading. */
+  hidden?: boolean | undefined;
+  orientation?: "horizontal" | "vertical" | undefined;
+  /** Marks the page the element stands for, such as the last step of a breadcrumb. */
+  current?: boolean | undefined;
+  /** Where a quotation comes from, as an address. */
+  cite?: string | undefined;
+  /** Reachable by Tab, for a region that scrolls and must be scrolled by keyboard. */
+  focusable?: boolean | undefined;
   children?: ReactNode;
 }) {
   return (
@@ -85,6 +117,14 @@ export function Box({
       className={layout}
       aria-label={label}
       title={title}
+      role={role}
+      id={id}
+      aria-labelledby={labelledBy}
+      {...(hidden ? { "aria-hidden": true } : {})}
+      aria-orientation={orientation}
+      {...(current ? { "aria-current": "page" as const } : {})}
+      {...(cite ? { cite } : {})}
+      {...(focusable ? { tabIndex: 0 } : {})}
     >
       {children}
     </Element>

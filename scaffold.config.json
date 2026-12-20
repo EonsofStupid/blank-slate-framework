@@ -23,6 +23,44 @@
     ],
     "server": ["{feature}.server.ts"]
   },
+  "kind": {
+    "files": [
+      {
+        "template": "kind/tokens.json.tpl",
+        "to": "tokens/component/{{kind}}.json"
+      },
+      {
+        "template": "kind/recipe.json.tpl",
+        "to": "tokens/recipes/{{kind}}.json"
+      },
+      {
+        "template": "kind/component.tsx.tpl",
+        "to": "src/lib/coldlight/components/{{kind}}.tsx"
+      },
+      {
+        "template": "kind/test.tsx.tpl",
+        "to": "src/test/coldlight/kind/{{kind}}.test.tsx"
+      }
+    ],
+    "index": {
+      "path": "src/lib/coldlight/components/index.ts",
+      "lines": [
+        {
+          "line": "import { {{camel}}Ui } from \"./{{kind}}\";",
+          "run": "^import \\{ [A-Za-z, ]+ \\} from \"\\./"
+        },
+        {
+          "line": "export { {{Pascal}} } from \"./{{kind}}\";",
+          "run": "^export \\{ [A-Za-z, ]+ \\} from \"\\./"
+        },
+        {
+          "line": "  {{camel}}Ui,",
+          "run": "^  [a-zA-Z]+Ui,$"
+        }
+      ]
+    },
+    "after": [["node", "devtools/renderforge/cli.ts", "build"]]
+  },
   "redirects": {
     "roots": ["docs/"],
     "template": "redirect/stub.md.tpl",

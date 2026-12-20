@@ -324,6 +324,20 @@
       "extend": "The folders and attributes checked are the tailwind entry of the style section in fitness.config.json; the refused categories are in devtools/fitness/checks/style.ts."
     },
     {
+      "id": "kind/complete",
+      "version": 1,
+      "source": "fitness",
+      "scope": "every ColdLight kind: tokens/component, tokens/recipes, and the components and patterns that draw kinds",
+      "author": "project",
+      "problem": "A kind is missing one of its files: its component tokens, its recipe, or a component that draws it.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#the-four-files-of-a-kind",
+        "summary": "A kind is whole: tokens/component/<kind>.json, tokens/recipes/<kind>.json and a component built with defineUi that draws it with renderForge({ kind: \"<kind>\" })."
+      },
+      "remediation": "Start a kind with `bun run new kind <name>`, which writes every file. For a kind that already exists, add the file the message names, then run `bun run tokens:build`. To remove a kind, delete all of its files together.",
+      "extend": "A file every kind must have is one more entry in the kinds section of fitness.config.json and one more template in the kind section of scaffold.config.json."
+    },
+    {
       "id": "RF001",
       "version": 1,
       "source": "renderforge",

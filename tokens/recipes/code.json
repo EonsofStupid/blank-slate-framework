@@ -1,0 +1,41 @@
+{
+  "component": "code",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "{code.background}",
+        "color": "{code.text}",
+        "border-radius": "{code.radius}",
+        "font-family": "{code.font}",
+        "font-size": "{code.size}",
+        "padding-inline": "{code.padding-inline}",
+        "outline-style": "none"
+      },
+      "states": {
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{code.focus-width}",
+          "outline-color": "{code.focus}",
+          "outline-offset": "{code.focus-width}"
+        }
+      },
+      "variants": {
+        "standing": {
+          "inline": {},
+          "block": {
+            "base": {
+              "padding": "{code.padding}",
+              "line-height": "{code.leading}",
+              "margin": "{code.flush}"
+            }
+          }
+        }
+      }
+    },
+    "text": {
+      "base": {
+        "font-family": "{code.font}"
+      }
+    }
+  }
+}

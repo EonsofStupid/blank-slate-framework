@@ -1,0 +1,18 @@
+{
+  "component": "figure",
+  "parts": {
+    "root": {
+      "base": {
+        "gap": "{figure.gap}",
+        "margin": "{figure.flush}"
+      }
+    },
+    "caption": {
+      "base": {
+        "color": "{figure.caption}",
+        "font-family": "{figure.font}",
+        "font-size": "{figure.caption-size}"
+      }
+    }
+  }
+}

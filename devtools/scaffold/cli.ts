@@ -1,5 +1,6 @@
-// `node devtools/scaffold/cli.ts gen [--check] [--sarif]` and `... new <domain>/<feature> [--root <path>]`.
-import { generate, scaffoldFeature, toSarif } from "./run.ts";
+// `node devtools/scaffold/cli.ts gen [--check] [--sarif]`, `... new <domain>/<feature> [--root <path>]`
+// and `... new kind <name>`.
+import { generate, newKind, scaffoldFeature, toSarif } from "./run.ts";
 import { ScaffoldError } from "./schema.ts";
 
 const [command, ...args] = process.argv.slice(2);
@@ -26,7 +27,11 @@ function gen() {
 
 try {
   if (command === "gen") gen();
-  else if (command === "new") {
+  else if (command === "new" && args[0] === "kind") {
+    const kind = args[1];
+    if (!kind || args.length > 2) throw new ScaffoldError("Usage: new kind <name>");
+    for (const file of newKind({ cwd, kind })) console.log(`wrote  ${file}`);
+  } else if (command === "new") {
     const rootAt = args.indexOf("--root");
     const root = rootAt >= 0 ? args[rootAt + 1] : undefined;
     // Without --root there is no value to skip, so the first plain argument is the target.
@@ -36,7 +41,10 @@ try {
     if (!target) throw new ScaffoldError("Usage: new <domain>/<feature> [--root <path>]");
     for (const file of scaffoldFeature({ cwd, target, ...(root ? { root } : {}) }))
       console.log(`wrote  ${file}`);
-  } else throw new ScaffoldError("Usage: gen [--check] [--sarif] | new <domain>/<feature>");
+  } else
+    throw new ScaffoldError(
+      "Usage: gen [--check] [--sarif] | new <domain>/<feature> | new kind <name>",
+    );
 } catch (error) {
   if (!(error instanceof ScaffoldError)) throw error;
   console.error(error.message);

@@ -1,0 +1,102 @@
+{
+  "alert": {
+    "background": {
+      "$type": "color",
+      "$value": "{status.info.background}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{status.info.text}"
+    },
+    "line": {
+      "$type": "color",
+      "$value": "{status.info.line}"
+    },
+    "edge": {
+      "$type": "color",
+      "$value": "{status.info.strong}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "edge-width": {
+      "$type": "dimension",
+      "$value": "{stroke.heavy}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "padding": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "title-weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.bold}"
+    },
+    "success": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.success.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.success.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.success.line}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{status.success.strong}"
+      }
+    },
+    "warning": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.warning.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.warning.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.warning.line}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{status.warning.strong}"
+      }
+    },
+    "danger": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.danger.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.danger.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.danger.line}"
+      },
+      "edge": {
+        "$type": "color",
+        "$value": "{status.danger.strong}"
+      }
+    }
+  }
+}

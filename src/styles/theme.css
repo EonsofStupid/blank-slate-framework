@@ -2,6 +2,22 @@
 /* Tailwind's theme: its defaults cleared, each namespace read from a ColdLight token. */
 @theme inline {
   --*: initial;
+  --color-status-info-background: var(--cl-status-info-background);
+  --color-status-info-line: var(--cl-status-info-line);
+  --color-status-info-strong: var(--cl-status-info-strong);
+  --color-status-info-text: var(--cl-status-info-text);
+  --color-status-success-background: var(--cl-status-success-background);
+  --color-status-success-line: var(--cl-status-success-line);
+  --color-status-success-strong: var(--cl-status-success-strong);
+  --color-status-success-text: var(--cl-status-success-text);
+  --color-status-warning-background: var(--cl-status-warning-background);
+  --color-status-warning-line: var(--cl-status-warning-line);
+  --color-status-warning-strong: var(--cl-status-warning-strong);
+  --color-status-warning-text: var(--cl-status-warning-text);
+  --color-status-danger-background: var(--cl-status-danger-background);
+  --color-status-danger-line: var(--cl-status-danger-line);
+  --color-status-danger-strong: var(--cl-status-danger-strong);
+  --color-status-danger-text: var(--cl-status-danger-text);
   --color-depth-color: var(--cl-depth-color);
   --color-material-edge-light: var(--cl-material-edge-light);
   --color-material-edge-dark: var(--cl-material-edge-dark);

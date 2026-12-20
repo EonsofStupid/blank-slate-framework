@@ -38,6 +38,9 @@ export const KEYWORDS = [
   "cover",
   "contain",
   "round",
+  // A list's markers: a bullet, a number.
+  "disc",
+  "decimal",
   ...LAYOUT_KEYWORDS,
 ] as const;
 

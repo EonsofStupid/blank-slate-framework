@@ -1,0 +1,29 @@
+{
+  "component": "skeleton",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({skeleton.background}, {skeleton.strength})",
+        "border-radius": "{skeleton.radius}",
+        "block-size": "{skeleton.line}"
+      },
+      "variants": {
+        "shape": {
+          "line": {},
+          "block": {
+            "base": {
+              "block-size": "{skeleton.block}"
+            }
+          },
+          "round": {
+            "base": {
+              "block-size": "{skeleton.block}",
+              "inline-size": "{skeleton.block}",
+              "border-radius": "{skeleton.round}"
+            }
+          }
+        }
+      }
+    }
+  }
+}

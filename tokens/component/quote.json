@@ -1,0 +1,52 @@
+{
+  "quote": {
+    "line": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.heavy}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "source": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.lg}"
+    },
+    "source-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{font-family.serif}"
+    },
+    "source-font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    }
+  }
+}
