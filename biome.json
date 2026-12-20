@@ -32,6 +32,7 @@
       "!src/lib/coldlight/generated/hues.ts",
       "!src/lib/coldlight/generated/recipes.ts",
       "!src/styles/section-styles.css",
+      "!src/styles/springs.css",
       "!src/lib/coldlight/generated/section-styles.ts",
       "!src/lib/coldlight/generated/icons.ts",
       "!src/lib/coldlight/generated/images.ts",
