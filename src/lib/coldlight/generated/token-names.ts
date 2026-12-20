@@ -448,6 +448,7 @@ export type TokenName =
   | "cl-color-white"
   | "cl-container-compact"
   | "cl-container-narrow"
+  | "cl-container-wide"
   | "cl-count-four"
   | "cl-count-one"
   | "cl-count-three"
@@ -1691,6 +1692,7 @@ export const TOKEN_NAMES = [
   "cl-color-white",
   "cl-container-compact",
   "cl-container-narrow",
+  "cl-container-wide",
   "cl-count-four",
   "cl-count-one",
   "cl-count-three",

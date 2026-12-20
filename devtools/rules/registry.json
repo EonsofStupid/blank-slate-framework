@@ -520,6 +520,20 @@
       "extend": "The required categories and their token groups are the `categories` option in style-dictionary.config.mjs."
     },
     {
+      "id": "RF500",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "style-dictionary.config.mjs (tailwind option) and src/styles/theme.css",
+      "author": "project",
+      "problem": "A mapping from tokens onto Tailwind's theme matches no token, gives two tokens the same Tailwind variable, or marks static a token that is not a rem length.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-tailwind.md#theme",
+        "summary": "Tailwind's theme is written from the tokens: its defaults are cleared and every variable reads one ColdLight token, so every utility class resolves to a token."
+      },
+      "remediation": "Each entry of the tailwind option in style-dictionary.config.mjs must match at least one token, give each Tailwind variable one token only, and mark static only a token whose value is a rem length. Correct the pattern, narrow it with tier or type, or rename the token.",
+      "extend": "A new Tailwind namespace is one entry in the tailwind option of style-dictionary.config.mjs."
+    },
+    {
       "id": "RF900",
       "version": 1,
       "source": "renderforge",

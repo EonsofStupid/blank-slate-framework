@@ -37,5 +37,7 @@ export {
   sectionStyleNamesFormat,
   sectionStylesFormat,
 } from "./section-styles.ts";
+export type { TailwindThemeOptions } from "./tailwind.ts";
+export { TailwindMapping, tailwindTheme, tailwindThemeFormat } from "./tailwind.ts";
 export type { Tier } from "./validate.ts";
 export { findViolations, tierOf, validateTokens } from "./validate.ts";

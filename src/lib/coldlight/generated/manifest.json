@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1241,
+  "count": 1242,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -4179,6 +4179,15 @@
       "type": "dimension",
       "tier": "primitive",
       "path": "container.narrow",
+      "source": "tokens/primitive/layout.json",
+      "references": []
+    },
+    {
+      "name": "cl-container-wide",
+      "cssVar": "--cl-container-wide",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "container.wide",
       "source": "tokens/primitive/layout.json",
       "references": []
     },
