@@ -59,6 +59,18 @@
     "edge-dark": {
       "$type": "color",
       "$value": "{material.edge-dark}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "hidden-strength": {
+      "$type": "number",
+      "$value": "{motion.hidden.strength}"
     }
   }
 }

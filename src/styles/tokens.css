@@ -642,6 +642,7 @@
   --cl-bounce-lively: 0.4;
   --cl-presence-hidden: 0;
   --cl-presence-shrunk: 0.96;
+  --cl-presence-pressed: 0.97;
   --cl-size-1: 0.25rem;
   --cl-size-2: 0.5rem;
   --cl-size-3: 0.75rem;
@@ -863,6 +864,7 @@
   --cl-motion-emphasis-easing: var(--cl-easing-overshoot);
   --cl-motion-press-duration: var(--cl-duration-brisk);
   --cl-motion-press-easing: var(--cl-easing-standard);
+  --cl-motion-press-scale: var(--cl-presence-pressed);
   --cl-motion-hover-duration: var(--cl-duration-fast);
   --cl-motion-hover-easing: var(--cl-easing-standard);
   --cl-motion-focus-duration: var(--cl-duration-fast);

@@ -21,7 +21,10 @@
         "padding-inline": "{text-field.padding-inline}",
         "padding-block": "{text-field.padding-block}",
         "outline-style": "none",
-        "box-shadow": "depth({text-field.edge}, {text-field.edge-light}, {text-field.edge-dark}, {text-field.shadow-x}, {text-field.shadow-y}, {text-field.shadow-blur}, {text-field.shadow-color})"
+        "box-shadow": "depth({text-field.edge}, {text-field.edge-light}, {text-field.edge-dark}, {text-field.shadow-x}, {text-field.shadow-y}, {text-field.shadow-blur}, {text-field.shadow-color})",
+        "transition-property": "background-color, border-color, outline-color, box-shadow",
+        "transition-duration": "{text-field.motion-duration}",
+        "transition-timing-function": "{text-field.motion-easing}"
       },
       "states": {
         "focused": {

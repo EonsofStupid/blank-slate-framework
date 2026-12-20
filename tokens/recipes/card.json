@@ -11,7 +11,13 @@
         "border-radius": "{card.radius}",
         "padding": "{card.padding}",
         "font-family": "{card.font}",
-        "box-shadow": "depth({card.edge}, {card.edge-light}, {card.edge-dark}, {card.shadow-x}, {card.shadow-y}, {card.shadow-blur}, {card.shadow-color})"
+        "box-shadow": "depth({card.edge}, {card.edge-light}, {card.edge-dark}, {card.shadow-x}, {card.shadow-y}, {card.shadow-blur}, {card.shadow-color})",
+        "transition-property": "background-color, border-color, box-shadow, opacity",
+        "transition-duration": "{card.motion-duration}",
+        "transition-timing-function": "{card.motion-easing}"
+      },
+      "enter": {
+        "opacity": "{card.hidden-strength}"
       }
     }
   }

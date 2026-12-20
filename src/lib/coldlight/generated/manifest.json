@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1117,
+  "count": 1139,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -297,6 +297,28 @@
       ]
     },
     {
+      "name": "cl-button-motion-duration",
+      "cssVar": "--cl-button-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "button.motion-duration",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.hover.duration}"
+      ]
+    },
+    {
+      "name": "cl-button-motion-easing",
+      "cssVar": "--cl-button-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "button.motion-easing",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.hover.easing}"
+      ]
+    },
+    {
       "name": "cl-button-padding-block",
       "cssVar": "--cl-button-padding-block",
       "type": "dimension",
@@ -316,6 +338,39 @@
       "source": "tokens/component/button.json",
       "references": [
         "{size.5}"
+      ]
+    },
+    {
+      "name": "cl-button-press-duration",
+      "cssVar": "--cl-button-press-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "button.press-duration",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.duration}"
+      ]
+    },
+    {
+      "name": "cl-button-press-easing",
+      "cssVar": "--cl-button-press-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "button.press-easing",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.easing}"
+      ]
+    },
+    {
+      "name": "cl-button-press-scale",
+      "cssVar": "--cl-button-press-scale",
+      "type": "number",
+      "tier": "component",
+      "path": "button.press-scale",
+      "source": "tokens/component/button.json",
+      "references": [
+        "{motion.press.scale}"
       ]
     },
     {
@@ -462,6 +517,17 @@
       ]
     },
     {
+      "name": "cl-card-hidden-strength",
+      "cssVar": "--cl-card-hidden-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "card.hidden-strength",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.hidden.strength}"
+      ]
+    },
+    {
       "name": "cl-card-line",
       "cssVar": "--cl-card-line",
       "type": "color",
@@ -492,6 +558,28 @@
       "source": "tokens/component/card.json",
       "references": [
         "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-card-motion-duration",
+      "cssVar": "--cl-card-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "card.motion-duration",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.enter.duration}"
+      ]
+    },
+    {
+      "name": "cl-card-motion-easing",
+      "cssVar": "--cl-card-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "card.motion-easing",
+      "source": "tokens/component/card.json",
+      "references": [
+        "{motion.enter.easing}"
       ]
     },
     {
@@ -7076,6 +7164,28 @@
       ]
     },
     {
+      "name": "cl-link-motion-duration",
+      "cssVar": "--cl-link-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "link.motion-duration",
+      "source": "tokens/component/link.json",
+      "references": [
+        "{motion.hover.duration}"
+      ]
+    },
+    {
+      "name": "cl-link-motion-easing",
+      "cssVar": "--cl-link-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "link.motion-easing",
+      "source": "tokens/component/link.json",
+      "references": [
+        "{motion.hover.easing}"
+      ]
+    },
+    {
       "name": "cl-link-padding-block",
       "cssVar": "--cl-link-padding-block",
       "type": "dimension",
@@ -7366,6 +7476,17 @@
       "source": "tokens/semantic/motion.json",
       "references": [
         "{easing.standard}"
+      ]
+    },
+    {
+      "name": "cl-motion-press-scale",
+      "cssVar": "--cl-motion-press-scale",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.press.scale",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.pressed}"
       ]
     },
     {
@@ -9352,6 +9473,15 @@
       "references": []
     },
     {
+      "name": "cl-presence-pressed",
+      "cssVar": "--cl-presence-pressed",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.pressed",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
       "name": "cl-presence-shrunk",
       "cssVar": "--cl-presence-shrunk",
       "type": "number",
@@ -9789,6 +9919,28 @@
       ]
     },
     {
+      "name": "cl-select-motion-duration",
+      "cssVar": "--cl-select-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.motion-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.focus.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-motion-easing",
+      "cssVar": "--cl-select-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.motion-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.focus.easing}"
+      ]
+    },
+    {
       "name": "cl-select-padding-block",
       "cssVar": "--cl-select-padding-block",
       "type": "dimension",
@@ -9822,6 +9974,50 @@
       ]
     },
     {
+      "name": "cl-select-popover-enter-duration",
+      "cssVar": "--cl-select-popover-enter-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.popover-enter-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.enter.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-enter-easing",
+      "cssVar": "--cl-select-popover-enter-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.popover-enter-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.enter.easing}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-exit-duration",
+      "cssVar": "--cl-select-popover-exit-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "select.popover-exit-duration",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.exit.duration}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-exit-easing",
+      "cssVar": "--cl-select-popover-exit-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "select.popover-exit-easing",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.exit.easing}"
+      ]
+    },
+    {
       "name": "cl-select-popover-font",
       "cssVar": "--cl-select-popover-font",
       "type": "fontFamily",
@@ -9830,6 +10026,28 @@
       "source": "tokens/component/select.json",
       "references": [
         "{type.family}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-hidden-scale",
+      "cssVar": "--cl-select-popover-hidden-scale",
+      "type": "number",
+      "tier": "component",
+      "path": "select.popover-hidden-scale",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.hidden.scale}"
+      ]
+    },
+    {
+      "name": "cl-select-popover-hidden-strength",
+      "cssVar": "--cl-select-popover-hidden-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "select.popover-hidden-strength",
+      "source": "tokens/component/select.json",
+      "references": [
+        "{motion.hidden.strength}"
       ]
     },
     {
@@ -10745,6 +10963,28 @@
       "source": "tokens/component/text-field.json",
       "references": [
         "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-text-field-motion-duration",
+      "cssVar": "--cl-text-field-motion-duration",
+      "type": "duration",
+      "tier": "component",
+      "path": "text-field.motion-duration",
+      "source": "tokens/component/text-field.json",
+      "references": [
+        "{motion.focus.duration}"
+      ]
+    },
+    {
+      "name": "cl-text-field-motion-easing",
+      "cssVar": "--cl-text-field-motion-easing",
+      "type": "cubicBezier",
+      "tier": "component",
+      "path": "text-field.motion-easing",
+      "source": "tokens/component/text-field.json",
+      "references": [
+        "{motion.focus.easing}"
       ]
     },
     {

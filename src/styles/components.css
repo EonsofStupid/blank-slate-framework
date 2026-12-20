@@ -23,6 +23,11 @@
     --cl-button-edge: var(--cl-material-edge);
     --cl-button-edge-light: var(--cl-material-edge-light);
     --cl-button-edge-dark: var(--cl-material-edge-dark);
+    --cl-button-motion-duration: var(--cl-motion-hover-duration);
+    --cl-button-motion-easing: var(--cl-motion-hover-easing);
+    --cl-button-press-duration: var(--cl-motion-press-duration);
+    --cl-button-press-easing: var(--cl-motion-press-easing);
+    --cl-button-press-scale: var(--cl-motion-press-scale);
     --cl-button-accent-background: var(--cl-accent-base);
     --cl-button-accent-background-hover: var(--cl-accent-hover);
     --cl-button-accent-background-pressed: var(--cl-accent-pressed);
@@ -44,12 +49,18 @@
     cursor: pointer;
     outline-style: none;
     box-shadow: inset var(--cl-button-edge) var(--cl-button-edge) 0 0 var(--cl-button-edge-light), inset calc(var(--cl-button-edge) * -1) calc(var(--cl-button-edge) * -1) 0 0 var(--cl-button-edge-dark), var(--cl-button-shadow-x) var(--cl-button-shadow-y) var(--cl-button-shadow-blur) var(--cl-button-shadow-color);
+    transition-property: background-color, color, border-color, box-shadow, opacity, scale;
+    transition-duration: var(--cl-button-motion-duration);
+    transition-timing-function: var(--cl-button-motion-easing);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-hovered] {
     background-color: color-mix(in oklch, var(--cl-button-background-hover) calc(var(--cl-button-material-strength) * 100%), transparent);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-pressed] {
     background-color: color-mix(in oklch, var(--cl-button-background-pressed) calc(var(--cl-button-material-strength) * 100%), transparent);
+    scale: var(--cl-button-press-scale);
+    transition-duration: var(--cl-button-press-duration);
+    transition-timing-function: var(--cl-button-press-easing);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-focus-visible] {
     outline-style: solid;
@@ -89,6 +100,9 @@
     --cl-card-edge: var(--cl-material-edge);
     --cl-card-edge-light: var(--cl-material-edge-light);
     --cl-card-edge-dark: var(--cl-material-edge-dark);
+    --cl-card-motion-duration: var(--cl-motion-enter-duration);
+    --cl-card-motion-easing: var(--cl-motion-enter-easing);
+    --cl-card-hidden-strength: var(--cl-motion-hidden-strength);
   }
   [data-cl-component="card"]:not([data-cl-part]) {
     background-color: color-mix(in oklch, var(--cl-card-background) calc(var(--cl-card-material-strength) * 100%), transparent);
@@ -100,6 +114,17 @@
     padding: var(--cl-card-padding);
     font-family: var(--cl-card-font);
     box-shadow: inset var(--cl-card-edge) var(--cl-card-edge) 0 0 var(--cl-card-edge-light), inset calc(var(--cl-card-edge) * -1) calc(var(--cl-card-edge) * -1) 0 0 var(--cl-card-edge-dark), var(--cl-card-shadow-x) var(--cl-card-shadow-y) var(--cl-card-shadow-blur) var(--cl-card-shadow-color);
+    transition-property: background-color, border-color, box-shadow, opacity;
+    transition-duration: var(--cl-card-motion-duration);
+    transition-timing-function: var(--cl-card-motion-easing);
+  }
+  [data-cl-component="card"]:not([data-cl-part])[data-entering] {
+    opacity: var(--cl-card-hidden-strength);
+  }
+  @starting-style {
+    [data-cl-component="card"]:not([data-cl-part]) {
+      opacity: var(--cl-card-hidden-strength);
+    }
   }
   [data-cl-component="color-wheel"]:not([data-cl-part]) {
     --cl-color-wheel-outer-radius: var(--cl-measure-wheel-outer);
@@ -253,6 +278,8 @@
     --cl-link-weight: var(--cl-type-weight-control);
     --cl-link-radius: var(--cl-shape-corner-field);
     --cl-link-current-background: var(--cl-surface-sunken);
+    --cl-link-motion-duration: var(--cl-motion-hover-duration);
+    --cl-link-motion-easing: var(--cl-motion-hover-easing);
     --cl-link-line: var(--cl-accent-base);
     --cl-link-focus: var(--cl-focus-color);
   }
@@ -265,6 +292,9 @@
     border-block-end-color: var(--cl-link-line);
     cursor: pointer;
     outline-style: none;
+    transition-property: color, background-color, border-block-end-color;
+    transition-duration: var(--cl-link-motion-duration);
+    transition-timing-function: var(--cl-link-motion-easing);
   }
   [data-cl-component="link"]:not([data-cl-part])[data-hovered] {
     color: var(--cl-link-hover);
@@ -368,6 +398,14 @@
     --cl-select-edge: var(--cl-material-edge);
     --cl-select-edge-light: var(--cl-material-edge-light);
     --cl-select-edge-dark: var(--cl-material-edge-dark);
+    --cl-select-motion-duration: var(--cl-motion-focus-duration);
+    --cl-select-motion-easing: var(--cl-motion-focus-easing);
+    --cl-select-popover-enter-duration: var(--cl-motion-enter-duration);
+    --cl-select-popover-enter-easing: var(--cl-motion-enter-easing);
+    --cl-select-popover-exit-duration: var(--cl-motion-exit-duration);
+    --cl-select-popover-exit-easing: var(--cl-motion-exit-easing);
+    --cl-select-popover-hidden-strength: var(--cl-motion-hidden-strength);
+    --cl-select-popover-hidden-scale: var(--cl-motion-hidden-scale);
     --cl-select-focus: var(--cl-focus-color);
   }
   [data-cl-component="select"][data-cl-part="label"] {
@@ -388,6 +426,9 @@
     outline-style: none;
     cursor: pointer;
     box-shadow: inset var(--cl-select-edge) var(--cl-select-edge) 0 0 var(--cl-select-edge-light), inset calc(var(--cl-select-edge) * -1) calc(var(--cl-select-edge) * -1) 0 0 var(--cl-select-edge-dark), var(--cl-select-shadow-x) var(--cl-select-shadow-y) var(--cl-select-shadow-blur) var(--cl-select-shadow-color);
+    transition-property: background-color, border-color, outline-color, box-shadow;
+    transition-duration: var(--cl-select-motion-duration);
+    transition-timing-function: var(--cl-select-motion-easing);
   }
   [data-cl-component="select"][data-cl-part="control"][data-focused] {
     border-color: var(--cl-select-focus);
@@ -409,6 +450,25 @@
     backdrop-filter: blur(var(--cl-select-material-blur));
     box-shadow: inset var(--cl-select-edge) var(--cl-select-edge) 0 0 var(--cl-select-edge-light), inset calc(var(--cl-select-edge) * -1) calc(var(--cl-select-edge) * -1) 0 0 var(--cl-select-edge-dark), var(--cl-select-shadow-x) var(--cl-select-shadow-y) var(--cl-select-shadow-blur) var(--cl-select-shadow-color);
     font-family: var(--cl-select-popover-font);
+    transition-property: opacity, scale;
+    transition-duration: var(--cl-select-popover-enter-duration);
+    transition-timing-function: var(--cl-select-popover-enter-easing);
+  }
+  [data-cl-component="select"][data-cl-part="popover"][data-entering] {
+    opacity: var(--cl-select-popover-hidden-strength);
+    scale: var(--cl-select-popover-hidden-scale);
+  }
+  [data-cl-component="select"][data-cl-part="popover"][data-exiting] {
+    opacity: var(--cl-select-popover-hidden-strength);
+    scale: var(--cl-select-popover-hidden-scale);
+    transition-duration: var(--cl-select-popover-exit-duration);
+    transition-timing-function: var(--cl-select-popover-exit-easing);
+  }
+  @starting-style {
+    [data-cl-component="select"][data-cl-part="popover"] {
+      opacity: var(--cl-select-popover-hidden-strength);
+      scale: var(--cl-select-popover-hidden-scale);
+    }
   }
   [data-cl-component="select"][data-cl-part="item"] {
     padding-inline: var(--cl-select-padding-inline);
@@ -416,6 +476,9 @@
     border-radius: var(--cl-select-radius);
     cursor: pointer;
     outline-style: none;
+    transition-property: background-color;
+    transition-duration: var(--cl-select-motion-duration);
+    transition-timing-function: var(--cl-select-motion-easing);
   }
   [data-cl-component="select"][data-cl-part="item"][data-focused] {
     background-color: var(--cl-select-item-background-focus);
@@ -566,6 +629,8 @@
     --cl-text-field-edge: var(--cl-material-edge);
     --cl-text-field-edge-light: var(--cl-material-edge-light);
     --cl-text-field-edge-dark: var(--cl-material-edge-dark);
+    --cl-text-field-motion-duration: var(--cl-motion-focus-duration);
+    --cl-text-field-motion-easing: var(--cl-motion-focus-easing);
     --cl-text-field-focus: var(--cl-focus-color);
   }
   [data-cl-component="text-field"][data-cl-part="label"] {
@@ -585,6 +650,9 @@
     padding-block: var(--cl-text-field-padding-block);
     outline-style: none;
     box-shadow: inset var(--cl-text-field-edge) var(--cl-text-field-edge) 0 0 var(--cl-text-field-edge-light), inset calc(var(--cl-text-field-edge) * -1) calc(var(--cl-text-field-edge) * -1) 0 0 var(--cl-text-field-edge-dark), var(--cl-text-field-shadow-x) var(--cl-text-field-shadow-y) var(--cl-text-field-shadow-blur) var(--cl-text-field-shadow-color);
+    transition-property: background-color, border-color, outline-color, box-shadow;
+    transition-duration: var(--cl-text-field-motion-duration);
+    transition-timing-function: var(--cl-text-field-motion-easing);
   }
   [data-cl-component="text-field"][data-cl-part="control"][data-focused] {
     border-color: var(--cl-text-field-focus);
@@ -593,5 +661,27 @@
     outline-style: solid;
     outline-width: var(--cl-text-field-focus-width);
     outline-color: var(--cl-text-field-focus);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    [data-cl-component="button"]:not([data-cl-part]) {
+      --cl-button-motion-duration: var(--cl-motion-reduced-duration);
+      --cl-button-press-duration: var(--cl-motion-reduced-duration);
+    }
+    [data-cl-component="card"]:not([data-cl-part]) {
+      --cl-card-motion-duration: var(--cl-motion-reduced-duration);
+    }
+    [data-cl-component="link"]:not([data-cl-part]) {
+      --cl-link-motion-duration: var(--cl-motion-reduced-duration);
+    }
+    [data-cl-component="select"]:not([data-cl-part]),
+    [data-cl-component="select"][data-cl-part="popover"],
+    [data-cl-component="select"][data-cl-part="item"] {
+      --cl-select-motion-duration: var(--cl-motion-reduced-duration);
+      --cl-select-popover-enter-duration: var(--cl-motion-reduced-duration);
+      --cl-select-popover-exit-duration: var(--cl-motion-reduced-duration);
+    }
+    [data-cl-component="text-field"]:not([data-cl-part]) {
+      --cl-text-field-motion-duration: var(--cl-motion-reduced-duration);
+    }
   }
 }

@@ -1,6 +1,12 @@
 export type { ChromaMaths } from "./chroma-scale.ts";
 export { chromaScale } from "./chroma-scale.ts";
 export { HEADER, manifestFormat, numbersFormat, tokenNamesFormat } from "./formats.ts";
+export {
+  MOTION_PROPERTY_TYPES,
+  motionTimings,
+  REDUCED_MOTION_TOKEN,
+  TRANSITION_PROPERTY,
+} from "./motion.ts";
 export type { LoadedRecipe } from "./recipes.ts";
 export {
   componentRulesFormat,

@@ -42,6 +42,14 @@ export const RULES = {
     name: "recipe-shape",
     fix: "A recipe is { component, presets?, parts: { root, ... } }; a part holds base, states and variants; the file is named after its component and every preset names a variant that exists.",
   },
+  RF302: {
+    name: "recipe-transition-property-is-set",
+    fix: "List in transition-property only properties this part sets in its base, a state, a variant, enter or exit, separated by commas and each named once. Set the missing property in the recipe or take its name out of the list.",
+  },
+  RF303: {
+    name: "recipe-motion-token-typed",
+    fix: "Point transition-duration and transition-delay at a component token whose $type is duration, and transition-timing-function at one whose $type is cubicBezier. A kind that holds a duration token also needs the semantic token motion.reduced.duration, which its durations are pointed at under reduced motion.",
+  },
   RF400: {
     name: "section-style-value-is-reference",
     fix: "Point the token at another token of the same type, as {group.name}, and put any new raw value in tokens/primitive/. A section style never holds a number or a color, and never points a token at itself or at a token built on it.",

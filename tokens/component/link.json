@@ -43,6 +43,14 @@
     "current-background": {
       "$type": "color",
       "$value": "{surface.sunken}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
     }
   }
 }

@@ -109,6 +109,26 @@
     "edge-dark": {
       "$type": "color",
       "$value": "{material.edge-dark}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
+    },
+    "press-duration": {
+      "$type": "duration",
+      "$value": "{motion.press.duration}"
+    },
+    "press-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.press.easing}"
+    },
+    "press-scale": {
+      "$type": "number",
+      "$value": "{motion.press.scale}"
     }
   }
 }

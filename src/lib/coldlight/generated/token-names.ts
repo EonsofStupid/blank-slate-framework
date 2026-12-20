@@ -28,8 +28,13 @@ export type TokenName =
   | "cl-button-line"
   | "cl-button-line-width"
   | "cl-button-material-strength"
+  | "cl-button-motion-duration"
+  | "cl-button-motion-easing"
   | "cl-button-padding-block"
   | "cl-button-padding-inline"
+  | "cl-button-press-duration"
+  | "cl-button-press-easing"
+  | "cl-button-press-scale"
   | "cl-button-radius"
   | "cl-button-shadow-blur"
   | "cl-button-shadow-color"
@@ -43,9 +48,12 @@ export type TokenName =
   | "cl-card-edge-dark"
   | "cl-card-edge-light"
   | "cl-card-font"
+  | "cl-card-hidden-strength"
   | "cl-card-line"
   | "cl-card-line-width"
   | "cl-card-material-strength"
+  | "cl-card-motion-duration"
+  | "cl-card-motion-easing"
   | "cl-card-padding"
   | "cl-card-radius"
   | "cl-card-shadow-blur"
@@ -761,6 +769,8 @@ export type TokenName =
   | "cl-link-hover"
   | "cl-link-line"
   | "cl-link-line-width"
+  | "cl-link-motion-duration"
+  | "cl-link-motion-easing"
   | "cl-link-padding-block"
   | "cl-link-padding-inline"
   | "cl-link-radius"
@@ -788,6 +798,7 @@ export type TokenName =
   | "cl-motion-layout-duration"
   | "cl-motion-press-duration"
   | "cl-motion-press-easing"
+  | "cl-motion-press-scale"
   | "cl-motion-reduced-duration"
   | "cl-motion-spring-bounce"
   | "cl-motion-spring-duration"
@@ -969,6 +980,7 @@ export type TokenName =
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
   | "cl-presence-hidden"
+  | "cl-presence-pressed"
   | "cl-presence-shrunk"
   | "cl-radius-full"
   | "cl-radius-lg"
@@ -1010,10 +1022,18 @@ export type TokenName =
   | "cl-select-line-width"
   | "cl-select-material-blur"
   | "cl-select-material-strength"
+  | "cl-select-motion-duration"
+  | "cl-select-motion-easing"
   | "cl-select-padding-block"
   | "cl-select-padding-inline"
   | "cl-select-popover-background"
+  | "cl-select-popover-enter-duration"
+  | "cl-select-popover-enter-easing"
+  | "cl-select-popover-exit-duration"
+  | "cl-select-popover-exit-easing"
   | "cl-select-popover-font"
+  | "cl-select-popover-hidden-scale"
+  | "cl-select-popover-hidden-strength"
   | "cl-select-popover-padding"
   | "cl-select-popover-radius"
   | "cl-select-radius"
@@ -1101,6 +1121,8 @@ export type TokenName =
   | "cl-text-field-line"
   | "cl-text-field-line-width"
   | "cl-text-field-material-strength"
+  | "cl-text-field-motion-duration"
+  | "cl-text-field-motion-easing"
   | "cl-text-field-padding-block"
   | "cl-text-field-padding-inline"
   | "cl-text-field-radius"
@@ -1147,8 +1169,13 @@ export const TOKEN_NAMES = [
   "cl-button-line",
   "cl-button-line-width",
   "cl-button-material-strength",
+  "cl-button-motion-duration",
+  "cl-button-motion-easing",
   "cl-button-padding-block",
   "cl-button-padding-inline",
+  "cl-button-press-duration",
+  "cl-button-press-easing",
+  "cl-button-press-scale",
   "cl-button-radius",
   "cl-button-shadow-blur",
   "cl-button-shadow-color",
@@ -1162,9 +1189,12 @@ export const TOKEN_NAMES = [
   "cl-card-edge-dark",
   "cl-card-edge-light",
   "cl-card-font",
+  "cl-card-hidden-strength",
   "cl-card-line",
   "cl-card-line-width",
   "cl-card-material-strength",
+  "cl-card-motion-duration",
+  "cl-card-motion-easing",
   "cl-card-padding",
   "cl-card-radius",
   "cl-card-shadow-blur",
@@ -1880,6 +1910,8 @@ export const TOKEN_NAMES = [
   "cl-link-hover",
   "cl-link-line",
   "cl-link-line-width",
+  "cl-link-motion-duration",
+  "cl-link-motion-easing",
   "cl-link-padding-block",
   "cl-link-padding-inline",
   "cl-link-radius",
@@ -1907,6 +1939,7 @@ export const TOKEN_NAMES = [
   "cl-motion-layout-duration",
   "cl-motion-press-duration",
   "cl-motion-press-easing",
+  "cl-motion-press-scale",
   "cl-motion-reduced-duration",
   "cl-motion-spring-bounce",
   "cl-motion-spring-duration",
@@ -2088,6 +2121,7 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
   "cl-presence-hidden",
+  "cl-presence-pressed",
   "cl-presence-shrunk",
   "cl-radius-full",
   "cl-radius-lg",
@@ -2129,10 +2163,18 @@ export const TOKEN_NAMES = [
   "cl-select-line-width",
   "cl-select-material-blur",
   "cl-select-material-strength",
+  "cl-select-motion-duration",
+  "cl-select-motion-easing",
   "cl-select-padding-block",
   "cl-select-padding-inline",
   "cl-select-popover-background",
+  "cl-select-popover-enter-duration",
+  "cl-select-popover-enter-easing",
+  "cl-select-popover-exit-duration",
+  "cl-select-popover-exit-easing",
   "cl-select-popover-font",
+  "cl-select-popover-hidden-scale",
+  "cl-select-popover-hidden-strength",
   "cl-select-popover-padding",
   "cl-select-popover-radius",
   "cl-select-radius",
@@ -2220,6 +2262,8 @@ export const TOKEN_NAMES = [
   "cl-text-field-line",
   "cl-text-field-line-width",
   "cl-text-field-material-strength",
+  "cl-text-field-motion-duration",
+  "cl-text-field-motion-easing",
   "cl-text-field-padding-block",
   "cl-text-field-padding-inline",
   "cl-text-field-radius",

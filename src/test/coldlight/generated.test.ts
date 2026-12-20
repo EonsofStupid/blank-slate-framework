@@ -111,6 +111,11 @@ describe("generated: the component stylesheet", () => {
     const selfVar = /var\(--cl-[a-z0-9-]+\)/g;
     for (const line of declarations) {
       const value = line.slice(line.indexOf(":") + 1, -1).trim();
+      // A transition lists the properties it animates: names only, never a value.
+      if (line.trim().startsWith("transition-property:")) {
+        for (const name of value.split(", ")) expect(name, line).toMatch(/^[a-z]+(-[a-z]+)*$/);
+        continue;
+      }
       const rest = value
         .replace(selfVar, "")
         .replace(/color-mix\(in oklch, {2}calc\( \* 100%\), transparent\)/, "")
