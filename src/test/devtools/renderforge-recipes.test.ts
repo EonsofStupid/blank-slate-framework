@@ -444,8 +444,10 @@ const withMotion = (files: Record<string, Json>) => {
     },
   };
   const card = (files[CARD] as { card: Json }).card;
-  card.time = { $type: "duration", $value: "{motion.enter.duration}" };
-  card.curve = { $type: "cubicBezier", $value: "{motion.enter.easing}" };
+  Object.assign(card, {
+    time: { $type: "duration", $value: "{motion.enter.duration}" },
+    curve: { $type: "cubicBezier", $value: "{motion.enter.easing}" },
+  });
   const recipe = recipeOf(files);
   const root = recipe.parts.root as Part & { enter?: Json; exit?: Json };
   Object.assign(root.base, {
@@ -559,7 +561,8 @@ describe("renderforge recipes: motion", () => {
   it("RF303: a kind that holds a duration with no reduced-motion token fails", () => {
     const p = project((files) => {
       withMotion(files);
-      delete ((files["tokens/semantic/motion.json"] as { motion: Json }).motion as Json).reduced;
+      const semantic = files["tokens/semantic/motion.json"] as { motion: { reduced?: Json } };
+      delete semantic.motion.reduced;
     });
     expect(p.cli("build").status).toBe(1);
     expect(p.sarif()).toContain(

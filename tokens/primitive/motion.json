@@ -60,6 +60,9 @@
     },
     "pressed": {
       "$value": 0.97
+    },
+    "shown": {
+      "$value": 1
     }
   }
 }

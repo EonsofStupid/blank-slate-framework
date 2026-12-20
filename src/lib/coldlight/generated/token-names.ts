@@ -800,6 +800,7 @@ export type TokenName =
   | "cl-motion-press-easing"
   | "cl-motion-press-scale"
   | "cl-motion-reduced-duration"
+  | "cl-motion-shown-strength"
   | "cl-motion-spring-bounce"
   | "cl-motion-spring-duration"
   | "cl-offset-lg"
@@ -981,6 +982,7 @@ export type TokenName =
   | "cl-palette-violet-text-on-accent"
   | "cl-presence-hidden"
   | "cl-presence-pressed"
+  | "cl-presence-shown"
   | "cl-presence-shrunk"
   | "cl-radius-full"
   | "cl-radius-lg"
@@ -1941,6 +1943,7 @@ export const TOKEN_NAMES = [
   "cl-motion-press-easing",
   "cl-motion-press-scale",
   "cl-motion-reduced-duration",
+  "cl-motion-shown-strength",
   "cl-motion-spring-bounce",
   "cl-motion-spring-duration",
   "cl-offset-lg",
@@ -2122,6 +2125,7 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-text-on-accent",
   "cl-presence-hidden",
   "cl-presence-pressed",
+  "cl-presence-shown",
   "cl-presence-shrunk",
   "cl-radius-full",
   "cl-radius-lg",

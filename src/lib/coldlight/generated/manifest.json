@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1139,
+  "count": 1141,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -7501,6 +7501,17 @@
       ]
     },
     {
+      "name": "cl-motion-shown-strength",
+      "cssVar": "--cl-motion-shown-strength",
+      "type": "number",
+      "tier": "semantic",
+      "path": "motion.shown.strength",
+      "source": "tokens/semantic/motion.json",
+      "references": [
+        "{presence.shown}"
+      ]
+    },
+    {
       "name": "cl-motion-spring-bounce",
       "cssVar": "--cl-motion-spring-bounce",
       "type": "number",
@@ -9478,6 +9489,15 @@
       "type": "number",
       "tier": "primitive",
       "path": "presence.pressed",
+      "source": "tokens/primitive/motion.json",
+      "references": []
+    },
+    {
+      "name": "cl-presence-shown",
+      "cssVar": "--cl-presence-shown",
+      "type": "number",
+      "tier": "primitive",
+      "path": "presence.shown",
       "source": "tokens/primitive/motion.json",
       "references": []
     },

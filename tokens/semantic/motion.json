@@ -99,6 +99,12 @@
         "$type": "number",
         "$value": "{presence.shrunk}"
       }
+    },
+    "shown": {
+      "strength": {
+        "$type": "number",
+        "$value": "{presence.shown}"
+      }
     }
   }
 }

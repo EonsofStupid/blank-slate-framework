@@ -643,6 +643,7 @@
   --cl-presence-hidden: 0;
   --cl-presence-shrunk: 0.96;
   --cl-presence-pressed: 0.97;
+  --cl-presence-shown: 1;
   --cl-size-1: 0.25rem;
   --cl-size-2: 0.5rem;
   --cl-size-3: 0.75rem;
@@ -876,6 +877,7 @@
   --cl-motion-layout-bounce: var(--cl-bounce-none);
   --cl-motion-hidden-strength: var(--cl-presence-hidden);
   --cl-motion-hidden-scale: var(--cl-presence-shrunk);
+  --cl-motion-shown-strength: var(--cl-presence-shown);
   --cl-shape-corner-field: var(--cl-radius-sm);
   --cl-shape-corner-control: var(--cl-radius-md);
   --cl-shape-corner-surface: var(--cl-radius-lg);
