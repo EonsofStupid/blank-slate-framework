@@ -28,3 +28,8 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0020: A deployed site stands alone](0020-site-isolation.md)
 - [0021: The gate runs anywhere and its workflow never commits](0021-portable-gate.md)
 - [0022: A section style is a generated block of re-pointed tokens](0022-section-styles.md)
+- [0023: One stage setting: development, staging, production](0023-stages.md)
+- [0024: The home page is a showcase template; the frame is a kind](0024-showcase-frame-and-kinds.md)
+- [0025: A Postgres provider for dbAdapter; every table is prefixed `cl_`](0025-postgres-provider.md)
+- [0026: A Node build beside Lovable's, and a `deploy/` folder](0026-self-hosted-node-server.md)
+- [0027: The table and state adapters are written](0027-table-and-state-adapters.md)

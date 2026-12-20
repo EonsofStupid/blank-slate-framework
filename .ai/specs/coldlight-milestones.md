@@ -2,15 +2,16 @@
 
 # ColdLight milestones
 
-The first five milestones of [the ColdLight spec](coldlight.md). One at a time; each stops at its acceptance list.
+The first milestones of [the ColdLight spec](coldlight.md). One at a time; each stops at its acceptance list.
 
-| #   | Milestone                  | State                                                                                                                         |
-| --- | -------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| 1   | Token pipeline             | built in Pass 3a; acceptance in [its record](../plans/pass-3a.md)                                                             |
-| 2   | Resolver                   | built in Pass 3b; [its record](../plans/pass-3b.md)                                                                           |
-| 3   | First primitive and recipe | built in Pass 3b, with six more kinds; same record                                                                            |
-| 4   | One BeBop feedback path    | built earlier, in Pass 2 and 2b: [the feedback test](../plans/bebop-feedback-test.md), [the proof](../plans/pass-2b-proof.md) |
-| 5   | Section styles             | built in Pass 4a; [its record](../plans/pass-4a.md). How it works: [section styles](coldlight-section-styles.md)              |
+| #   | Milestone                    | State                                                                                                                         |
+| --- | ---------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| 1   | Token pipeline               | built in Pass 3a; acceptance in [its record](../plans/pass-3a.md)                                                             |
+| 2   | Resolver                     | built in Pass 3b; [its record](../plans/pass-3b.md)                                                                           |
+| 3   | First primitive and recipe   | built in Pass 3b, with six more kinds; same record                                                                            |
+| 4   | One BeBop feedback path      | built earlier, in Pass 2 and 2b: [the feedback test](../plans/bebop-feedback-test.md), [the proof](../plans/pass-2b-proof.md) |
+| 5   | Section styles               | built in Pass 4a; [its record](../plans/pass-4a.md). How it works: [section styles](coldlight-section-styles.md)              |
+| 6   | First template and the frame | built in Pass 5a; [its record](../plans/pass-5a.md), [decision 0024](../decisions/0024-showcase-frame-and-kinds.md)           |
 
 ## Rules for every milestone
 

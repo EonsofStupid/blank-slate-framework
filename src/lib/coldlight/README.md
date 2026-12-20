@@ -16,7 +16,7 @@ Rules:
 - A borrowed library is reached through its folder in [`src/adapters/`](../../adapters/README.md), never imported here directly.
 - No ColdLight file sits loose in [`src/lib/`](../).
 - A component is built with `defineUi` from [`src/core/`](../../core/README.md) and gets its look from a recipe: [recipes and the resolver](../../../.ai/specs/coldlight-recipes.md).
-- `templates/` is empty until its milestone in [the ColdLight milestones](../../../.ai/specs/coldlight-milestones.md).
+- A template takes its content through props; a route hands it the words.
 
 See [the ColdLight spec](../../../.ai/specs/coldlight.md) and [`.ai/specs/architecture.md`](../../../.ai/specs/architecture.md).
 

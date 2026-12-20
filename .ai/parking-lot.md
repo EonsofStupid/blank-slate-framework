@@ -36,3 +36,7 @@ Items 30 to 35 are in [the ColdLight parking lot](parking-lot-coldlight.md).
 ## Gate verification
 
 Items 25, 27 and 28 continue in [the gate-verification parking lot](parking-lot-gate.md).
+
+## Self-hosting and the showcase
+
+Items 37 to 47 are in [the server parking lot](parking-lot-server.md).

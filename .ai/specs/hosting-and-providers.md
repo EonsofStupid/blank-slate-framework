@@ -2,7 +2,7 @@
 
 # Hosting and provider catalogs
 
-Direction stated by the owner on 2026-12-18. Nothing here is built. No product names appear in these contracts.
+Direction stated by the owner on 2026-12-18. Nothing here is built except the self-hosted server below. No product names appear in these contracts.
 
 ## Hosts
 
@@ -14,6 +14,10 @@ this project  --sync-->  GitHub repository  --workflow-->  pre-configured host
       |                                                         ^
       +--publish--> Lovable hosting (always)        connector holds the credentials
 ```
+
+## A server you own
+
+Built for one site: a Node build, a health route, a Postgres provider and a `deploy/` folder for Ubuntu. How: [self-hosting](self-hosting.md). It is run by hand on the server; no connector or workflow deploys it yet.
 
 ## Sites
 

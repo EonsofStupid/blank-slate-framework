@@ -42,17 +42,17 @@ src/adapters/<name>/
 
 The contracts are intentionally small so the boundary, registry and test harness are real before the product is defined. They are expected to change in Pass 2.
 
-| Adapter      | Operations                                                                                       |
-| ------------ | ------------------------------------------------------------------------------------------------ |
-| `dbAdapter`  | `insert`, `get`, `list`, `update`, `remove` on records with a string `id`, grouped by collection |
-| `kpiAdapter` | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive             |
-| `aiAdapter`  | `complete({ messages })` returning text and token usage                                          |
+| Adapter      | Operations                                                                                               |
+| ------------ | -------------------------------------------------------------------------------------------------------- |
+| `dbAdapter`  | `insert`, `get`, `list`, `update`, `remove` on records with a string `id`, grouped by collection; `ping` |
+| `kpiAdapter` | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive                     |
+| `aiAdapter`  | `complete({ messages })` returning text and token usage                                                  |
 
 [`src/adapters/shared.ts`](../../src/adapters/shared.ts) holds `createRegistry`, used by every adapter's `index.ts`.
 
 ## Library adapters
 
-A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
+A borrowed library (animation, canvas, table, state, pacing, hotkeys, accessible behavior) is not a service with interchangeable providers. It gets one owning folder, `src/adapters/<name>/`, and nothing else imports the package. There is no provider-neutral contract, registry or suite: the folder's `index.ts` is the surface, written when the first component needs it. Written so far: `aria`, `table` and `state` ([0027](../decisions/0027-table-and-state-adapters.md)). The list and the reasons are in decisions [0013](../decisions/0013-library-adapters.md) and [0018](../decisions/0018-react-aria-adapter.md); the folders are listed in [the adapters README](../../src/adapters/README.md).
 
 Check: lint rule `boundary/library-owner`. Style Dictionary is fenced the same way, to [`devtools/renderforge/`](../../devtools/renderforge/README.md).
 
@@ -61,3 +61,7 @@ Check: lint rule `boundary/library-owner`. Style Dictionary is fenced the same w
 Lovable writes `src/integrations/supabase/` when Supabase is connected, and wires one import into [`src/start.ts`](../../src/start.ts). Those files are never edited and are left out of lint. Only `src/adapters/db/providers/` and `src/start.ts` may import them. Decision: [0014](../decisions/0014-platform-generated-supabase.md).
 
 Check: lint rule `boundary/platform-generated`. No Supabase provider exists yet.
+
+## Providers today
+
+`dbAdapter` has `memory` and `postgres`; the other two adapters have `memory` only. Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts), which reads `DB_PROVIDER`. The Postgres provider, its table and its stand-in in the contract suite: [self-hosting](self-hosting.md), [decision 0025](../decisions/0025-postgres-provider.md).
