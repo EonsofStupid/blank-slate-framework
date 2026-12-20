@@ -28,13 +28,20 @@ export function useFocusScope(ref: RefObject<HTMLElement | null>, options: Focus
     cameFrom.current =
       document.activeElement instanceof HTMLElement ? document.activeElement : null;
 
+  // Runs after every render until focus has moved in once: the element may arrive a render after
+  // the overlay opens (a portal waits for hydration).
+  const movedIn = useRef(false);
   useEffect(() => {
-    if (!open || !mounted) return;
+    if (!open || !mounted) {
+      movedIn.current = false;
+      return;
+    }
     const element = ref.current;
-    if (!element || element.contains(document.activeElement)) return;
-    const first = latest.current.initialFocus?.() ?? tabbables(element)[0] ?? element;
-    focusElement(first);
-  }, [open, mounted, ref, latest]);
+    if (movedIn.current || !element) return;
+    movedIn.current = true;
+    if (element.contains(document.activeElement)) return;
+    focusElement(latest.current.initialFocus?.() ?? tabbables(element)[0] ?? element);
+  });
 
   // On close, focus goes back, unless the person has already put it somewhere else on purpose.
   useEffect(() => {

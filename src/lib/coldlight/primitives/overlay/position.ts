@@ -115,24 +115,26 @@ export function usePosition(
     }
 
     let frame = 0;
+    const measure = () => {
+      const box = target.getBoundingClientRect();
+      if (matchWidth) set("--cl-overlay-width", `${box.width}px`);
+      const at = place(
+        { x: box.left, y: box.top, width: box.width, height: box.height },
+        outerSize(element),
+        { width: document.documentElement.clientWidth, height: window.innerHeight },
+        side,
+        align,
+      );
+      set("--cl-overlay-x", `${at.x}px`);
+      set("--cl-overlay-y", `${at.y}px`);
+      element.setAttribute("data-side", at.side);
+    };
+    // Placed before the first paint, then again at most once a frame while anything moves.
     const update = () => {
       cancelAnimationFrame(frame);
-      frame = requestAnimationFrame(() => {
-        const box = target.getBoundingClientRect();
-        if (matchWidth) set("--cl-overlay-width", `${box.width}px`);
-        const at = place(
-          { x: box.left, y: box.top, width: box.width, height: box.height },
-          outerSize(element),
-          { width: document.documentElement.clientWidth, height: window.innerHeight },
-          side,
-          align,
-        );
-        set("--cl-overlay-x", `${at.x}px`);
-        set("--cl-overlay-y", `${at.y}px`);
-        element.setAttribute("data-side", at.side);
-      });
+      frame = requestAnimationFrame(measure);
     };
-    update();
+    measure();
     window.addEventListener("resize", update);
     window.addEventListener("scroll", update, true);
     const observer = typeof ResizeObserver === "undefined" ? undefined : new ResizeObserver(update);
