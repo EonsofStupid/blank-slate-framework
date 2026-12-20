@@ -414,28 +414,43 @@ describe("renderforge: layout in recipes", () => {
   const ROOT = '[data-cl-component="card"]:not([data-cl-part])';
   const BADGE = '[data-cl-component="card"][data-cl-part="badge"]';
   /** Adds layout tokens to the card: a fold width, a track, a count and a fluid-looking length. */
+  interface LayoutRoot {
+    base: Record<string, string>;
+    variants: { tone?: Record<string, unknown> };
+    queries?: unknown;
+  }
+  interface Primitive {
+    size?: Json;
+    count?: Json;
+  }
+  interface CardTokens {
+    fold?: Json;
+    rail?: Json;
+    columns?: Json;
+    fluid?: Json;
+  }
   const withLayout =
-    (edit: (root: Record<string, unknown>, files: Record<string, Json>) => void) =>
+    (edit: (root: LayoutRoot, files: Record<string, Json>) => void) =>
     (files: Record<string, Json>) => {
-      const primitive = files["tokens/primitive/size.json"] as Record<string, Json>;
+      const primitive = files["tokens/primitive/size.json"] as Primitive;
       primitive.size = {
         ...(primitive.size as Json),
         fold: { $value: "40rem" },
         rail: { $value: "12rem" },
       };
       primitive.count = { $type: "number", three: { $value: 3 } };
-      const card = (files[CARD] as { card: Json }).card;
+      const card = (files[CARD] as { card: CardTokens }).card;
       card.fold = { $type: "dimension", $value: "{size.fold}" };
       card.rail = { $type: "dimension", $value: "{size.rail}" };
       card.columns = { $type: "number", $value: "{count.three}" };
       card.fluid = { $type: "dimension", $value: "{card.padding}" };
-      edit(rootOf(files) as unknown as Record<string, unknown>, files);
+      edit(rootOf(files) as unknown as LayoutRoot, files);
     };
 
   it("writes areas, tracks, column formulas and layout words from names only", () => {
     const p = project(
       withLayout((root) => {
-        Object.assign(root.base as Json, {
+        Object.assign(root.base, {
           display: "grid",
           "container-type": "inline-size",
           "grid-template-areas": "areas(head head / rail main)",
@@ -455,9 +470,8 @@ describe("renderforge: layout in recipes", () => {
   it("writes an auto-fit track list and a capped column count, every length a variable", () => {
     const p = project(
       withLayout((root) => {
-        (root.base as Json)["grid-template-columns"] = "fit({card.rail})";
-        (root.base as Json)["grid-auto-columns"] =
-          "columns({card.columns}, {card.rail}, {card.padding})";
+        root.base["grid-template-columns"] = "fit({card.rail})";
+        root.base["grid-auto-columns"] = "columns({card.columns}, {card.rail}, {card.padding})";
       }),
     );
     expect(p.cli("build").err).toBe("");
@@ -493,7 +507,7 @@ describe("renderforge: layout in recipes", () => {
   it("writes a variant's query with the variant's selector", () => {
     const p = project(
       withLayout((root) => {
-        (root as { variants: Record<string, Record<string, Json>> }).variants.tone = {
+        root.variants.tone = {
           loud: {
             base: {},
             queries: { narrow: { below: "{card.fold}", base: { display: "flex" } } },
@@ -519,7 +533,7 @@ describe("renderforge: layout in recipes", () => {
   ])("RF300: %s fails", (_label, property, value) => {
     const p = project(
       withLayout((root) => {
-        (root.base as Json)[property] = value;
+        root.base[property] = value;
       }),
     );
     expect(p.cli("build").status).toBe(1);

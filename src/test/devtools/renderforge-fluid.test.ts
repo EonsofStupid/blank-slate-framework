@@ -80,9 +80,15 @@ describe("renderforge: the fluid scale parser", () => {
     const tree = parseFluidScale({
       contents: scale({ space: { roomy: { min: "1rem", max: "2rem" } } }),
       filePath: "tokens/scale/fluid/x.json",
-    }) as Record<string, Record<string, Record<string, Record<string, unknown>>>>;
+    }) as {
+      space: { $type: string } & Record<
+        string,
+        { roomy: { $value: string; $extensions: unknown } }
+      >;
+      fluid: { viewport: { inline: unknown } };
+    };
     for (const axis of FLUID_AXES) {
-      const token = tree.space?.[axis]?.roomy as { $value: string; $extensions: unknown };
+      const token = tree.space[axis]?.roomy as { $value: string; $extensions: unknown };
       expect(token.$value).toBe("1rem");
       expect(JSON.stringify(token)).not.toContain("clamp");
       expect(fluidOf(token)).toEqual({
@@ -93,8 +99,8 @@ describe("renderforge: the fluid scale parser", () => {
         axis,
       });
     }
-    expect(tree.space?.$type).toBe("dimension");
-    expect(tree.fluid?.viewport?.inline).toEqual({
+    expect(tree.space.$type).toBe("dimension");
+    expect(tree.fluid.viewport.inline).toEqual({
       from: { $value: "20rem" },
       to: { $value: "90rem" },
     });

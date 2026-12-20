@@ -95,7 +95,6 @@ export function parseFluidScale({ contents, filePath }: { contents: string; file
   if (scale instanceof type.errors)
     throw new Error(`The fluid scale in ${file} is not valid: ${scale.summary}`);
 
-  const out: TokenTree = {};
   const viewport: TokenTree = {};
   for (const axis of FLUID_AXES) {
     const range = scale.viewport[axis];
@@ -103,7 +102,7 @@ export function parseFluidScale({ contents, filePath }: { contents: string; file
       throw new Error(`The fluid scale in ${file} is not valid: viewport.${axis} must grow.`);
     viewport[axis] = { from: { $value: range.from }, to: { $value: range.to } };
   }
-  out.fluid = { viewport: { $type: "dimension", ...viewport } };
+  const out: TokenTree = { fluid: { viewport: { $type: "dimension", ...viewport } } };
 
   for (const [name, steps] of Object.entries(scale.scales)) {
     if (!NAME.test(name) || name === "fluid")
