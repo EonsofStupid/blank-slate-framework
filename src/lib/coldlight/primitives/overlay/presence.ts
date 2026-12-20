@@ -18,8 +18,8 @@ const seconds = (value: string) =>
 /** The longest transition on an element, delay included, in seconds. */
 export function longestTransition(element: Element): number {
   const style = getComputedStyle(element);
-  const durations = seconds(style.transitionDuration || "0s");
-  const delays = seconds(style.transitionDelay || "0s");
+  const durations = seconds(style.transitionDuration);
+  const delays = seconds(style.transitionDelay);
   return Math.max(
     0,
     ...durations.map((duration, index) => duration + (delays[index % delays.length] ?? 0)),
