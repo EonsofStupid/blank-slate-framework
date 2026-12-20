@@ -27,7 +27,9 @@
     "new": "node devtools/scaffold/cli.ts new",
     "tokens:build": "node devtools/renderforge/cli.ts build",
     "tokens:check": "node devtools/renderforge/cli.ts check",
-    "tokens:test": "vitest run src/test/devtools/renderforge.test.ts"
+    "tokens:test": "vitest run src/test/devtools/renderforge.test.ts",
+    "assets:build": "node devtools/media/cli.ts build",
+    "assets:check": "node devtools/media/cli.ts check"
   },
   "overrides": {
     "rolldown": "1.2.1",

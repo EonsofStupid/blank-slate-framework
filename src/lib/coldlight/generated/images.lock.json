@@ -1,0 +1,212 @@
+{
+  "settings": "34b2e309940813a1e3b127b551956f3b29ea3171351d76caa28e894fcb57a610",
+  "images": {
+    "dawn": {
+      "source": "dawn.svg",
+      "sha256": "0d903817e2a11bb082ca1c99a140bd20235e9cd05ac0f14489621efdbb9f9586",
+      "outputs": [
+        {
+          "file": "dawn-320.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 200,
+          "sha256": "9bb79f71ad7b41d92cfceb0c67e1b62390c851d95d332f5b24a6435d0b3d5a66"
+        },
+        {
+          "file": "dawn-640.avif",
+          "format": "avif",
+          "width": 640,
+          "height": 400,
+          "sha256": "83c4438f1dc91e53cfeb902a3e027a19a5d6a73a1397ec849d3667460afe8238"
+        },
+        {
+          "file": "dawn-960.avif",
+          "format": "avif",
+          "width": 960,
+          "height": 600,
+          "sha256": "f5c5fea92d079dfe9e7b56fa5f565ac4b9a907bcb01b0c9ebb4567147a34f8de"
+        },
+        {
+          "file": "dawn-320.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 200,
+          "sha256": "1cbadc1bf1d58bef34a87297416895648620e0c8afbdd566c050313733610662"
+        },
+        {
+          "file": "dawn-640.webp",
+          "format": "webp",
+          "width": 640,
+          "height": 400,
+          "sha256": "87a1c2b0899205ae261a7a6e2b3007638e0fe7716bd16d5676c8ff3a5442b1fb"
+        },
+        {
+          "file": "dawn-960.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 600,
+          "sha256": "a19fc396c1037e6cd7a3248d5c3faa59ef9ca464ee0cfbdea6b5ec8c93e3ae72"
+        },
+        {
+          "file": "dawn-320.png",
+          "format": "png",
+          "width": 320,
+          "height": 200,
+          "sha256": "c3d906c96f7adbd1245fd12db9a40e61c81a9fc41805a8f5c84be404d3e9f692"
+        },
+        {
+          "file": "dawn-640.png",
+          "format": "png",
+          "width": 640,
+          "height": 400,
+          "sha256": "7fe920bb46fd5097bc8d34aa79f7dbb2eb836933f66bbd1e3afd7903fa57697b"
+        },
+        {
+          "file": "dawn-960.png",
+          "format": "png",
+          "width": 960,
+          "height": 600,
+          "sha256": "a5cd965b310bb994599fb3fbf44f6b144cc45916f82300a4d3a84785061f3f8e"
+        }
+      ]
+    },
+    "ripple": {
+      "source": "ripple.png",
+      "sha256": "741356cdd5468a4c26351b30925375aa371eb0ae1010dad181da7377b381fa1a",
+      "outputs": [
+        {
+          "file": "ripple-320.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 213,
+          "sha256": "b1df11969eb0de6111872880a06f552a1402c6417786bc33492d662087a41569"
+        },
+        {
+          "file": "ripple-640.avif",
+          "format": "avif",
+          "width": 640,
+          "height": 427,
+          "sha256": "55a28e30410ac6f35b9f5c36a50511d5a1bfeed85db48b9f0b2804704d9548c6"
+        },
+        {
+          "file": "ripple-960.avif",
+          "format": "avif",
+          "width": 960,
+          "height": 640,
+          "sha256": "f135b04c4175d81f5f8bf62b2c6c4f7fae3fef90f283f0673f002ca416ef952c"
+        },
+        {
+          "file": "ripple-320.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 213,
+          "sha256": "d38d2fae4580d74ba023dfe5aa30102ca14900f79e257c2e455668b0a7b3dd0d"
+        },
+        {
+          "file": "ripple-640.webp",
+          "format": "webp",
+          "width": 640,
+          "height": 427,
+          "sha256": "6bc1bf22f07aff48479804a5113a4f4172a234f446752412b3fbb2fb3ae2f94f"
+        },
+        {
+          "file": "ripple-960.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 640,
+          "sha256": "aae7783f2b3006cd9a555d4fac26a8442a05421ef12471d6ff85bacff6d97ca3"
+        },
+        {
+          "file": "ripple-320.jpg",
+          "format": "jpeg",
+          "width": 320,
+          "height": 213,
+          "sha256": "a263196adf828816767288b695392835c062b11bf4ad68a5abdd9360a6a49ad9"
+        },
+        {
+          "file": "ripple-640.jpg",
+          "format": "jpeg",
+          "width": 640,
+          "height": 427,
+          "sha256": "f4ec489edb09c36ccb47d01473669b91be9fd980d59b20241eebbe4baa4efd91"
+        },
+        {
+          "file": "ripple-960.jpg",
+          "format": "jpeg",
+          "width": 960,
+          "height": 640,
+          "sha256": "7b5dd605f6b484d45df198ce1e7e7bbbb5c885c7666682c8bc9f964cade1a7df"
+        }
+      ]
+    },
+    "tiles": {
+      "source": "tiles.svg",
+      "sha256": "03c34443acb396b431089dfa585ae146c3c5649733b98979b200350fed23c8f9",
+      "outputs": [
+        {
+          "file": "tiles-320.avif",
+          "format": "avif",
+          "width": 320,
+          "height": 320,
+          "sha256": "7d74e28012764be4bbab4563e85cdd1e7bfde02da655f3880081ca0724226eba"
+        },
+        {
+          "file": "tiles-640.avif",
+          "format": "avif",
+          "width": 640,
+          "height": 640,
+          "sha256": "626a0e7402cfc97b41481ee51c71fc8ac43370d45e5cd2dbddfeeed3dd73008b"
+        },
+        {
+          "file": "tiles-960.avif",
+          "format": "avif",
+          "width": 960,
+          "height": 960,
+          "sha256": "519125fa5197ef0f1cf58e008ddc23b4be8a11745c955971177c21445a204d93"
+        },
+        {
+          "file": "tiles-320.webp",
+          "format": "webp",
+          "width": 320,
+          "height": 320,
+          "sha256": "1ccb928fd9e5bd879276777349d3d0af4835247969438eeab5bef07a50c1bb25"
+        },
+        {
+          "file": "tiles-640.webp",
+          "format": "webp",
+          "width": 640,
+          "height": 640,
+          "sha256": "d5790357450f772aa8d7b17e7b331bdcc7c83bc4fa89ebefb6b46b6625f0f7fc"
+        },
+        {
+          "file": "tiles-960.webp",
+          "format": "webp",
+          "width": 960,
+          "height": 960,
+          "sha256": "31e3d621109954e926da8be4ffdeb9012f721e533ffbf4f7ec2ca7afdc9bdd15"
+        },
+        {
+          "file": "tiles-320.png",
+          "format": "png",
+          "width": 320,
+          "height": 320,
+          "sha256": "660835f218acefff204b66874d4133d0cb400af7d6839dfdbf0cef83274135c4"
+        },
+        {
+          "file": "tiles-640.png",
+          "format": "png",
+          "width": 640,
+          "height": 640,
+          "sha256": "7a81f3140ccec0eab0961e37cb20649cd760c66e81507979a5fb42fa1d2cd4e1"
+        },
+        {
+          "file": "tiles-960.png",
+          "format": "png",
+          "width": 960,
+          "height": 960,
+          "sha256": "d8f09c9fa0ebc7131948faae9b0ae58b5646cbc3ab20db807bb7731b0c6b0b63"
+        }
+      ]
+    }
+  }
+}
