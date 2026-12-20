@@ -7,6 +7,8 @@
 import {
   chromaScale,
   componentRulesFormat,
+  fluidClampTransform,
+  fluidScaleParser,
   manifestFormat,
   numbersFormat,
   recipesFormat,
@@ -27,8 +29,10 @@ const sectionStyles = {
   categories: { shape: ["shape"], depth: ["depth"], material: ["material"], type: ["type"] },
 };
 // Style Dictionary's own color transform rewrites to hex or rgb, which would undo OKLCH, so
-// the transforms are listed and that one is left out.
+// the transforms are listed and that one is left out. A fluid token holds plain lengths;
+// renderforge/fluid-clamp writes its clamp() for the web, and a platform without it does not.
 const transforms = [
+  "renderforge/fluid-clamp",
   "attribute/cti",
   "name/kebab",
   "time/seconds",
@@ -47,7 +51,11 @@ export default {
   ],
   log: { warnings: "error", verbosity: "default", errors: { brokenReferences: "throw" } },
   hooks: {
-    parsers: { "renderforge/chroma-scale": scale.parser },
+    parsers: {
+      "renderforge/chroma-scale": scale.parser,
+      "renderforge/fluid-scale": fluidScaleParser,
+    },
+    transforms: { "renderforge/fluid-clamp": fluidClampTransform },
     preprocessors: { "renderforge/validate": validateTokens },
     formats: {
       "renderforge/manifest": manifestFormat,
@@ -60,7 +68,7 @@ export default {
       "renderforge/section-style-names": sectionStyleNamesFormat,
     },
   },
-  parsers: ["renderforge/chroma-scale"],
+  parsers: ["renderforge/chroma-scale", "renderforge/fluid-scale"],
   preprocessors: ["renderforge/validate"],
   platforms: {
     "web-css": {

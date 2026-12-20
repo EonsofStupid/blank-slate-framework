@@ -425,12 +425,22 @@ export type TokenName =
   | "cl-color-wheel-thumb-size"
   | "cl-color-wheel-track-background"
   | "cl-color-white"
+  | "cl-container-compact"
+  | "cl-container-narrow"
+  | "cl-count-four"
+  | "cl-count-one"
+  | "cl-count-three"
+  | "cl-count-two"
   | "cl-depth-blur"
   | "cl-depth-color"
   | "cl-depth-offset-x"
   | "cl-depth-offset-y"
   | "cl-duration-base"
   | "cl-duration-fast"
+  | "cl-fluid-viewport-block-from"
+  | "cl-fluid-viewport-block-to"
+  | "cl-fluid-viewport-inline-from"
+  | "cl-fluid-viewport-inline-to"
   | "cl-focus-color"
   | "cl-font-family-mono"
   | "cl-font-family-sans"
@@ -741,6 +751,7 @@ export type TokenName =
   | "cl-hue-preview-swatch-size"
   | "cl-leading-normal"
   | "cl-leading-tight"
+  | "cl-level-overlay"
   | "cl-line-subtle"
   | "cl-link-color"
   | "cl-link-current-background"
@@ -1007,6 +1018,22 @@ export type TokenName =
   | "cl-size-5"
   | "cl-size-6"
   | "cl-size-8"
+  | "cl-space-block-base"
+  | "cl-space-block-hair"
+  | "cl-space-block-loose"
+  | "cl-space-block-none"
+  | "cl-space-block-roomy"
+  | "cl-space-block-snug"
+  | "cl-space-block-tight"
+  | "cl-space-block-vast"
+  | "cl-space-inline-base"
+  | "cl-space-inline-hair"
+  | "cl-space-inline-loose"
+  | "cl-space-inline-none"
+  | "cl-space-inline-roomy"
+  | "cl-space-inline-snug"
+  | "cl-space-inline-tight"
+  | "cl-space-inline-vast"
   | "cl-strength-disabled"
   | "cl-strength-glass"
   | "cl-strength-line"
@@ -1080,7 +1107,24 @@ export type TokenName =
   | "cl-text-muted"
   | "cl-text-on-accent"
   | "cl-text-primary"
+  | "cl-text-size-block-body"
+  | "cl-text-size-block-caption"
+  | "cl-text-size-block-display"
+  | "cl-text-size-block-headline"
+  | "cl-text-size-block-lead"
+  | "cl-text-size-block-title"
+  | "cl-text-size-inline-body"
+  | "cl-text-size-inline-caption"
+  | "cl-text-size-inline-display"
+  | "cl-text-size-inline-headline"
+  | "cl-text-size-inline-lead"
+  | "cl-text-size-inline-title"
   | "cl-text-warning"
+  | "cl-track-item-medium"
+  | "cl-track-item-narrow"
+  | "cl-track-item-wide"
+  | "cl-track-panel"
+  | "cl-track-rail"
   | "cl-type-family"
   | "cl-type-weight-control"
   | "cl-wheel-ring";
@@ -1511,12 +1555,22 @@ export const TOKEN_NAMES = [
   "cl-color-wheel-thumb-size",
   "cl-color-wheel-track-background",
   "cl-color-white",
+  "cl-container-compact",
+  "cl-container-narrow",
+  "cl-count-four",
+  "cl-count-one",
+  "cl-count-three",
+  "cl-count-two",
   "cl-depth-blur",
   "cl-depth-color",
   "cl-depth-offset-x",
   "cl-depth-offset-y",
   "cl-duration-base",
   "cl-duration-fast",
+  "cl-fluid-viewport-block-from",
+  "cl-fluid-viewport-block-to",
+  "cl-fluid-viewport-inline-from",
+  "cl-fluid-viewport-inline-to",
   "cl-focus-color",
   "cl-font-family-mono",
   "cl-font-family-sans",
@@ -1827,6 +1881,7 @@ export const TOKEN_NAMES = [
   "cl-hue-preview-swatch-size",
   "cl-leading-normal",
   "cl-leading-tight",
+  "cl-level-overlay",
   "cl-line-subtle",
   "cl-link-color",
   "cl-link-current-background",
@@ -2093,6 +2148,22 @@ export const TOKEN_NAMES = [
   "cl-size-5",
   "cl-size-6",
   "cl-size-8",
+  "cl-space-block-base",
+  "cl-space-block-hair",
+  "cl-space-block-loose",
+  "cl-space-block-none",
+  "cl-space-block-roomy",
+  "cl-space-block-snug",
+  "cl-space-block-tight",
+  "cl-space-block-vast",
+  "cl-space-inline-base",
+  "cl-space-inline-hair",
+  "cl-space-inline-loose",
+  "cl-space-inline-none",
+  "cl-space-inline-roomy",
+  "cl-space-inline-snug",
+  "cl-space-inline-tight",
+  "cl-space-inline-vast",
   "cl-strength-disabled",
   "cl-strength-glass",
   "cl-strength-line",
@@ -2166,7 +2237,24 @@ export const TOKEN_NAMES = [
   "cl-text-muted",
   "cl-text-on-accent",
   "cl-text-primary",
+  "cl-text-size-block-body",
+  "cl-text-size-block-caption",
+  "cl-text-size-block-display",
+  "cl-text-size-block-headline",
+  "cl-text-size-block-lead",
+  "cl-text-size-block-title",
+  "cl-text-size-inline-body",
+  "cl-text-size-inline-caption",
+  "cl-text-size-inline-display",
+  "cl-text-size-inline-headline",
+  "cl-text-size-inline-lead",
+  "cl-text-size-inline-title",
   "cl-text-warning",
+  "cl-track-item-medium",
+  "cl-track-item-narrow",
+  "cl-track-item-wide",
+  "cl-track-panel",
+  "cl-track-rail",
   "cl-type-family",
   "cl-type-weight-control",
   "cl-wheel-ring"

@@ -6,6 +6,7 @@ import { basename, join } from "node:path";
 import { type } from "arktype";
 import { formattedVariables } from "style-dictionary/utils";
 import { HEADER } from "./formats.ts";
+import { containerBelow, LAYOUT_FUNCTIONS, LAYOUT_KEYWORDS } from "./layout.ts";
 import { formatViolations, type Violation } from "./rules.ts";
 import { tierOf } from "./validate.ts";
 
@@ -24,6 +25,7 @@ export const KEYWORDS = [
   "not-allowed",
   "grab",
   "hidden",
+  ...LAYOUT_KEYWORDS,
 ] as const;
 
 /** Functions a recipe may call. Every argument is a token reference. */
@@ -45,11 +47,18 @@ export const FUNCTIONS: Record<string, (args: string[]) => string | undefined> =
 };
 
 const Declarations = type({ "[string]": "string" });
-const Block = type({ "base?": Declarations, "states?": { "[string]": Declarations } });
+// A query restyles a part while the nearest container is narrower than a component token.
+const Queries = type({ "[string]": { below: "string", base: Declarations } });
+const Block = type({
+  "base?": Declarations,
+  "states?": { "[string]": Declarations },
+  "queries?": Queries,
+});
 const Part = type({
   "detached?": "boolean",
   "base?": Declarations,
   "states?": { "[string]": Declarations },
+  "queries?": Queries,
   "variants?": { "[string]": { "[string]": Block } },
 });
 export const Recipe = type({
@@ -64,6 +73,8 @@ interface Token {
   name: string;
   path: string[];
   filePath?: string;
+  $value?: unknown;
+  value?: unknown;
   original?: { $value?: unknown };
 }
 interface Dictionary {
@@ -128,6 +139,8 @@ function cssOf(value: string, vars: Map<string, string>): string | undefined {
   if (REFERENCE.test(value)) return reference(value);
   if ((KEYWORDS as readonly string[]).includes(value)) return value;
   const call = CALL.exec(value);
+  const layout = call ? LAYOUT_FUNCTIONS[call[1] ?? ""] : undefined;
+  if (call && layout) return layout(call[2] ?? "", reference);
   const fn = call ? FUNCTIONS[call[1] ?? ""] : undefined;
   if (!call || !fn) return undefined;
   const args = (call[2] ?? "").split(",").map(reference);
@@ -153,6 +166,17 @@ export function componentRulesFormat({
   const rule = (selector: string, lines: string[]) => {
     if (lines.length > 0) out.push(`  ${selector} {`, ...lines, "  }");
   };
+  // A query's rule sits one level deeper, inside its @container block.
+  const nested = (at: string, selector: string, lines: string[]) => {
+    if (lines.length > 0)
+      out.push(
+        `  ${at} {`,
+        `    ${selector} {`,
+        ...lines.map((line) => `  ${line}`),
+        "    }",
+        "  }",
+      );
+  };
 
   for (const { file, recipe } of recipes) {
     const { component } = recipe;
@@ -164,6 +188,22 @@ export function componentRulesFormat({
         if (css === undefined) problems.add("RF300", `${path}.${property}`, file);
         return css === undefined ? [] : [`    ${property}: ${css};`];
       });
+    // A container query cannot read a variable, so the token's resolved length is written.
+    const queries = (
+      selector: string,
+      block: { queries?: Record<string, { below: string; base: Record<string, string> }> },
+      path: string,
+    ) => {
+      for (const [name, query] of Object.entries(block.queries ?? {})) {
+        const where = `${path}.queries.${name}`;
+        if (!NAME.test(name)) problems.add("RF301", where, file);
+        const target = REFERENCE.exec(query.below.trim())?.[1];
+        const token = tokens.find((candidate) => candidate.path.join(".") === target);
+        const at = containerBelow(token?.$value ?? token?.value);
+        if (at === undefined) problems.add("RF300", `${where}.below`, file);
+        else nested(at, selector, declare(query.base, `${where}.base`));
+      }
+    };
     const stateOf = (state: string, path: string) => {
       if (!NAME.test(state)) problems.add("RF301", path, file);
       return `[data-${state}]`;
@@ -205,8 +245,11 @@ export function componentRulesFormat({
               variant + stateOf(state, `${where}.states.${state}`),
               declare(declarations, `${where}.states.${state}`),
             );
+          queries(variant, block, where);
         }
       }
+      // A part's own queries come last, so a narrow container wins over its base.
+      queries(selector, shape, at);
     }
   }
   problems.finish();
