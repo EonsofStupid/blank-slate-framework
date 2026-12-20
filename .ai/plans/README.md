@@ -4,6 +4,7 @@
 
 What is being built, what was built, and what is waiting for the owner. An approved plan is archived by Lovable under `.lovable/plan/`; the files here track what each one produced.
 
+- [Agents: overlays (native overlay primitives, dialog, alert dialog, popover, tooltip, menu, toast; Select off React Aria)](agents-overlays.md)
 - [Dependency register (branch agents/dependencies)](agents-dependencies.md)
 - [Media: icons and images, branch agents/media](agents-media.md)
 - [Agents: motion, transitions from recipes and the motion adapter](agents-motion.md)

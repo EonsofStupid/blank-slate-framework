@@ -351,10 +351,12 @@ src/
         hue-spacing.ts
       components/
         README.md
+        alert-dialog.tsx
         button.tsx
         card.tsx
         cluster.tsx
         color-wheel.tsx
+        dialog.tsx
         frame.tsx
         grid.tsx
         heading.tsx
@@ -363,7 +365,9 @@ src/
         index.ts
         layer.tsx
         link.tsx
+        menu.tsx
         page.tsx
+        popover.tsx
         region.tsx
         samples.tsx
         select.tsx
@@ -371,6 +375,8 @@ src/
         table.tsx
         text-field.tsx
         text.tsx
+        toast.tsx
+        tooltip.tsx
       generated/
         README.md
         hues.ts
@@ -418,6 +424,24 @@ src/
         index.ts
         motion-stack.tsx
       primitives/
+        overlay/
+          README.md
+          dialog.tsx
+          focus-scope.ts
+          index.ts
+          keyboard.ts
+          layers.ts
+          look.ts
+          menu.tsx
+          overlay.ts
+          popover.tsx
+          portal.tsx
+          position.ts
+          presence.ts
+          select.tsx
+          toast.tsx
+          tooltip.tsx
+          trigger.tsx
         README.md
         index.tsx
         motion.tsx
@@ -477,6 +501,8 @@ src/
       motion-generated.test.ts
       motion-reduced.test.tsx
       motion.test.tsx
+      overlay-primitives.test.tsx
+      overlays.test.tsx
       resolver.test.ts
     contracts/
       contracts.test.tsx
@@ -549,10 +575,12 @@ supabase/
 tokens/
   component/
     README.md
+    alert-dialog.json
     button.json
     card.json
     cluster.json
     color-wheel.json
+    dialog.json
     frame.json
     grid.json
     heading.json
@@ -561,13 +589,17 @@ tokens/
     image.json
     layer.json
     link.json
+    menu.json
     page.json
+    popover.json
     region.json
     select.json
     stack.json
     table.json
     text-block.json
     text-field.json
+    toast.json
+    tooltip.json
   primitive/
     color.json
     layout.json
@@ -577,10 +609,12 @@ tokens/
     type.json
   recipes/
     README.md
+    alert-dialog.json
     button.json
     card.json
     cluster.json
     color-wheel.json
+    dialog.json
     frame.json
     grid.json
     heading.json
@@ -589,13 +623,17 @@ tokens/
     image.json
     layer.json
     link.json
+    menu.json
     page.json
+    popover.json
     region.json
     select.json
     stack.json
     table.json
     text-block.json
     text-field.json
+    toast.json
+    tooltip.json
   scale/
     fluid/
       steps.json

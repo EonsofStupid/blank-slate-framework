@@ -165,7 +165,7 @@
     "react-dom": {
       "plan": "keep",
       "where": "platform",
-      "reason": "Rendered by the framework; nothing imports it directly."
+      "reason": "Rendered by the framework; imported directly once, for createPortal in the ColdLight overlay portal."
     },
     "sharp": {
       "plan": "keep",
