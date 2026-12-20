@@ -182,6 +182,7 @@ devtools/
     cli.ts
     dependencies.ts
     index.ts
+    kind.ts
     plan.ts
     run.ts
     schema.ts
@@ -193,6 +194,11 @@ devtools/
       README.md.tpl
       feature.ts.tpl
       schema.ts.tpl
+    kind/
+      component.tsx.tpl
+      recipe.json.tpl
+      test.tsx.tpl
+      tokens.json.tpl
     redirect/
       stub.md.tpl
     root/
@@ -351,6 +357,7 @@ src/
         hue-spacing.ts
       components/
         README.md
+        badge.tsx
         button.tsx
         card.tsx
         cluster.tsx
@@ -467,6 +474,8 @@ src/
       postgres.harness.ts
       postgres.test.ts
     coldlight/
+      kind/
+        badge.test.tsx
       chroma.test.ts
       components.test.tsx
       generated.test.ts
@@ -549,6 +558,7 @@ supabase/
 tokens/
   component/
     README.md
+    badge.json
     button.json
     card.json
     cluster.json
@@ -577,6 +587,7 @@ tokens/
     type.json
   recipes/
     README.md
+    badge.json
     button.json
     card.json
     cluster.json

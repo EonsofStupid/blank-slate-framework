@@ -3,6 +3,13 @@ export type TokenName =
   | "cl-accent-base"
   | "cl-accent-hover"
   | "cl-accent-pressed"
+  | "cl-badge-background"
+  | "cl-badge-font"
+  | "cl-badge-line"
+  | "cl-badge-line-width"
+  | "cl-badge-padding"
+  | "cl-badge-radius"
+  | "cl-badge-text"
   | "cl-blur-glass"
   | "cl-blur-glow"
   | "cl-blur-none"
@@ -1246,6 +1253,13 @@ export const TOKEN_NAMES = [
   "cl-accent-base",
   "cl-accent-hover",
   "cl-accent-pressed",
+  "cl-badge-background",
+  "cl-badge-font",
+  "cl-badge-line",
+  "cl-badge-line-width",
+  "cl-badge-padding",
+  "cl-badge-radius",
+  "cl-badge-text",
   "cl-blur-glass",
   "cl-blur-glow",
   "cl-blur-none",

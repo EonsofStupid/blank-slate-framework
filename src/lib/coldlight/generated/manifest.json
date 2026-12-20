@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1241,
+  "count": 1248,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -33,6 +33,83 @@
       "source": "tokens/semantic/surface.json",
       "references": [
         "{palette.cyan.accent.pressed}"
+      ]
+    },
+    {
+      "name": "cl-badge-background",
+      "cssVar": "--cl-badge-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-badge-font",
+      "cssVar": "--cl-badge-font",
+      "type": "fontFamily",
+      "tier": "component",
+      "path": "badge.font",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{type.family}"
+      ]
+    },
+    {
+      "name": "cl-badge-line",
+      "cssVar": "--cl-badge-line",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.line",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-badge-line-width",
+      "cssVar": "--cl-badge-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.line-width",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-badge-padding",
+      "cssVar": "--cl-badge-padding",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.padding",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-badge-radius",
+      "cssVar": "--cl-badge-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.radius",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{shape.corner-field}"
+      ]
+    },
+    {
+      "name": "cl-badge-text",
+      "cssVar": "--cl-badge-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{text.primary}"
       ]
     },
     {

@@ -1,5 +1,6 @@
 // ColdLight's components. Each is a primitive with a recipe applied, built with defineUi, so
 // its props are checked and its examples render. `UNITS` puts every one under the contract suite.
+import { badgeUi } from "./badge";
 import { buttonUi } from "./button";
 import { cardUi } from "./card";
 import { clusterUi } from "./cluster";
@@ -19,6 +20,7 @@ import { tableUi } from "./table";
 import { textUi } from "./text";
 import { textFieldUi } from "./text-field";
 
+export { Badge } from "./badge";
 export { Button } from "./button";
 export { Card } from "./card";
 export { Cluster } from "./cluster";
@@ -39,6 +41,7 @@ export { Text } from "./text";
 export { TextField } from "./text-field";
 
 export const UNITS = {
+  badgeUi,
   buttonUi,
   cardUi,
   clusterUi,
