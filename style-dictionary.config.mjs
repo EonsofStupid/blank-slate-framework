@@ -10,6 +10,8 @@ import {
   manifestFormat,
   numbersFormat,
   recipesFormat,
+  sectionStyleNamesFormat,
+  sectionStylesFormat,
   tierOf,
   tokenNamesFormat,
   validateTokens,
@@ -18,6 +20,12 @@ import * as chroma from "./src/lib/coldlight/color/chroma.ts";
 
 const scale = chromaScale(chroma);
 const recipes = { recipes: "tokens/recipes" };
+// A section style must set, and differ from every other style in, each of these categories.
+// Each lists the token groups that belong to it.
+const sectionStyles = {
+  sectionStyles: "tokens/section-styles",
+  categories: { shape: ["shape"], depth: ["depth"], material: ["material"], type: ["type"] },
+};
 // Style Dictionary's own color transform rewrites to hex or rgb, which would undo OKLCH, so
 // the transforms are listed and that one is left out.
 const transforms = [
@@ -48,6 +56,8 @@ export default {
       "renderforge/hues": scale.huesFormat,
       "renderforge/recipes": recipesFormat,
       "renderforge/component-rules": componentRulesFormat,
+      "renderforge/section-styles": sectionStylesFormat,
+      "renderforge/section-style-names": sectionStyleNamesFormat,
     },
   },
   parsers: ["renderforge/chroma-scale"],
@@ -66,6 +76,11 @@ export default {
           options: { outputReferences: true },
         },
         { destination: "components.css", format: "renderforge/component-rules", options: recipes },
+        {
+          destination: "section-styles.css",
+          format: "renderforge/section-styles",
+          options: sectionStyles,
+        },
       ],
     },
     "web-code": {
@@ -78,6 +93,11 @@ export default {
         { destination: "numbers.ts", format: "renderforge/numbers" },
         { destination: "hues.ts", format: "renderforge/hues" },
         { destination: "recipes.ts", format: "renderforge/recipes", options: recipes },
+        {
+          destination: "section-styles.ts",
+          format: "renderforge/section-style-names",
+          options: sectionStyles,
+        },
       ],
     },
   },

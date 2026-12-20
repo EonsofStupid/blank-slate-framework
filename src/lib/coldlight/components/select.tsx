@@ -1,6 +1,6 @@
 import { type } from "arktype";
 import { defineUi } from "@/core/contracts";
-import { SelectPrimitive } from "../primitives";
+import { SelectPrimitive, useSectionStyle } from "../primitives";
 import { renderForge } from "../resolver";
 
 const Props = type({
@@ -11,16 +11,15 @@ const Props = type({
   onSelect: type("Function").as<(id: string) => void>(),
 });
 
-/** A labelled list to pick one option from. */
-export const selectUi = defineUi({
-  name: "Select",
-  props: Props,
-  render: ({ label, options, selected, onSelect }) => (
+function SelectView({ label, options, selected, onSelect }: typeof Props.infer) {
+  // The list is drawn outside the section the select sits in, so it carries the style itself.
+  const sectionStyle = useSectionStyle();
+  return (
     <SelectPrimitive
       look={renderForge({ kind: "select" })}
       labelLook={renderForge({ kind: "select", part: "label" })}
       controlLook={renderForge({ kind: "select", part: "control" })}
-      popoverLook={renderForge({ kind: "select", part: "popover" })}
+      popoverLook={renderForge({ kind: "select", part: "popover", sectionStyle })}
       itemLook={renderForge({ kind: "select", part: "item" })}
       layout="flex flex-col gap-1"
       label={label}
@@ -28,7 +27,14 @@ export const selectUi = defineUi({
       selected={selected}
       onSelect={onSelect}
     />
-  ),
+  );
+}
+
+/** A labelled list to pick one option from. */
+export const selectUi = defineUi({
+  name: "Select",
+  props: Props,
+  render: SelectView,
   examples: [
     {
       label: "Curve",

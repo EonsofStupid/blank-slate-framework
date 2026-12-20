@@ -5,6 +5,8 @@ export type TokenName =
   | "cl-accent-pressed"
   | "cl-blur-glass"
   | "cl-blur-glow"
+  | "cl-blur-none"
+  | "cl-blur-soft"
   | "cl-button-accent-background"
   | "cl-button-accent-background-hover"
   | "cl-button-accent-background-pressed"
@@ -14,14 +16,22 @@ export type TokenName =
   | "cl-button-background-hover"
   | "cl-button-background-pressed"
   | "cl-button-disabled-strength"
+  | "cl-button-edge"
+  | "cl-button-edge-dark"
+  | "cl-button-edge-light"
   | "cl-button-focus"
   | "cl-button-focus-width"
   | "cl-button-glow-size"
   | "cl-button-line"
   | "cl-button-line-width"
+  | "cl-button-material-strength"
   | "cl-button-padding-block"
   | "cl-button-padding-inline"
   | "cl-button-radius"
+  | "cl-button-shadow-blur"
+  | "cl-button-shadow-color"
+  | "cl-button-shadow-x"
+  | "cl-button-shadow-y"
   | "cl-button-size"
   | "cl-button-text"
   | "cl-button-weight"
@@ -400,11 +410,16 @@ export type TokenName =
   | "cl-color-wheel-thumb-size"
   | "cl-color-wheel-track-background"
   | "cl-color-white"
+  | "cl-depth-blur"
+  | "cl-depth-color"
+  | "cl-depth-offset-x"
+  | "cl-depth-offset-y"
   | "cl-duration-base"
   | "cl-duration-fast"
   | "cl-focus-color"
   | "cl-font-family-mono"
   | "cl-font-family-sans"
+  | "cl-font-family-serif"
   | "cl-font-size-lg"
   | "cl-font-size-md"
   | "cl-font-size-sm"
@@ -688,8 +703,16 @@ export type TokenName =
   | "cl-leading-normal"
   | "cl-leading-tight"
   | "cl-line-subtle"
+  | "cl-material-blur"
+  | "cl-material-edge"
+  | "cl-material-edge-dark"
+  | "cl-material-edge-light"
+  | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-offset-lg"
+  | "cl-offset-none"
+  | "cl-offset-sm"
   | "cl-page-background"
   | "cl-page-font"
   | "cl-page-leading"
@@ -867,17 +890,32 @@ export type TokenName =
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
+  | "cl-radius-none"
   | "cl-radius-sm"
+  | "cl-radius-xl"
   | "cl-region-background"
+  | "cl-region-edge"
+  | "cl-region-edge-dark"
+  | "cl-region-edge-light"
+  | "cl-region-font"
   | "cl-region-glass-blur"
   | "cl-region-glass-line-strength"
   | "cl-region-glass-strength"
   | "cl-region-glass-tint"
   | "cl-region-line"
   | "cl-region-line-width"
+  | "cl-region-material-blur"
+  | "cl-region-material-strength"
   | "cl-region-padding"
   | "cl-region-radius"
+  | "cl-region-shadow-blur"
+  | "cl-region-shadow-color"
+  | "cl-region-shadow-x"
+  | "cl-region-shadow-y"
   | "cl-select-background"
+  | "cl-select-edge"
+  | "cl-select-edge-dark"
+  | "cl-select-edge-light"
   | "cl-select-focus"
   | "cl-select-focus-width"
   | "cl-select-item-background-focus"
@@ -887,14 +925,30 @@ export type TokenName =
   | "cl-select-label-weight"
   | "cl-select-line"
   | "cl-select-line-width"
+  | "cl-select-material-blur"
+  | "cl-select-material-strength"
   | "cl-select-padding-block"
   | "cl-select-padding-inline"
   | "cl-select-popover-background"
+  | "cl-select-popover-font"
   | "cl-select-popover-padding"
   | "cl-select-popover-radius"
   | "cl-select-radius"
+  | "cl-select-shadow-blur"
+  | "cl-select-shadow-color"
+  | "cl-select-shadow-x"
+  | "cl-select-shadow-y"
   | "cl-select-size"
   | "cl-select-text"
+  | "cl-shade-dark"
+  | "cl-shade-hard"
+  | "cl-shade-light"
+  | "cl-shade-none"
+  | "cl-shade-soft"
+  | "cl-shape-corner-control"
+  | "cl-shape-corner-field"
+  | "cl-shape-corner-surface"
+  | "cl-shape-line"
   | "cl-size-1"
   | "cl-size-10"
   | "cl-size-2"
@@ -906,7 +960,10 @@ export type TokenName =
   | "cl-strength-disabled"
   | "cl-strength-glass"
   | "cl-strength-line"
+  | "cl-strength-solid"
   | "cl-stroke-hairline"
+  | "cl-stroke-heavy"
+  | "cl-stroke-none"
   | "cl-stroke-thick"
   | "cl-surface-inverse"
   | "cl-surface-page"
@@ -927,6 +984,9 @@ export type TokenName =
   | "cl-text-block-title-size"
   | "cl-text-block-warning"
   | "cl-text-field-background"
+  | "cl-text-field-edge"
+  | "cl-text-field-edge-dark"
+  | "cl-text-field-edge-light"
   | "cl-text-field-focus"
   | "cl-text-field-focus-width"
   | "cl-text-field-label-color"
@@ -934,15 +994,22 @@ export type TokenName =
   | "cl-text-field-label-weight"
   | "cl-text-field-line"
   | "cl-text-field-line-width"
+  | "cl-text-field-material-strength"
   | "cl-text-field-padding-block"
   | "cl-text-field-padding-inline"
   | "cl-text-field-radius"
+  | "cl-text-field-shadow-blur"
+  | "cl-text-field-shadow-color"
+  | "cl-text-field-shadow-x"
+  | "cl-text-field-shadow-y"
   | "cl-text-field-size"
   | "cl-text-field-text"
   | "cl-text-muted"
   | "cl-text-on-accent"
   | "cl-text-primary"
   | "cl-text-warning"
+  | "cl-type-family"
+  | "cl-type-weight-control"
   | "cl-wheel-ring";
 
 export const TOKEN_NAMES = [
@@ -951,6 +1018,8 @@ export const TOKEN_NAMES = [
   "cl-accent-pressed",
   "cl-blur-glass",
   "cl-blur-glow",
+  "cl-blur-none",
+  "cl-blur-soft",
   "cl-button-accent-background",
   "cl-button-accent-background-hover",
   "cl-button-accent-background-pressed",
@@ -960,14 +1029,22 @@ export const TOKEN_NAMES = [
   "cl-button-background-hover",
   "cl-button-background-pressed",
   "cl-button-disabled-strength",
+  "cl-button-edge",
+  "cl-button-edge-dark",
+  "cl-button-edge-light",
   "cl-button-focus",
   "cl-button-focus-width",
   "cl-button-glow-size",
   "cl-button-line",
   "cl-button-line-width",
+  "cl-button-material-strength",
   "cl-button-padding-block",
   "cl-button-padding-inline",
   "cl-button-radius",
+  "cl-button-shadow-blur",
+  "cl-button-shadow-color",
+  "cl-button-shadow-x",
+  "cl-button-shadow-y",
   "cl-button-size",
   "cl-button-text",
   "cl-button-weight",
@@ -1346,11 +1423,16 @@ export const TOKEN_NAMES = [
   "cl-color-wheel-thumb-size",
   "cl-color-wheel-track-background",
   "cl-color-white",
+  "cl-depth-blur",
+  "cl-depth-color",
+  "cl-depth-offset-x",
+  "cl-depth-offset-y",
   "cl-duration-base",
   "cl-duration-fast",
   "cl-focus-color",
   "cl-font-family-mono",
   "cl-font-family-sans",
+  "cl-font-family-serif",
   "cl-font-size-lg",
   "cl-font-size-md",
   "cl-font-size-sm",
@@ -1634,8 +1716,16 @@ export const TOKEN_NAMES = [
   "cl-leading-normal",
   "cl-leading-tight",
   "cl-line-subtle",
+  "cl-material-blur",
+  "cl-material-edge",
+  "cl-material-edge-dark",
+  "cl-material-edge-light",
+  "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-offset-lg",
+  "cl-offset-none",
+  "cl-offset-sm",
   "cl-page-background",
   "cl-page-font",
   "cl-page-leading",
@@ -1813,17 +1903,32 @@ export const TOKEN_NAMES = [
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
+  "cl-radius-none",
   "cl-radius-sm",
+  "cl-radius-xl",
   "cl-region-background",
+  "cl-region-edge",
+  "cl-region-edge-dark",
+  "cl-region-edge-light",
+  "cl-region-font",
   "cl-region-glass-blur",
   "cl-region-glass-line-strength",
   "cl-region-glass-strength",
   "cl-region-glass-tint",
   "cl-region-line",
   "cl-region-line-width",
+  "cl-region-material-blur",
+  "cl-region-material-strength",
   "cl-region-padding",
   "cl-region-radius",
+  "cl-region-shadow-blur",
+  "cl-region-shadow-color",
+  "cl-region-shadow-x",
+  "cl-region-shadow-y",
   "cl-select-background",
+  "cl-select-edge",
+  "cl-select-edge-dark",
+  "cl-select-edge-light",
   "cl-select-focus",
   "cl-select-focus-width",
   "cl-select-item-background-focus",
@@ -1833,14 +1938,30 @@ export const TOKEN_NAMES = [
   "cl-select-label-weight",
   "cl-select-line",
   "cl-select-line-width",
+  "cl-select-material-blur",
+  "cl-select-material-strength",
   "cl-select-padding-block",
   "cl-select-padding-inline",
   "cl-select-popover-background",
+  "cl-select-popover-font",
   "cl-select-popover-padding",
   "cl-select-popover-radius",
   "cl-select-radius",
+  "cl-select-shadow-blur",
+  "cl-select-shadow-color",
+  "cl-select-shadow-x",
+  "cl-select-shadow-y",
   "cl-select-size",
   "cl-select-text",
+  "cl-shade-dark",
+  "cl-shade-hard",
+  "cl-shade-light",
+  "cl-shade-none",
+  "cl-shade-soft",
+  "cl-shape-corner-control",
+  "cl-shape-corner-field",
+  "cl-shape-corner-surface",
+  "cl-shape-line",
   "cl-size-1",
   "cl-size-10",
   "cl-size-2",
@@ -1852,7 +1973,10 @@ export const TOKEN_NAMES = [
   "cl-strength-disabled",
   "cl-strength-glass",
   "cl-strength-line",
+  "cl-strength-solid",
   "cl-stroke-hairline",
+  "cl-stroke-heavy",
+  "cl-stroke-none",
   "cl-stroke-thick",
   "cl-surface-inverse",
   "cl-surface-page",
@@ -1873,6 +1997,9 @@ export const TOKEN_NAMES = [
   "cl-text-block-title-size",
   "cl-text-block-warning",
   "cl-text-field-background",
+  "cl-text-field-edge",
+  "cl-text-field-edge-dark",
+  "cl-text-field-edge-light",
   "cl-text-field-focus",
   "cl-text-field-focus-width",
   "cl-text-field-label-color",
@@ -1880,15 +2007,22 @@ export const TOKEN_NAMES = [
   "cl-text-field-label-weight",
   "cl-text-field-line",
   "cl-text-field-line-width",
+  "cl-text-field-material-strength",
   "cl-text-field-padding-block",
   "cl-text-field-padding-inline",
   "cl-text-field-radius",
+  "cl-text-field-shadow-blur",
+  "cl-text-field-shadow-color",
+  "cl-text-field-shadow-x",
+  "cl-text-field-shadow-y",
   "cl-text-field-size",
   "cl-text-field-text",
   "cl-text-muted",
   "cl-text-on-accent",
   "cl-text-primary",
   "cl-text-warning",
+  "cl-type-family",
+  "cl-type-weight-control",
   "cl-wheel-ring"
 ] as const satisfies readonly TokenName[];
 

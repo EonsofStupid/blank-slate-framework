@@ -450,6 +450,48 @@
       "extend": "A new field is added to the Recipe schema in devtools/renderforge/recipes.ts and to the spec together."
     },
     {
+      "id": "RF400",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/section-styles/**",
+      "author": "project",
+      "problem": "A section style holds a raw value, a reference to a token that does not exist or is of another type, or a reference that loops back to the token it sets.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-section-styles.md#values",
+        "summary": "A section style re-points a token at another token of the same type. Measures and colors live in tokens/primitive/; the style holds names only."
+      },
+      "remediation": "Point the token at another token of the same type, as {group.name}, and put any new raw value in tokens/primitive/. A section style never holds a number or a color, and never points a token at itself or at a token built on it.",
+      "extend": "A new look needs a new primitive and, where no kind reads it yet, a component token and a recipe line; never a value typed into a style."
+    },
+    {
+      "id": "RF401",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/section-styles/**",
+      "author": "project",
+      "problem": "A section-style file does not have the shape of a section style, or sets a token that does not exist or belongs to one kind.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-section-styles.md#shape",
+        "summary": "One file per style, named after it: a style name and a set of token paths, each outside tokens/component/."
+      },
+      "remediation": "A section style is { style, set: { token path: reference } }; the file is named after its style, and every token it sets exists outside tokens/component/.",
+      "extend": "A new field is added to the SectionStyle schema in devtools/renderforge/section-styles.ts and to the spec together."
+    },
+    {
+      "id": "RF402",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/section-styles/**",
+      "author": "project",
+      "problem": "A section style sets nothing in a required category, or gives a required category the same values as another style.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-section-styles.md#distinct",
+        "summary": "Every style sets a token in each required category, and every two styles differ in each of them."
+      },
+      "remediation": "Set at least one token of the named category in this style, and make the category's values differ from every other style's. A style that changes color alone is not a section style.",
+      "extend": "The required categories and their token groups are the `categories` option in style-dictionary.config.mjs."
+    },
+    {
       "id": "RF900",
       "version": 1,
       "source": "renderforge",

@@ -42,6 +42,18 @@ export const RULES = {
     name: "recipe-shape",
     fix: "A recipe is { component, presets?, parts: { root, ... } }; a part holds base, states and variants; the file is named after its component and every preset names a variant that exists.",
   },
+  RF400: {
+    name: "section-style-value-is-reference",
+    fix: "Point the token at another token of the same type, as {group.name}, and put any new raw value in tokens/primitive/. A section style never holds a number or a color, and never points a token at itself or at a token built on it.",
+  },
+  RF401: {
+    name: "section-style-shape",
+    fix: "A section style is { style, set: { token path: reference } }; the file is named after its style, and every token it sets exists outside tokens/component/.",
+  },
+  RF402: {
+    name: "section-style-distinct",
+    fix: "Set at least one token of the named category in this style, and make the category's values differ from every other style's. A style that changes color alone is not a section style.",
+  },
   RF900: {
     name: "generated-tokens-fresh",
     fix: "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",

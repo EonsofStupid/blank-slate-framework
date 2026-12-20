@@ -2,7 +2,7 @@
 
 # ColdLight and RenderForge
 
-ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
+ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Regions: [section styles](coldlight-section-styles.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
 
 ## What RenderForge is
 
@@ -27,7 +27,8 @@ tokens/**/*.json                     authored, DTCG format
   -> formats
        src/styles/tokens.css         every token except component tokens
        src/styles/components.css     each kind's tokens and rules, from tokens/recipes/
-       src/lib/coldlight/generated/  token-names.ts, manifest.json, numbers.ts, hues.ts, recipes.ts
+       src/styles/section-styles.css one block per style, from tokens/section-styles/
+       src/lib/coldlight/generated/  token-names.ts, manifest.json, numbers.ts, hues.ts, recipes.ts, section-styles.ts
 ```
 
 Style Dictionary's own color transform is left out: it rewrites to hex or rgb. The generated files are committed and are what the preview uses: run `bun run tokens:build` after a token or recipe changes and commit the result with it.
@@ -60,6 +61,7 @@ A token has `$value`; `$type` is set on the token or inherited from its group. A
 | RF100        | token-build-failed         | Style Dictionary: a collision or a broken reference |
 | RF200        | palette-contrast-holds     | the chroma scale parser                             |
 | RF300, RF301 | recipe value, recipe shape | the component-rules and recipes formats             |
+| RF400 to 402 | section-style rules        | the section-style formats                           |
 | RF900        | generated-tokens-fresh     | `tokens:check`                                      |
 
 Every failure names the rule id, the token or file, and the fix. The fixes are in [the rule registry](../../devtools/rules/registry.json).
@@ -79,9 +81,4 @@ The goal: the AI never writes CSS. Style values are authored as tokens and Style
 
 ## Checks
 
-| Must                                                               | Check                                                                                                              |
-| ------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------ |
-| A token that breaks a rule fails the token build and the app build | [`src/test/devtools/renderforge.test.ts`](../../src/test/devtools/renderforge.test.ts); BeBop source `renderforge` |
-| The committed output equals what the build writes                  | RF900, same test                                                                                                   |
-| No hand-written stylesheet, no inline style but variables          | [`src/test/devtools/fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)                         |
-| Style Dictionary is imported only by RenderForge                   | lint rule `boundary/library-owner`                                                                                 |
+Every "must" here and the check that enforces it: [ColdLight checks](coldlight-checks.md).

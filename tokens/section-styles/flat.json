@@ -1,0 +1,11 @@
+{
+  "style": "flat",
+  "set": {
+    "shape.corner-field": "{radius.sm}",
+    "shape.corner-control": "{radius.sm}",
+    "shape.corner-surface": "{radius.sm}",
+    "depth.color": "{shade.none}",
+    "material.edge": "{stroke.none}",
+    "type.family": "{font-family.serif}"
+  }
+}

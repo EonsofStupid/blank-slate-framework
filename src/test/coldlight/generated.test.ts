@@ -18,6 +18,7 @@ import { nearHues } from "@/lib/coldlight/color/hue-spacing";
 import { DEFAULT_GROUND, HUE_REGISTRY } from "@/lib/coldlight/generated/hues";
 import { NUMBERS } from "@/lib/coldlight/generated/numbers";
 import { RECIPES } from "@/lib/coldlight/generated/recipes";
+import { SECTION_STYLES } from "@/lib/coldlight/generated/section-styles";
 
 const SCALE = JSON.parse(readFileSync("tokens/scale/chroma.json", "utf8")).$chromaScale as {
   hues: Record<string, HueSpec>;
@@ -25,6 +26,13 @@ const SCALE = JSON.parse(readFileSync("tokens/scale/chroma.json", "utf8")).$chro
 };
 const TOKENS = readFileSync("src/styles/tokens.css", "utf8");
 const RULES = readFileSync("src/styles/components.css", "utf8");
+const SECTIONS = readFileSync("src/styles/section-styles.css", "utf8");
+const styleFile = (name: string) =>
+  JSON.parse(readFileSync(`tokens/section-styles/${name}.json`, "utf8")) as {
+    style: string;
+    set: Record<string, string>;
+  };
+const varOf = (path: string) => `--cl-${path.replace(/[{}]/g, "").replaceAll(".", "-")}`;
 
 describe("generated: the hue registry", () => {
   it("holds exactly the authored hues, sorted by name, with nothing typed twice", () => {
@@ -107,7 +115,9 @@ describe("generated: the component stylesheet", () => {
         .replace(selfVar, "")
         .replace(/color-mix\(in oklch, {2}calc\( \* 100%\), transparent\)/, "")
         .replace(/^0 0 {2}$/, "")
-        .replace(/^blur\(\)$/, "");
+        .replace(/^blur\(\)$/, "")
+        // depth(): two inner edges of one width, mirrored, then a cast shadow.
+        .replace(/^inset +0 0 , inset calc\( \* -1\) calc\( \* -1\) 0 0 , +$/, "");
       expect(rest, line).toMatch(/^[a-z-]*$/);
     }
   });
@@ -117,6 +127,68 @@ describe("generated: the component stylesheet", () => {
     expect(own.length).toBeGreaterThan(50);
     for (const line of own) expect(line).toMatch(/^ {4}--cl-[a-z0-9-]+: var\(--cl-[a-z0-9-]+\);$/);
   });
+});
+
+describe("generated: the section-style stylesheet", () => {
+  /** Each block's declarations, by style name. */
+  const blocks = Object.fromEntries(
+    [...SECTIONS.matchAll(/ {2}\[data-cl-section-style="([a-z-]+)"\] \{\n([\s\S]*?)\n {2}\}/g)].map(
+      (match) => [match[1] ?? "", (match[2] ?? "").split("\n").map((line) => line.trim())],
+    ),
+  );
+  const blockOf = (name: string) => blocks[name] ?? [];
+  const namesIn = (lines: string[]) => lines.map((line) => line.slice(0, line.indexOf(":")));
+
+  it("holds one block per authored style, in one cascade layer, and nothing else", () => {
+    expect(Object.keys(blocks)).toEqual([...SECTION_STYLES]);
+    expect(SECTION_STYLES).toEqual(["flat", "glass", "retro"]);
+    expect(SECTIONS.match(/@layer coldlight \{/g)?.length).toBe(1);
+    expect(SECTIONS.match(/\{/g)?.length).toBe(1 + SECTION_STYLES.length);
+  });
+
+  it("writes every authored choice as a reference from one variable to another", () => {
+    for (const name of SECTION_STYLES) {
+      const { set } = styleFile(name);
+      expect(Object.keys(set).length).toBeGreaterThan(0);
+      for (const [target, value] of Object.entries(set))
+        expect(blocks[name], `${name}: ${target}`).toContain(
+          `${varOf(target)}: var(${varOf(value)});`,
+        );
+    }
+  });
+
+  it("declares the same variables in every block, so a nested style takes nothing from the outer one", () => {
+    const union = [
+      ...new Set(SECTION_STYLES.flatMap((name) => Object.keys(styleFile(name).set).map(varOf))),
+    ].sort();
+    expect(union.length).toBeGreaterThanOrEqual(12);
+    for (const name of SECTION_STYLES) expect(namesIn(blocks[name] ?? [])).toEqual(union);
+  });
+
+  it("writes back the value from outside any section for what a style leaves alone", () => {
+    // flat sets no line width; retro does. Flat must restore the one the root declares.
+    expect(styleFile("flat").set["shape.line"]).toBeUndefined();
+    expect(styleFile("retro").set["shape.line"]).toBe("{stroke.heavy}");
+    const root = /--cl-shape-line: (var\(--cl-[a-z0-9-]+\));/.exec(TOKENS)?.[1];
+    expect(root).toBe("var(--cl-stroke-hairline)");
+    expect(blockOf("flat")).toContain(`--cl-shape-line: ${root};`);
+    expect(blockOf("retro")).toContain("--cl-shape-line: var(--cl-stroke-heavy);");
+  });
+
+  it("holds variables only: no measure, no color, no property", () => {
+    for (const lines of Object.values(blocks))
+      for (const line of lines) expect(line).toMatch(/^--cl-[a-z0-9-]+: var\(--cl-[a-z0-9-]+\);$/);
+  });
+
+  it.each(["shape", "depth", "material", "type"])(
+    "gives every two styles different %s values",
+    (category) => {
+      const of = (name: string) =>
+        (blocks[name] ?? []).filter((line) => line.startsWith(`--cl-${category}-`)).join("\n");
+      for (const name of SECTION_STYLES) expect(of(name)).not.toBe("");
+      expect(new Set(SECTION_STYLES.map(of)).size).toBe(SECTION_STYLES.length);
+    },
+  );
 });
 
 describe("generated: numbers", () => {

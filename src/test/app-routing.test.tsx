@@ -42,6 +42,34 @@ describe("Developer screens", () => {
     expect(router.matchRoutes("/dev/hues").at(-1)?.routeId).toBe("/dev/hues");
   });
 
+  it("matches /dev/sections, which answers not-found outside development", async () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/dev/sections").at(-1)?.routeId).toBe("/dev/sections");
+
+    const guard = async (dev: boolean) => {
+      vi.resetModules();
+      vi.stubEnv("DEV", dev);
+      const imported = vi.fn();
+      vi.doMock("@/domain/devfactory", () => {
+        imported();
+        return { sectionLab: { SectionLab: { Component: () => null } } };
+      });
+      const { Route } = await import("@/routes/dev.sections");
+      return { beforeLoad: Route.options.beforeLoad as unknown as () => void, imported };
+    };
+    const inDevelopment = await guard(true);
+    expect(() => inDevelopment.beforeLoad()).not.toThrow();
+    const { beforeLoad, imported } = await guard(false);
+    let thrown: unknown;
+    try {
+      beforeLoad();
+    } catch (error) {
+      thrown = error;
+    }
+    expect(thrown).toMatchObject({ isNotFound: true });
+    expect(imported).not.toHaveBeenCalled();
+  });
+
   it("lets the hue lab load in development", async () => {
     const { beforeLoad } = await load(true);
     expect(() => beforeLoad()).not.toThrow();

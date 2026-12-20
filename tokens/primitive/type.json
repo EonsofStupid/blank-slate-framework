@@ -1,26 +1,53 @@
 {
   "font-family": {
     "$type": "fontFamily",
-    "sans": { "$value": ["ui-sans-serif", "system-ui", "sans-serif"] },
-    "mono": { "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"] }
+    "sans": {
+      "$value": ["ui-sans-serif", "system-ui", "sans-serif"]
+    },
+    "mono": {
+      "$value": ["ui-monospace", "SFMono-Regular", "Menlo", "monospace"]
+    },
+    "serif": {
+      "$value": ["ui-serif", "Georgia", "Cambria", "serif"]
+    }
   },
   "font-size": {
     "$type": "dimension",
-    "xs": { "$value": "0.75rem" },
-    "sm": { "$value": "0.875rem" },
-    "md": { "$value": "1rem" },
-    "lg": { "$value": "1.25rem" },
-    "xl": { "$value": "1.75rem" }
+    "xs": {
+      "$value": "0.75rem"
+    },
+    "sm": {
+      "$value": "0.875rem"
+    },
+    "md": {
+      "$value": "1rem"
+    },
+    "lg": {
+      "$value": "1.25rem"
+    },
+    "xl": {
+      "$value": "1.75rem"
+    }
   },
   "font-weight": {
     "$type": "fontWeight",
-    "regular": { "$value": 400 },
-    "medium": { "$value": 500 },
-    "bold": { "$value": 650 }
+    "regular": {
+      "$value": 400
+    },
+    "medium": {
+      "$value": 500
+    },
+    "bold": {
+      "$value": 650
+    }
   },
   "leading": {
     "$type": "number",
-    "tight": { "$value": 1.2 },
-    "normal": { "$value": 1.5 }
+    "tight": {
+      "$value": 1.2
+    },
+    "normal": {
+      "$value": 1.5
+    }
   }
 }

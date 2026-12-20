@@ -9,7 +9,7 @@ Job: the authored design values, as DTCG JSON (`$value`, `$type`). This is the o
 | `semantic/`                                   | Purposes that reference primitives            | yes         |
 | [`component/`](component/README.md)           | Values scoped to one kind                     | yes         |
 | [`recipes/`](recipes/README.md)               | One file per kind: parts, states, variants    | yes         |
-| [`section-styles/`](section-styles/README.md) | Recipe and token choices for a page region    | not yet     |
+| [`section-styles/`](section-styles/README.md) | Token choices for a page region               | yes         |
 | [`themes/`](themes/README.md)                 | A full set of token values, swapped as a unit | not yet     |
 
 Rules:

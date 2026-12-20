@@ -1,10 +1,10 @@
 # src/styles/
 
-Job: generated CSS for the web, written by `bun run tokens:build` from [`tokens/`](../../tokens/). `tokens.css` holds every token except component tokens. `components.css` holds each kind's tokens and rules, from the recipes.
+Job: generated CSS for the web, written by `bun run tokens:build` from [`tokens/`](../../tokens/). `tokens.css` holds every token except component tokens. `components.css` holds each kind's tokens and rules, from the recipes. `section-styles.css` holds one block of variables per section style.
 
 Rules:
 
 - Nothing here is edited by hand. Rule `RF900` fails the build when a file differs from what the token build writes.
-- [`src/styles.css`](../styles.css) is the stylesheet entry the app loads. It imports both files once and holds nothing but imports; rule `style/authored-css` checks that.
+- [`src/styles.css`](../styles.css) is the stylesheet entry the app loads. It imports each file once and holds nothing but imports; rule `style/authored-css` checks that.
 
 See [the ColdLight spec](../../.ai/specs/coldlight.md).

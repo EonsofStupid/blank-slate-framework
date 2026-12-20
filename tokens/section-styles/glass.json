@@ -1,0 +1,17 @@
+{
+  "style": "glass",
+  "set": {
+    "shape.corner-field": "{radius.md}",
+    "shape.corner-control": "{radius.xl}",
+    "shape.corner-surface": "{radius.xl}",
+    "depth.offset-y": "{offset.lg}",
+    "depth.blur": "{blur.soft}",
+    "depth.color": "{shade.soft}",
+    "material.strength": "{strength.glass}",
+    "material.blur": "{blur.glass}",
+    "material.edge": "{stroke.hairline}",
+    "material.edge-light": "{shade.light}",
+    "type.family": "{font-family.sans}",
+    "type.weight-control": "{font-weight.regular}"
+  }
+}

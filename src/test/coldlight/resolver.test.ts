@@ -56,6 +56,34 @@ describe("resolver: renderForge", () => {
     });
   });
 
+  it("marks an element that starts a section style, on a root and on a part", () => {
+    expect(
+      renderForge({ kind: "region", preset: "flat", sectionStyle: "retro" }).dataAttrs,
+    ).toEqual({
+      "data-cl-component": "region",
+      "data-material": "flat",
+      "data-cl-section-style": "retro",
+    });
+    expect(
+      renderForge({ kind: "select", part: "popover", sectionStyle: "glass" }).dataAttrs,
+    ).toEqual({
+      "data-cl-component": "select",
+      "data-cl-part": "popover",
+      "data-cl-section-style": "glass",
+    });
+    // Left out or undefined, the element starts no section.
+    expect(renderForge({ kind: "region", sectionStyle: undefined }).dataAttrs).toEqual({
+      "data-cl-component": "region",
+    });
+  });
+
+  it("refuses a section style the token build did not write, and lists the ones it did", () => {
+    expect(() => renderForge({ kind: "region", sectionStyle: "brutal" })).toThrow(ResolveError);
+    expect(() => renderForge({ kind: "region", sectionStyle: "brutal" })).toThrow(
+      'Unknown section style "brutal" for region. Valid names: flat, glass, retro.',
+    );
+  });
+
   it("returns the same output for the same input, and never the same object", () => {
     const input = { kind: "region", preset: "glass" } as const;
     expect(renderForge(input)).toEqual(renderForge(input));

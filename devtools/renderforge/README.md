@@ -1,6 +1,6 @@
 # RenderForge (build side)
 
-Configures Style Dictionary; it does not replace it. Style Dictionary finds and merges the token files, resolves references, transforms and writes. RenderForge registers one parser, one preprocessor and six formats, and adds the freshness check.
+Configures Style Dictionary; it does not replace it. Style Dictionary finds and merges the token files, resolves references, transforms and writes. RenderForge registers one parser, one preprocessor and eight formats, and adds the freshness check.
 
 | Command                | Does                                                                                                   |
 | ---------------------- | ------------------------------------------------------------------------------------------------------ |
@@ -10,15 +10,16 @@ Configures Style Dictionary; it does not replace it. Style Dictionary finds and 
 
 `--config <path>` names the Style Dictionary config; the default is `style-dictionary.config.mjs` in the folder the command runs from.
 
-| File              | Job                                                                                              |
-| ----------------- | ------------------------------------------------------------------------------------------------ |
-| `rules.ts`        | Rule ids, names and fixes                                                                        |
-| `validate.ts`     | The `renderforge/validate` preprocessor: tiers, types and names                                  |
-| `chroma-scale.ts` | The chroma scale parser and the hue registry format. The colour maths is handed in, not imported |
-| `recipes.ts`      | Recipes: their schema, the component stylesheet format and the resolver's table                  |
-| `formats.ts`      | The manifest, token-names and numbers formats                                                    |
-| `run.ts`          | `build`, `check`, SARIF                                                                          |
-| `cli.ts`          | Command-line entry                                                                               |
+| File                | Job                                                                                              |
+| ------------------- | ------------------------------------------------------------------------------------------------ |
+| `rules.ts`          | Rule ids, names and fixes                                                                        |
+| `validate.ts`       | The `renderforge/validate` preprocessor: tiers, types and names                                  |
+| `chroma-scale.ts`   | The chroma scale parser and the hue registry format. The colour maths is handed in, not imported |
+| `recipes.ts`        | Recipes: their schema, the component stylesheet format and the resolver's table                  |
+| `section-styles.ts` | Section styles: their schema, the scoped-block format and the name list for the resolver         |
+| `formats.ts`        | The manifest, token-names and numbers formats                                                    |
+| `run.ts`            | `build`, `check`, SARIF                                                                          |
+| `cli.ts`            | Command-line entry                                                                               |
 
 To add a rule: add it to `rules.ts`, add the check to the preprocessor, add a test that fails without it, add the registry entry. To add an output file: write a format, register it in the config, add the file to a platform.
 

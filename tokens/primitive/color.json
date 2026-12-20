@@ -1,6 +1,26 @@
 {
   "color": {
     "$type": "color",
-    "white": { "$value": "oklch(1 0 0)" }
+    "white": {
+      "$value": "oklch(1 0 0)"
+    }
+  },
+  "shade": {
+    "$type": "color",
+    "none": {
+      "$value": "oklch(0 0 0 / 0)"
+    },
+    "soft": {
+      "$value": "oklch(0.25 0.02 250 / 0.18)"
+    },
+    "hard": {
+      "$value": "oklch(0.2 0.02 250)"
+    },
+    "light": {
+      "$value": "oklch(1 0 0 / 0.7)"
+    },
+    "dark": {
+      "$value": "oklch(0 0 0 / 0.3)"
+    }
   }
 }

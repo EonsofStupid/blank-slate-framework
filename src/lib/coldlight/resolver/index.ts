@@ -2,6 +2,7 @@
 // generated stylesheet selects on, and the CSS variables to set, come out. Pure: no DOM, no
 // hooks, nothing from React. Every name is checked against what the token build wrote.
 import { type Kind, RECIPES } from "../generated/recipes";
+import { SECTION_STYLE_ATTRIBUTE, SECTION_STYLES } from "../generated/section-styles";
 import type { TokenName } from "../generated/token-names";
 
 export type { Kind };
@@ -36,6 +37,8 @@ export interface ResolveInput {
   state?: Readonly<Record<string, boolean | undefined>> | undefined;
   /** Points one of the kind's bindable tokens at another token, for this element only. */
   bind?: Partial<Record<TokenName, TokenName>> | undefined;
+  /** A section style this element starts: everything drawn inside it takes the style. */
+  sectionStyle?: string | undefined;
 }
 
 export interface Resolved {
@@ -79,6 +82,12 @@ export function renderForge(input: ResolveInput): Resolved {
   for (const [state, on] of Object.entries(input.state ?? {})) {
     if (!shape.states.includes(state)) fail("state", state, shape.states);
     if (on) dataAttrs[`data-${state}`] = "true";
+  }
+
+  if (input.sectionStyle !== undefined) {
+    const styles: readonly string[] = SECTION_STYLES;
+    if (!styles.includes(input.sectionStyle)) fail("section style", input.sectionStyle, styles);
+    dataAttrs[SECTION_STYLE_ATTRIBUTE] = input.sectionStyle;
   }
 
   const cssVars: ClVars = {};

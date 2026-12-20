@@ -10,11 +10,11 @@
     },
     "line-width": {
       "$type": "dimension",
-      "$value": "{stroke.hairline}"
+      "$value": "{shape.line}"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.lg}"
+      "$value": "{shape.corner-surface}"
     },
     "padding": {
       "$type": "dimension",
@@ -37,6 +37,46 @@
         "$type": "dimension",
         "$value": "{blur.glass}"
       }
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "material-blur": {
+      "$type": "dimension",
+      "$value": "{material.blur}"
+    },
+    "font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
     }
   }
 }

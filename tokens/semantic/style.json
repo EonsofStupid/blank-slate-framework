@@ -1,0 +1,67 @@
+{
+  "shape": {
+    "$type": "dimension",
+    "corner-field": {
+      "$value": "{radius.sm}"
+    },
+    "corner-control": {
+      "$value": "{radius.md}"
+    },
+    "corner-surface": {
+      "$value": "{radius.lg}"
+    },
+    "line": {
+      "$value": "{stroke.hairline}"
+    }
+  },
+  "depth": {
+    "offset-x": {
+      "$type": "dimension",
+      "$value": "{offset.none}"
+    },
+    "offset-y": {
+      "$type": "dimension",
+      "$value": "{offset.none}"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.none}"
+    },
+    "color": {
+      "$type": "color",
+      "$value": "{shade.none}"
+    }
+  },
+  "material": {
+    "strength": {
+      "$type": "number",
+      "$value": "{strength.solid}"
+    },
+    "blur": {
+      "$type": "dimension",
+      "$value": "{blur.none}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{shade.none}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{shade.none}"
+    }
+  },
+  "type": {
+    "family": {
+      "$type": "fontFamily",
+      "$value": "{font-family.sans}"
+    },
+    "weight-control": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.medium}"
+    }
+  }
+}

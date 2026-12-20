@@ -400,7 +400,7 @@ describe("renderforge: recipes become component rules", () => {
 
   it("keeps the allowed words free of numbers and colors", () => {
     for (const word of KEYWORDS) expect(word).toMatch(/^[a-z-]+$/);
-    expect(Object.keys(FUNCTIONS).sort()).toEqual(["blur", "glow", "mix"]);
+    expect(Object.keys(FUNCTIONS).sort()).toEqual(["blur", "depth", "glow", "mix"]);
     for (const fn of Object.values(FUNCTIONS)) expect(fn([])).toBeUndefined();
   });
 });

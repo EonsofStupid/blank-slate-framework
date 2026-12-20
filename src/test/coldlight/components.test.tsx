@@ -241,3 +241,92 @@ describe("coldlight: TextField and Select", () => {
     expect(onSelect).toHaveBeenCalledWith("neutral");
   });
 });
+
+describe("coldlight: a Region with a section style", () => {
+  const options = [
+    { id: "brand", label: "brand" },
+    { id: "neutral", label: "neutral" },
+  ];
+  const open = (region: HTMLElement) => {
+    fireEvent.click(within(region).getByRole("button", { name: /Curve/ }));
+    const popover = screen.getByRole("listbox").closest("[data-cl-part='popover']");
+    if (!popover) throw new Error("the list is not inside a popover part");
+    return popover;
+  };
+
+  it("marks the region, and nothing inside it, with the style", () => {
+    render(
+      <Region label="Retro" sectionStyle="retro">
+        <Button>Go</Button>
+        <TextField label="Name" value="" onChange={() => {}} />
+      </Region>,
+    );
+    const region = screen.getByRole("region", { name: "Retro" });
+    expect(region).toHaveAttribute("data-cl-section-style", "retro");
+    // The components inside take the style from the region in the page, not from a mark of their own.
+    expect(region.querySelectorAll("[data-cl-section-style]")).toHaveLength(0);
+    expect(document.querySelectorAll("[data-cl-section-style]")).toHaveLength(1);
+  });
+
+  it("hands the style to a select's list, which is drawn outside the region", () => {
+    render(
+      <Region label="Retro" sectionStyle="retro">
+        <Select label="Curve" options={options} selected="brand" onSelect={() => {}} />
+      </Region>,
+    );
+    const region = screen.getByRole("region", { name: "Retro" });
+    const popover = open(region);
+    expect(region.contains(popover)).toBe(false);
+    expect(popover).toHaveAttribute("data-cl-section-style", "retro");
+  });
+
+  it("gives a nested region's list the inner style, and a plain region inside keeps the outer one", () => {
+    render(
+      <Region label="Outer" sectionStyle="retro">
+        <Region label="Inner" sectionStyle="glass">
+          <Select label="Curve" options={options} selected="brand" onSelect={() => {}} />
+        </Region>
+        <Region label="Plain">
+          <Select label="Curve" options={options} selected="brand" onSelect={() => {}} />
+        </Region>
+      </Region>,
+    );
+    expect(screen.getByRole("region", { name: "Plain" })).not.toHaveAttribute(
+      "data-cl-section-style",
+    );
+    expect(open(screen.getByRole("region", { name: "Inner" }))).toHaveAttribute(
+      "data-cl-section-style",
+      "glass",
+    );
+    fireEvent.keyDown(screen.getByRole("listbox"), { key: "Escape" });
+    expect(screen.queryByRole("listbox")).toBeNull();
+    expect(open(screen.getByRole("region", { name: "Plain" }))).toHaveAttribute(
+      "data-cl-section-style",
+      "retro",
+    );
+  });
+
+  it("leaves a select outside any section unmarked", () => {
+    render(
+      <Region label="Bare">
+        <Select label="Curve" options={options} selected="brand" onSelect={() => {}} />
+      </Region>,
+    );
+    expect(open(screen.getByRole("region", { name: "Bare" }))).not.toHaveAttribute(
+      "data-cl-section-style",
+    );
+  });
+
+  it("refuses a style the token build did not write, before anything is drawn", () => {
+    const quiet = vi.spyOn(console, "error").mockImplementation(() => {});
+    expect(() =>
+      render(
+        <Region label="Odd" sectionStyle={"brutal" as "retro"}>
+          x
+        </Region>,
+      ),
+    ).toThrow(/Region.*props rejected.*sectionStyle/s);
+    quiet.mockRestore();
+    expect(screen.queryByRole("region")).toBeNull();
+  });
+});

@@ -2,19 +2,27 @@
 @layer coldlight {
   [data-cl-component="button"]:not([data-cl-part]) {
     --cl-button-focus-width: var(--cl-stroke-thick);
-    --cl-button-line-width: var(--cl-stroke-hairline);
     --cl-button-glow-size: var(--cl-blur-glow);
-    --cl-button-radius: var(--cl-radius-md);
     --cl-button-padding-inline: var(--cl-size-5);
     --cl-button-padding-block: var(--cl-size-2);
     --cl-button-size: var(--cl-font-size-sm);
-    --cl-button-weight: var(--cl-font-weight-medium);
     --cl-button-disabled-strength: var(--cl-strength-disabled);
     --cl-button-background: var(--cl-surface-raised);
     --cl-button-background-hover: var(--cl-surface-sunken);
     --cl-button-background-pressed: var(--cl-line-subtle);
     --cl-button-text: var(--cl-text-primary);
     --cl-button-line: var(--cl-line-subtle);
+    --cl-button-line-width: var(--cl-shape-line);
+    --cl-button-radius: var(--cl-shape-corner-control);
+    --cl-button-weight: var(--cl-type-weight-control);
+    --cl-button-material-strength: var(--cl-material-strength);
+    --cl-button-shadow-x: var(--cl-depth-offset-x);
+    --cl-button-shadow-y: var(--cl-depth-offset-y);
+    --cl-button-shadow-blur: var(--cl-depth-blur);
+    --cl-button-shadow-color: var(--cl-depth-color);
+    --cl-button-edge: var(--cl-material-edge);
+    --cl-button-edge-light: var(--cl-material-edge-light);
+    --cl-button-edge-dark: var(--cl-material-edge-dark);
     --cl-button-accent-background: var(--cl-accent-base);
     --cl-button-accent-background-hover: var(--cl-accent-hover);
     --cl-button-accent-background-pressed: var(--cl-accent-pressed);
@@ -23,7 +31,7 @@
     --cl-button-focus: var(--cl-focus-color);
   }
   [data-cl-component="button"]:not([data-cl-part]) {
-    background-color: var(--cl-button-background);
+    background-color: color-mix(in oklch, var(--cl-button-background) calc(var(--cl-button-material-strength) * 100%), transparent);
     color: var(--cl-button-text);
     border-style: solid;
     border-width: var(--cl-button-line-width);
@@ -35,12 +43,13 @@
     font-weight: var(--cl-button-weight);
     cursor: pointer;
     outline-style: none;
+    box-shadow: inset var(--cl-button-edge) var(--cl-button-edge) 0 0 var(--cl-button-edge-light), inset calc(var(--cl-button-edge) * -1) calc(var(--cl-button-edge) * -1) 0 0 var(--cl-button-edge-dark), var(--cl-button-shadow-x) var(--cl-button-shadow-y) var(--cl-button-shadow-blur) var(--cl-button-shadow-color);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-hovered] {
-    background-color: var(--cl-button-background-hover);
+    background-color: color-mix(in oklch, var(--cl-button-background-hover) calc(var(--cl-button-material-strength) * 100%), transparent);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-pressed] {
-    background-color: var(--cl-button-background-pressed);
+    background-color: color-mix(in oklch, var(--cl-button-background-pressed) calc(var(--cl-button-material-strength) * 100%), transparent);
   }
   [data-cl-component="button"]:not([data-cl-part])[data-focus-visible] {
     outline-style: solid;
@@ -143,15 +152,25 @@
     padding: var(--cl-page-padding);
   }
   [data-cl-component="region"]:not([data-cl-part]) {
-    --cl-region-line-width: var(--cl-stroke-hairline);
-    --cl-region-radius: var(--cl-radius-lg);
     --cl-region-padding: var(--cl-size-6);
     --cl-region-glass-strength: var(--cl-strength-glass);
     --cl-region-glass-line-strength: var(--cl-strength-line);
     --cl-region-glass-blur: var(--cl-blur-glass);
     --cl-region-background: var(--cl-surface-raised);
     --cl-region-line: var(--cl-line-subtle);
+    --cl-region-line-width: var(--cl-shape-line);
+    --cl-region-radius: var(--cl-shape-corner-surface);
     --cl-region-glass-tint: var(--cl-surface-raised);
+    --cl-region-material-strength: var(--cl-material-strength);
+    --cl-region-material-blur: var(--cl-material-blur);
+    --cl-region-font: var(--cl-type-family);
+    --cl-region-shadow-x: var(--cl-depth-offset-x);
+    --cl-region-shadow-y: var(--cl-depth-offset-y);
+    --cl-region-shadow-blur: var(--cl-depth-blur);
+    --cl-region-shadow-color: var(--cl-depth-color);
+    --cl-region-edge: var(--cl-material-edge);
+    --cl-region-edge-light: var(--cl-material-edge-light);
+    --cl-region-edge-dark: var(--cl-material-edge-dark);
   }
   [data-cl-component="region"]:not([data-cl-part]) {
     border-style: solid;
@@ -159,9 +178,10 @@
     border-color: var(--cl-region-line);
     border-radius: var(--cl-region-radius);
     padding: var(--cl-region-padding);
-  }
-  [data-cl-component="region"]:not([data-cl-part])[data-material="flat"] {
-    background-color: var(--cl-region-background);
+    background-color: color-mix(in oklch, var(--cl-region-background) calc(var(--cl-region-material-strength) * 100%), transparent);
+    backdrop-filter: blur(var(--cl-region-material-blur));
+    box-shadow: inset var(--cl-region-edge) var(--cl-region-edge) 0 0 var(--cl-region-edge-light), inset calc(var(--cl-region-edge) * -1) calc(var(--cl-region-edge) * -1) 0 0 var(--cl-region-edge-dark), var(--cl-region-shadow-x) var(--cl-region-shadow-y) var(--cl-region-shadow-blur) var(--cl-region-shadow-color);
+    font-family: var(--cl-region-font);
   }
   [data-cl-component="region"]:not([data-cl-part])[data-material="glass"] {
     background-color: color-mix(in oklch, var(--cl-region-glass-tint) calc(var(--cl-region-glass-strength) * 100%), transparent);
@@ -172,22 +192,32 @@
   [data-cl-component="select"][data-cl-part="popover"],
   [data-cl-component="select"][data-cl-part="item"] {
     --cl-select-label-size: var(--cl-font-size-sm);
-    --cl-select-label-weight: var(--cl-font-weight-medium);
     --cl-select-size: var(--cl-font-size-sm);
-    --cl-select-line-width: var(--cl-stroke-hairline);
-    --cl-select-radius: var(--cl-radius-sm);
     --cl-select-padding-inline: var(--cl-size-3);
     --cl-select-padding-block: var(--cl-size-2);
     --cl-select-focus-width: var(--cl-stroke-thick);
-    --cl-select-popover-radius: var(--cl-radius-md);
     --cl-select-popover-padding: var(--cl-size-1);
     --cl-select-item-weight-selected: var(--cl-font-weight-bold);
+    --cl-select-label-weight: var(--cl-type-weight-control);
     --cl-select-label-color: var(--cl-text-muted);
     --cl-select-background: var(--cl-surface-raised);
     --cl-select-text: var(--cl-text-primary);
     --cl-select-line: var(--cl-line-subtle);
+    --cl-select-line-width: var(--cl-shape-line);
+    --cl-select-radius: var(--cl-shape-corner-field);
     --cl-select-popover-background: var(--cl-surface-raised);
+    --cl-select-popover-radius: var(--cl-shape-corner-control);
     --cl-select-item-background-focus: var(--cl-surface-sunken);
+    --cl-select-material-strength: var(--cl-material-strength);
+    --cl-select-material-blur: var(--cl-material-blur);
+    --cl-select-popover-font: var(--cl-type-family);
+    --cl-select-shadow-x: var(--cl-depth-offset-x);
+    --cl-select-shadow-y: var(--cl-depth-offset-y);
+    --cl-select-shadow-blur: var(--cl-depth-blur);
+    --cl-select-shadow-color: var(--cl-depth-color);
+    --cl-select-edge: var(--cl-material-edge);
+    --cl-select-edge-light: var(--cl-material-edge-light);
+    --cl-select-edge-dark: var(--cl-material-edge-dark);
     --cl-select-focus: var(--cl-focus-color);
   }
   [data-cl-component="select"][data-cl-part="label"] {
@@ -196,7 +226,7 @@
     color: var(--cl-select-label-color);
   }
   [data-cl-component="select"][data-cl-part="control"] {
-    background-color: var(--cl-select-background);
+    background-color: color-mix(in oklch, var(--cl-select-background) calc(var(--cl-select-material-strength) * 100%), transparent);
     color: var(--cl-select-text);
     font-size: var(--cl-select-size);
     border-style: solid;
@@ -207,6 +237,7 @@
     padding-block: var(--cl-select-padding-block);
     outline-style: none;
     cursor: pointer;
+    box-shadow: inset var(--cl-select-edge) var(--cl-select-edge) 0 0 var(--cl-select-edge-light), inset calc(var(--cl-select-edge) * -1) calc(var(--cl-select-edge) * -1) 0 0 var(--cl-select-edge-dark), var(--cl-select-shadow-x) var(--cl-select-shadow-y) var(--cl-select-shadow-blur) var(--cl-select-shadow-color);
   }
   [data-cl-component="select"][data-cl-part="control"][data-focused] {
     border-color: var(--cl-select-focus);
@@ -217,7 +248,7 @@
     outline-color: var(--cl-select-focus);
   }
   [data-cl-component="select"][data-cl-part="popover"] {
-    background-color: var(--cl-select-popover-background);
+    background-color: color-mix(in oklch, var(--cl-select-popover-background) calc(var(--cl-select-material-strength) * 100%), transparent);
     border-style: solid;
     border-width: var(--cl-select-line-width);
     border-color: var(--cl-select-line);
@@ -225,6 +256,9 @@
     padding: var(--cl-select-popover-padding);
     color: var(--cl-select-text);
     font-size: var(--cl-select-size);
+    backdrop-filter: blur(var(--cl-select-material-blur));
+    box-shadow: inset var(--cl-select-edge) var(--cl-select-edge) 0 0 var(--cl-select-edge-light), inset calc(var(--cl-select-edge) * -1) calc(var(--cl-select-edge) * -1) 0 0 var(--cl-select-edge-dark), var(--cl-select-shadow-x) var(--cl-select-shadow-y) var(--cl-select-shadow-blur) var(--cl-select-shadow-color);
+    font-family: var(--cl-select-popover-font);
   }
   [data-cl-component="select"][data-cl-part="item"] {
     padding-inline: var(--cl-select-padding-inline);
@@ -294,17 +328,25 @@
   }
   [data-cl-component="text-field"]:not([data-cl-part]) {
     --cl-text-field-label-size: var(--cl-font-size-sm);
-    --cl-text-field-label-weight: var(--cl-font-weight-medium);
     --cl-text-field-size: var(--cl-font-size-sm);
-    --cl-text-field-line-width: var(--cl-stroke-hairline);
-    --cl-text-field-radius: var(--cl-radius-sm);
     --cl-text-field-padding-inline: var(--cl-size-3);
     --cl-text-field-padding-block: var(--cl-size-2);
     --cl-text-field-focus-width: var(--cl-stroke-thick);
+    --cl-text-field-label-weight: var(--cl-type-weight-control);
     --cl-text-field-label-color: var(--cl-text-muted);
     --cl-text-field-background: var(--cl-surface-raised);
     --cl-text-field-text: var(--cl-text-primary);
     --cl-text-field-line: var(--cl-line-subtle);
+    --cl-text-field-line-width: var(--cl-shape-line);
+    --cl-text-field-radius: var(--cl-shape-corner-field);
+    --cl-text-field-material-strength: var(--cl-material-strength);
+    --cl-text-field-shadow-x: var(--cl-depth-offset-x);
+    --cl-text-field-shadow-y: var(--cl-depth-offset-y);
+    --cl-text-field-shadow-blur: var(--cl-depth-blur);
+    --cl-text-field-shadow-color: var(--cl-depth-color);
+    --cl-text-field-edge: var(--cl-material-edge);
+    --cl-text-field-edge-light: var(--cl-material-edge-light);
+    --cl-text-field-edge-dark: var(--cl-material-edge-dark);
     --cl-text-field-focus: var(--cl-focus-color);
   }
   [data-cl-component="text-field"][data-cl-part="label"] {
@@ -313,7 +355,7 @@
     color: var(--cl-text-field-label-color);
   }
   [data-cl-component="text-field"][data-cl-part="control"] {
-    background-color: var(--cl-text-field-background);
+    background-color: color-mix(in oklch, var(--cl-text-field-background) calc(var(--cl-text-field-material-strength) * 100%), transparent);
     color: var(--cl-text-field-text);
     font-size: var(--cl-text-field-size);
     border-style: solid;
@@ -323,6 +365,7 @@
     padding-inline: var(--cl-text-field-padding-inline);
     padding-block: var(--cl-text-field-padding-block);
     outline-style: none;
+    box-shadow: inset var(--cl-text-field-edge) var(--cl-text-field-edge) 0 0 var(--cl-text-field-edge-light), inset calc(var(--cl-text-field-edge) * -1) calc(var(--cl-text-field-edge) * -1) 0 0 var(--cl-text-field-edge-dark), var(--cl-text-field-shadow-x) var(--cl-text-field-shadow-y) var(--cl-text-field-shadow-blur) var(--cl-text-field-shadow-color);
   }
   [data-cl-component="text-field"][data-cl-part="control"][data-focused] {
     border-color: var(--cl-text-field-focus);

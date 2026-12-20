@@ -1,0 +1,17 @@
+{
+  "style": "retro",
+  "set": {
+    "shape.corner-field": "{radius.none}",
+    "shape.corner-control": "{radius.none}",
+    "shape.corner-surface": "{radius.none}",
+    "shape.line": "{stroke.heavy}",
+    "depth.offset-x": "{offset.sm}",
+    "depth.offset-y": "{offset.sm}",
+    "depth.color": "{shade.hard}",
+    "material.edge": "{stroke.thick}",
+    "material.edge-light": "{shade.light}",
+    "material.edge-dark": "{shade.dark}",
+    "type.family": "{font-family.mono}",
+    "type.weight-control": "{font-weight.bold}"
+  }
+}

@@ -27,6 +27,12 @@ What is undecided or unverified, and what it blocks. Nothing here may be relied 
 | 24  | The hue lab has not been tried in a published build. Its route guard is tested; that the published bundle leaves the screen's code out has not been inspected.                                                                                   | unverified     | publishing with developer screens present |
 | 26  | No check stops a site importing from the factory or from ops ([decision 0020](decisions/0020-site-isolation.md)): none of those folders exists. The check is written with the first of them.                                                     | not built      | the site factory                          |
 
+| 36 | Where a list of open work across passes may live. A roadmap file at the root fails `kb/reachable`, so none is kept. Open now: Pass 3e (the dev server refreshing generated output), planned and never shown. | owner decision | tracking work between passes |
+
+## ColdLight
+
+Items 30 to 35 are in [the ColdLight parking lot](parking-lot-coldlight.md).
+
 ## Gate verification
 
 Items 25, 27 and 28 continue in [the gate-verification parking lot](parking-lot-gate.md).

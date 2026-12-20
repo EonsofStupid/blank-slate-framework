@@ -361,7 +361,7 @@ describe("renderforge: this repository", () => {
   it("has committed output that equals a fresh build of its tokens", () => {
     const run = spawnSync("node", [CLI, "check"], { encoding: "utf8" });
     expect(run.stderr).toBe("");
-    expect(run.stdout).toContain("Generated files are fresh (7 checked).");
+    expect(run.stdout).toContain("Generated files are fresh (9 checked).");
     expect(run.status).toBe(0);
   });
 

@@ -11,7 +11,7 @@
     },
     "control": {
       "base": {
-        "background-color": "{text-field.background}",
+        "background-color": "mix({text-field.background}, {text-field.material-strength})",
         "color": "{text-field.text}",
         "font-size": "{text-field.size}",
         "border-style": "solid",
@@ -20,7 +20,8 @@
         "border-radius": "{text-field.radius}",
         "padding-inline": "{text-field.padding-inline}",
         "padding-block": "{text-field.padding-block}",
-        "outline-style": "none"
+        "outline-style": "none",
+        "box-shadow": "depth({text-field.edge}, {text-field.edge-light}, {text-field.edge-dark}, {text-field.shadow-x}, {text-field.shadow-y}, {text-field.shadow-blur}, {text-field.shadow-color})"
       },
       "states": {
         "focused": {

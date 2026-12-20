@@ -30,7 +30,9 @@
       "!src/styles/components.css",
       "!src/lib/coldlight/generated/numbers.ts",
       "!src/lib/coldlight/generated/hues.ts",
-      "!src/lib/coldlight/generated/recipes.ts"
+      "!src/lib/coldlight/generated/recipes.ts",
+      "!src/styles/section-styles.css",
+      "!src/lib/coldlight/generated/section-styles.ts"
     ]
   },
   "formatter": {

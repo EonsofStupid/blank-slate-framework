@@ -27,3 +27,4 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0019: Developer screens run in development only](0019-development-only-screens.md)
 - [0020: A deployed site stands alone](0020-site-isolation.md)
 - [0021: The gate runs anywhere and its workflow never commits](0021-portable-gate.md)
+- [0022: A section style is a generated block of re-pointed tokens](0022-section-styles.md)

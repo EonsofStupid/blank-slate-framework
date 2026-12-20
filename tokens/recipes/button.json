@@ -11,7 +11,7 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{button.background}",
+        "background-color": "mix({button.background}, {button.material-strength})",
         "color": "{button.text}",
         "border-style": "solid",
         "border-width": "{button.line-width}",
@@ -22,14 +22,15 @@
         "font-size": "{button.size}",
         "font-weight": "{button.weight}",
         "cursor": "pointer",
-        "outline-style": "none"
+        "outline-style": "none",
+        "box-shadow": "depth({button.edge}, {button.edge-light}, {button.edge-dark}, {button.shadow-x}, {button.shadow-y}, {button.shadow-blur}, {button.shadow-color})"
       },
       "states": {
         "hovered": {
-          "background-color": "{button.background-hover}"
+          "background-color": "mix({button.background-hover}, {button.material-strength})"
         },
         "pressed": {
-          "background-color": "{button.background-pressed}"
+          "background-color": "mix({button.background-pressed}, {button.material-strength})"
         },
         "focus-visible": {
           "outline-style": "solid",

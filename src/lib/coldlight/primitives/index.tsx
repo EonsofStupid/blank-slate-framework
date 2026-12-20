@@ -21,6 +21,7 @@ import {
 import type { ClVars, Resolved } from "../resolver";
 import { clStyle } from "./style";
 
+export { SectionStyleScope, useSectionStyle } from "./section-scope";
 export { clStyle };
 
 /** What the resolver returned, spread onto an element. */

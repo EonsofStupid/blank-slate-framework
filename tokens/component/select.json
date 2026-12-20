@@ -6,7 +6,7 @@
     },
     "label-weight": {
       "$type": "fontWeight",
-      "$value": "{font-weight.medium}"
+      "$value": "{type.weight-control}"
     },
     "label-color": {
       "$type": "color",
@@ -30,11 +30,11 @@
     },
     "line-width": {
       "$type": "dimension",
-      "$value": "{stroke.hairline}"
+      "$value": "{shape.line}"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{radius.sm}"
+      "$value": "{shape.corner-field}"
     },
     "padding-inline": {
       "$type": "dimension",
@@ -58,7 +58,7 @@
     },
     "popover-radius": {
       "$type": "dimension",
-      "$value": "{radius.md}"
+      "$value": "{shape.corner-control}"
     },
     "popover-padding": {
       "$type": "dimension",
@@ -71,6 +71,46 @@
     "item-weight-selected": {
       "$type": "fontWeight",
       "$value": "{font-weight.bold}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "material-blur": {
+      "$type": "dimension",
+      "$value": "{material.blur}"
+    },
+    "popover-font": {
+      "$type": "fontFamily",
+      "$value": "{type.family}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
     }
   }
 }

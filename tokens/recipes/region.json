@@ -15,15 +15,15 @@
         "border-width": "{region.line-width}",
         "border-color": "{region.line}",
         "border-radius": "{region.radius}",
-        "padding": "{region.padding}"
+        "padding": "{region.padding}",
+        "background-color": "mix({region.background}, {region.material-strength})",
+        "backdrop-filter": "blur({region.material-blur})",
+        "box-shadow": "depth({region.edge}, {region.edge-light}, {region.edge-dark}, {region.shadow-x}, {region.shadow-y}, {region.shadow-blur}, {region.shadow-color})",
+        "font-family": "{region.font}"
       },
       "variants": {
         "material": {
-          "flat": {
-            "base": {
-              "background-color": "{region.background}"
-            }
-          },
+          "flat": {},
           "glass": {
             "base": {
               "background-color": "mix({region.glass.tint}, {region.glass.strength})",

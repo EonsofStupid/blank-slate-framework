@@ -11,7 +11,7 @@
     },
     "control": {
       "base": {
-        "background-color": "{select.background}",
+        "background-color": "mix({select.background}, {select.material-strength})",
         "color": "{select.text}",
         "font-size": "{select.size}",
         "border-style": "solid",
@@ -21,7 +21,8 @@
         "padding-inline": "{select.padding-inline}",
         "padding-block": "{select.padding-block}",
         "outline-style": "none",
-        "cursor": "pointer"
+        "cursor": "pointer",
+        "box-shadow": "depth({select.edge}, {select.edge-light}, {select.edge-dark}, {select.shadow-x}, {select.shadow-y}, {select.shadow-blur}, {select.shadow-color})"
       },
       "states": {
         "focused": {
@@ -37,14 +38,17 @@
     "popover": {
       "detached": true,
       "base": {
-        "background-color": "{select.popover-background}",
+        "background-color": "mix({select.popover-background}, {select.material-strength})",
         "border-style": "solid",
         "border-width": "{select.line-width}",
         "border-color": "{select.line}",
         "border-radius": "{select.popover-radius}",
         "padding": "{select.popover-padding}",
         "color": "{select.text}",
-        "font-size": "{select.size}"
+        "font-size": "{select.size}",
+        "backdrop-filter": "blur({select.material-blur})",
+        "box-shadow": "depth({select.edge}, {select.edge-light}, {select.edge-dark}, {select.shadow-x}, {select.shadow-y}, {select.shadow-blur}, {select.shadow-color})",
+        "font-family": "{select.popover-font}"
       }
     },
     "item": {

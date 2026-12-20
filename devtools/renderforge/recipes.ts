@@ -32,6 +32,11 @@ export const FUNCTIONS: Record<string, (args: string[]) => string | undefined> =
   // A soft light around the element: a color and how far it spreads.
   glow: ([color, spread, ...rest]) =>
     color && spread && rest.length === 0 ? `0 0 ${spread} ${color}` : undefined,
+  // An element's depth: a light and a dark inner edge of one width, then a cast shadow.
+  depth: ([edge, light, dark, x, y, blur, color, ...rest]) =>
+    edge && light && dark && x && y && blur && color && rest.length === 0
+      ? `inset ${edge} ${edge} 0 0 ${light}, inset calc(${edge} * -1) calc(${edge} * -1) 0 0 ${dark}, ${x} ${y} ${blur} ${color}`
+      : undefined,
   // A color at a strength between 0 and 1, mixed toward transparent.
   mix: ([color, strength, ...rest]) =>
     color && strength && rest.length === 0
