@@ -1,6 +1,6 @@
 // The meter kind, whole chain: props in, what is drawn and what a screen reader is told. Every
 // kind also passes the shared conformance suite in src/test/coldlight/conformance.test.tsx.
-import { render, screen, within } from "@testing-library/react";
+import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Meter } from "@/lib/coldlight/components";

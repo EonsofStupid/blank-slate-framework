@@ -36,22 +36,21 @@ export function ValuePrimitive({
 }) {
   const id = useId();
   const known = value !== undefined;
+  // Both roles take a name and a range. The lint cannot read a role held in a variable, so
+  // these are spread rather than written as attributes.
+  const range = {
+    "aria-labelledby": id,
+    "aria-valuemin": min,
+    "aria-valuemax": max,
+    ...(known ? { "aria-valuenow": value } : { "aria-busy": true }),
+    ...(known && valueText ? { "aria-valuetext": valueText } : {}),
+  };
   return (
     <div {...look.dataAttrs} style={clStyle(look.cssVars, amount)} className="flex flex-col">
       <span {...labelLook.dataAttrs} id={id}>
         {label}
       </span>
-      <div
-        {...trackLook.dataAttrs}
-        className="flex w-full"
-        role={role}
-        aria-labelledby={id}
-        aria-valuemin={min}
-        aria-valuemax={max}
-        {...(known ? { "aria-valuenow": value } : {})}
-        {...(known && valueText ? { "aria-valuetext": valueText } : {})}
-        {...(known ? {} : { "aria-busy": true })}
-      >
+      <div {...trackLook.dataAttrs} className="flex w-full" role={role} {...range}>
         <div {...fillLook.dataAttrs} />
       </div>
     </div>
