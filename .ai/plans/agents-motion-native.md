@@ -20,6 +20,7 @@ Built on 2026-12-20 on branch `agents/motion-native`, on top of [agents-motion](
 ## Lint and governance changed on purpose
 
 - `biome.json`: the `motion`/`framer-motion` `boundary/library-owner` pattern removed from every override, and the `src/adapters/motion/**` override removed. There is no owning folder any more; adding the package back fails the dependency register (no plan entry).
+- `biome.json` `files.includes` and `.ai/reference/biome.md`: `src/styles/springs.css` ignored by name like the other generated CSS; `fitness.config.json` lists it as generated.
 - `src/test/governance/boundaries.test.ts`: the two `motion` rows left the library table; the "other folder" and "import an adapter by its entry" examples now use `flow`/`table` and `state`.
 - `src/test/governance/dependencies.test.ts`: the real-plan test uses `jotai` instead of `motion`.
 - `src/test/coldlight/motion-generated.test.ts`: the lint fence tests became "no animation library in package.json, none imported in the source, no adapter folder".
