@@ -38,4 +38,8 @@ Built on 2026-12-20 by an agent working on its own branch, in parallel with agen
 - How the icons and images look in a browser: jsdom does not draw. `/dev/kinds` was not opened.
 - Whether `sharp` installs on Lovable's sandbox and on the GitHub runner. It installed here (linux x64).
 - That the publish build serves `public/media/` at `/media` on Cloudflare Workers.
-- Each new rule was seen failing in a temporary copy of the repository in tests, not by breaking the real repository by hand.
+- `media/image-source` was seen failing only in a temporary copy, in tests. `media/icon-source` (a red stroke in `menu.svg`) and `media/generated-fresh` (a hand edit to `icons.ts`, through BeBop with its remediation) were also broken in the real repository and restored with `git restore`.
+
+## Gate
+
+`check`, `lint:ci`, `typecheck`, `bebop` and `build` pass. `test`: 718 passed, 1 failed, 10 skipped. The failure is `dbAdapter contract: postgres > stores a record and reads it back unchanged`, a 5-second timeout: starting the in-process Postgres alone took 5.8 seconds in this sandbox. No file it uses was changed on this branch, and the test was left as it is.
