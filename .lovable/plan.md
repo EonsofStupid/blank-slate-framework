@@ -1,56 +1,84 @@
-# Pass 3e: generated output refreshes itself while the dev server runs
+# Pass 4a: section styles
 
-No new features and no new screens. One pattern: a dev-server plugin that runs a generator.
+One pattern: a section style, a scoped block of token re-pointings that restyles every kind inside it. No new kinds, flags, factory or ops.
 
-## Read first: where your wording and the real setup differ
+## Read first
 
-- The preview is not started with `bun run dev`. The running process is `/usr/bin/oj dev --port 8080`, Lovable's own dev server. It never reads the `dev` script, so a `predev` step or a longer `dev` script would work on a clone and do nothing in the preview.
-- That dev server does load the plugins in `vite.config.ts` (its log: "plugins: vite.config", "32 plugin(s) active for serve"). A plugin is therefore the one place that can work in the preview and on a clone with the same code. BeBop is already wired this way, for builds only.
-- "On dev start" alone would rarely fire here: Lovable keeps the dev server running across source edits and restarts it only for dependency or configuration changes. Usual Style Dictionary practice is to regenerate on start and again whenever a token source changes. This plan does both; start-only would leave the preview stale after every token edit.
-- Style Dictionary rewrites every output file on every build. Run inside a dev server, that would touch 7 files each time and reload the preview for nothing, so the plugin writes only files whose content changed.
-- Builds do run in this sandbox: `bun run build` passed today here and in GitHub run 4. Only Lovable's publish build is unrun (parking-lot 3, 10, 14). This pass does not change that.
+- Items 1 to 5 in your message are Pass 3c and are done: commits `1af0f53` to `70eb27a`, record in `.ai/plans/pass-3c.md`. GitHub run 4 passed them. This plan covers the section-styles pass only.
+- The dev-regeneration plan (Pass 3e) was written but never shown. It is held, not dropped; ask and I will show it. Until then, generated files are produced with `bun run tokens:build` as today.
+- I tried to keep an open-work list in a root `roadmap.md`. BeBop refused it (`kb/reachable`: a root file must be linked from the rules), so I removed it rather than touch the map without approval. Open work is listed at the end of this plan instead.
 
-## What was checked for this plan
+## What was read for this plan (this turn)
 
-- `node devtools/scaffold/cli.ts gen --check`: 0 generated files out of date. `tokens:check`: 7 files fresh.
-- `package.json`: `dev` is `vite dev`; `tokens:build` and `gen` are separate commands that nothing runs during development.
-- `devtools/bebop/vite.ts`: build-only plugin, the shape this pass copies.
-- `devtools/renderforge/run.ts`: `check` already builds into a temporary folder and compares; `build` writes in place unconditionally.
+- Fresh `bun run gen`: 0 files updated. `tokens/section-styles/` holds only a README that says "Not read by the build yet".
+- A kind's tokens are declared on its own element (`--cl-button-radius: var(--cl-radius-md)`), by decision 0017, so a value set on an ancestor already reaches it. That is the hook this pass uses.
+- What the eight kinds can express today, from `tokens/component/`:
+  - Shape: yes (radius, stroke) on button, region, select, text-field.
+  - Material: only `region`, as a `flat | glass` variant chosen by a prop, not by a token.
+  - Depth: none. No kind has a shadow except the accent button's glow, and there is no elevation token.
+  - Type: only `page` sets a font family; text inherits it from outside any section.
+- `select` has two detached parts drawn outside its root (the popover), so they do not sit inside the section in the page.
+
+## Where your brief and the real mechanics differ
+
+1. **"Restyles every kind inside it" cannot be done with a block alone today.** Depth, material and type are not readable from tokens by most kinds. The existing kinds therefore gain component tokens and recipe lines for shadow, material strength and blur, and font family. No kind is added; four existing kinds change (button, region, select, text-field), and text takes its family from the region.
+2. **A scope that only overrides variables has two traps**, both common in practice:
+   - A variable computed at the page root does not recompute inside the scope. The build will re-declare, inside each block, every token that depends on one the style re-points.
+   - A nested style inherits whatever the outer one set and the inner one did not. The build will make every block declare the same set of variables, filling gaps with the base values, so the right half of the split section cannot pick up anything from retro.
+3. **Popovers leave the section.** The select's list is drawn at the end of the page, outside the scope. Detached parts will carry the section-style attribute themselves, taken from the nearest section. Without this, an open select inside a retro section would look default.
+4. **Glass over a plain background shows little blur.** With existing kinds only there is no image or gradient to sit behind it. Glass will still differ by translucency, corner, soft shadow and type, and the proof will say what the blur could and could not show.
+
+## Design
+
+- **Authoring**: `tokens/section-styles/<name>.json`: `{ "style": "retro", "set": { "radius.md": "{radius.none}", ... } }`. A value is a reference to an existing token and nothing else. Raw values go in `tokens/primitive/` as usual (new primitives such as a zero radius, a heavy stroke, hard and soft shadows, a serif stack, full strength, zero blur). Fonts are system stacks; nothing is downloaded.
+- **Output**: a generated `src/styles/section-styles.css`, imported by the entry stylesheet, with one block per style: `[data-cl-section-style="retro"] { ... }` holding variables only. A generated list of style names for the resolver.
+- **New rules**, each with a registry entry and fix text:
+  - RF400: a section-style value is a token reference.
+  - RF401: the file's shape, its name, and that every target token exists and is not a component token.
+  - RF402: every style sets at least one token in each of Shape, Depth, Material and Type, and every pair of styles differs in each of those four. This makes "not colour alone" a failing build, not a promise.
+- **Runtime**: the resolver accepts a section style, checks the name against the generated list and returns the attribute. `Region` gains a `sectionStyle` prop. A small context passes the name to detached parts.
+- **The three styles**:
+
+| | Shape | Depth | Material | Type |
+| --- | --- | --- | --- | --- |
+| retro | square corners, heavy line | hard offset shadow, no blur | solid, opaque | monospace, bold |
+| glass | large corners, hairline | soft wide shadow | translucent with blur | sans, regular |
+| flat | small corners, no line | none | solid, opaque | serif, medium |
+
+- **The page**: `/dev/sections`, a development-only screen in the `devfactory` domain, scaffolded with `bun run new devfactory/section-lab`, as decision 0019 requires for screens that exist to show ColdLight. It holds a retro region; a region split into a left retro region and a right glass region; and a flat region. Each holds the same text, button, text field and select. Tell me if you want it on the home page instead; that changes the blank-start page and its test.
 
 ## Steps
 
-1. **Probe before building.** Confirm Lovable's dev server calls a serve-only plugin's start hook and file-change hook from `vite.config.ts`, with a throwaway plugin that only logs, removed afterwards. If either hook is not called, stop and report: the plan would then need a different mechanism and your approval again.
-2. **Token plugin**, `devtools/renderforge/vite.ts`, serve only.
-   - On start, and when a file under `tokens/`, `style-dictionary.config.mjs` or the colour module it imports changes: build into a temporary folder, then copy only the files that differ.
-   - Invalid tokens: nothing is written, the last good output stays, and the rule IDs with their fix text go to the dev-server log. The dev server never stops for it, matching BeBop's "dev and preview are never blocked".
-   - Changes are debounced so one save produces one run.
-3. **Scaffold plugin**, `devtools/scaffold/vite.ts`, serve only: the same for `bun run gen`, on start and when a scaffold source changes. `gen` already writes only what is out of date.
-4. **Register both** in `vite.config.ts` beside BeBop. `package.json` scripts stay as they are, so the gate-script test and decision 0021 are untouched.
-5. **Tests, each proving a whole chain** in a temporary project, never by checking that a file exists:
-   - fresh sources: start writes nothing (file times unchanged);
-   - a changed token: the generated value changes, and only the affected files are rewritten;
-   - an invalid token: no file changes and the finding is reported;
-   - a governance test that fails when either plugin is missing from `vite.config.ts` or is not serve-only.
-6. **Break on purpose**: remove a plugin from `vite.config.ts`; make a plugin apply to builds; make the token plugin write in place. Each must fail, then be restored.
-7. **Preview proof**: with the preview's dev server running, change one token on purpose, run no command, and show the colour on `/dev/hues` change in the browser, with the screenshot inspected. Revert, and show it change back.
-8. **Records**: decision 0022 (generated output is refreshed by the dev server; the committed output and `tokens:check` remain the source of truth for the gate), updates to the ColdLight and generation specs where they say to run the commands by hand, the Lovable-constraints row for "the preview is not started by the `dev` script", a ledger row, and the pass record in `.ai/plans/`.
+1. Primitives and the component-token and recipe additions for depth, material and type on the existing kinds. Default look unchanged outside a section; shown by the existing component tests and a before/after screenshot of `/dev/hues`.
+2. RenderForge reads `tokens/section-styles/`: loader, RF400 to RF402, the stylesheet format, the names format, config wiring, registry entries.
+3. Author retro, glass and flat.
+4. Resolver, `Region` prop, context for detached parts.
+5. The screen and its thin route.
+6. Tests, each a whole chain:
+   - a fixture style goes in, the block comes out with dependents re-declared and the same variable set in every block;
+   - each rule fails on a fixture built to break it;
+   - the resolver refuses an unknown style and lists the valid ones;
+   - the screen renders the three sections with the attribute on each region and on the opened select's popover.
+7. Break on purpose in the real repository, then restore: a raw value in a style (RF400); a wrong shape (RF401); two styles with the same shape values (RF402); a hand edit to the generated stylesheet (RF900); an unknown style name passed to `Region`.
+8. Browser proof on `/dev/sections`, by reading computed styles and inspecting the screenshot:
+   - the same button in retro, glass and flat differs in corner radius, shadow, background opacity and font family;
+   - the left half of the split equals the top retro section, and the right half holds no retro value;
+   - the select is opened inside the retro section and its list is retro.
+9. Records: decision 0022 (section styles; the `data-cl-section-style` attribute added to 0017's list), a section-styles spec linked from the ColdLight spec and the map, milestone 5, lexicon and `tokens/` README lines, ledger rows, the pass record and proof, parking-lot items for anything unverified.
 
 ## Limits
 
-- The gate is unchanged: a stale committed file still fails `bebop`. The plugin keeps the working tree fresh; it does not commit.
-- Devtools still import nothing from `src/`; the token plugin reads the colour module's path from the Style Dictionary config, as the build does.
-- No change to tokens, recipes, components, routes or the workflow.
-
-## Will be listed as not verified unless the pass proves it
-
-- Whether files the dev server regenerates after an edit you make in Lovable's code editor are saved without a chat turn.
-- Windows and macOS file watching.
-- Lovable's publish build (unchanged, parking-lot 3, 10, 14).
+- Section styles re-point tokens; they do not choose different recipes or presets per kind. The lexicon's wider meaning ("the recipes and tokens chosen") is left for a later pass and recorded as open.
+- Motion and colour are not required to differ and are left as they are.
+- jsdom cannot evaluate the cascade, so the visual differences are proven in the browser run and recorded, not in a committed test. Whether a committed browser test is wanted becomes a parking-lot item.
+- Themes (`tokens/themes/`) stay unbuilt.
 
 ## Done when
 
-The probe result is shown, the four tests and three deliberate breaks are shown as output, the preview proof shows a token edit reaching the screen with no command run, and `bun run check`, `lint:ci`, `typecheck`, `test`, `bebop` and `build` pass with output pasted.
+Steps 6 to 8 are shown as output with the inspected screenshot, the five deliberate breaks are shown failing and restored, and `bun run check`, `lint:ci`, `typecheck`, `test`, `bebop` and `build` pass with output pasted, followed by the "not verified" list.
 
-## Optional ideas, not in this pass
+## Open work outside this pass
 
-- A dev-only screen that lists every generated token, recipe and scaffolded feature.
+- Pass 3e (dev-server regeneration): held, unshown.
+- GitHub run for commit `b80ccb0`: not yet inspected.
+- Where an open-work list may live under the knowledge-base rules: needs your decision.
