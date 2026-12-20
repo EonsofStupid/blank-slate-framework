@@ -89,12 +89,25 @@ export const StyleConfig = type({
 });
 export type StyleConfig = typeof StyleConfig.infer;
 
+export const KindConfig = type({
+  /** Folders whose `.json` file names are kind names: the component tokens and the recipes. */
+  sources: "string[] >= 1",
+  /** Files every kind must have; `{kind}` is the kind's name. */
+  files: "string[] >= 1",
+  /** Folders whose code draws kinds; a kind must be drawn by at least one file in them. */
+  drawnIn: "string[] >= 1",
+  /** File endings of the code that draws kinds. */
+  extensions: "string[] >= 1",
+});
+export type KindConfig = typeof KindConfig.infer;
+
 export const Config = type({
   /** Folder names never walked. */
   ignore: "string[]",
   kb: KbConfig,
   "domain?": DomainConfig,
   "style?": StyleConfig,
+  "kinds?": KindConfig,
 });
 export type Config = typeof Config.infer;
 

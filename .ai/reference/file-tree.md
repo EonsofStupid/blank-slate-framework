@@ -143,6 +143,7 @@ devtools/
     checks/
       domain.ts
       kb.ts
+      kind.ts
       style.ts
     README.md
     cli.ts
@@ -523,6 +524,7 @@ src/
       bebop.test.ts
       fitness-domain.test.ts
       fitness-kb.test.ts
+      fitness-kind.test.ts
       fitness-style.test.ts
       kb-project.ts
       media.test.ts
@@ -531,6 +533,7 @@ src/
       renderforge-section-styles.test.ts
       renderforge.test.ts
       scaffold-dependencies.test.ts
+      scaffold-kind.test.ts
       scaffold.test.ts
     domain/
       dev-frame.test.tsx

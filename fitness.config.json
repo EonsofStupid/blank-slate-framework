@@ -184,5 +184,11 @@
       "helper": "clStyle",
       "exempt": ["src/adapters/aria/", "src/test/"]
     }
+  },
+  "kinds": {
+    "sources": ["tokens/component", "tokens/recipes"],
+    "files": ["tokens/component/{kind}.json", "tokens/recipes/{kind}.json"],
+    "drawnIn": ["src/lib/coldlight/components", "src/lib/coldlight/patterns"],
+    "extensions": [".tsx", ".ts"]
   }
 }
