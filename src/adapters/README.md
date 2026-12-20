@@ -5,6 +5,7 @@ Job: the one place each external dependency is imported.
 Service adapters: one contract per kind of external service, with interchangeable providers behind it.
 
 - `db/`: transactional application data.
+- `auth/`: who a person is: accounts and sessions.
 - `kpi/`: analytical events and metric queries.
 - `ai/`: model calls.
 - `shared.ts`: `createRegistry`, used by every service adapter's `index.ts`.

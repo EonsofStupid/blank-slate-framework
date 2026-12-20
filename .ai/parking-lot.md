@@ -39,4 +39,4 @@ Items 25, 27 and 28 continue in [the gate-verification parking lot](parking-lot-
 
 ## Self-hosting and the showcase
 
-Items 37 to 47 are in [the server parking lot](parking-lot-server.md).
+Items 37 to 47 are in [the server parking lot](parking-lot-server.md). Items 48 to 63 are in [the magazine parking lot](parking-lot-magazine.md).

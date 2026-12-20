@@ -29,6 +29,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | Which validation library, and when may it change?                | [`.ai/specs/validation.md`](specs/validation.md)                             | partial   |
 | Where do sites run and which provider catalogs exist?            | [`.ai/specs/hosting-and-providers.md`](specs/hosting-and-providers.md)       | guidance  |
 | How does the app run on my own server, with stages and Postgres? | [`.ai/specs/self-hosting.md`](specs/self-hosting.md)                         | partial   |
+| What are the site's tables, layouts and roles?                   | [`.ai/specs/content-model.md`](specs/content-model.md)                       | partial   |
 | What do I run on the server?                                     | [`deploy/README.md`](../deploy/README.md)                                    | partial   |
 | How is Biome configured?                                         | [`.ai/reference/biome.md`](reference/biome.md)                               | enforced  |
 | How is ArkType used?                                             | [`.ai/reference/arktype.md`](reference/arktype.md)                           | guidance  |

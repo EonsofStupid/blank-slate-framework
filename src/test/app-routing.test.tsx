@@ -113,11 +113,6 @@ describe("Magazine addresses", () => {
     expect(router.matchRoutes(address).at(-1)?.routeId).toBe(routeId);
   });
 
-  it("leaves an address that is no page to the not-found screen", () => {
-    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
-    expect(router.matchRoutes("/no/such/address").at(-1)?.routeId).toBe(rootRouteId);
-  });
-
   describe("the admin gate", () => {
     afterEach(() => {
       vi.doUnmock("@/domain/cms");

@@ -112,7 +112,14 @@ describe("self-hosted: the deploy folder", () => {
 
   it("names every setting the app reads in the example environment file", () => {
     const example = read("deploy/env.example");
-    for (const name of ["VITE_APP_STAGE", "PORT", "DB_PROVIDER", "DATABASE_URL", "DATABASE_SCHEMA"])
+    for (const name of [
+      "VITE_APP_STAGE",
+      "PORT",
+      "DB_PROVIDER",
+      "DATABASE_URL",
+      "DATABASE_SCHEMA",
+      "AUTH_PROVIDER",
+    ])
       expect(example).toMatch(new RegExp(`^#? ?${name}=`, "m"));
   });
 
