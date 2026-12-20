@@ -32,6 +32,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | What do I run on the server?                                     | [`deploy/README.md`](../deploy/README.md)                                    | partial   |
 | How is Biome configured?                                         | [`.ai/reference/biome.md`](reference/biome.md)                               | enforced  |
 | How is ArkType used?                                             | [`.ai/reference/arktype.md`](reference/arktype.md)                           | guidance  |
+| Which packages are installed and what is planned for each?       | [`.ai/reference/dependencies.md`](reference/dependencies.md)                 | generated |
 | What did the platform scaffold and what was removed?             | [`.ai/reference/scaffold-inventory.md`](reference/scaffold-inventory.md)     | enforced  |
 | What files exist?                                                | [`.ai/reference/file-tree.md`](reference/file-tree.md)                       | generated |
 | What does Lovable fix, and what do we do about it?               | [`.ai/reference/lovable-constraints.md`](reference/lovable-constraints.md)   | partial   |

@@ -2,6 +2,7 @@
 import { spawnSync } from "node:child_process";
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { join, posix } from "node:path";
+import { planDependencies } from "./dependencies.ts";
 import { type Config, camel, pascal, type Root, ScaffoldError } from "./schema.ts";
 
 export interface Plan {
@@ -275,6 +276,7 @@ export function planAll(cwd: string, config: Config): Plan {
   }
   planRedirects(cwd, config, plan);
   planInstructions(cwd, config, plan);
+  planDependencies(cwd, config, plan);
   if (config.tree) planTree(cwd, config.tree, plan);
   return plan;
 }
