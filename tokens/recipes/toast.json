@@ -5,11 +5,17 @@
       "base": {
         "z-index": "{toast.level}",
         "padding": "{toast.inset}",
+        "pointer-events": "none"
+      }
+    },
+    "list": {
+      "base": {
         "display": "flex",
         "flex-direction": "column",
         "align-items": "end",
         "gap": "{toast.gap}",
-        "pointer-events": "none"
+        "margin": "{toast.none}",
+        "padding": "{toast.none}"
       }
     },
     "item": {

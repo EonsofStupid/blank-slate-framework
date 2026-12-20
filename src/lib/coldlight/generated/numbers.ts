@@ -90,6 +90,7 @@ export const NUMBERS = {
   "cl-toast-level": 20,
   "cl-toast-material-strength": 1,
   "cl-toast-press-scale": 0.97,
+  "cl-toast-visible": 3,
   "cl-tooltip-hidden-scale": 0.96,
   "cl-tooltip-hidden-strength": 0,
   "cl-tooltip-level": 10,

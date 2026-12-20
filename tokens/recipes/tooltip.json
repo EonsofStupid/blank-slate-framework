@@ -19,8 +19,7 @@
         "transition-duration": "{tooltip.enter-duration}",
         "transition-timing-function": "{tooltip.enter-easing}",
         "margin-block": "{tooltip.offset}",
-        "max-inline-size": "{tooltip.width}",
-        "pointer-events": "none"
+        "max-inline-size": "{tooltip.width}"
       },
       "enter": {
         "opacity": "{tooltip.hidden-strength}",

@@ -184,6 +184,14 @@
       "$type": "color",
       "$value": "{text.warning}"
     },
+    "visible": {
+      "$type": "number",
+      "$value": "{count.three}"
+    },
+    "none": {
+      "$type": "dimension",
+      "$value": "{offset.none}"
+    },
     "dwell": {
       "$type": "duration",
       "$value": "{motion.notice.dwell}"

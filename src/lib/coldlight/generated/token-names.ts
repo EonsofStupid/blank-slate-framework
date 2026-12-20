@@ -1467,6 +1467,7 @@ export type TokenName =
   | "cl-toast-motion-duration"
   | "cl-toast-motion-easing"
   | "cl-toast-muted"
+  | "cl-toast-none"
   | "cl-toast-padding"
   | "cl-toast-press-duration"
   | "cl-toast-press-easing"
@@ -1479,6 +1480,7 @@ export type TokenName =
   | "cl-toast-size"
   | "cl-toast-text"
   | "cl-toast-urgent-line"
+  | "cl-toast-visible"
   | "cl-toast-width"
   | "cl-tooltip-background"
   | "cl-tooltip-delay"
@@ -2983,6 +2985,7 @@ export const TOKEN_NAMES = [
   "cl-toast-motion-duration",
   "cl-toast-motion-easing",
   "cl-toast-muted",
+  "cl-toast-none",
   "cl-toast-padding",
   "cl-toast-press-duration",
   "cl-toast-press-easing",
@@ -2995,6 +2998,7 @@ export const TOKEN_NAMES = [
   "cl-toast-size",
   "cl-toast-text",
   "cl-toast-urgent-line",
+  "cl-toast-visible",
   "cl-toast-width",
   "cl-tooltip-background",
   "cl-tooltip-delay",
