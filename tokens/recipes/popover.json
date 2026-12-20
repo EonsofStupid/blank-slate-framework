@@ -1,0 +1,118 @@
+{
+  "component": "popover",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({popover.background}, {popover.material-strength})",
+        "color": "{popover.text}",
+        "font-family": "{popover.font}",
+        "font-size": "{popover.size}",
+        "border-style": "solid",
+        "border-width": "{popover.line-width}",
+        "border-color": "{popover.line}",
+        "border-radius": "{popover.radius}",
+        "padding": "{popover.padding}",
+        "z-index": "{popover.level}",
+        "backdrop-filter": "blur({popover.material-blur})",
+        "box-shadow": "depth({popover.edge}, {popover.edge-light}, {popover.edge-dark}, {popover.shadow-x}, {popover.shadow-y}, {popover.shadow-blur}, {popover.shadow-color})",
+        "outline-style": "none",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{popover.enter-duration}",
+        "transition-timing-function": "{popover.enter-easing}",
+        "margin-block": "{popover.offset}",
+        "max-inline-size": "{popover.width}",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "{popover.gap}"
+      },
+      "enter": {
+        "opacity": "{popover.hidden-strength}",
+        "scale": "{popover.hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{popover.hidden-strength}",
+        "scale": "{popover.hidden-scale}",
+        "transition-duration": "{popover.exit-duration}",
+        "transition-timing-function": "{popover.exit-easing}"
+      }
+    },
+    "title": {
+      "base": {
+        "font-size": "{popover.title-size}",
+        "font-weight": "{popover.title-weight}",
+        "margin": "{popover.none}"
+      }
+    },
+    "close": {
+      "base": {
+        "background-color": "mix({popover.control-background}, {popover.material-strength})",
+        "color": "{popover.text}",
+        "font-size": "{popover.size}",
+        "font-weight": "{popover.control-weight}",
+        "border-style": "solid",
+        "border-width": "{popover.line-width}",
+        "border-color": "{popover.control-line}",
+        "border-radius": "{popover.control-radius}",
+        "padding-inline": "{popover.control-padding-inline}",
+        "padding-block": "{popover.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{popover.motion-duration}",
+        "transition-timing-function": "{popover.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({popover.control-background-hover}, {popover.material-strength})"
+        },
+        "pressed": {
+          "scale": "{popover.press-scale}",
+          "transition-duration": "{popover.press-duration}",
+          "transition-timing-function": "{popover.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{popover.focus-width}",
+          "outline-color": "{popover.focus}",
+          "outline-offset": "{popover.focus-width}"
+        }
+      }
+    },
+    "trigger": {
+      "detached": true,
+      "base": {
+        "background-color": "mix({popover.control-background}, {popover.material-strength})",
+        "color": "{popover.text}",
+        "font-size": "{popover.size}",
+        "font-weight": "{popover.control-weight}",
+        "border-style": "solid",
+        "border-width": "{popover.line-width}",
+        "border-color": "{popover.control-line}",
+        "border-radius": "{popover.control-radius}",
+        "padding-inline": "{popover.control-padding-inline}",
+        "padding-block": "{popover.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{popover.motion-duration}",
+        "transition-timing-function": "{popover.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({popover.control-background-hover}, {popover.material-strength})"
+        },
+        "pressed": {
+          "scale": "{popover.press-scale}",
+          "transition-duration": "{popover.press-duration}",
+          "transition-timing-function": "{popover.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{popover.focus-width}",
+          "outline-color": "{popover.focus}",
+          "outline-offset": "{popover.focus-width}"
+        }
+      }
+    }
+  }
+}

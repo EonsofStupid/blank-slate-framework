@@ -1,0 +1,39 @@
+{
+  "component": "tooltip",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({tooltip.background}, {tooltip.material-strength})",
+        "color": "{tooltip.text}",
+        "font-family": "{tooltip.font}",
+        "font-size": "{tooltip.size}",
+        "border-style": "solid",
+        "border-width": "{tooltip.line-width}",
+        "border-color": "{tooltip.line}",
+        "border-radius": "{tooltip.radius}",
+        "padding": "{tooltip.padding}",
+        "z-index": "{tooltip.level}",
+        "box-shadow": "depth({tooltip.edge}, {tooltip.edge-light}, {tooltip.edge-dark}, {tooltip.shadow-x}, {tooltip.shadow-y}, {tooltip.shadow-blur}, {tooltip.shadow-color})",
+        "outline-style": "none",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{tooltip.enter-duration}",
+        "transition-timing-function": "{tooltip.enter-easing}",
+        "margin-block": "{tooltip.offset}",
+        "max-inline-size": "{tooltip.width}"
+      },
+      "enter": {
+        "opacity": "{tooltip.hidden-strength}",
+        "scale": "{tooltip.hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{tooltip.hidden-strength}",
+        "scale": "{tooltip.hidden-scale}",
+        "transition-duration": "{tooltip.exit-duration}",
+        "transition-timing-function": "{tooltip.exit-easing}"
+      }
+    },
+    "anchor": {
+      "detached": true
+    }
+  }
+}

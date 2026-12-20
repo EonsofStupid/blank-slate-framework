@@ -17,6 +17,26 @@ export const RECIPES = {
     ],
     "fallbacks": {}
   },
+  "alert-dialog": {
+    "parts": [
+      "root",
+      "backdrop",
+      "title",
+      "description",
+      "actions",
+      "trigger",
+      "cancel",
+      "confirm"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [
+      "focus-visible",
+      "hovered",
+      "pressed"
+    ],
+    "fallbacks": {}
+  },
   "alert": {
     "parts": [
       "root",
@@ -196,6 +216,25 @@ export const RECIPES = {
     "presets": {},
     "states": [
       "focus-visible"
+    ],
+    "fallbacks": {}
+  },
+  "dialog": {
+    "parts": [
+      "root",
+      "backdrop",
+      "title",
+      "description",
+      "actions",
+      "trigger",
+      "close"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [
+      "focus-visible",
+      "hovered",
+      "pressed"
     ],
     "fallbacks": {}
   },
@@ -442,6 +481,23 @@ export const RECIPES = {
     "states": [],
     "fallbacks": {}
   },
+  "menu": {
+    "parts": [
+      "root",
+      "item",
+      "trigger"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [
+      "disabled",
+      "focus-visible",
+      "focused",
+      "hovered",
+      "pressed"
+    ],
+    "fallbacks": {}
+  },
   "meter": {
     "parts": [
       "root",
@@ -483,6 +539,22 @@ export const RECIPES = {
       "current",
       "focus-visible",
       "hovered"
+    ],
+    "fallbacks": {}
+  },
+  "popover": {
+    "parts": [
+      "root",
+      "title",
+      "close",
+      "trigger"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [
+      "focus-visible",
+      "hovered",
+      "pressed"
     ],
     "fallbacks": {}
   },
@@ -779,6 +851,38 @@ export const RECIPES = {
       "focused",
       "hovered"
     ],
+    "fallbacks": {}
+  },
+  "toast": {
+    "parts": [
+      "root",
+      "list",
+      "item",
+      "message",
+      "close"
+    ],
+    "axes": {
+      "tone": [
+        "neutral",
+        "urgent"
+      ]
+    },
+    "presets": {},
+    "states": [
+      "focus-visible",
+      "hovered",
+      "pressed"
+    ],
+    "fallbacks": {}
+  },
+  "tooltip": {
+    "parts": [
+      "root",
+      "anchor"
+    ],
+    "axes": {},
+    "presets": {},
+    "states": [],
     "fallbacks": {}
   }
 } as const;

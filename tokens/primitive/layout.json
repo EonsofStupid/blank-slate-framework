@@ -22,6 +22,8 @@
   },
   "level": {
     "$type": "number",
-    "overlay": { "$value": 1 }
+    "overlay": { "$value": 1 },
+    "float": { "$value": 10 },
+    "notice": { "$value": 20 }
   }
 }

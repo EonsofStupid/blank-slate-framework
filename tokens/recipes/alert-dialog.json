@@ -1,0 +1,183 @@
+{
+  "component": "alert-dialog",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({alert-dialog.background}, {alert-dialog.material-strength})",
+        "color": "{alert-dialog.text}",
+        "font-family": "{alert-dialog.font}",
+        "font-size": "{alert-dialog.size}",
+        "border-style": "solid",
+        "border-width": "{alert-dialog.line-width}",
+        "border-color": "{alert-dialog.line}",
+        "border-radius": "{alert-dialog.radius}",
+        "padding": "{alert-dialog.padding}",
+        "z-index": "{alert-dialog.level}",
+        "backdrop-filter": "blur({alert-dialog.material-blur})",
+        "box-shadow": "depth({alert-dialog.edge}, {alert-dialog.edge-light}, {alert-dialog.edge-dark}, {alert-dialog.shadow-x}, {alert-dialog.shadow-y}, {alert-dialog.shadow-blur}, {alert-dialog.shadow-color})",
+        "outline-style": "none",
+        "transition-property": "opacity, scale",
+        "transition-duration": "{alert-dialog.enter-duration}",
+        "transition-timing-function": "{alert-dialog.enter-easing}",
+        "max-inline-size": "{alert-dialog.width}",
+        "display": "flex",
+        "flex-direction": "column",
+        "gap": "{alert-dialog.gap}"
+      },
+      "enter": {
+        "opacity": "{alert-dialog.hidden-strength}",
+        "scale": "{alert-dialog.hidden-scale}"
+      },
+      "exit": {
+        "opacity": "{alert-dialog.hidden-strength}",
+        "scale": "{alert-dialog.hidden-scale}",
+        "transition-duration": "{alert-dialog.exit-duration}",
+        "transition-timing-function": "{alert-dialog.exit-easing}"
+      }
+    },
+    "backdrop": {
+      "detached": true,
+      "base": {
+        "background-color": "mix({alert-dialog.backdrop}, {alert-dialog.backdrop-strength})",
+        "z-index": "{alert-dialog.level}",
+        "transition-property": "opacity",
+        "transition-duration": "{alert-dialog.enter-duration}",
+        "transition-timing-function": "{alert-dialog.enter-easing}"
+      },
+      "enter": {
+        "opacity": "{alert-dialog.hidden-strength}"
+      },
+      "exit": {
+        "opacity": "{alert-dialog.hidden-strength}",
+        "transition-duration": "{alert-dialog.exit-duration}",
+        "transition-timing-function": "{alert-dialog.exit-easing}"
+      }
+    },
+    "title": {
+      "base": {
+        "font-size": "{alert-dialog.title-size}",
+        "font-weight": "{alert-dialog.title-weight}",
+        "margin": "{alert-dialog.none}"
+      }
+    },
+    "description": {
+      "base": {
+        "color": "{alert-dialog.muted}",
+        "margin": "{alert-dialog.none}"
+      }
+    },
+    "actions": {
+      "base": {
+        "display": "flex",
+        "justify-content": "end",
+        "gap": "{alert-dialog.gap}"
+      }
+    },
+    "trigger": {
+      "detached": true,
+      "base": {
+        "background-color": "mix({alert-dialog.control-background}, {alert-dialog.material-strength})",
+        "color": "{alert-dialog.text}",
+        "font-size": "{alert-dialog.size}",
+        "font-weight": "{alert-dialog.control-weight}",
+        "border-style": "solid",
+        "border-width": "{alert-dialog.line-width}",
+        "border-color": "{alert-dialog.control-line}",
+        "border-radius": "{alert-dialog.control-radius}",
+        "padding-inline": "{alert-dialog.control-padding-inline}",
+        "padding-block": "{alert-dialog.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{alert-dialog.motion-duration}",
+        "transition-timing-function": "{alert-dialog.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({alert-dialog.control-background-hover}, {alert-dialog.material-strength})"
+        },
+        "pressed": {
+          "scale": "{alert-dialog.press-scale}",
+          "transition-duration": "{alert-dialog.press-duration}",
+          "transition-timing-function": "{alert-dialog.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{alert-dialog.focus-width}",
+          "outline-color": "{alert-dialog.focus}",
+          "outline-offset": "{alert-dialog.focus-width}"
+        }
+      }
+    },
+    "cancel": {
+      "base": {
+        "background-color": "mix({alert-dialog.control-background}, {alert-dialog.material-strength})",
+        "color": "{alert-dialog.text}",
+        "font-size": "{alert-dialog.size}",
+        "font-weight": "{alert-dialog.control-weight}",
+        "border-style": "solid",
+        "border-width": "{alert-dialog.line-width}",
+        "border-color": "{alert-dialog.control-line}",
+        "border-radius": "{alert-dialog.control-radius}",
+        "padding-inline": "{alert-dialog.control-padding-inline}",
+        "padding-block": "{alert-dialog.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{alert-dialog.motion-duration}",
+        "transition-timing-function": "{alert-dialog.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "mix({alert-dialog.control-background-hover}, {alert-dialog.material-strength})"
+        },
+        "pressed": {
+          "scale": "{alert-dialog.press-scale}",
+          "transition-duration": "{alert-dialog.press-duration}",
+          "transition-timing-function": "{alert-dialog.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{alert-dialog.focus-width}",
+          "outline-color": "{alert-dialog.focus}",
+          "outline-offset": "{alert-dialog.focus-width}"
+        }
+      }
+    },
+    "confirm": {
+      "base": {
+        "background-color": "{alert-dialog.accent-background}",
+        "color": "{alert-dialog.accent-text}",
+        "font-size": "{alert-dialog.size}",
+        "font-weight": "{alert-dialog.control-weight}",
+        "border-style": "solid",
+        "border-width": "{alert-dialog.line-width}",
+        "border-color": "transparent",
+        "border-radius": "{alert-dialog.control-radius}",
+        "padding-inline": "{alert-dialog.control-padding-inline}",
+        "padding-block": "{alert-dialog.control-padding-block}",
+        "cursor": "pointer",
+        "outline-style": "none",
+        "transition-property": "background-color, scale",
+        "transition-duration": "{alert-dialog.motion-duration}",
+        "transition-timing-function": "{alert-dialog.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "{alert-dialog.accent-background-hover}"
+        },
+        "pressed": {
+          "scale": "{alert-dialog.press-scale}",
+          "transition-duration": "{alert-dialog.press-duration}",
+          "transition-timing-function": "{alert-dialog.press-easing}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{alert-dialog.focus-width}",
+          "outline-color": "{alert-dialog.focus}",
+          "outline-offset": "{alert-dialog.focus-width}"
+        }
+      }
+    }
+  }
+}

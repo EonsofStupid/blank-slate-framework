@@ -105,6 +105,18 @@
         "$type": "number",
         "$value": "{presence.shown}"
       }
+    },
+    "hint": {
+      "delay": {
+        "$type": "duration",
+        "$value": "{duration.wait}"
+      }
+    },
+    "notice": {
+      "dwell": {
+        "$type": "duration",
+        "$value": "{duration.dwell}"
+      }
     }
   }
 }

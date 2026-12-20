@@ -12,13 +12,8 @@ import {
   Input,
   Label,
   Link,
-  ListBox,
-  ListBoxItem,
-  Popover,
   parseColor,
   RouterProvider,
-  Select,
-  SelectValue,
   TextField,
 } from "react-aria-components";
 
@@ -26,13 +21,8 @@ export type {
   ButtonProps as AriaButtonProps,
   ColorWheelProps as AriaColorWheelProps,
   InputProps as AriaInputProps,
-  Key as AriaKey,
   LabelProps as AriaLabelProps,
   LinkProps as AriaLinkProps,
-  ListBoxItemProps as AriaListBoxItemProps,
-  ListBoxProps as AriaListBoxProps,
-  PopoverProps as AriaPopoverProps,
-  SelectProps as AriaSelectProps,
   TextFieldProps as AriaTextFieldProps,
 } from "react-aria-components";
 
@@ -42,12 +32,7 @@ export {
   Input as AriaInput,
   Label as AriaLabel,
   Link as AriaLink,
-  ListBox as AriaListBox,
-  ListBoxItem as AriaListBoxItem,
-  Popover as AriaPopover,
   RouterProvider as AriaRouterProvider,
-  Select as AriaSelect,
-  SelectValue as AriaSelectValue,
   TextField as AriaTextField,
 };
 

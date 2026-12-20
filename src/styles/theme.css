@@ -97,6 +97,8 @@
   --transition-duration-base: var(--cl-duration-base);
   --transition-duration-slow: var(--cl-duration-slow);
   --transition-duration-long: var(--cl-duration-long);
+  --transition-duration-wait: var(--cl-duration-wait);
+  --transition-duration-dwell: var(--cl-duration-dwell);
   --transition-duration-enter: var(--cl-motion-enter-duration);
   --transition-duration-exit: var(--cl-motion-exit-duration);
   --transition-duration-emphasis: var(--cl-motion-emphasis-duration);

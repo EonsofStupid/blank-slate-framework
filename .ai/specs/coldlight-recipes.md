@@ -35,11 +35,11 @@ Start a kind with `bun run new kind <name>`: it writes these files, a test and t
 ```
 
 - The file is named after its component and has a `root` part.
-- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. ColdLight's [interaction core](../../src/lib/coldlight/primitives/interactions/README.md) sets these; React Aria still does for the kinds not yet moved off it.
+- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. ColdLight sets these: its [interaction core](../../src/lib/coldlight/primitives/interactions/README.md) and its [overlay primitives](../../src/lib/coldlight/primitives/overlay/README.md). React Aria still does for the color wheel and the table's sort button, the only kinds not yet moved off it.
 - A variant is a valued data attribute: `tone: accent` selects `[data-tone="accent"]`.
 - A preset names a set of variant choices. `bindable` lists tokens one element may point elsewhere.
 - `detached: true` on a part means it is drawn outside the root, such as a popover.
-- `enter` and `exit` on a part hold its look before it has entered and once it is leaving. They select `[data-entering]` and `[data-exiting]`, which React Aria sets, and `enter` is also written as `@starting-style` for an element nothing marks.
+- `enter` and `exit` on a part hold its look before it has entered and once it is leaving. They select `[data-entering]` and `[data-exiting]`, which the primitive sets (an overlay keeps a leaving element until its transition ends), and `enter` is also written as `@starting-style` for an element nothing marks.
 
 A file that breaks the shape fails with RF301.
 

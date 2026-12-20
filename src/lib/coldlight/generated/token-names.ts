@@ -25,6 +25,55 @@ export type TokenName =
   | "cl-alert-danger-edge"
   | "cl-alert-danger-line"
   | "cl-alert-danger-text"
+  | "cl-alert-dialog-accent-background"
+  | "cl-alert-dialog-accent-background-hover"
+  | "cl-alert-dialog-accent-text"
+  | "cl-alert-dialog-backdrop"
+  | "cl-alert-dialog-backdrop-strength"
+  | "cl-alert-dialog-background"
+  | "cl-alert-dialog-control-background"
+  | "cl-alert-dialog-control-background-hover"
+  | "cl-alert-dialog-control-line"
+  | "cl-alert-dialog-control-padding-block"
+  | "cl-alert-dialog-control-padding-inline"
+  | "cl-alert-dialog-control-radius"
+  | "cl-alert-dialog-control-weight"
+  | "cl-alert-dialog-edge"
+  | "cl-alert-dialog-edge-dark"
+  | "cl-alert-dialog-edge-light"
+  | "cl-alert-dialog-enter-duration"
+  | "cl-alert-dialog-enter-easing"
+  | "cl-alert-dialog-exit-duration"
+  | "cl-alert-dialog-exit-easing"
+  | "cl-alert-dialog-focus"
+  | "cl-alert-dialog-focus-width"
+  | "cl-alert-dialog-font"
+  | "cl-alert-dialog-gap"
+  | "cl-alert-dialog-hidden-scale"
+  | "cl-alert-dialog-hidden-strength"
+  | "cl-alert-dialog-level"
+  | "cl-alert-dialog-line"
+  | "cl-alert-dialog-line-width"
+  | "cl-alert-dialog-material-blur"
+  | "cl-alert-dialog-material-strength"
+  | "cl-alert-dialog-motion-duration"
+  | "cl-alert-dialog-motion-easing"
+  | "cl-alert-dialog-muted"
+  | "cl-alert-dialog-none"
+  | "cl-alert-dialog-padding"
+  | "cl-alert-dialog-press-duration"
+  | "cl-alert-dialog-press-easing"
+  | "cl-alert-dialog-press-scale"
+  | "cl-alert-dialog-radius"
+  | "cl-alert-dialog-shadow-blur"
+  | "cl-alert-dialog-shadow-color"
+  | "cl-alert-dialog-shadow-x"
+  | "cl-alert-dialog-shadow-y"
+  | "cl-alert-dialog-size"
+  | "cl-alert-dialog-text"
+  | "cl-alert-dialog-title-size"
+  | "cl-alert-dialog-title-weight"
+  | "cl-alert-dialog-width"
   | "cl-alert-edge"
   | "cl-alert-edge-width"
   | "cl-alert-font"
@@ -574,16 +623,67 @@ export type TokenName =
   | "cl-depth-color"
   | "cl-depth-offset-x"
   | "cl-depth-offset-y"
+  | "cl-dialog-accent-background"
+  | "cl-dialog-accent-background-hover"
+  | "cl-dialog-accent-text"
+  | "cl-dialog-backdrop"
+  | "cl-dialog-backdrop-strength"
+  | "cl-dialog-background"
+  | "cl-dialog-control-background"
+  | "cl-dialog-control-background-hover"
+  | "cl-dialog-control-line"
+  | "cl-dialog-control-padding-block"
+  | "cl-dialog-control-padding-inline"
+  | "cl-dialog-control-radius"
+  | "cl-dialog-control-weight"
+  | "cl-dialog-edge"
+  | "cl-dialog-edge-dark"
+  | "cl-dialog-edge-light"
+  | "cl-dialog-enter-duration"
+  | "cl-dialog-enter-easing"
+  | "cl-dialog-exit-duration"
+  | "cl-dialog-exit-easing"
+  | "cl-dialog-focus"
+  | "cl-dialog-focus-width"
+  | "cl-dialog-font"
+  | "cl-dialog-gap"
+  | "cl-dialog-hidden-scale"
+  | "cl-dialog-hidden-strength"
+  | "cl-dialog-level"
+  | "cl-dialog-line"
+  | "cl-dialog-line-width"
+  | "cl-dialog-material-blur"
+  | "cl-dialog-material-strength"
+  | "cl-dialog-motion-duration"
+  | "cl-dialog-motion-easing"
+  | "cl-dialog-muted"
+  | "cl-dialog-none"
+  | "cl-dialog-padding"
+  | "cl-dialog-press-duration"
+  | "cl-dialog-press-easing"
+  | "cl-dialog-press-scale"
+  | "cl-dialog-radius"
+  | "cl-dialog-shadow-blur"
+  | "cl-dialog-shadow-color"
+  | "cl-dialog-shadow-x"
+  | "cl-dialog-shadow-y"
+  | "cl-dialog-size"
+  | "cl-dialog-text"
+  | "cl-dialog-title-size"
+  | "cl-dialog-title-weight"
+  | "cl-dialog-width"
   | "cl-divider-flush"
   | "cl-divider-line"
   | "cl-divider-line-width"
   | "cl-divider-space"
   | "cl-duration-base"
   | "cl-duration-brisk"
+  | "cl-duration-dwell"
   | "cl-duration-fast"
   | "cl-duration-long"
   | "cl-duration-none"
   | "cl-duration-slow"
+  | "cl-duration-wait"
   | "cl-easing-accelerate"
   | "cl-easing-decelerate"
   | "cl-easing-linear"
@@ -952,6 +1052,8 @@ export type TokenName =
   | "cl-layer-overlay-padding"
   | "cl-leading-normal"
   | "cl-leading-tight"
+  | "cl-level-float"
+  | "cl-level-notice"
   | "cl-level-overlay"
   | "cl-line-subtle"
   | "cl-link-color"
@@ -980,6 +1082,54 @@ export type TokenName =
   | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-menu-accent-background"
+  | "cl-menu-accent-background-hover"
+  | "cl-menu-accent-text"
+  | "cl-menu-background"
+  | "cl-menu-control-background"
+  | "cl-menu-control-background-hover"
+  | "cl-menu-control-line"
+  | "cl-menu-control-padding-block"
+  | "cl-menu-control-padding-inline"
+  | "cl-menu-control-radius"
+  | "cl-menu-control-weight"
+  | "cl-menu-disabled-strength"
+  | "cl-menu-edge"
+  | "cl-menu-edge-dark"
+  | "cl-menu-edge-light"
+  | "cl-menu-enter-duration"
+  | "cl-menu-enter-easing"
+  | "cl-menu-exit-duration"
+  | "cl-menu-exit-easing"
+  | "cl-menu-focus"
+  | "cl-menu-focus-width"
+  | "cl-menu-font"
+  | "cl-menu-hidden-scale"
+  | "cl-menu-hidden-strength"
+  | "cl-menu-item-background-focus"
+  | "cl-menu-item-padding-block"
+  | "cl-menu-item-padding-inline"
+  | "cl-menu-level"
+  | "cl-menu-line"
+  | "cl-menu-line-width"
+  | "cl-menu-material-blur"
+  | "cl-menu-material-strength"
+  | "cl-menu-motion-duration"
+  | "cl-menu-motion-easing"
+  | "cl-menu-muted"
+  | "cl-menu-offset"
+  | "cl-menu-padding"
+  | "cl-menu-press-duration"
+  | "cl-menu-press-easing"
+  | "cl-menu-press-scale"
+  | "cl-menu-radius"
+  | "cl-menu-shadow-blur"
+  | "cl-menu-shadow-color"
+  | "cl-menu-shadow-x"
+  | "cl-menu-shadow-y"
+  | "cl-menu-size"
+  | "cl-menu-text"
+  | "cl-menu-width"
   | "cl-meter-amount"
   | "cl-meter-basis"
   | "cl-meter-fair"
@@ -1004,10 +1154,12 @@ export type TokenName =
   | "cl-motion-focus-easing"
   | "cl-motion-hidden-scale"
   | "cl-motion-hidden-strength"
+  | "cl-motion-hint-delay"
   | "cl-motion-hover-duration"
   | "cl-motion-hover-easing"
   | "cl-motion-layout-bounce"
   | "cl-motion-layout-duration"
+  | "cl-motion-notice-dwell"
   | "cl-motion-press-duration"
   | "cl-motion-press-easing"
   | "cl-motion-press-scale"
@@ -1208,6 +1360,54 @@ export type TokenName =
   | "cl-palette-violet-focus-color"
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
+  | "cl-popover-accent-background"
+  | "cl-popover-accent-background-hover"
+  | "cl-popover-accent-text"
+  | "cl-popover-background"
+  | "cl-popover-control-background"
+  | "cl-popover-control-background-hover"
+  | "cl-popover-control-line"
+  | "cl-popover-control-padding-block"
+  | "cl-popover-control-padding-inline"
+  | "cl-popover-control-radius"
+  | "cl-popover-control-weight"
+  | "cl-popover-edge"
+  | "cl-popover-edge-dark"
+  | "cl-popover-edge-light"
+  | "cl-popover-enter-duration"
+  | "cl-popover-enter-easing"
+  | "cl-popover-exit-duration"
+  | "cl-popover-exit-easing"
+  | "cl-popover-focus"
+  | "cl-popover-focus-width"
+  | "cl-popover-font"
+  | "cl-popover-gap"
+  | "cl-popover-hidden-scale"
+  | "cl-popover-hidden-strength"
+  | "cl-popover-level"
+  | "cl-popover-line"
+  | "cl-popover-line-width"
+  | "cl-popover-material-blur"
+  | "cl-popover-material-strength"
+  | "cl-popover-motion-duration"
+  | "cl-popover-motion-easing"
+  | "cl-popover-muted"
+  | "cl-popover-none"
+  | "cl-popover-offset"
+  | "cl-popover-padding"
+  | "cl-popover-press-duration"
+  | "cl-popover-press-easing"
+  | "cl-popover-press-scale"
+  | "cl-popover-radius"
+  | "cl-popover-shadow-blur"
+  | "cl-popover-shadow-color"
+  | "cl-popover-shadow-x"
+  | "cl-popover-shadow-y"
+  | "cl-popover-size"
+  | "cl-popover-text"
+  | "cl-popover-title-size"
+  | "cl-popover-title-weight"
+  | "cl-popover-width"
   | "cl-portion-none"
   | "cl-portion-whole"
   | "cl-presence-hidden"
@@ -1585,6 +1785,81 @@ export type TokenName =
   | "cl-textarea-shadow-y"
   | "cl-textarea-size"
   | "cl-textarea-text"
+  | "cl-toast-accent-background"
+  | "cl-toast-accent-background-hover"
+  | "cl-toast-accent-text"
+  | "cl-toast-background"
+  | "cl-toast-control-background"
+  | "cl-toast-control-background-hover"
+  | "cl-toast-control-line"
+  | "cl-toast-control-padding-block"
+  | "cl-toast-control-padding-inline"
+  | "cl-toast-control-radius"
+  | "cl-toast-control-weight"
+  | "cl-toast-dwell"
+  | "cl-toast-edge"
+  | "cl-toast-edge-dark"
+  | "cl-toast-edge-light"
+  | "cl-toast-enter-duration"
+  | "cl-toast-enter-easing"
+  | "cl-toast-exit-duration"
+  | "cl-toast-exit-easing"
+  | "cl-toast-focus"
+  | "cl-toast-focus-width"
+  | "cl-toast-font"
+  | "cl-toast-gap"
+  | "cl-toast-hidden-scale"
+  | "cl-toast-hidden-strength"
+  | "cl-toast-inset"
+  | "cl-toast-level"
+  | "cl-toast-line"
+  | "cl-toast-line-width"
+  | "cl-toast-material-blur"
+  | "cl-toast-material-strength"
+  | "cl-toast-motion-duration"
+  | "cl-toast-motion-easing"
+  | "cl-toast-muted"
+  | "cl-toast-none"
+  | "cl-toast-padding"
+  | "cl-toast-press-duration"
+  | "cl-toast-press-easing"
+  | "cl-toast-press-scale"
+  | "cl-toast-radius"
+  | "cl-toast-shadow-blur"
+  | "cl-toast-shadow-color"
+  | "cl-toast-shadow-x"
+  | "cl-toast-shadow-y"
+  | "cl-toast-size"
+  | "cl-toast-text"
+  | "cl-toast-urgent-line"
+  | "cl-toast-visible"
+  | "cl-toast-width"
+  | "cl-tooltip-background"
+  | "cl-tooltip-delay"
+  | "cl-tooltip-edge"
+  | "cl-tooltip-edge-dark"
+  | "cl-tooltip-edge-light"
+  | "cl-tooltip-enter-duration"
+  | "cl-tooltip-enter-easing"
+  | "cl-tooltip-exit-duration"
+  | "cl-tooltip-exit-easing"
+  | "cl-tooltip-font"
+  | "cl-tooltip-hidden-scale"
+  | "cl-tooltip-hidden-strength"
+  | "cl-tooltip-level"
+  | "cl-tooltip-line"
+  | "cl-tooltip-line-width"
+  | "cl-tooltip-material-strength"
+  | "cl-tooltip-offset"
+  | "cl-tooltip-padding"
+  | "cl-tooltip-radius"
+  | "cl-tooltip-shadow-blur"
+  | "cl-tooltip-shadow-color"
+  | "cl-tooltip-shadow-x"
+  | "cl-tooltip-shadow-y"
+  | "cl-tooltip-size"
+  | "cl-tooltip-text"
+  | "cl-tooltip-width"
   | "cl-track-item-medium"
   | "cl-track-item-narrow"
   | "cl-track-item-wide"
@@ -1620,6 +1895,55 @@ export const TOKEN_NAMES = [
   "cl-alert-danger-edge",
   "cl-alert-danger-line",
   "cl-alert-danger-text",
+  "cl-alert-dialog-accent-background",
+  "cl-alert-dialog-accent-background-hover",
+  "cl-alert-dialog-accent-text",
+  "cl-alert-dialog-backdrop",
+  "cl-alert-dialog-backdrop-strength",
+  "cl-alert-dialog-background",
+  "cl-alert-dialog-control-background",
+  "cl-alert-dialog-control-background-hover",
+  "cl-alert-dialog-control-line",
+  "cl-alert-dialog-control-padding-block",
+  "cl-alert-dialog-control-padding-inline",
+  "cl-alert-dialog-control-radius",
+  "cl-alert-dialog-control-weight",
+  "cl-alert-dialog-edge",
+  "cl-alert-dialog-edge-dark",
+  "cl-alert-dialog-edge-light",
+  "cl-alert-dialog-enter-duration",
+  "cl-alert-dialog-enter-easing",
+  "cl-alert-dialog-exit-duration",
+  "cl-alert-dialog-exit-easing",
+  "cl-alert-dialog-focus",
+  "cl-alert-dialog-focus-width",
+  "cl-alert-dialog-font",
+  "cl-alert-dialog-gap",
+  "cl-alert-dialog-hidden-scale",
+  "cl-alert-dialog-hidden-strength",
+  "cl-alert-dialog-level",
+  "cl-alert-dialog-line",
+  "cl-alert-dialog-line-width",
+  "cl-alert-dialog-material-blur",
+  "cl-alert-dialog-material-strength",
+  "cl-alert-dialog-motion-duration",
+  "cl-alert-dialog-motion-easing",
+  "cl-alert-dialog-muted",
+  "cl-alert-dialog-none",
+  "cl-alert-dialog-padding",
+  "cl-alert-dialog-press-duration",
+  "cl-alert-dialog-press-easing",
+  "cl-alert-dialog-press-scale",
+  "cl-alert-dialog-radius",
+  "cl-alert-dialog-shadow-blur",
+  "cl-alert-dialog-shadow-color",
+  "cl-alert-dialog-shadow-x",
+  "cl-alert-dialog-shadow-y",
+  "cl-alert-dialog-size",
+  "cl-alert-dialog-text",
+  "cl-alert-dialog-title-size",
+  "cl-alert-dialog-title-weight",
+  "cl-alert-dialog-width",
   "cl-alert-edge",
   "cl-alert-edge-width",
   "cl-alert-font",
@@ -2169,16 +2493,67 @@ export const TOKEN_NAMES = [
   "cl-depth-color",
   "cl-depth-offset-x",
   "cl-depth-offset-y",
+  "cl-dialog-accent-background",
+  "cl-dialog-accent-background-hover",
+  "cl-dialog-accent-text",
+  "cl-dialog-backdrop",
+  "cl-dialog-backdrop-strength",
+  "cl-dialog-background",
+  "cl-dialog-control-background",
+  "cl-dialog-control-background-hover",
+  "cl-dialog-control-line",
+  "cl-dialog-control-padding-block",
+  "cl-dialog-control-padding-inline",
+  "cl-dialog-control-radius",
+  "cl-dialog-control-weight",
+  "cl-dialog-edge",
+  "cl-dialog-edge-dark",
+  "cl-dialog-edge-light",
+  "cl-dialog-enter-duration",
+  "cl-dialog-enter-easing",
+  "cl-dialog-exit-duration",
+  "cl-dialog-exit-easing",
+  "cl-dialog-focus",
+  "cl-dialog-focus-width",
+  "cl-dialog-font",
+  "cl-dialog-gap",
+  "cl-dialog-hidden-scale",
+  "cl-dialog-hidden-strength",
+  "cl-dialog-level",
+  "cl-dialog-line",
+  "cl-dialog-line-width",
+  "cl-dialog-material-blur",
+  "cl-dialog-material-strength",
+  "cl-dialog-motion-duration",
+  "cl-dialog-motion-easing",
+  "cl-dialog-muted",
+  "cl-dialog-none",
+  "cl-dialog-padding",
+  "cl-dialog-press-duration",
+  "cl-dialog-press-easing",
+  "cl-dialog-press-scale",
+  "cl-dialog-radius",
+  "cl-dialog-shadow-blur",
+  "cl-dialog-shadow-color",
+  "cl-dialog-shadow-x",
+  "cl-dialog-shadow-y",
+  "cl-dialog-size",
+  "cl-dialog-text",
+  "cl-dialog-title-size",
+  "cl-dialog-title-weight",
+  "cl-dialog-width",
   "cl-divider-flush",
   "cl-divider-line",
   "cl-divider-line-width",
   "cl-divider-space",
   "cl-duration-base",
   "cl-duration-brisk",
+  "cl-duration-dwell",
   "cl-duration-fast",
   "cl-duration-long",
   "cl-duration-none",
   "cl-duration-slow",
+  "cl-duration-wait",
   "cl-easing-accelerate",
   "cl-easing-decelerate",
   "cl-easing-linear",
@@ -2547,6 +2922,8 @@ export const TOKEN_NAMES = [
   "cl-layer-overlay-padding",
   "cl-leading-normal",
   "cl-leading-tight",
+  "cl-level-float",
+  "cl-level-notice",
   "cl-level-overlay",
   "cl-line-subtle",
   "cl-link-color",
@@ -2575,6 +2952,54 @@ export const TOKEN_NAMES = [
   "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-menu-accent-background",
+  "cl-menu-accent-background-hover",
+  "cl-menu-accent-text",
+  "cl-menu-background",
+  "cl-menu-control-background",
+  "cl-menu-control-background-hover",
+  "cl-menu-control-line",
+  "cl-menu-control-padding-block",
+  "cl-menu-control-padding-inline",
+  "cl-menu-control-radius",
+  "cl-menu-control-weight",
+  "cl-menu-disabled-strength",
+  "cl-menu-edge",
+  "cl-menu-edge-dark",
+  "cl-menu-edge-light",
+  "cl-menu-enter-duration",
+  "cl-menu-enter-easing",
+  "cl-menu-exit-duration",
+  "cl-menu-exit-easing",
+  "cl-menu-focus",
+  "cl-menu-focus-width",
+  "cl-menu-font",
+  "cl-menu-hidden-scale",
+  "cl-menu-hidden-strength",
+  "cl-menu-item-background-focus",
+  "cl-menu-item-padding-block",
+  "cl-menu-item-padding-inline",
+  "cl-menu-level",
+  "cl-menu-line",
+  "cl-menu-line-width",
+  "cl-menu-material-blur",
+  "cl-menu-material-strength",
+  "cl-menu-motion-duration",
+  "cl-menu-motion-easing",
+  "cl-menu-muted",
+  "cl-menu-offset",
+  "cl-menu-padding",
+  "cl-menu-press-duration",
+  "cl-menu-press-easing",
+  "cl-menu-press-scale",
+  "cl-menu-radius",
+  "cl-menu-shadow-blur",
+  "cl-menu-shadow-color",
+  "cl-menu-shadow-x",
+  "cl-menu-shadow-y",
+  "cl-menu-size",
+  "cl-menu-text",
+  "cl-menu-width",
   "cl-meter-amount",
   "cl-meter-basis",
   "cl-meter-fair",
@@ -2599,10 +3024,12 @@ export const TOKEN_NAMES = [
   "cl-motion-focus-easing",
   "cl-motion-hidden-scale",
   "cl-motion-hidden-strength",
+  "cl-motion-hint-delay",
   "cl-motion-hover-duration",
   "cl-motion-hover-easing",
   "cl-motion-layout-bounce",
   "cl-motion-layout-duration",
+  "cl-motion-notice-dwell",
   "cl-motion-press-duration",
   "cl-motion-press-easing",
   "cl-motion-press-scale",
@@ -2803,6 +3230,54 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-focus-color",
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
+  "cl-popover-accent-background",
+  "cl-popover-accent-background-hover",
+  "cl-popover-accent-text",
+  "cl-popover-background",
+  "cl-popover-control-background",
+  "cl-popover-control-background-hover",
+  "cl-popover-control-line",
+  "cl-popover-control-padding-block",
+  "cl-popover-control-padding-inline",
+  "cl-popover-control-radius",
+  "cl-popover-control-weight",
+  "cl-popover-edge",
+  "cl-popover-edge-dark",
+  "cl-popover-edge-light",
+  "cl-popover-enter-duration",
+  "cl-popover-enter-easing",
+  "cl-popover-exit-duration",
+  "cl-popover-exit-easing",
+  "cl-popover-focus",
+  "cl-popover-focus-width",
+  "cl-popover-font",
+  "cl-popover-gap",
+  "cl-popover-hidden-scale",
+  "cl-popover-hidden-strength",
+  "cl-popover-level",
+  "cl-popover-line",
+  "cl-popover-line-width",
+  "cl-popover-material-blur",
+  "cl-popover-material-strength",
+  "cl-popover-motion-duration",
+  "cl-popover-motion-easing",
+  "cl-popover-muted",
+  "cl-popover-none",
+  "cl-popover-offset",
+  "cl-popover-padding",
+  "cl-popover-press-duration",
+  "cl-popover-press-easing",
+  "cl-popover-press-scale",
+  "cl-popover-radius",
+  "cl-popover-shadow-blur",
+  "cl-popover-shadow-color",
+  "cl-popover-shadow-x",
+  "cl-popover-shadow-y",
+  "cl-popover-size",
+  "cl-popover-text",
+  "cl-popover-title-size",
+  "cl-popover-title-weight",
+  "cl-popover-width",
   "cl-portion-none",
   "cl-portion-whole",
   "cl-presence-hidden",
@@ -3180,6 +3655,81 @@ export const TOKEN_NAMES = [
   "cl-textarea-shadow-y",
   "cl-textarea-size",
   "cl-textarea-text",
+  "cl-toast-accent-background",
+  "cl-toast-accent-background-hover",
+  "cl-toast-accent-text",
+  "cl-toast-background",
+  "cl-toast-control-background",
+  "cl-toast-control-background-hover",
+  "cl-toast-control-line",
+  "cl-toast-control-padding-block",
+  "cl-toast-control-padding-inline",
+  "cl-toast-control-radius",
+  "cl-toast-control-weight",
+  "cl-toast-dwell",
+  "cl-toast-edge",
+  "cl-toast-edge-dark",
+  "cl-toast-edge-light",
+  "cl-toast-enter-duration",
+  "cl-toast-enter-easing",
+  "cl-toast-exit-duration",
+  "cl-toast-exit-easing",
+  "cl-toast-focus",
+  "cl-toast-focus-width",
+  "cl-toast-font",
+  "cl-toast-gap",
+  "cl-toast-hidden-scale",
+  "cl-toast-hidden-strength",
+  "cl-toast-inset",
+  "cl-toast-level",
+  "cl-toast-line",
+  "cl-toast-line-width",
+  "cl-toast-material-blur",
+  "cl-toast-material-strength",
+  "cl-toast-motion-duration",
+  "cl-toast-motion-easing",
+  "cl-toast-muted",
+  "cl-toast-none",
+  "cl-toast-padding",
+  "cl-toast-press-duration",
+  "cl-toast-press-easing",
+  "cl-toast-press-scale",
+  "cl-toast-radius",
+  "cl-toast-shadow-blur",
+  "cl-toast-shadow-color",
+  "cl-toast-shadow-x",
+  "cl-toast-shadow-y",
+  "cl-toast-size",
+  "cl-toast-text",
+  "cl-toast-urgent-line",
+  "cl-toast-visible",
+  "cl-toast-width",
+  "cl-tooltip-background",
+  "cl-tooltip-delay",
+  "cl-tooltip-edge",
+  "cl-tooltip-edge-dark",
+  "cl-tooltip-edge-light",
+  "cl-tooltip-enter-duration",
+  "cl-tooltip-enter-easing",
+  "cl-tooltip-exit-duration",
+  "cl-tooltip-exit-easing",
+  "cl-tooltip-font",
+  "cl-tooltip-hidden-scale",
+  "cl-tooltip-hidden-strength",
+  "cl-tooltip-level",
+  "cl-tooltip-line",
+  "cl-tooltip-line-width",
+  "cl-tooltip-material-strength",
+  "cl-tooltip-offset",
+  "cl-tooltip-padding",
+  "cl-tooltip-radius",
+  "cl-tooltip-shadow-blur",
+  "cl-tooltip-shadow-color",
+  "cl-tooltip-shadow-x",
+  "cl-tooltip-shadow-y",
+  "cl-tooltip-size",
+  "cl-tooltip-text",
+  "cl-tooltip-width",
   "cl-track-item-medium",
   "cl-track-item-narrow",
   "cl-track-item-wide",
