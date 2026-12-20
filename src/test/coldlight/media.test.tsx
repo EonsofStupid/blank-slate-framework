@@ -133,9 +133,10 @@ describe("coldlight: Image", () => {
       { name: "nowhere", alt: "x", width: 1, height: 1 },
     ];
     for (const props of bad)
-      expect(() => render(<Image {...(props as never)} />), JSON.stringify(props)).toThrow(
-        /props rejected/,
-      );
+      expect(
+        () => render(<Image {...(props as unknown as Parameters<typeof Image>[0])} />),
+        JSON.stringify(props),
+      ).toThrow(/props rejected/);
     quiet.mockRestore();
   });
 });
