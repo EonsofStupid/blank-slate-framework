@@ -143,9 +143,10 @@ describe("governance: the dependency register fails when it should", () => {
     expect(problems(loose, plan).map((item) => `${item.rule} ${item.name}`)).toEqual([
       "exact motion",
     ]);
-    const motion = plan.packages.motion;
+    const name = "motion";
+    const motion = plan.packages[name];
     if (!motion) throw new Error("motion has no plan entry");
-    const removed = { ...plan.packages, motion: { ...motion, plan: "remove" } };
+    const removed = { ...plan.packages, [name]: { ...motion, plan: "remove" } };
     expect(problems(pkg, { ...plan, packages: removed }).map((item) => item.rule)).toEqual([
       "removed",
     ]);
