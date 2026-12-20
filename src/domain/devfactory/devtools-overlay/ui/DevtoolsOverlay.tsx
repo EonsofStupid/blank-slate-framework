@@ -146,8 +146,10 @@ export const DevtoolsOverlay = defineUi({
   name: "DevtoolsOverlay",
   props: Props,
   render: DevtoolsOverlayView,
+  // Every example must draw something, so none shows the hidden cases (production, anonymous);
+  // the overlay test covers those.
   examples: [
     { stage: "development", viewerRole: "editor", initialOpen: true },
-    { stage: "production", viewerRole: "admin", initialOpen: true },
+    { stage: "staging", viewerRole: "admin", initialOpen: true },
   ],
 });
