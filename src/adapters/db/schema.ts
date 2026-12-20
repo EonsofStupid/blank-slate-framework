@@ -126,6 +126,11 @@ export const TABLES = {
     key: ["user_id", "role"],
     unique: [],
   },
+  cl_owner: {
+    columns: { id: "int", user_id: "uuid" },
+    key: ["id"],
+    unique: [],
+  },
 } as const satisfies Readonly<Record<string, TableSpec>>;
 
 export type TableName = keyof typeof TABLES;

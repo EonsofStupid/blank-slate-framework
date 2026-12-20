@@ -3,7 +3,7 @@
 // from the browser. What the person may do comes from the site's own roles table.
 import { deleteCookie, getCookie, setCookie } from "@tanstack/react-start/server";
 import type { AuthSession } from "@/adapters/auth";
-import { cell } from "@/adapters/db";
+import { cell, DbConflictError } from "@/adapters/db";
 import { getAuth } from "./auth.server";
 import { getDb } from "./db.server";
 
@@ -79,17 +79,38 @@ export async function requireEditor(): Promise<Account> {
   return account;
 }
 
-/** True once somebody holds a role on this site. */
+/** True once ownership is reserved or somebody already holds a role on this site. */
 export async function siteHasOwner(): Promise<boolean> {
-  const rows = await getDb({ as: "server" }).select("cl_user_roles", { limit: 1 });
-  return rows.length > 0;
+  const db = getDb({ as: "server" });
+  const [roles, owners] = await Promise.all([
+    db.select("cl_user_roles", { limit: 1 }),
+    db.select("cl_owner", { where: { id: 1 } }),
+  ]);
+  return roles.length > 0 || owners.length > 0;
 }
 
 /** Makes a person the site's admin when nobody holds a role yet. Resolves whether it did. */
 export async function claimFirstAdmin(userId: string): Promise<boolean> {
-  if (await siteHasOwner()) return false;
-  await getDb({ as: "server" }).insert("cl_user_roles", [
-    { user_id: userId, role: "admin", created_at: new Date().toISOString() },
-  ]);
+  const db = getDb({ as: "server" });
+  let [owner] = await db.select("cl_owner", { where: { id: 1 } });
+  if (!owner) {
+    if (await siteHasOwner()) return false;
+    try {
+      [owner] = await db.insert("cl_owner", [{ id: 1, user_id: userId }]);
+    } catch (error) {
+      if (!(error instanceof DbConflictError)) throw error;
+      [owner] = await db.select("cl_owner", { where: { id: 1 } });
+    }
+  }
+  if (cell(owner, "user_id") !== userId) return false;
+  // A failed role write leaves the reservation with its rightful owner, who can retry.
+  try {
+    await db.insert("cl_user_roles", [
+      { user_id: userId, role: "admin", created_at: new Date().toISOString() },
+    ]);
+  } catch (error) {
+    if (error instanceof DbConflictError) return false;
+    throw error;
+  }
   return true;
 }

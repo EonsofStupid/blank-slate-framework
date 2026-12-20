@@ -2,7 +2,7 @@
 // this domain that talks to the database, and it does so through dbAdapter, so the same code
 // runs on Supabase, plain Postgres and the in-memory store.
 import { type } from "arktype";
-import type { DbAdapter, DbRow } from "@/adapters/db";
+import type { DbAdapter, DbRow, DbWhere } from "@/adapters/db";
 import { cell, DbConflictError } from "@/adapters/db";
 import { defineService, operation } from "@/core/contracts";
 import { getDb } from "@/lib/db.server";
@@ -69,17 +69,6 @@ async function loadSite(db: DbAdapter) {
       types.find((row) => cell(row, "slug") === slug),
       "id",
     );
-  const entries = await db.select("cl_entries", {
-    where: { content_type_id: typeId("post"), status: "published" },
-    orderBy: [{ column: "published_at", direction: "desc" }],
-    limit: 200,
-  });
-  const links =
-    entries.length > 0
-      ? await db.select("cl_entry_terms", {
-          where: { entry_id: entries.map((row) => cell(row, "id")) },
-        })
-      : [];
   const taxonomyOf = (term: DbRow) =>
     text(
       taxonomies.find((row) => cell(row, "id") === cell(term, "taxonomy_id")),
@@ -105,29 +94,47 @@ async function loadSite(db: DbAdapter) {
       tags: linked.filter((term) => taxonomyOf(term) === "tag").map(named),
     };
   };
-  const posts: Post[] = entries.map((row) => {
-    const linked = terms.filter((term) =>
-      links.some(
-        (link) =>
-          cell(link, "entry_id") === cell(row, "id") && cell(link, "term_id") === cell(term, "id"),
-      ),
+  const postsOf = async (entries: readonly DbRow[]): Promise<Post[]> => {
+    const links =
+      entries.length > 0
+        ? await db.select("cl_entry_terms", {
+            where: { entry_id: entries.map((row) => cell(row, "id")) },
+          })
+        : [];
+    return entries.map((row) => {
+      const linked = terms.filter((term) =>
+        links.some(
+          (link) =>
+            cell(link, "entry_id") === cell(row, "id") &&
+            cell(link, "term_id") === cell(term, "id"),
+        ),
+      );
+      const view = viewOf(row, "post", linked);
+      return {
+        row,
+        view,
+        card: {
+          slug: text(row, "slug"),
+          title: view.title,
+          excerpt: view.excerpt,
+          date: view.date,
+          author: view.author,
+          categories: view.categories,
+        },
+        categories: view.categories.map((term) => term.slug),
+        tags: view.tags.map((term) => term.slug),
+      };
+    });
+  };
+  const findPosts = async (where: DbWhere, limit: number): Promise<Post[]> =>
+    postsOf(
+      await db.select("cl_entries", {
+        where: { ...where, content_type_id: typeId("post"), status: "published" },
+        orderBy: [{ column: "published_at", direction: "desc" }],
+        limit,
+      }),
     );
-    const view = viewOf(row, "post", linked);
-    return {
-      row,
-      view,
-      card: {
-        slug: text(row, "slug"),
-        title: view.title,
-        excerpt: view.excerpt,
-        date: view.date,
-        author: view.author,
-        categories: view.categories,
-      },
-      categories: view.categories.map((term) => term.slug),
-      tags: view.tags.map((term) => term.slug),
-    };
-  });
+  const posts = await findPosts({}, 200);
   const menu = (slug: string) => {
     const id = text(
       menus.find((row) => cell(row, "slug") === slug),
@@ -153,6 +160,8 @@ async function loadSite(db: DbAdapter) {
     authors,
     typeId,
     viewOf,
+    postsOf,
+    findPosts,
   };
 }
 
@@ -175,10 +184,11 @@ async function subjectOf(db: DbAdapter, site: Site, request: PageRequest): Promi
     case "home":
       return { ...none, title: site.chrome.siteName, lead: site.chrome.tagline, list: site.posts };
     case "post": {
-      const post = site.posts.find((one) => one.card.slug === slug);
+      const [post] = await site.findPosts({ slug }, 1);
       if (!post) return null;
       const related = site.posts.filter(
-        (one) => one !== post && one.categories.some((term) => post.categories.includes(term)),
+        (one) =>
+          one.card.slug !== slug && one.categories.some((term) => post.categories.includes(term)),
       );
       return {
         title: post.view.title,
@@ -210,15 +220,17 @@ async function subjectOf(db: DbAdapter, site: Site, request: PageRequest): Promi
         (row) => cell(row, "slug") === slug && site.taxonomyOf(row) === request.type,
       );
       if (!term) return null;
-      const list = site.posts.filter((post) =>
-        (request.type === "category" ? post.categories : post.tags).includes(slug),
-      );
+      const links = await db.select("cl_entry_terms", { where: { term_id: cell(term, "id") } });
+      const list =
+        links.length > 0
+          ? await site.findPosts({ id: links.map((link) => cell(link, "entry_id")) }, 200)
+          : [];
       return { ...none, title: text(term, "name"), lead: text(term, "description"), list };
     }
     case "author": {
       const author = site.authors.find((row) => cell(row, "slug") === slug);
       if (!author) return null;
-      const list = site.posts.filter((post) => post.card.author?.slug === slug);
+      const list = await site.findPosts({ author_id: cell(author, "id") }, 200);
       return { ...none, title: text(author, "name"), lead: text(author, "bio"), list };
     }
     case "search": {
@@ -227,11 +239,11 @@ async function subjectOf(db: DbAdapter, site: Site, request: PageRequest): Promi
         ? await db.select("cl_entries", {
             where: { content_type_id: site.typeId("post"), status: "published" },
             search: { columns: ["title", "excerpt", "body"], text: query },
+            orderBy: [{ column: "published_at", direction: "desc" }],
             limit: 200,
           })
         : [];
-      const ids = new Set(hits.map((row) => cell(row, "id")));
-      const list = site.posts.filter((post) => ids.has(cell(post.row, "id")));
+      const list = await site.postsOf(hits);
       const lead = query
         ? `${list.length} ${list.length === 1 ? "post" : "posts"} for "${query}"`
         : "Type a word or two to find posts.";

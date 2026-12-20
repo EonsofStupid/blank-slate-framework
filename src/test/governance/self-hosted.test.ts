@@ -64,7 +64,12 @@ describe("one schema for every database", () => {
       .trim();
   const supabase = squeeze(filesUnder("supabase/migrations").map(read).join("\n"));
 
-  it.each(["deploy/postgres/migrations/0002_cms.sql", "deploy/supabase/access.sql"])(
+  it.each([
+    "deploy/postgres/migrations/0002_cms.sql",
+    "deploy/postgres/migrations/0003_site_owner.sql",
+    "deploy/supabase/access.sql",
+    "deploy/supabase/owner-access.sql",
+  ])(
     "the Supabase database was built from %s, word for word",
     (path) => {
       expect(supabase).toContain(squeeze(read(path)));
