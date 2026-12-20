@@ -99,7 +99,6 @@ describe("Magazine addresses", () => {
     ["/author/someone", "/author/$slug"],
     ["/search", "/search"],
     ["/about", "/$slug"],
-    ["/no/such/address", "/$"],
     ["/sign-in", "/sign-in"],
     ["/admin", "/admin/"],
     ["/admin/content/posts", "/admin/content/$segment/"],
@@ -112,6 +111,11 @@ describe("Magazine addresses", () => {
   ])("%s is answered by %s", (address, routeId) => {
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
     expect(router.matchRoutes(address).at(-1)?.routeId).toBe(routeId);
+  });
+
+  it("leaves an address that is no page to the not-found screen", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/no/such/address").at(-1)?.routeId).toBe(rootRouteId);
   });
 
   describe("the admin gate", () => {

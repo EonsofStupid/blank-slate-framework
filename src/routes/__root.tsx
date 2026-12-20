@@ -1,4 +1,4 @@
-import { type QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { type QueryClient, QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import {
   createRootRouteWithContext,
   type ErrorComponentProps,
@@ -8,20 +8,22 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { content, site } from "@/domain/cms";
 import { Button, Heading, Page, Link as ScreenLink, Text } from "@/lib/coldlight/components";
 import { NavigationProvider } from "@/lib/coldlight/primitives";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import appCss from "../styles.css?url";
 
+// Any address that is no page, and any page that is not there: the site's own not-found
+// layout, with the answer already marked 404 by the router.
 function NotFoundComponent() {
+  const { data } = useSuspenseQuery(content.missingPage);
+  const router = useRouter();
   return (
-    <Page>
-      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
-        <Heading level="display">Page not found</Heading>
-        <Text>The page you're looking for doesn't exist or has been moved.</Text>
-        <ScreenLink href="/">Go home</ScreenLink>
-      </div>
-    </Page>
+    <site.SitePage.Component
+      page={data}
+      onSearch={(q) => void router.navigate({ to: "/search", search: q ? { q } : {} })}
+    />
   );
 }
 

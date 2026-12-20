@@ -7,7 +7,7 @@ import { content, site } from "@/domain/cms";
 const home = content.pageQuery({ type: "home" });
 
 export const Route = createFileRoute("/")({
-  loader: ({ context }) => context.queryClient.ensureQueryData(home),
+  loader: ({ context }) => content.loadPage(context.queryClient, { type: "home" }),
   head: ({ loaderData }) => ({ meta: content.pageMeta.fn(loaderData, "website") }),
   component: Home,
 });

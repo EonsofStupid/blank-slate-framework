@@ -397,7 +397,6 @@ src/
     api/
       public/
         health.ts
-    $.tsx
     $slug.tsx
     __root.tsx
     admin.content.$segment.$id.tsx

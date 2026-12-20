@@ -6,7 +6,7 @@ import { content, site } from "@/domain/cms";
 // Every post in one category.
 export const Route = createFileRoute("/category/$slug")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(content.pageQuery({ type: "category", slug: params.slug })),
+    content.loadPage(context.queryClient, { type: "category", slug: params.slug }),
   head: ({ loaderData }) => ({ meta: content.pageMeta.fn(loaderData, "website") }),
   component: PublicPage,
 });

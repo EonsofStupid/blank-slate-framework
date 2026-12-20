@@ -6,7 +6,7 @@ import { content, site } from "@/domain/cms";
 // One post, laid out from the post layout.
 export const Route = createFileRoute("/posts/$slug")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(content.pageQuery({ type: "post", slug: params.slug })),
+    content.loadPage(context.queryClient, { type: "post", slug: params.slug }),
   head: ({ loaderData }) => ({ meta: content.pageMeta.fn(loaderData, "article") }),
   component: PublicPage,
 });

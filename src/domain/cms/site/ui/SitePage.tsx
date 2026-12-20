@@ -211,7 +211,7 @@ function SitePageView({ page, onSearch = () => {} }: SitePageProps) {
   return (
     <Page>
       <div className="mx-auto flex max-w-6xl flex-col gap-8">
-        <header className="flex flex-col gap-3">
+        <header className="flex flex-col items-start gap-3">
           <Link href="/">
             <Text level="heading">{page.siteName}</Text>
           </Link>

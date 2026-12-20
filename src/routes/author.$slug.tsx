@@ -6,7 +6,7 @@ import { content, site } from "@/domain/cms";
 // Every post by one author.
 export const Route = createFileRoute("/author/$slug")({
   loader: ({ context, params }) =>
-    context.queryClient.ensureQueryData(content.pageQuery({ type: "author", slug: params.slug })),
+    content.loadPage(context.queryClient, { type: "author", slug: params.slug }),
   head: ({ loaderData }) => ({ meta: content.pageMeta.fn(loaderData, "profile") }),
   component: PublicPage,
 });

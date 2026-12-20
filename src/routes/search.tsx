@@ -12,7 +12,8 @@ export const Route = createFileRoute("/search")({
     return typeof q === "string" && q.trim() ? { q: q.trim().slice(0, 80) } : {};
   },
   loaderDeps: ({ search }) => ({ q: search.q }),
-  loader: ({ context, deps }) => context.queryClient.ensureQueryData(request(deps.q)),
+  loader: ({ context, deps }) =>
+    content.loadPage(context.queryClient, { type: "search", query: deps.q ?? "" }),
   head: ({ loaderData }) => ({
     meta: [...content.pageMeta.fn(loaderData, "website"), { name: "robots", content: "noindex" }],
   }),

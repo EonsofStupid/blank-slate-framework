@@ -1,8 +1,8 @@
 // What the browser may call. A page is public; everything else asks who is signed in first
 // and hands that account to the service, which refuses anyone without an editing role.
-import { queryOptions } from "@tanstack/react-query";
+import { type QueryClient, queryOptions } from "@tanstack/react-query";
+import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { setResponseStatus } from "@tanstack/react-start/server";
 import { type } from "arktype";
 import { AuthRefusedError } from "@/adapters/auth";
 import { getAuth } from "@/lib/auth.server";
@@ -44,18 +44,28 @@ const MenuInput = type({ menu: MenuView });
 const SettingsInput = type({ settings: SiteSettings });
 const LayoutInput = type({ pageType: "string", sections: LayoutSections });
 
-/** A whole public page. A page that is not there answers with the not-found layout and a 404. */
+/** A whole public page. One that is not there comes back as the not-found layout, marked not found. */
 export const getPage = createServerFn({ method: "GET" })
   .inputValidator(assertInput(PageRequest))
-  .handler(async ({ data }) => {
-    const page = await operations.page(data);
-    if (!page.found) setResponseStatus(404);
-    return page;
-  });
+  .handler(({ data }) => operations.page(data));
 
 /** How a route reads a page: the same key and call in its loader and in its component. */
 export const pageQuery = (request: PageRequest) =>
   queryOptions({ queryKey: ["page", request], queryFn: () => getPage({ data: request }) });
+
+/** What a not-found page is read as, whatever address was asked for. */
+export const missingPage = pageQuery({ type: "not-found" });
+
+/**
+ * What a public route's loader does: read the page. When it is the not-found layout, keep it
+ * for the not-found screen and answer not-found, which makes the server's answer a 404.
+ */
+export async function loadPage(queryClient: QueryClient, request: PageRequest) {
+  const page = await queryClient.ensureQueryData(pageQuery(request));
+  if (page.found) return page;
+  queryClient.setQueryData(missingPage.queryKey, page);
+  throw notFound();
+}
 
 /** Who is signed in, or null. */
 export const getAccount = createServerFn({ method: "GET" })
