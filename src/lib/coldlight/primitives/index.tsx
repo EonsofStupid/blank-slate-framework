@@ -23,6 +23,7 @@ import {
 import type { ClVars, Resolved } from "../resolver";
 import { clStyle } from "./style";
 
+export { PortraitPrimitive, ValuePrimitive } from "./catalog";
 export {
   HIDDEN,
   LAYOUT_SPRING,
@@ -33,7 +34,6 @@ export {
   REDUCED_SECONDS,
   SHOWN,
 } from "./motion";
-export { PortraitPrimitive, ValuePrimitive } from "./catalog";
 export { SectionStyleScope, useSectionStyle } from "./section-scope";
 export { clStyle };
 

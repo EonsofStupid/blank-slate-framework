@@ -2,31 +2,27 @@
   "skeleton": {
     "background": {
       "$type": "color",
-      "$value": "{surface.raised}"
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{text.primary}"
-    },
-    "line": {
-      "$type": "color",
-      "$value": "{line.subtle}"
-    },
-    "line-width": {
-      "$type": "dimension",
-      "$value": "{shape.line}"
+      "$value": "{surface.sunken}"
     },
     "radius": {
       "$type": "dimension",
       "$value": "{shape.corner-field}"
     },
-    "padding": {
+    "round": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{radius.full}"
     },
-    "font": {
-      "$type": "fontFamily",
-      "$value": "{type.family}"
+    "line": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "block": {
+      "$type": "dimension",
+      "$value": "{size.10}"
+    },
+    "strength": {
+      "$type": "number",
+      "$value": "{strength.glass}"
     }
   }
 }

@@ -1,32 +1,24 @@
 {
   "figure": {
-    "background": {
-      "$type": "color",
-      "$value": "{surface.raised}"
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{text.primary}"
-    },
-    "line": {
-      "$type": "color",
-      "$value": "{line.subtle}"
-    },
-    "line-width": {
+    "gap": {
       "$type": "dimension",
-      "$value": "{shape.line}"
+      "$value": "{size.2}"
     },
-    "radius": {
-      "$type": "dimension",
-      "$value": "{shape.corner-field}"
+    "caption": {
+      "$type": "color",
+      "$value": "{text.muted}"
     },
-    "padding": {
+    "caption-size": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{font-size.sm}"
     },
     "font": {
       "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
     }
   }
 }

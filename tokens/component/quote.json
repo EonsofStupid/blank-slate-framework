@@ -1,32 +1,52 @@
 {
   "quote": {
-    "background": {
+    "line": {
       "$type": "color",
-      "$value": "{surface.raised}"
+      "$value": "{accent.base}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{stroke.heavy}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.2}"
     },
     "text": {
       "$type": "color",
       "$value": "{text.primary}"
     },
-    "line": {
+    "source": {
       "$type": "color",
-      "$value": "{line.subtle}"
+      "$value": "{text.muted}"
     },
-    "line-width": {
+    "size": {
       "$type": "dimension",
-      "$value": "{shape.line}"
+      "$value": "{font-size.lg}"
     },
-    "radius": {
+    "source-size": {
       "$type": "dimension",
-      "$value": "{shape.corner-field}"
-    },
-    "padding": {
-      "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{font-size.sm}"
     },
     "font": {
       "$type": "fontFamily",
+      "$value": "{font-family.serif}"
+    },
+    "source-font": {
+      "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.normal}"
+    },
+    "flush": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
     }
   }
 }

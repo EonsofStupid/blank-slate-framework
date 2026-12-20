@@ -8,9 +8,51 @@
         "border-style": "solid",
         "border-width": "{alert.line-width}",
         "border-color": "{alert.line}",
+        "border-inline-start-width": "{alert.edge-width}",
+        "border-inline-start-color": "{alert.edge}",
         "border-radius": "{alert.radius}",
         "padding": "{alert.padding}",
+        "gap": "{alert.gap}",
         "font-family": "{alert.font}"
+      },
+      "variants": {
+        "tone": {
+          "info": {},
+          "success": {
+            "base": {
+              "background-color": "{alert.success.background}",
+              "color": "{alert.success.text}",
+              "border-color": "{alert.success.line}",
+              "border-inline-start-color": "{alert.success.edge}"
+            }
+          },
+          "warning": {
+            "base": {
+              "background-color": "{alert.warning.background}",
+              "color": "{alert.warning.text}",
+              "border-color": "{alert.warning.line}",
+              "border-inline-start-color": "{alert.warning.edge}"
+            }
+          },
+          "danger": {
+            "base": {
+              "background-color": "{alert.danger.background}",
+              "color": "{alert.danger.text}",
+              "border-color": "{alert.danger.line}",
+              "border-inline-start-color": "{alert.danger.edge}"
+            }
+          }
+        }
+      }
+    },
+    "title": {
+      "base": {
+        "font-weight": "{alert.title-weight}"
+      }
+    },
+    "body": {
+      "base": {
+        "color": "{alert.text}"
       }
     }
   }

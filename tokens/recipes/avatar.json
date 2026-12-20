@@ -9,8 +9,42 @@
         "border-width": "{avatar.line-width}",
         "border-color": "{avatar.line}",
         "border-radius": "{avatar.radius}",
-        "padding": "{avatar.padding}",
-        "font-family": "{avatar.font}"
+        "overflow": "hidden",
+        "font-family": "{avatar.font}",
+        "font-weight": "{avatar.weight}",
+        "inline-size": "{avatar.medium.size}",
+        "block-size": "{avatar.medium.size}",
+        "font-size": "{avatar.medium.font-size}"
+      },
+      "variants": {
+        "size": {
+          "small": {
+            "base": {
+              "inline-size": "{avatar.small.size}",
+              "block-size": "{avatar.small.size}",
+              "font-size": "{avatar.small.font-size}"
+            }
+          },
+          "medium": {},
+          "large": {
+            "base": {
+              "inline-size": "{avatar.large.size}",
+              "block-size": "{avatar.large.size}",
+              "font-size": "{avatar.large.font-size}"
+            }
+          }
+        }
+      }
+    },
+    "image": {
+      "base": {
+        "object-fit": "cover",
+        "border-radius": "{avatar.radius}"
+      }
+    },
+    "initials": {
+      "base": {
+        "color": "{avatar.text}"
       }
     }
   }

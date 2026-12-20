@@ -3,14 +3,15 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{figure.background}",
-        "color": "{figure.text}",
-        "border-style": "solid",
-        "border-width": "{figure.line-width}",
-        "border-color": "{figure.line}",
-        "border-radius": "{figure.radius}",
-        "padding": "{figure.padding}",
-        "font-family": "{figure.font}"
+        "gap": "{figure.gap}",
+        "margin": "{figure.flush}"
+      }
+    },
+    "caption": {
+      "base": {
+        "color": "{figure.caption}",
+        "font-family": "{figure.font}",
+        "font-size": "{figure.caption-size}"
       }
     }
   }

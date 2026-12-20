@@ -1,18 +1,27 @@
 import { type } from "arktype";
-import type { ReactNode } from "react";
 import { defineUi } from "@/core/contracts";
 import { Box } from "../primitives";
 import { renderForge } from "../resolver";
 
 const Props = type({
-  children: type("unknown").as<ReactNode>(),
+  /** The shape of what is loading: a line of text, a block such as a picture, or a round avatar. */
+  "shape?": "'line' | 'block' | 'round'",
 });
 
-/** Say in one sentence what a skeleton is for. Its look is in tokens/recipes/skeleton.json. */
+/**
+ * A stand-in drawn where content is still loading. It is hidden from screen readers: the region
+ * that is loading says so itself, by being busy or by a status message.
+ */
 export const skeletonUi = defineUi({
   name: "Skeleton",
   props: Props,
-  render: ({ children }) => <Box look={renderForge({ kind: "skeleton" })}>{children}</Box>,
-  examples: [{ children: "A skeleton" }],
+  render: ({ shape = "line" }) => (
+    <Box
+      look={renderForge({ kind: "skeleton", variants: { shape } })}
+      layout={shape === "round" ? "shrink-0" : "w-full"}
+      hidden
+    />
+  ),
+  examples: [{}, { shape: "block" }, { shape: "round" }],
 });
 export const Skeleton = skeletonUi.Component;

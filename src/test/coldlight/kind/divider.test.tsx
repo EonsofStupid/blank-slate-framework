@@ -1,15 +1,24 @@
 // The divider kind, whole chain: props in, what is drawn and what a screen reader is told. Every
 // kind also passes the shared conformance suite in src/test/coldlight/conformance.test.tsx.
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 
 import { Divider } from "@/lib/coldlight/components";
 
 describe("coldlight: divider", () => {
-  it("draws its content inside the divider kind's root", () => {
-    render(<Divider>Some content</Divider>);
-    const root = screen.getByText("Some content");
-    expect(root).toHaveAttribute("data-cl-component", "divider");
-    expect(root).not.toHaveAttribute("data-cl-part");
+  it("is a separator, horizontal by default", () => {
+    render(<Divider />);
+    const line = screen.getByRole("separator");
+    expect(line.tagName).toBe("HR");
+    expect(line).toHaveAttribute("data-cl-component", "divider");
+    expect(line).toHaveAttribute("data-orientation", "horizontal");
+    expect(line).not.toHaveAttribute("aria-orientation");
+  });
+
+  it("tells screen readers when it stands upright", () => {
+    render(<Divider orientation="vertical" />);
+    const line = screen.getByRole("separator");
+    expect(line).toHaveAttribute("aria-orientation", "vertical");
+    expect(line).toHaveAttribute("data-orientation", "vertical");
   });
 });

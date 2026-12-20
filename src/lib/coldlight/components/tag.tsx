@@ -6,13 +6,29 @@ import { renderForge } from "../resolver";
 
 const Props = type({
   children: type("unknown").as<ReactNode>(),
+  /** The tag's colour, by meaning. */
+  "tone?": "'neutral' | 'accent' | 'success' | 'warning' | 'danger'",
 });
 
-/** Say in one sentence what a tag is for. Its look is in tokens/recipes/tag.json. */
+/** A keyword that files something under a topic. Static: removing or choosing tags is a control. */
 export const tagUi = defineUi({
   name: "Tag",
   props: Props,
-  render: ({ children }) => <Box look={renderForge({ kind: "tag" })}>{children}</Box>,
-  examples: [{ children: "A tag" }],
+  render: ({ children, tone = "neutral" }) => (
+    <Box
+      as="span"
+      look={renderForge({ kind: "tag", variants: { tone } })}
+      layout="inline-flex items-center"
+    >
+      {children}
+    </Box>
+  ),
+  examples: [
+    { children: "design" },
+    { children: "tokens", tone: "accent" },
+    { children: "shipped", tone: "success" },
+    { children: "needs review", tone: "warning" },
+    { children: "blocked", tone: "danger" },
+  ],
 });
 export const Tag = tagUi.Component;

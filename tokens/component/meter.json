@@ -1,32 +1,60 @@
 {
   "meter": {
-    "background": {
+    "track": {
       "$type": "color",
-      "$value": "{surface.raised}"
+      "$value": "{surface.sunken}"
     },
-    "text": {
+    "fill": {
       "$type": "color",
-      "$value": "{text.primary}"
+      "$value": "{status.success.strong}"
     },
-    "line": {
-      "$type": "color",
-      "$value": "{line.subtle}"
-    },
-    "line-width": {
+    "thickness": {
       "$type": "dimension",
-      "$value": "{shape.line}"
+      "$value": "{size.2}"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{shape.corner-field}"
+      "$value": "{radius.full}"
     },
-    "padding": {
+    "gap": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{size.1}"
+    },
+    "label-text": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "label-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
     },
     "font": {
       "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "amount": {
+      "$type": "number",
+      "$value": "{presence.hidden}"
+    },
+    "basis": {
+      "$type": "dimension",
+      "$value": "{stroke.none}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.enter.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.enter.easing}"
+    },
+    "fair": {
+      "$type": "color",
+      "$value": "{status.warning.strong}"
+    },
+    "poor": {
+      "$type": "color",
+      "$value": "{status.danger.strong}"
     }
   }
 }

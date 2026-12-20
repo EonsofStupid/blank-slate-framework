@@ -3,14 +3,44 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{progress.background}",
-        "color": "{progress.text}",
-        "border-style": "solid",
-        "border-width": "{progress.line-width}",
-        "border-color": "{progress.line}",
-        "border-radius": "{progress.radius}",
-        "padding": "{progress.padding}",
+        "gap": "{progress.gap}",
         "font-family": "{progress.font}"
+      }
+    },
+    "label": {
+      "base": {
+        "color": "{progress.label-text}",
+        "font-size": "{progress.label-size}"
+      }
+    },
+    "track": {
+      "base": {
+        "background-color": "{progress.track}",
+        "block-size": "{progress.thickness}",
+        "border-radius": "{progress.radius}",
+        "overflow": "hidden"
+      }
+    },
+    "fill": {
+      "base": {
+        "background-color": "{progress.fill}",
+        "flex-grow": "{progress.amount}",
+        "flex-basis": "{progress.basis}",
+        "border-radius": "{progress.radius}",
+        "transition-property": "flex-grow, opacity, background-color",
+        "transition-duration": "{progress.motion-duration}",
+        "transition-timing-function": "{progress.motion-easing}"
+      },
+      "variants": {
+        "mode": {
+          "determinate": {},
+          "indeterminate": {
+            "base": {
+              "flex-grow": "{progress.busy-amount}",
+              "opacity": "{progress.busy-strength}"
+            }
+          }
+        }
       }
     }
   }

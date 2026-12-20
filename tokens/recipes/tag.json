@@ -9,8 +9,45 @@
         "border-width": "{tag.line-width}",
         "border-color": "{tag.line}",
         "border-radius": "{tag.radius}",
-        "padding": "{tag.padding}",
-        "font-family": "{tag.font}"
+        "padding-inline": "{tag.padding-inline}",
+        "padding-block": "{tag.padding-block}",
+        "font-family": "{tag.font}",
+        "font-size": "{tag.size}",
+        "font-weight": "{tag.weight}",
+        "line-height": "{tag.leading}"
+      },
+      "variants": {
+        "tone": {
+          "neutral": {},
+          "accent": {
+            "base": {
+              "background-color": "{tag.accent.background}",
+              "color": "{tag.accent.text}",
+              "border-color": "transparent"
+            }
+          },
+          "success": {
+            "base": {
+              "background-color": "{tag.success.background}",
+              "color": "{tag.success.text}",
+              "border-color": "{tag.success.line}"
+            }
+          },
+          "warning": {
+            "base": {
+              "background-color": "{tag.warning.background}",
+              "color": "{tag.warning.text}",
+              "border-color": "{tag.warning.line}"
+            }
+          },
+          "danger": {
+            "base": {
+              "background-color": "{tag.danger.background}",
+              "color": "{tag.danger.text}",
+              "border-color": "{tag.danger.line}"
+            }
+          }
+        }
       }
     }
   }

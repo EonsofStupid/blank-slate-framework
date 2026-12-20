@@ -1,32 +1,68 @@
 {
   "pagination": {
-    "background": {
-      "$type": "color",
-      "$value": "{surface.raised}"
-    },
     "text": {
       "$type": "color",
       "$value": "{text.primary}"
     },
-    "line": {
+    "muted": {
       "$type": "color",
-      "$value": "{line.subtle}"
+      "$value": "{text.muted}"
     },
-    "line-width": {
-      "$type": "dimension",
-      "$value": "{shape.line}"
+    "hover": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "current-background": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "current-text": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{shape.corner-field}"
+      "$value": "{shape.corner-control}"
     },
-    "padding": {
+    "padding-inline": {
       "$type": "dimension",
       "$value": "{size.3}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.1}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
     },
     "font": {
       "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.medium}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "motion-duration": {
+      "$type": "duration",
+      "$value": "{motion.hover.duration}"
+    },
+    "motion-easing": {
+      "$type": "cubicBezier",
+      "$value": "{motion.hover.easing}"
     }
   }
 }

@@ -2,18 +2,35 @@
 export const RECIPES = {
   "alert": {
     "parts": [
-      "root"
+      "root",
+      "title",
+      "body"
     ],
-    "axes": {},
+    "axes": {
+      "tone": [
+        "danger",
+        "info",
+        "success",
+        "warning"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
   },
   "avatar": {
     "parts": [
-      "root"
+      "root",
+      "image",
+      "initials"
     ],
-    "axes": {},
+    "axes": {
+      "size": [
+        "large",
+        "medium",
+        "small"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
@@ -22,18 +39,34 @@ export const RECIPES = {
     "parts": [
       "root"
     ],
-    "axes": {},
+    "axes": {
+      "tone": [
+        "accent",
+        "danger",
+        "neutral",
+        "success",
+        "warning"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
   },
   "breadcrumb": {
     "parts": [
-      "root"
+      "root",
+      "list",
+      "item",
+      "link",
+      "current",
+      "separator"
     ],
     "axes": {},
     "presets": {},
-    "states": [],
+    "states": [
+      "focus-visible",
+      "hovered"
+    ],
     "fallbacks": {}
   },
   "button": {
@@ -103,11 +136,19 @@ export const RECIPES = {
   },
   "code": {
     "parts": [
-      "root"
+      "root",
+      "text"
     ],
-    "axes": {},
+    "axes": {
+      "standing": [
+        "block",
+        "inline"
+      ]
+    },
     "presets": {},
-    "states": [],
+    "states": [
+      "focus-visible"
+    ],
     "fallbacks": {}
   },
   "color-wheel": {
@@ -127,14 +168,20 @@ export const RECIPES = {
     "parts": [
       "root"
     ],
-    "axes": {},
+    "axes": {
+      "orientation": [
+        "horizontal",
+        "vertical"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
   },
   "figure": {
     "parts": [
-      "root"
+      "root",
+      "caption"
     ],
     "axes": {},
     "presets": {},
@@ -291,7 +338,8 @@ export const RECIPES = {
   },
   "kbd": {
     "parts": [
-      "root"
+      "root",
+      "key"
     ],
     "axes": {},
     "presets": {},
@@ -345,18 +393,34 @@ export const RECIPES = {
   },
   "list": {
     "parts": [
-      "root"
+      "root",
+      "item"
     ],
-    "axes": {},
+    "axes": {
+      "marker": [
+        "bullet",
+        "none",
+        "number"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
   },
   "meter": {
     "parts": [
-      "root"
+      "root",
+      "label",
+      "track",
+      "fill"
     ],
-    "axes": {},
+    "axes": {
+      "standing": [
+        "fair",
+        "good",
+        "poor"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
@@ -372,25 +436,43 @@ export const RECIPES = {
   },
   "pagination": {
     "parts": [
-      "root"
+      "root",
+      "list",
+      "link",
+      "gap",
+      "item"
     ],
     "axes": {},
     "presets": {},
-    "states": [],
+    "states": [
+      "current",
+      "focus-visible",
+      "hovered"
+    ],
     "fallbacks": {}
   },
   "progress": {
     "parts": [
-      "root"
+      "root",
+      "label",
+      "track",
+      "fill"
     ],
-    "axes": {},
+    "axes": {
+      "mode": [
+        "determinate",
+        "indeterminate"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
   },
   "quote": {
     "parts": [
-      "root"
+      "root",
+      "body",
+      "source"
     ],
     "axes": {},
     "presets": {},
@@ -439,7 +521,13 @@ export const RECIPES = {
     "parts": [
       "root"
     ],
-    "axes": {},
+    "axes": {
+      "shape": [
+        "block",
+        "line",
+        "round"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}
@@ -497,7 +585,15 @@ export const RECIPES = {
     "parts": [
       "root"
     ],
-    "axes": {},
+    "axes": {
+      "tone": [
+        "accent",
+        "danger",
+        "neutral",
+        "success",
+        "warning"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}

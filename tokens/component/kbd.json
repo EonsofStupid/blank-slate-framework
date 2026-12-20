@@ -16,17 +16,37 @@
       "$type": "dimension",
       "$value": "{shape.line}"
     },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
     "radius": {
       "$type": "dimension",
       "$value": "{shape.corner-field}"
     },
-    "padding": {
+    "padding-inline": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{size.1}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "gap": {
+      "$type": "dimension",
+      "$value": "{size.1}"
     },
     "font": {
       "$type": "fontFamily",
-      "$value": "{type.family}"
+      "$value": "{font-family.mono}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.xs}"
+    },
+    "joiner": {
+      "$type": "color",
+      "$value": "{text.muted}"
     }
   }
 }

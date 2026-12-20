@@ -3,15 +3,51 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{pagination.background}",
-        "color": "{pagination.text}",
-        "border-style": "solid",
-        "border-width": "{pagination.line-width}",
-        "border-color": "{pagination.line}",
-        "border-radius": "{pagination.radius}",
-        "padding": "{pagination.padding}",
-        "font-family": "{pagination.font}"
+        "font-family": "{pagination.font}",
+        "font-size": "{pagination.size}"
       }
-    }
+    },
+    "list": {
+      "base": {
+        "gap": "{pagination.gap}"
+      }
+    },
+    "link": {
+      "base": {
+        "color": "{pagination.text}",
+        "font-weight": "{pagination.weight}",
+        "text-decoration-line": "none",
+        "border-radius": "{pagination.radius}",
+        "padding-inline": "{pagination.padding-inline}",
+        "padding-block": "{pagination.padding-block}",
+        "outline-style": "none",
+        "cursor": "pointer",
+        "transition-property": "background-color, color",
+        "transition-duration": "{pagination.motion-duration}",
+        "transition-timing-function": "{pagination.motion-easing}"
+      },
+      "states": {
+        "hovered": {
+          "background-color": "{pagination.hover}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{pagination.focus-width}",
+          "outline-color": "{pagination.focus}",
+          "outline-offset": "{pagination.focus-width}"
+        },
+        "current": {
+          "background-color": "{pagination.current-background}",
+          "color": "{pagination.current-text}"
+        }
+      }
+    },
+    "gap": {
+      "base": {
+        "color": "{pagination.muted}",
+        "padding-inline": "{pagination.padding-inline}"
+      }
+    },
+    "item": {}
   }
 }

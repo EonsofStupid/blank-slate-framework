@@ -6,13 +6,33 @@ import { renderForge } from "../resolver";
 
 const Props = type({
   children: type("unknown").as<ReactNode>(),
+  /** What the badge says about its subject: plain, the accent, or a status. */
+  "tone?": "'neutral' | 'accent' | 'success' | 'warning' | 'danger'",
+  /** Read in place of the text when the text alone does not say enough, such as a bare count. */
+  "label?": "string > 0",
 });
 
-/** Say in one sentence what a badge is for. Its look is in tokens/recipes/badge.json. */
+/** A short status or count attached to something else. Static: it is never a control. */
 export const badgeUi = defineUi({
   name: "Badge",
   props: Props,
-  render: ({ children }) => <Box look={renderForge({ kind: "badge" })}>{children}</Box>,
-  examples: [{ children: "A badge" }],
+  render: ({ children, tone = "neutral", label }) => (
+    <Box
+      as="span"
+      look={renderForge({ kind: "badge", variants: { tone } })}
+      layout="inline-flex items-center"
+      label={label}
+      role={label ? "img" : undefined}
+    >
+      {children}
+    </Box>
+  ),
+  examples: [
+    { children: "Draft" },
+    { children: "New", tone: "accent" },
+    { children: "Passing", tone: "success" },
+    { children: "Stale", tone: "warning" },
+    { children: "3", tone: "danger", label: "3 failures" },
+  ],
 });
 export const Badge = badgeUi.Component;

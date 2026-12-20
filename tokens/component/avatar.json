@@ -2,7 +2,7 @@
   "avatar": {
     "background": {
       "$type": "color",
-      "$value": "{surface.raised}"
+      "$value": "{surface.sunken}"
     },
     "text": {
       "$type": "color",
@@ -18,15 +18,45 @@
     },
     "radius": {
       "$type": "dimension",
-      "$value": "{shape.corner-field}"
-    },
-    "padding": {
-      "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{radius.full}"
     },
     "font": {
       "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.medium}"
+    },
+    "small": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.6}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.xs}"
+      }
+    },
+    "medium": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.8}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.sm}"
+      }
+    },
+    "large": {
+      "size": {
+        "$type": "dimension",
+        "$value": "{size.10}"
+      },
+      "font-size": {
+        "$type": "dimension",
+        "$value": "{font-size.md}"
+      }
     }
   }
 }

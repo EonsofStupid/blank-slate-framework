@@ -9,8 +9,45 @@
         "border-width": "{badge.line-width}",
         "border-color": "{badge.line}",
         "border-radius": "{badge.radius}",
-        "padding": "{badge.padding}",
-        "font-family": "{badge.font}"
+        "padding-inline": "{badge.padding-inline}",
+        "padding-block": "{badge.padding-block}",
+        "font-family": "{badge.font}",
+        "font-size": "{badge.size}",
+        "font-weight": "{badge.weight}",
+        "line-height": "{badge.leading}"
+      },
+      "variants": {
+        "tone": {
+          "neutral": {},
+          "accent": {
+            "base": {
+              "background-color": "{badge.accent.background}",
+              "color": "{badge.accent.text}",
+              "border-color": "transparent"
+            }
+          },
+          "success": {
+            "base": {
+              "background-color": "{badge.success.background}",
+              "color": "{badge.success.text}",
+              "border-color": "{badge.success.line}"
+            }
+          },
+          "warning": {
+            "base": {
+              "background-color": "{badge.warning.background}",
+              "color": "{badge.warning.text}",
+              "border-color": "{badge.warning.line}"
+            }
+          },
+          "danger": {
+            "base": {
+              "background-color": "{badge.danger.background}",
+              "color": "{badge.danger.text}",
+              "border-color": "{badge.danger.line}"
+            }
+          }
+        }
       }
     }
   }

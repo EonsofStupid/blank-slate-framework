@@ -3,14 +3,48 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{meter.background}",
-        "color": "{meter.text}",
-        "border-style": "solid",
-        "border-width": "{meter.line-width}",
-        "border-color": "{meter.line}",
-        "border-radius": "{meter.radius}",
-        "padding": "{meter.padding}",
+        "gap": "{meter.gap}",
         "font-family": "{meter.font}"
+      }
+    },
+    "label": {
+      "base": {
+        "color": "{meter.label-text}",
+        "font-size": "{meter.label-size}"
+      }
+    },
+    "track": {
+      "base": {
+        "background-color": "{meter.track}",
+        "block-size": "{meter.thickness}",
+        "border-radius": "{meter.radius}",
+        "overflow": "hidden"
+      }
+    },
+    "fill": {
+      "base": {
+        "background-color": "{meter.fill}",
+        "flex-grow": "{meter.amount}",
+        "flex-basis": "{meter.basis}",
+        "border-radius": "{meter.radius}",
+        "transition-property": "flex-grow, background-color",
+        "transition-duration": "{meter.motion-duration}",
+        "transition-timing-function": "{meter.motion-easing}"
+      },
+      "variants": {
+        "standing": {
+          "good": {},
+          "fair": {
+            "base": {
+              "background-color": "{meter.fair}"
+            }
+          },
+          "poor": {
+            "base": {
+              "background-color": "{meter.poor}"
+            }
+          }
+        }
       }
     }
   }

@@ -1,13 +1,5 @@
 {
   "divider": {
-    "background": {
-      "$type": "color",
-      "$value": "{surface.raised}"
-    },
-    "text": {
-      "$type": "color",
-      "$value": "{text.primary}"
-    },
     "line": {
       "$type": "color",
       "$value": "{line.subtle}"
@@ -16,17 +8,13 @@
       "$type": "dimension",
       "$value": "{shape.line}"
     },
-    "radius": {
+    "space": {
       "$type": "dimension",
-      "$value": "{shape.corner-field}"
+      "$value": "{size.4}"
     },
-    "padding": {
+    "flush": {
       "$type": "dimension",
-      "$value": "{size.3}"
-    },
-    "font": {
-      "$type": "fontFamily",
-      "$value": "{type.family}"
+      "$value": "{stroke.none}"
     }
   }
 }

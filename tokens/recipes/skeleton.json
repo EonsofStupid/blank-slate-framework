@@ -3,14 +3,26 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{skeleton.background}",
-        "color": "{skeleton.text}",
-        "border-style": "solid",
-        "border-width": "{skeleton.line-width}",
-        "border-color": "{skeleton.line}",
+        "background-color": "mix({skeleton.background}, {skeleton.strength})",
         "border-radius": "{skeleton.radius}",
-        "padding": "{skeleton.padding}",
-        "font-family": "{skeleton.font}"
+        "block-size": "{skeleton.line}"
+      },
+      "variants": {
+        "shape": {
+          "line": {},
+          "block": {
+            "base": {
+              "block-size": "{skeleton.block}"
+            }
+          },
+          "round": {
+            "base": {
+              "block-size": "{skeleton.block}",
+              "inline-size": "{skeleton.block}",
+              "border-radius": "{skeleton.round}"
+            }
+          }
+        }
       }
     }
   }

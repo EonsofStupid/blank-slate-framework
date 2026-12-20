@@ -20,13 +20,81 @@
       "$type": "dimension",
       "$value": "{shape.corner-field}"
     },
-    "padding": {
+    "padding-inline": {
       "$type": "dimension",
-      "$value": "{size.3}"
+      "$value": "{size.2}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.1}"
     },
     "font": {
       "$type": "fontFamily",
       "$value": "{type.family}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{font-weight.regular}"
+    },
+    "leading": {
+      "$type": "number",
+      "$value": "{leading.tight}"
+    },
+    "accent": {
+      "background": {
+        "$type": "color",
+        "$value": "{accent.base}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{text.on-accent}"
+      }
+    },
+    "success": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.success.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.success.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.success.line}"
+      }
+    },
+    "warning": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.warning.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.warning.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.warning.line}"
+      }
+    },
+    "danger": {
+      "background": {
+        "$type": "color",
+        "$value": "{status.danger.background}"
+      },
+      "text": {
+        "$type": "color",
+        "$value": "{status.danger.text}"
+      },
+      "line": {
+        "$type": "color",
+        "$value": "{status.danger.line}"
+      }
     }
   }
 }

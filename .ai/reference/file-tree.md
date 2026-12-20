@@ -441,6 +441,7 @@ src/
         motion-stack.tsx
       primitives/
         README.md
+        catalog.tsx
         index.tsx
         motion.tsx
         section-scope.tsx
@@ -507,6 +508,7 @@ src/
         tag.test.tsx
       chroma.test.ts
       components.test.tsx
+      conformance.test.tsx
       generated.test.ts
       hue-spacing.test.ts
       kinds.test.tsx
@@ -678,6 +680,7 @@ tokens/
     retro.json
   semantic/
     motion.json
+    status.json
     style.json
     surface.json
   themes/

@@ -3,14 +3,34 @@
   "parts": {
     "root": {
       "base": {
-        "background-color": "{list.background}",
         "color": "{list.text}",
-        "border-style": "solid",
-        "border-width": "{list.line-width}",
-        "border-color": "{list.line}",
-        "border-radius": "{list.radius}",
-        "padding": "{list.padding}",
-        "font-family": "{list.font}"
+        "font-family": "{list.font}",
+        "line-height": "{list.leading}",
+        "gap": "{list.gap}",
+        "padding-inline-start": "{list.indent}",
+        "margin": "{list.flush}",
+        "list-style-type": "disc"
+      },
+      "variants": {
+        "marker": {
+          "bullet": {},
+          "number": {
+            "base": {
+              "list-style-type": "decimal"
+            }
+          },
+          "none": {
+            "base": {
+              "list-style-type": "none",
+              "padding-inline-start": "{list.flush}"
+            }
+          }
+        }
+      }
+    },
+    "item": {
+      "base": {
+        "padding-inline-start": "{list.flush}"
       }
     }
   }

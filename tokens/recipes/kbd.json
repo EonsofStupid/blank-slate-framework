@@ -3,13 +3,23 @@
   "parts": {
     "root": {
       "base": {
+        "font-family": "{kbd.font}",
+        "font-size": "{kbd.size}",
+        "gap": "{kbd.gap}",
+        "color": "{kbd.joiner}"
+      }
+    },
+    "key": {
+      "base": {
         "background-color": "{kbd.background}",
         "color": "{kbd.text}",
         "border-style": "solid",
         "border-width": "{kbd.line-width}",
+        "border-block-end-width": "{kbd.edge}",
         "border-color": "{kbd.line}",
         "border-radius": "{kbd.radius}",
-        "padding": "{kbd.padding}",
+        "padding-inline": "{kbd.padding-inline}",
+        "padding-block": "{kbd.padding-block}",
         "font-family": "{kbd.font}"
       }
     }
