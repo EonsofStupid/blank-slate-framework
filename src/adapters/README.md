@@ -7,6 +7,7 @@ Service adapters: one contract per kind of external service, with interchangeabl
 - `db/`: transactional application data.
 - `kpi/`: analytical events and metric queries.
 - `ai/`: model calls.
+- `image/`: turns an image name into the files a browser chooses from.
 - `shared.ts`: `createRegistry`, used by every service adapter's `index.ts`.
 
 Library adapters: one owning folder per borrowed library, with no provider-neutral contract.

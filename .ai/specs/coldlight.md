@@ -2,7 +2,7 @@
 
 # ColdLight and RenderForge
 
-ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Regions: [section styles](coldlight-section-styles.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
+ColdLight is a design system that grows into a CMS and then a CRM. This is the owner's spec of 2026-12-18 for its token pipeline, with this project's paths. Milestones: [ColdLight milestones](coldlight-milestones.md). Color: [the chroma scale](coldlight-color.md). Components: [recipes and the resolver](coldlight-recipes.md). Regions: [section styles](coldlight-section-styles.md). Icons and images: [media](coldlight-media.md). Terms: [the lexicon](../lexicon/README.md#coldlight-terms). Decisions: [0011](../decisions/0011-renderforge-token-pipeline.md), [0015](../decisions/0015-no-authored-css.md).
 
 ## What RenderForge is
 
