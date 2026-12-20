@@ -504,6 +504,48 @@
       },
       "remediation": "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",
       "extend": "A new output file is a new format registered in style-dictionary.config.mjs."
+    },
+    {
+      "id": "media/icon-source",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/media/icons/*.svg",
+      "author": "project",
+      "problem": "An authored icon is badly named, is not on the shared square, uses a colour other than currentColor, carries a style, or holds something other than a plain shape.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#icons",
+        "summary": "An icon is lines on a 24 by 24 square, named in words, coloured only by the text around it."
+      },
+      "remediation": "Name the file in lowercase words joined by hyphens, give it viewBox=\"0 0 24 24\", draw it with path, circle, ellipse, rect, line, polyline or polygon only, and use no fill or stroke but currentColor or none. Size and colour come from the Icon recipe, never from the file.",
+      "extend": "The allowed shapes and paint are in devtools/media/icons.ts; the square is `icons.box` in media.config.json."
+    },
+    {
+      "id": "media/image-source",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/media/images/*",
+      "author": "project",
+      "problem": "An authored image is badly named, is a file type the image build cannot read, or shares its name with another source.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#images",
+        "summary": "One source file per image, named in words, in a type the build reads."
+      },
+      "remediation": "Name the file in lowercase words joined by hyphens, keep one file per name, and use .png, .jpg, .jpeg, .webp or .svg.",
+      "extend": "The readable types are SOURCE_TYPES in devtools/media/images.ts."
+    },
+    {
+      "id": "media/generated-fresh",
+      "version": 1,
+      "source": "media",
+      "scope": "src/lib/coldlight/generated/icons.ts, images.ts, images.lock.json and public/media/**",
+      "author": "project",
+      "problem": "A generated icon registry, image manifest, image lock or encoded image differs from what the media build writes, or is left over with nothing to produce it.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-media.md#freshness",
+        "summary": "Generated media output is committed and always equals what `bun run assets:build` writes from the authored sources."
+      },
+      "remediation": "Run `bun run assets:build` and commit the result. Never edit or add a generated media file by hand; change the authored icon or image it is built from.",
+      "extend": "A new output is written by devtools/media and named in media.config.json."
     }
   ]
 }
