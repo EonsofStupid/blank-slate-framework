@@ -33,7 +33,7 @@ Practice elsewhere is a hand-written stylesheet per component that reads only va
 ```
 
 - The file is named after its component and has a `root` part.
-- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. React Aria sets these itself.
+- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. ColdLight's [interaction core](../../src/lib/coldlight/primitives/interactions/README.md) sets these; React Aria still does for the kinds not yet moved off it.
 - A variant is a valued data attribute: `tone: accent` selects `[data-tone="accent"]`.
 - A preset names a set of variant choices. `bindable` lists tokens one element may point elsewhere.
 - `detached: true` on a part means it is drawn outside the root, such as a popover.
