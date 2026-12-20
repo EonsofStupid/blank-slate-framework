@@ -50,7 +50,7 @@ export const AdminFrame = defineUi({
         </>
       }
     >
-      <div className="flex max-w-4xl flex-col gap-6">{children}</div>
+      <div className="flex max-w-wide flex-col gap-block-roomy">{children}</div>
     </Frame>
   ),
   examples: [

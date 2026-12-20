@@ -22,7 +22,7 @@ function SignInView({ hasOwner, message, busy, onSubmit, embedded }: typeof Prop
   const [create, setCreate] = useState(!hasOwner);
   return (
     <Page {...(embedded ? { embedded } : {})}>
-      <div className="mx-auto flex max-w-md flex-col gap-6">
+      <div className="mx-auto flex max-w-compact flex-col gap-block-roomy">
         <Region label="Sign in" sectionStyle="flat">
           <Heading level="display">{create ? "Set up this site" : "Sign in"}</Heading>
           <Text>
@@ -32,7 +32,7 @@ function SignInView({ hasOwner, message, busy, onSubmit, embedded }: typeof Prop
           </Text>
           <TextField label="Email" value={email} onChange={setEmail} />
           <SecretField label="Password" value={password} onChange={setPassword} />
-          <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-wrap items-center gap-inline-base">
             <Button
               tone="accent"
               isDisabled={busy}

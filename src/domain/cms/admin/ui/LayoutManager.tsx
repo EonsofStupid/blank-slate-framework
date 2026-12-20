@@ -68,7 +68,7 @@ function LayoutForm({
   };
   return (
     <>
-      <ul className="flex w-full flex-col gap-3">
+      <ul className="flex w-full flex-col gap-block-base">
         {sections.map((section, index) => {
           const name = SECTION_WORDS[section.kind];
           const place = `Section ${index + 1}`;
@@ -108,7 +108,7 @@ function LayoutForm({
                     onSelect={(count) => change(section.id, { count: Number(count) })}
                   />
                 ) : null}
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-inline-base">
                   <Button isDisabled={index === 0} onPress={() => move(index, -1)}>
                     {`Move ${place.toLowerCase()} up`}
                   </Button>
@@ -126,7 +126,7 @@ function LayoutForm({
           );
         })}
       </ul>
-      <div className="flex flex-wrap items-end gap-3">
+      <div className="flex flex-wrap items-end gap-inline-base">
         <Select
           label="Section to add"
           options={allowed.map((kind) => ({ id: kind, label: SECTION_WORDS[kind] }))}

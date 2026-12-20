@@ -43,7 +43,7 @@ function SettingsView({ settings, message, busy, onSave }: typeof Props.infer) {
           max={50}
           step={1}
         />
-        <div className="flex flex-wrap items-center gap-3">
+        <div className="flex flex-wrap items-center gap-inline-base">
           <Button
             tone="accent"
             isDisabled={busy}

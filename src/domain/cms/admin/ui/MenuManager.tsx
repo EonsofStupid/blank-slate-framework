@@ -29,7 +29,7 @@ function MenuForm({ menu, busy, onSave }: { menu: MenuView } & Pick<Props, "busy
     <Region label={menu.name}>
       <Heading level="section">{menu.name}</Heading>
       {links.map((link, index) => (
-        <div key={link.key} className="flex w-full flex-wrap items-end gap-3">
+        <div key={link.key} className="flex w-full flex-wrap items-end gap-inline-base">
           <TextField
             label={`Link ${index + 1} name`}
             value={link.label}
@@ -48,7 +48,7 @@ function MenuForm({ menu, busy, onSave }: { menu: MenuView } & Pick<Props, "busy
           </Button>
         </div>
       ))}
-      <div className="flex flex-wrap gap-3">
+      <div className="flex flex-wrap gap-inline-base">
         <Button
           onPress={() => {
             setLinks([...links, { label: "", url: "/", key: next }]);

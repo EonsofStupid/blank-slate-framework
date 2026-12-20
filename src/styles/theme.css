@@ -126,6 +126,7 @@
   --container-compact: 36rem;
   --container-narrow: 48rem;
   --container-wide: 64rem;
+  --container-page: 72rem;
   --default-font-family: var(--cl-type-family);
   --default-mono-font-family: var(--cl-font-family-mono);
   --default-transition-duration: var(--cl-duration-base);
