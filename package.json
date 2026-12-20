@@ -27,7 +27,9 @@
     "new": "node devtools/scaffold/cli.ts new",
     "tokens:build": "node devtools/renderforge/cli.ts build",
     "tokens:check": "node devtools/renderforge/cli.ts check",
-    "tokens:test": "vitest run src/test/devtools/renderforge.test.ts"
+    "tokens:test": "vitest run src/test/devtools/renderforge.test.ts",
+    "assets:build": "node devtools/media/cli.ts build",
+    "assets:check": "node devtools/media/cli.ts check"
   },
   "overrides": {
     "rolldown": "1.2.1",
@@ -71,7 +73,9 @@
     "drizzle-orm": "0.x",
     "jsdom": "20.0.3",
     "nitro": "3.0.260603-beta",
+    "sharp": "0.35.6",
     "style-dictionary": "5.8.1",
+    "svgo": "4.1.0",
     "typescript": "5.9.3",
     "vite": "8.1.7",
     "vitest": "4.1.12"

@@ -15,6 +15,7 @@ Tools:
 - `scaffold/`: starts a feature and writes the generated files. See [its README](scaffold/README.md). Run with `bun run new` and `bun run gen`.
 - `renderforge/`: the token build on top of Style Dictionary. See [its README](renderforge/README.md). Run with `bun run tokens:build` and `bun run tokens:check`.
 - `renderforge/`: the token build on top of Style Dictionary. See [its README](renderforge/README.md). Run with `bun run tokens:build` and `bun run tokens:check`.
+- `media/`: icons and images from authored files. See [its README](media/README.md). Run with `bun run assets:build` and `bun run assets:check`.
 - `templates/`: this project's starting text for a domain and a feature, and the wording of a redirect stub and of the Instructions text. Project data, not a tool.
 
 Local rules: [AGENTS.md](AGENTS.md). BeBop's own notes: [bebop/README.md](bebop/README.md).

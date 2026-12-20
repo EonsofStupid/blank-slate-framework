@@ -10,6 +10,8 @@ Job: the UI library, built from generated tokens. One child folder per job, each
 6. [`patterns/`](patterns/README.md): section-sized compositions of components
 7. [`templates/`](templates/README.md): page-level layouts of patterns; routes import these
 
+Authored icons and images sit in [`media/`](media/README.md); it holds no code.
+
 Rules:
 
 - Nothing here imports from [`src/domain/`](../../domain/) or [`src/routes/`](../../routes/). Lint rule `boundary/coldlight-upward` fails the build otherwise.

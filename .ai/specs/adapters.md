@@ -4,11 +4,12 @@
 
 An adapter is a contract the app owns plus interchangeable providers.
 
-| Adapter      | Purpose                              | Candidate providers                        |
-| ------------ | ------------------------------------ | ------------------------------------------ |
-| `dbAdapter`  | Transactional application data       | Supabase, Postgres, Neon                   |
-| `kpiAdapter` | Analytical events and metric queries | ClickHouse, DuckDB                         |
-| `aiAdapter`  | Model calls                          | Anthropic (Claude), OpenAI (ChatGPT/Codex) |
+| Adapter        | Purpose                              | Candidate providers                              |
+| -------------- | ------------------------------------ | ------------------------------------------------ |
+| `dbAdapter`    | Transactional application data       | Supabase, Postgres, Neon                         |
+| `kpiAdapter`   | Analytical events and metric queries | ClickHouse, DuckDB                               |
+| `aiAdapter`    | Model calls                          | Anthropic (Claude), OpenAI (ChatGPT/Codex)       |
+| `imageAdapter` | Image sources by name                | static (the media build), an upload store, a CDN |
 
 ## Shape
 
@@ -42,11 +43,12 @@ src/adapters/<name>/
 
 The contracts are intentionally small so the boundary, registry and test harness are real before the product is defined. They are expected to change in Pass 2.
 
-| Adapter      | Operations                                                                                               |
-| ------------ | -------------------------------------------------------------------------------------------------------- |
-| `dbAdapter`  | `insert`, `get`, `list`, `update`, `remove` on records with a string `id`, grouped by collection; `ping` |
-| `kpiAdapter` | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive                     |
-| `aiAdapter`  | `complete({ messages })` returning text and token usage                                                  |
+| Adapter        | Operations                                                                                               |
+| -------------- | -------------------------------------------------------------------------------------------------------- |
+| `dbAdapter`    | `insert`, `get`, `list`, `update`, `remove` on records with a string `id`, grouped by collection; `ping` |
+| `kpiAdapter`   | `track(event)`, `count({ name, from, to })` with `from` inclusive and `to` exclusive                     |
+| `aiAdapter`    | `complete({ messages })` returning text and token usage                                                  |
+| `imageAdapter` | `resolve(name)` returning sizes, modern sources and a fallback, or undefined; `list()`                   |
 
 [`src/adapters/shared.ts`](../../src/adapters/shared.ts) holds `createRegistry`, used by every adapter's `index.ts`.
 
@@ -64,4 +66,4 @@ Check: lint rule `boundary/platform-generated`. No Supabase provider exists yet.
 
 ## Providers today
 
-`dbAdapter` has `memory` and `postgres`; the other two adapters have `memory` only. Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts), which reads `DB_PROVIDER`. The Postgres provider, its table and its stand-in in the contract suite: [self-hosting](self-hosting.md), [decision 0025](../decisions/0025-postgres-provider.md).
+`dbAdapter` has `memory` and `postgres`; `imageAdapter` has `memory` and `static` ([media](coldlight-media.md)); the other two adapters have `memory` only. Server code gets its database from [`src/lib/db.server.ts`](../../src/lib/db.server.ts), which reads `DB_PROVIDER`. The Postgres provider, its table and its stand-in in the contract suite: [self-hosting](self-hosting.md), [decision 0025](../decisions/0025-postgres-provider.md).

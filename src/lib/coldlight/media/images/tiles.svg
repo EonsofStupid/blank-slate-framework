@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" width="960" height="960">
+  <title>Nested tiles</title>
+  <defs>
+    <radialGradient id="glow" cx="0.5" cy="0.5" r="0.7">
+      <stop offset="0" stop-color="#2fb8a6"/>
+      <stop offset="1" stop-color="#0c2a3a"/>
+    </radialGradient>
+  </defs>
+  <rect width="960" height="960" fill="url(#glow)"/>
+  <g fill="none" stroke="#e8f6f2" stroke-width="10" opacity="0.6">
+    <rect x="120" y="120" width="720" height="720" rx="60"/>
+    <rect x="240" y="240" width="480" height="480" rx="40"/>
+    <rect x="360" y="360" width="240" height="240" rx="20"/>
+  </g>
+  <circle cx="480" cy="480" r="36" fill="#f6c453"/>
+</svg>

@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1084,
+  "count": 1102,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -6862,6 +6862,160 @@
       ]
     },
     {
+      "name": "cl-icon-accent",
+      "cssVar": "--cl-icon-accent",
+      "type": "color",
+      "tier": "component",
+      "path": "icon.accent",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{accent.base}"
+      ]
+    },
+    {
+      "name": "cl-icon-muted",
+      "cssVar": "--cl-icon-muted",
+      "type": "color",
+      "tier": "component",
+      "path": "icon.muted",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{text.muted}"
+      ]
+    },
+    {
+      "name": "cl-icon-size-large",
+      "cssVar": "--cl-icon-size-large",
+      "type": "dimension",
+      "tier": "component",
+      "path": "icon.size-large",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{size.8}"
+      ]
+    },
+    {
+      "name": "cl-icon-size-medium",
+      "cssVar": "--cl-icon-size-medium",
+      "type": "dimension",
+      "tier": "component",
+      "path": "icon.size-medium",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{size.5}"
+      ]
+    },
+    {
+      "name": "cl-icon-size-small",
+      "cssVar": "--cl-icon-size-small",
+      "type": "dimension",
+      "tier": "component",
+      "path": "icon.size-small",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{size.4}"
+      ]
+    },
+    {
+      "name": "cl-icon-stroke-width",
+      "cssVar": "--cl-icon-stroke-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "icon.stroke-width",
+      "source": "tokens/component/icon.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-image-placeholder",
+      "cssVar": "--cl-image-placeholder",
+      "type": "color",
+      "tier": "component",
+      "path": "image.placeholder",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{surface.sunken}"
+      ]
+    },
+    {
+      "name": "cl-image-radius-round",
+      "cssVar": "--cl-image-radius-round",
+      "type": "dimension",
+      "tier": "component",
+      "path": "image.radius-round",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{shape.corner-surface}"
+      ]
+    },
+    {
+      "name": "cl-image-radius-soft",
+      "cssVar": "--cl-image-radius-soft",
+      "type": "dimension",
+      "tier": "component",
+      "path": "image.radius-soft",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-image-radius-square",
+      "cssVar": "--cl-image-radius-square",
+      "type": "dimension",
+      "tier": "component",
+      "path": "image.radius-square",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{radius.none}"
+      ]
+    },
+    {
+      "name": "cl-image-ratio-landscape",
+      "cssVar": "--cl-image-ratio-landscape",
+      "type": "number",
+      "tier": "component",
+      "path": "image.ratio-landscape",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{ratio.landscape}"
+      ]
+    },
+    {
+      "name": "cl-image-ratio-portrait",
+      "cssVar": "--cl-image-ratio-portrait",
+      "type": "number",
+      "tier": "component",
+      "path": "image.ratio-portrait",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{ratio.portrait}"
+      ]
+    },
+    {
+      "name": "cl-image-ratio-square",
+      "cssVar": "--cl-image-ratio-square",
+      "type": "number",
+      "tier": "component",
+      "path": "image.ratio-square",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{ratio.square}"
+      ]
+    },
+    {
+      "name": "cl-image-ratio-wide",
+      "cssVar": "--cl-image-ratio-wide",
+      "type": "number",
+      "tier": "component",
+      "path": "image.ratio-wide",
+      "source": "tokens/component/image.json",
+      "references": [
+        "{ratio.wide}"
+      ]
+    },
+    {
       "name": "cl-leading-normal",
       "cssVar": "--cl-leading-normal",
       "type": "number",
@@ -9077,6 +9231,42 @@
       "tier": "primitive",
       "path": "radius.xl",
       "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
+      "name": "cl-ratio-landscape",
+      "cssVar": "--cl-ratio-landscape",
+      "type": "number",
+      "tier": "primitive",
+      "path": "ratio.landscape",
+      "source": "tokens/primitive/ratio.json",
+      "references": []
+    },
+    {
+      "name": "cl-ratio-portrait",
+      "cssVar": "--cl-ratio-portrait",
+      "type": "number",
+      "tier": "primitive",
+      "path": "ratio.portrait",
+      "source": "tokens/primitive/ratio.json",
+      "references": []
+    },
+    {
+      "name": "cl-ratio-square",
+      "cssVar": "--cl-ratio-square",
+      "type": "number",
+      "tier": "primitive",
+      "path": "ratio.square",
+      "source": "tokens/primitive/ratio.json",
+      "references": []
+    },
+    {
+      "name": "cl-ratio-wide",
+      "cssVar": "--cl-ratio-wide",
+      "type": "number",
+      "tier": "primitive",
+      "path": "ratio.wide",
+      "source": "tokens/primitive/ratio.json",
       "references": []
     },
     {

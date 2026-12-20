@@ -628,6 +628,10 @@
   --cl-shade-dark: oklch(0 0 0 / 0.3);
   --cl-duration-fast: 0.12s;
   --cl-duration-base: 0.2s;
+  --cl-ratio-wide: 1.7778;
+  --cl-ratio-landscape: 1.5;
+  --cl-ratio-square: 1;
+  --cl-ratio-portrait: 0.75;
   --cl-size-1: 0.25rem;
   --cl-size-2: 0.5rem;
   --cl-size-3: 0.75rem;

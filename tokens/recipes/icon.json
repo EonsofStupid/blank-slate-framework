@@ -1,0 +1,37 @@
+{
+  "component": "icon",
+  "presets": {
+    "small": { "size": "small" },
+    "medium": { "size": "medium" },
+    "large": { "size": "large" }
+  },
+  "parts": {
+    "root": {
+      "base": {
+        "fill": "none",
+        "stroke": "currentcolor",
+        "stroke-width": "{icon.stroke-width}",
+        "stroke-linecap": "round",
+        "stroke-linejoin": "round",
+        "width": "{icon.size-medium}",
+        "height": "{icon.size-medium}"
+      },
+      "variants": {
+        "size": {
+          "small": {
+            "base": { "width": "{icon.size-small}", "height": "{icon.size-small}" }
+          },
+          "medium": {},
+          "large": {
+            "base": { "width": "{icon.size-large}", "height": "{icon.size-large}" }
+          }
+        },
+        "tone": {
+          "inherit": {},
+          "muted": { "base": { "color": "{icon.muted}" } },
+          "accent": { "base": { "color": "{icon.accent}" } }
+        }
+      }
+    }
+  }
+}

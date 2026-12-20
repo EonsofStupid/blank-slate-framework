@@ -24,6 +24,10 @@ export const KEYWORDS = [
   "not-allowed",
   "grab",
   "hidden",
+  // How an image fills a box of another shape, and how a line ends and turns.
+  "cover",
+  "contain",
+  "round",
 ] as const;
 
 /** Functions a recipe may call. Every argument is a token reference. */

@@ -21,6 +21,11 @@
       "tool": "renderforge",
       "format": "sarif",
       "command": ["node", "devtools/renderforge/cli.ts", "check", "--sarif"]
+    },
+    {
+      "tool": "media",
+      "format": "sarif",
+      "command": ["node", "devtools/media/cli.ts", "check", "--sarif"]
     }
   ]
 }

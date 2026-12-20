@@ -1,0 +1,36 @@
+{
+  "image": {
+    "placeholder": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "radius-soft": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "radius-round": {
+      "$type": "dimension",
+      "$value": "{shape.corner-surface}"
+    },
+    "radius-square": {
+      "$type": "dimension",
+      "$value": "{radius.none}"
+    },
+    "ratio-wide": {
+      "$type": "number",
+      "$value": "{ratio.wide}"
+    },
+    "ratio-landscape": {
+      "$type": "number",
+      "$value": "{ratio.landscape}"
+    },
+    "ratio-square": {
+      "$type": "number",
+      "$value": "{ratio.square}"
+    },
+    "ratio-portrait": {
+      "$type": "number",
+      "$value": "{ratio.portrait}"
+    }
+  }
+}
