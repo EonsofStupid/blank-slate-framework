@@ -4,17 +4,13 @@ import { createElement, type ReactNode } from "react";
 import {
   AriaButton,
   AriaColorWheel,
-  AriaInput,
   type AriaKey,
   AriaLabel,
-  AriaLink,
   AriaListBox,
   AriaListBoxItem,
   AriaPopover,
-  AriaRouterProvider,
   AriaSelect,
   AriaSelectValue,
-  AriaTextField,
   AriaWheelThumb,
   AriaWheelTrack,
   wheelAngle,
@@ -23,6 +19,23 @@ import {
 import type { ClVars, Resolved } from "../resolver";
 import { clStyle } from "./style";
 
+export { ButtonPrimitive, LinkPrimitive, movesInsideApp, NavigationProvider } from "./actions";
+export {
+  CheckboxPrimitive,
+  RadioGroupPrimitive,
+  type RadioOption,
+  SliderPrimitive,
+  SwitchPrimitive,
+  snapToStep,
+} from "./choices";
+export {
+  type AccordionItem,
+  AccordionPrimitive,
+  type TabItem,
+  TabsPrimitive,
+} from "./disclosure";
+export { TextareaPrimitive, TextFieldPrimitive } from "./fields";
+export * from "./interactions";
 export {
   HIDDEN,
   LAYOUT_SPRING,
@@ -91,31 +104,6 @@ export function Box({
   );
 }
 
-export function ButtonPrimitive({
-  look,
-  layout,
-  onPress,
-  isDisabled,
-  children,
-}: {
-  look: Resolved;
-  layout: string;
-  onPress?: (() => void) | undefined;
-  isDisabled?: boolean | undefined;
-  children: ReactNode;
-}) {
-  return (
-    <AriaButton
-      {...paint(look)}
-      className={layout}
-      isDisabled={isDisabled ?? false}
-      {...(onPress ? { onPress } : {})}
-    >
-      {children}
-    </AriaButton>
-  );
-}
-
 /** A wheel that reports an angle, 0 to 360. The angle is read as an OKLCH hue. */
 export function ColorWheelPrimitive({
   look,
@@ -150,49 +138,6 @@ export function ColorWheelPrimitive({
       <AriaWheelTrack {...track.dataAttrs} />
       <AriaWheelThumb {...thumb.dataAttrs} valueText={valueText} />
     </AriaColorWheel>
-  );
-}
-
-export function TextFieldPrimitive({
-  look,
-  labelLook,
-  controlLook,
-  layout,
-  label,
-  value,
-  onChange,
-  type,
-  inputMode,
-  min,
-  max,
-  step,
-}: {
-  look: Resolved;
-  labelLook: Resolved;
-  controlLook: Resolved;
-  layout: string;
-  label: string;
-  value: string;
-  onChange: (value: string) => void;
-  type?: "text" | "number" | undefined;
-  inputMode?: "text" | "decimal" | undefined;
-  min?: number | undefined;
-  max?: number | undefined;
-  step?: number | undefined;
-}) {
-  return (
-    <AriaTextField {...paint(look)} className={layout} value={value} onChange={onChange}>
-      <AriaLabel {...labelLook.dataAttrs}>{label}</AriaLabel>
-      <AriaInput
-        {...controlLook.dataAttrs}
-        className="w-full"
-        type={type ?? "text"}
-        inputMode={inputMode ?? "text"}
-        min={min}
-        max={max}
-        step={step}
-      />
-    </AriaTextField>
   );
 }
 
@@ -248,43 +193,6 @@ export function SelectPrimitive({
         </AriaListBox>
       </AriaPopover>
     </AriaSelect>
-  );
-}
-
-/** Tells every link inside how to move between screens without reloading the page. */
-export function NavigationProvider({
-  navigate,
-  children,
-}: {
-  navigate: (href: string) => void;
-  children: ReactNode;
-}) {
-  return <AriaRouterProvider navigate={navigate}>{children}</AriaRouterProvider>;
-}
-
-/** A link to another screen or another site. `current` marks the screen being shown. */
-export function LinkPrimitive({
-  look,
-  layout,
-  href,
-  current,
-  children,
-}: {
-  look: Resolved;
-  layout?: string | undefined;
-  href: string;
-  current?: boolean | undefined;
-  children: ReactNode;
-}) {
-  return (
-    <AriaLink
-      {...paint(look)}
-      {...(layout ? { className: layout } : {})}
-      href={href}
-      {...(current ? { "aria-current": "page" as const } : {})}
-    >
-      {children}
-    </AriaLink>
   );
 }
 

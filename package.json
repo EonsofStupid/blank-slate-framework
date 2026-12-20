@@ -69,6 +69,7 @@
     "@types/react-dom": "19.2.3",
     "@typescript/native-preview": "7.0.0-dev.20260707.2",
     "@vitejs/plugin-react": "^5.2.0",
+    "axe-core": "4.14.1",
     "drizzle-kit": "0.x",
     "drizzle-orm": "0.x",
     "jsdom": "20.0.3",
