@@ -1,6 +1,6 @@
 # src/lib/coldlight/primitives/
 
-Primitives: units that own keyboard, pointer, focus and screen-reader behavior and paint nothing. Each takes what the resolver returned and a class name for layout. Behavior comes from [the React Aria adapter](../../../adapters/aria/README.md).
+Primitives: units that own keyboard, pointer, focus and screen-reader behavior and paint nothing. Each takes what the resolver returned and a class name for layout. Overlays (dialog, alert dialog, popover, tooltip, menu, toast, and the select's list) are ColdLight's own, in [`overlay/`](overlay/README.md). The rest still take their behavior from [the React Aria adapter](../../../adapters/aria/README.md) until they are moved.
 
 `motion.tsx` holds the motion CSS cannot play, a spring in and out and a move to a new place, timed by generated tokens through [the motion adapter](../../../adapters/motion/README.md).
 

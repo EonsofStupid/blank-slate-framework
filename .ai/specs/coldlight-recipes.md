@@ -33,11 +33,11 @@ Practice elsewhere is a hand-written stylesheet per component that reads only va
 ```
 
 - The file is named after its component and has a `root` part.
-- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. React Aria sets these itself.
+- A state is a boolean data attribute: `hovered` selects `[data-hovered]`. The primitive sets it: ColdLight's own [overlay primitives](../../src/lib/coldlight/primitives/overlay/README.md), or React Aria for the kinds not yet moved off it.
 - A variant is a valued data attribute: `tone: accent` selects `[data-tone="accent"]`.
 - A preset names a set of variant choices. `bindable` lists tokens one element may point elsewhere.
 - `detached: true` on a part means it is drawn outside the root, such as a popover.
-- `enter` and `exit` on a part hold its look before it has entered and once it is leaving. They select `[data-entering]` and `[data-exiting]`, which React Aria sets, and `enter` is also written as `@starting-style` for an element nothing marks.
+- `enter` and `exit` on a part hold its look before it has entered and once it is leaving. They select `[data-entering]` and `[data-exiting]`, which the primitive sets (an overlay keeps a leaving element until its transition ends), and `enter` is also written as `@starting-style` for an element nothing marks.
 
 A file that breaks the shape fails with RF301.
 
