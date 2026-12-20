@@ -94,7 +94,7 @@ describe("resolver: renderForge", () => {
   it.each([
     [
       { kind: "nope" as Kind },
-      /Unknown kind "nope"\. Valid kinds: accordion, button, card, cluster, color-wheel, /,
+      /Unknown kind "nope"\. Valid kinds: accordion, button, card, checkbox, cluster, color-wheel, /,
     ],
     [
       { kind: "button", preset: "loud" },
