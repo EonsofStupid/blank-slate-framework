@@ -10,7 +10,8 @@
   "container": {
     "$type": "dimension",
     "compact": { "$value": "36rem" },
-    "narrow": { "$value": "48rem" }
+    "narrow": { "$value": "48rem" },
+    "wide": { "$value": "64rem" }
   },
   "count": {
     "$type": "number",

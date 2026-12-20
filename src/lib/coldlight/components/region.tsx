@@ -23,7 +23,7 @@ export const regionUi = defineUi({
       <Box
         as="section"
         look={renderForge({ kind: "region", preset: material, sectionStyle })}
-        layout="flex flex-col items-start gap-4"
+        layout="flex flex-col items-start gap-block-base"
         label={label}
       >
         {children}

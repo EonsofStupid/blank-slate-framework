@@ -5,9 +5,11 @@
  *
  * This file holds imports only. Style values are authored as tokens in tokens/ and written to
  * src/styles/ by `bun run tokens:build` (see .ai/decisions/0015-no-authored-css.md).
- * Fitness rule style/authored-css fails the build on anything else here.
+ * Fitness rule style/authored-css fails the build on anything else here. Tailwind's theme comes
+ * from the tokens too: styles/theme.css clears its defaults and maps every namespace onto a token.
  */
 @import "tailwindcss" source(none);
+@import "./styles/theme.css";
 @import "./styles/tokens.css";
 @import "./styles/components.css";
 @import "./styles/section-styles.css";

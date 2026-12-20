@@ -19,8 +19,8 @@ function MotionStackView({ items, note }: typeof Props.infer) {
   const [order, setOrder] = useState(items);
   const [noted, setNoted] = useState(true);
   return (
-    <div className="flex w-full flex-col gap-4">
-      <div className="flex flex-wrap gap-2">
+    <div className="flex w-full flex-col gap-block-base">
+      <div className="flex flex-wrap gap-inline-snug">
         <Button onPress={() => setOrder(([first, ...rest]) => (first ? [...rest, first] : rest))}>
           Move the first card last
         </Button>
@@ -34,7 +34,7 @@ function MotionStackView({ items, note }: typeof Props.infer) {
         </Card>
       </PresencePrimitive>
       <LayoutScopePrimitive id="motion-stack">
-        <ul className="flex w-full flex-col gap-3" aria-label="Cards">
+        <ul className="flex w-full flex-col gap-block-base" aria-label="Cards">
           {order.map((title) => (
             <li key={title}>
               <LayoutItemPrimitive layout="w-full">

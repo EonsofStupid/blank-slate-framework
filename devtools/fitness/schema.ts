@@ -86,6 +86,15 @@ export const StyleConfig = type({
     /** Path prefixes left out, each with a reason recorded in the spec. */
     exempt: "string[]",
   },
+  /** Tailwind classes in code: where only layout utilities may be written. */
+  "tailwind?": {
+    /** File endings that hold class names. */
+    extensions: "string[] >= 1",
+    /** Folders to look in. */
+    roots: "string[] >= 1",
+    /** Attributes and keys whose string value is a list of classes, such as `className`. */
+    attributes: "string[] >= 1",
+  },
 });
 export type StyleConfig = typeof StyleConfig.infer;
 

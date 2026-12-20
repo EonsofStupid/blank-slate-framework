@@ -16,7 +16,7 @@ import appCss from "../styles.css?url";
 function NotFoundComponent() {
   return (
     <Page>
-      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
+      <div className="mx-auto flex max-w-wide flex-col items-start gap-block-base">
         <Heading level="display">Page not found</Heading>
         <Text>The page you're looking for doesn't exist or has been moved.</Text>
         <ScreenLink href="/">Go home</ScreenLink>
@@ -34,10 +34,10 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
   return (
     <Page>
-      <div className="mx-auto flex max-w-5xl flex-col items-start gap-3">
+      <div className="mx-auto flex max-w-wide flex-col items-start gap-block-base">
         <Heading level="display">This page didn't load</Heading>
         <Text>Something went wrong on our end. You can try again or head back home.</Text>
-        <div className="flex flex-wrap items-center gap-5">
+        <div className="flex flex-wrap items-center gap-inline-roomy">
           <Button
             onPress={() => {
               router.invalidate();

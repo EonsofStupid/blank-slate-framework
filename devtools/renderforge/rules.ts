@@ -62,6 +62,10 @@ export const RULES = {
     name: "section-style-distinct",
     fix: "Set at least one token of the named category in this style, and make the category's values differ from every other style's. A style that changes color alone is not a section style.",
   },
+  RF500: {
+    name: "tailwind-theme-maps-tokens",
+    fix: "Each entry of the tailwind option in style-dictionary.config.mjs must match at least one token, give each Tailwind variable one token only, and mark static only a token whose value is a rem length. Correct the pattern, narrow it with tier or type, or rename the token.",
+  },
   RF900: {
     name: "generated-tokens-fresh",
     fix: "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",

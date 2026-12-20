@@ -1,6 +1,6 @@
 # src/styles/
 
-Job: generated CSS for the web, written by `bun run tokens:build` from [`tokens/`](../../tokens/). `tokens.css` holds every token except component tokens. `components.css` holds each kind's tokens and rules, from the recipes. `section-styles.css` holds one block of variables per section style.
+Job: generated CSS for the web, written by `bun run tokens:build` from [`tokens/`](../../tokens/). `tokens.css` holds every token except component tokens. `components.css` holds each kind's tokens and rules, from the recipes. `section-styles.css` holds one block of variables per section style. `theme.css` is Tailwind's `@theme`, its defaults cleared and every namespace read from a token ([Tailwind](../../.ai/specs/coldlight-tailwind.md)).
 
 Rules:
 

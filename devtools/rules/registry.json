@@ -310,6 +310,20 @@
       "extend": "A library that must receive a style object is wrapped in its adapter folder, which is listed as exempt in fitness.config.json."
     },
     {
+      "id": "style/tailwind-layout-only",
+      "version": 1,
+      "source": "fitness",
+      "scope": "className and layout strings in src/lib/coldlight/**/*.{ts,tsx} and src/domain/**/*.{ts,tsx}",
+      "author": "project",
+      "problem": "A Tailwind class in ColdLight or domain code sets a colour, type, shadow, other look or motion, or carries an arbitrary value in brackets.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-tailwind.md#layout-only",
+        "summary": "Tailwind is for layout in ColdLight and domain code; every look comes from a recipe that reads a token, and no class carries a raw value."
+      },
+      "remediation": "Remove the class. Give the look to the kind's recipe in tokens/recipes/<kind>.json, reading a token from tokens/component/<kind>.json, or use a ColdLight component that already has it. For a layout an arbitrary value was standing in for, use a layout kind (Stack, Cluster, Grid) or a utility named after a token, such as gap-inline-base or max-w-wide.",
+      "extend": "The folders and attributes checked are the tailwind entry of the style section in fitness.config.json; the refused categories are in devtools/fitness/checks/style.ts."
+    },
+    {
       "id": "RF001",
       "version": 1,
       "source": "renderforge",
@@ -518,6 +532,20 @@
       },
       "remediation": "Set at least one token of the named category in this style, and make the category's values differ from every other style's. A style that changes color alone is not a section style.",
       "extend": "The required categories and their token groups are the `categories` option in style-dictionary.config.mjs."
+    },
+    {
+      "id": "RF500",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "style-dictionary.config.mjs (tailwind option) and src/styles/theme.css",
+      "author": "project",
+      "problem": "A mapping from tokens onto Tailwind's theme matches no token, gives two tokens the same Tailwind variable, or marks static a token that is not a rem length.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-tailwind.md#theme",
+        "summary": "Tailwind's theme is written from the tokens: its defaults are cleared and every variable reads one ColdLight token, so every utility class resolves to a token."
+      },
+      "remediation": "Each entry of the tailwind option in style-dictionary.config.mjs must match at least one token, give each Tailwind variable one token only, and mark static only a token whose value is a rem length. Correct the pattern, narrow it with tier or type, or rename the token.",
+      "extend": "A new Tailwind namespace is one entry in the tailwind option of style-dictionary.config.mjs."
     },
     {
       "id": "RF900",

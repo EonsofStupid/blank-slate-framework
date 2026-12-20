@@ -175,7 +175,8 @@
     "generated": [
       "src/styles/tokens.css",
       "src/styles/components.css",
-      "src/styles/section-styles.css"
+      "src/styles/section-styles.css",
+      "src/styles/theme.css"
     ],
     "entryAllows": ["@import", "@source"],
     "inline": {
@@ -183,6 +184,11 @@
       "roots": ["src"],
       "helper": "clStyle",
       "exempt": ["src/adapters/aria/", "src/test/"]
+    },
+    "tailwind": {
+      "extensions": [".tsx", ".ts"],
+      "roots": ["src/lib/coldlight", "src/domain"],
+      "attributes": ["className", "layout"]
     }
   }
 }

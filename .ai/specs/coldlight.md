@@ -77,7 +77,7 @@ The goal: the AI never writes CSS. Style values are authored as tokens and Style
 | No stylesheet exists except the entry file and generated output; the entry file holds only imports | fitness rule `style/authored-css` | enforced |
 | Component rules are generated from recipes that hold names only                                    | RF300, RF301                      | enforced |
 | A `style` prop carries ColdLight variables only                                                    | fitness rule `style/inline-style` | enforced |
-| Tailwind classes are for layout only: no color, type or shadow                                     | none yet                          | guidance |
+| Tailwind classes are for layout only: no color, type or shadow ([Tailwind](coldlight-tailwind.md)) | `style/tailwind-layout-only`      | enforced |
 
 ## Checks
 

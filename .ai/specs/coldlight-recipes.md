@@ -83,7 +83,7 @@ An element's `style` prop is given `clStyle(...)` and nothing else. `clStyle` ac
 ## Not covered
 
 - The check reads text, not syntax: a style object held under another name and spread onto an element is not seen.
-- Tailwind color, type and shadow classes are not checked yet; see [the parking lot](../parking-lot.md).
+- Tailwind classes are checked by [their own rule](coldlight-tailwind.md#layout-only).
 
 ## Checks
 
