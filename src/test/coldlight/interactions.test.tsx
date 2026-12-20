@@ -38,10 +38,10 @@ describe("interactions: the state names", () => {
     const first = vi.fn();
     const second = vi.fn();
     const merged = mergeProps({ onClick: first, id: "a" }, { onClick: second, id: "b" });
-    (merged.onClick as () => void)();
+    (merged["onClick"] as () => void)();
     expect(first).toHaveBeenCalledOnce();
     expect(second).toHaveBeenCalledOnce();
-    expect(merged.id).toBe("b");
+    expect(merged["id"]).toBe("b");
   });
 });
 

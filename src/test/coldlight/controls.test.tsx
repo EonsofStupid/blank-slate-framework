@@ -441,13 +441,15 @@ describe("accordion (APG accordion)", () => {
   });
 });
 
+/** A textarea whose text the caller holds. */
+function HeldTextarea() {
+  const [text, setText] = useState("");
+  return <Textarea label="Message" description="Plain text." value={text} onChange={setText} />;
+}
+
 describe("textarea", () => {
   it("is a labelled, described multi-line field that reports what is typed", () => {
-    function Held() {
-      const [text, setText] = useState("");
-      return <Textarea label="Message" description="Plain text." value={text} onChange={setText} />;
-    }
-    render(<Held />);
+    render(<HeldTextarea />);
     const field = screen.getByRole("textbox", { name: "Message" });
     expect(field.tagName).toBe("TEXTAREA");
     expect(kindOf(field)).toBe("textarea");

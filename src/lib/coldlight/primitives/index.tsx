@@ -80,9 +80,12 @@ export function Box({
   layout,
   label,
   title,
+  role,
   children,
 }: {
   as?: Tag;
+  /** `img` for a box that stands for a picture, such as a colour swatch with a name. */
+  role?: "img" | undefined;
   look: Resolved;
   /** Values computed at run time, as ColdLight variables. */
   vars?: ClVars | undefined;
@@ -98,6 +101,7 @@ export function Box({
       className={layout}
       aria-label={label}
       title={title}
+      role={role}
     >
       {children}
     </Element>
