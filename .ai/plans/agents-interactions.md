@@ -6,24 +6,24 @@ Built on 2026-12-20 on branch `agents/interactions`, from a brief handed to a pa
 
 ## What was built
 
-| #   | Asked                  | Built                                                                                                                                                                                                                                                                                                                                          |
-| --- | ---------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| #   | Asked                  | Built                                                                                                                                                                                                                                                                                                                                                                 |
+| --- | ---------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | 1   | Interaction primitives | [`primitives/interactions/`](../../src/lib/coldlight/primitives/interactions/README.md): press, hover, input modality and focus-visible, focus-within, key maps, roving tabindex, typeahead, stable ids and label/description wiring, a polite and assertive announcer, controllable values. States reach the stylesheet as the attributes recipes already select on. |
-| 2   | Migrate three kinds    | Button, Link and TextField no longer import the React Aria adapter. `NavigationProvider` is a ColdLight context; a link moves inside the app only for a same-origin, same-tab, unmodified click.                                                                                                                                              |
-| 3   | Seven kinds            | checkbox, radio-group, switch, slider, tabs, accordion, textarea: component tokens, recipe, component with examples (shown on `/dev/kinds`), primitive. New primitive tokens `portion.none` and `portion.whole`.                                                                                                                               |
-| 4   | Tests                  | `interactions.test.tsx` (22), `controls.test.tsx` (28: an APG keyboard walk, roles and states, pointer and disabled per control), `accessibility.test.tsx` (axe-core over every example of every component and pattern, 87). `axe-core` 4.14.1, exact, tests only.                                                                             |
+| 2   | Migrate three kinds    | Button, Link and TextField no longer import the React Aria adapter. `NavigationProvider` is a ColdLight context; a link moves inside the app only for a same-origin, same-tab, unmodified click.                                                                                                                                                                      |
+| 3   | Seven kinds            | checkbox, radio-group, switch, slider, tabs, accordion, textarea: component tokens, recipe, component with examples (shown on `/dev/kinds`), primitive. New primitive tokens `portion.none` and `portion.whole`.                                                                                                                                                      |
+| 4   | Tests                  | `interactions.test.tsx` (22), `controls.test.tsx` (28: an APG keyboard walk, roles and states, pointer and disabled per control), `accessibility.test.tsx` (axe-core over every example of every component and pattern, 87). `axe-core` 4.14.1, exact, tests only.                                                                                                    |
 
 ## How each control meets its pattern
 
 | Kind        | Element                                                        | Keys                                                                          |
 | ----------- | -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
-| checkbox    | native checkbox, visually hidden, in a label; mixed supported   | Space, on key up, once                                                         |
+| checkbox    | native checkbox, visually hidden, in a label; mixed supported  | Space, on key up, once                                                        |
 | radio-group | `radiogroup` of native radios; one Tab stop (checked or first) | arrows move and check, wrap, skip disabled; Space checks                      |
-| switch      | `button` with role `switch`                                     | Space, Enter                                                                  |
-| slider      | role `slider` on the thumb, value, range, optional value text   | arrows, Page Up and Down (a tenth), Home, End; pointer sets and drags         |
+| switch      | `button` with role `switch`                                    | Space, Enter                                                                  |
+| slider      | role `slider` on the thumb, value, range, optional value text  | arrows, Page Up and Down (a tenth), Home, End; pointer sets and drags         |
 | tabs        | `tablist`, `tab`, `tabpanel`; automatic or manual activation   | Left and Right wrap and skip disabled, Home, End; Enter and Space when manual |
 | accordion   | button in a heading of the given level; panel `section`        | Enter, Space; Up and Down between headers, Home, End                          |
-| textarea    | native textarea with label and description                      | native                                                                        |
+| textarea    | native textarea with label and description                     | native                                                                        |
 
 ## Proposed decisions
 

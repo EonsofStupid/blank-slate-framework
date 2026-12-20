@@ -37,11 +37,14 @@ describe("interactions: the state names", () => {
   it("joins handlers instead of replacing them", () => {
     const first = vi.fn();
     const second = vi.fn();
-    const merged = mergeProps({ onClick: first, id: "a" }, { onClick: second, id: "b" });
-    (merged["onClick"] as () => void)();
+    const merged = mergeProps<{ onClick: () => void; id: string }>(
+      { onClick: first, id: "a" },
+      { onClick: second, id: "b" },
+    );
+    merged.onClick();
     expect(first).toHaveBeenCalledOnce();
     expect(second).toHaveBeenCalledOnce();
-    expect(merged["id"]).toBe("b");
+    expect(merged.id).toBe("b");
   });
 });
 
