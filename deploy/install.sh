@@ -66,6 +66,9 @@ mkdir -p "$APP_DIR"
 rsync -a --delete "$repo/.output/" "$APP_DIR/.output/"
 chown -R root:"$APP_USER" "$APP_DIR"
 chmod -R u=rwX,g=rX,o= "$APP_DIR"
+# nginx serves the built public files itself, so it may enter the folder and read only those.
+chmod o+x "$APP_DIR" "$APP_DIR/.output"
+chmod -R o+rX "$APP_DIR/.output/public"
 
 port="$(grep -E '^PORT=' "$ENV_FILE" | tail -1 | cut -d= -f2)"
 port="${port:-3000}"

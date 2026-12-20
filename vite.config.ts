@@ -8,9 +8,17 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { loadEnv } from "vite";
 import { bebop } from "./devtools/bebop/vite";
 
-const { VITE_APP_STAGE: stageSetting = "" } = process.env;
+// The stage comes from the process environment first, then from a Vite .env file for the mode
+// being built, the same places Vite itself looks. Unset, it is written as empty.
+const modeFlag = process.argv.indexOf("--mode");
+const mode =
+  (modeFlag >= 0 ? process.argv[modeFlag + 1] : undefined) ??
+  (process.argv.includes("build") ? "production" : "development");
+const { VITE_APP_STAGE: fromFile = "" } = loadEnv(mode, process.cwd(), "VITE_");
+const { VITE_APP_STAGE: stageSetting = fromFile } = process.env;
 
 export default defineConfig({
   vite: {
