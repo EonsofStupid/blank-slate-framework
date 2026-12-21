@@ -17,8 +17,9 @@ Decisions: [0028](../decisions/0028-content-model-and-table-contract.md), [0029]
 | `cl_layouts`                                  | One row per page type; `sections` is a JSON list                                       |
 | `cl_settings`                                 | One row: site name, tagline, footer text, posts on a list page                         |
 | `cl_user_roles`                               | Who may edit: `admin` or `editor`                                                      |
+| `cl_owner`                                    | Singleton first-admin reservation, accessed by the server only                         |
 
-The SQL is in [`deploy/postgres/migrations/`](../../deploy/postgres/migrations/) and, for Supabase only, [`deploy/supabase/access.sql`](../../deploy/supabase/access.sql). The demo content is [`deploy/postgres/seeds/demo.sql`](../../deploy/postgres/seeds/demo.sql), run by `deploy/postgres/seed.sh`; it can be run twice.
+The SQL is in [`deploy/postgres/migrations/`](../../deploy/postgres/migrations/) and, for Supabase only, [`deploy/supabase/access.sql`](../../deploy/supabase/access.sql) and [owner access](../../deploy/supabase/owner-access.sql). The demo content is [`deploy/postgres/seeds/demo.sql`](../../deploy/postgres/seeds/demo.sql), run by `deploy/postgres/seed.sh`; it can be run twice.
 
 ## Layouts
 
@@ -44,16 +45,17 @@ A section is `{ id, kind, style, title?, term?, count? }`. `style` is `none`, `r
 
 ## Checks
 
-| Must                                                                 | Check                                     |
-| -------------------------------------------------------------------- | ----------------------------------------- |
-| Every provider passes one suite                                      | `src/test/adapters/adapters.test.ts`      |
-| The adapter's schema is the schema the migrations build              | `src/test/adapters/postgres.test.ts`      |
-| Supabase was built from the same SQL as plain Postgres               | `src/test/governance/self-hosted.test.ts` |
-| Every table is prefixed `cl_`, and none lists sites                  | same                                      |
-| A draft never reaches a public page                                  | `src/test/cms/content.test.ts`            |
-| Custom field values are checked before they are stored               | same                                      |
-| Only an account with an editing role reads or changes anything admin | same, and `src/test/app-routing.test.tsx` |
-| The first account owns the site and no later one does                | `src/test/cms/session.test.ts`            |
-| A page draws its sections in the style its layout row names          | `src/test/cms/screens.test.tsx`           |
+| Must                                                                  | Check                                     |
+| --------------------------------------------------------------------- | ----------------------------------------- |
+| Every provider passes one suite                                       | `src/test/adapters/adapters.test.ts`      |
+| The adapter's schema is the schema the migrations build               | `src/test/adapters/postgres.test.ts`      |
+| Supabase was built from the same SQL as plain Postgres                | `src/test/governance/self-hosted.test.ts` |
+| Every table is prefixed `cl_`, and none lists sites                   | same                                      |
+| A draft never reaches a public page                                   | `src/test/cms/content.test.ts`            |
+| Custom field values are checked before they are stored                | same                                      |
+| Only an account with an editing role reads or changes anything admin  | same, and `src/test/app-routing.test.tsx` |
+| The first account owns the site and no later one does                 | `src/test/cms/session.test.ts`            |
+| Published detail and archive queries do not depend on the home window | `src/test/cms/published-history.test.ts`  |
+| A page draws its sections in the style its layout row names           | `src/test/cms/screens.test.tsx`           |
 
 Status is partial: what is rough or unproven is in [the magazine parking lot](../parking-lot-magazine.md).

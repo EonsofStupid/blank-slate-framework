@@ -1,7 +1,9 @@
-// @vitest-environment node
 // Older published entries must remain reachable independently of the home page's window.
+import { render, screen } from "@testing-library/react";
+import { createElement } from "react";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { cell } from "@/adapters/db";
+import { site } from "@/domain/cms";
 import { content } from "@/domain/cms/content/content.server";
 import { provideDb } from "@/lib/db.server";
 import { createPgliteDbAdapter } from "../adapters/postgres.harness";
@@ -46,6 +48,13 @@ describe("published history beyond the newest 200 entries", () => {
     });
     expect(result.sections[1]?.entry?.body).not.toBe("");
     expect(result.sections[1]?.entry?.tags.map((tag) => tag.slug)).toContain("oysters");
+    render(createElement(site.SitePage.Component, { page: result }));
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(
+      "Oyster season opens two weeks early",
+    );
+    expect(screen.getByRole("link", { name: "By Daniel Reyes" }).getAttribute("href")).toBe(
+      "/author/daniel-reyes",
+    );
   });
 
   it.each([
@@ -60,6 +69,12 @@ describe("published history beyond the newest 200 entries", () => {
       expect(
         result.sections.flatMap((section) => section.posts.map((post) => post.slug)),
       ).toContain("oyster-season-opens-early");
+      render(createElement(site.SitePage.Component, { page: result }));
+      expect(
+        screen
+          .getByRole("link", { name: "Oyster season opens two weeks early" })
+          .getAttribute("href"),
+      ).toBe("/posts/oyster-season-opens-early");
     },
   );
 });

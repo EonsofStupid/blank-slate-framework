@@ -43,4 +43,4 @@ What has and has not been run for real: [the server parking lot](../.ai/parking-
 
 ## Content
 
-`postgres/migrations/0002_cms.sql` creates the site's tables and `postgres/seed.sh` fills them with the demo magazine; both can be run again. `supabase/access.sql` is what a Supabase database needs on top and is not run on a plain Postgres. A self-hosted production site has no sign-in yet: see item 50 in [the magazine parking lot](../.ai/parking-lot-magazine.md).
+`postgres/migrations/0002_cms.sql` creates the site's tables and `postgres/seed.sh` fills them with the demo magazine; both can be run again. `0003_site_owner.sql` reserves the first administrator atomically. `supabase/access.sql` and `supabase/owner-access.sql` supply the Supabase-only access rules. A self-hosted production site has no sign-in yet: see item 50 in [the magazine parking lot](../.ai/parking-lot-magazine.md).

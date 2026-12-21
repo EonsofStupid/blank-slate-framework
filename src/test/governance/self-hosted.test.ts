@@ -69,12 +69,9 @@ describe("one schema for every database", () => {
     "deploy/postgres/migrations/0003_site_owner.sql",
     "deploy/supabase/access.sql",
     "deploy/supabase/owner-access.sql",
-  ])(
-    "the Supabase database was built from %s, word for word",
-    (path) => {
-      expect(supabase).toContain(squeeze(read(path)));
-    },
-  );
+  ])("the Supabase database was built from %s, word for word", (path) => {
+    expect(supabase).toContain(squeeze(read(path)));
+  });
 
   it("no table lists sites: one database is one site", () => {
     expect(tableNames.filter((table) => /site/.test(table) && table !== "cl_settings")).toEqual([]);

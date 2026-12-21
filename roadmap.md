@@ -1,5 +1,3 @@
 # Current work
 
-- Correct and prove the review's simultaneous first-admin claim finding.
-- Correct and prove older-post detail, archive and search queries.
-- Run the gate and build, record the review corrections, and commit them.
+No actionable review tasks remain. Both corrections passed regression tests, the preview browser, the full gate and the production build. External checks still open are recorded in the magazine parking lot (48, 49, 62, 64).

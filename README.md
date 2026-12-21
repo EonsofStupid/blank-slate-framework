@@ -21,3 +21,4 @@ Run after every change: `bun run check`, `bun run lint:ci`, `bun run typecheck`,
 - [`.ai/MAP.md`](.ai/MAP.md): which file answers which question.
 - [`.ai/PHILOSOPHY.md`](.ai/PHILOSOPHY.md): the principles that settle a tie.
 - [`.ai/specs/structure.md`](.ai/specs/structure.md): who owns each folder.
+- [Current work](roadmap.md): tasks still being checked.

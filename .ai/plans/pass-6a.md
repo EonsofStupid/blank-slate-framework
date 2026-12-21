@@ -2,7 +2,7 @@
 
 # Pass 6a: the magazine
 
-Built on 2026-12-20 from the owner's brief, which was the approved plan: rough first, then tighten; pre-release, so delete and rewrite freely; decide as a senior developer would and record it. Outputs: [the proof](pass-6a-proof.md). What is rough or unproven: [the magazine parking lot](../parking-lot-magazine.md).
+Built on 2026-12-20 from the owner's brief, which was the approved plan: rough first, then tighten; pre-release, so delete and rewrite freely; decide as a senior developer would and record it. Outputs: [the proof](pass-6a-proof.md) and [review corrections](pass-6a-review.md). What is rough or unproven: [the magazine parking lot](../parking-lot-magazine.md).
 
 ## What was built
 
