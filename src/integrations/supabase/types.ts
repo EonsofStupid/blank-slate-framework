@@ -349,6 +349,22 @@ export type Database = {
         }
         Relationships: []
       }
+      cl_owner: {
+        Row: {
+          id: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: number
+          user_id: string
+        }
+        Update: {
+          id?: number
+          user_id?: string
+        }
+        Relationships: []
+      }
       cl_settings: {
         Row: {
           footer_text: string
