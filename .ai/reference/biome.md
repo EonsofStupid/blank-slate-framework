@@ -40,3 +40,5 @@ Ignored files: [`src/routeTree.gen.ts`](../../src/routeTree.gen.ts), the generat
 - Every `noRestrictedImports` message starts with `[bebop:<id>]`. BeBop reads that tag from Biome's SARIF output (`biome lint --reporter=sarif`) to find the rule in [`devtools/rules/registry.json`](../../devtools/rules/registry.json). [`src/test/governance/bebop-registry.test.ts`](../../src/test/governance/bebop-registry.test.ts) fails if a message has no tag or a tag has no entry.
 - `bun run bebop` runs the same check the build runs.
 - Biome cannot tell which domain a file is in, so reaching past a domain entry is checked by the fitness rule `domain/entry`, not here.
+
+Query, TanStack AI and Remotion have library-owner restrictions in every relevant override, with their own folders exempt only from their own package restrictions. The new owner cases are exercised in the existing boundary suite. Fitness independently checks the pinned package list and owner folders (`deps/pinned-owner`).

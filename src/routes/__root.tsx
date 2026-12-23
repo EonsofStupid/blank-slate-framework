@@ -1,4 +1,3 @@
-import { type QueryClient, QueryClientProvider, useSuspenseQuery } from "@tanstack/react-query";
 import {
   createRootRouteWithContext,
   type ErrorComponentProps,
@@ -8,6 +7,7 @@ import {
   useRouter,
 } from "@tanstack/react-router";
 import { type ReactNode, useEffect } from "react";
+import { type QueryClient, QueryClientProvider, useSuspenseQuery } from "@/adapters/query";
 import { content, site } from "@/domain/cms";
 import { Button, Heading, Page, Link as ScreenLink, Text } from "@/lib/coldlight/components";
 import { NavigationProvider } from "@/lib/coldlight/primitives";

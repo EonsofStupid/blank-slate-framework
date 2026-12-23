@@ -43,9 +43,15 @@ function project(extra: Record<string, unknown> = {}) {
     library: unknown;
   };
   // The structure rules look at the unit library, which a throwaway project has only on request.
-  const { structure: _structure, ...fitness } = JSON.parse(
-    readFileSync("fitness.config.json", "utf8"),
-  ) as { domain: { roots: string[] }; structure: unknown };
+  const {
+    structure: _structure,
+    deps: _deps,
+    ...fitness
+  } = JSON.parse(readFileSync("fitness.config.json", "utf8")) as {
+    domain: { roots: string[] };
+    structure: unknown;
+    deps: unknown;
+  };
   writeFileSync(
     join(root, "scaffold.config.json"),
     JSON.stringify({ ...scaffold, roots: scaffold.roots.slice(0, 1), ...extra }),

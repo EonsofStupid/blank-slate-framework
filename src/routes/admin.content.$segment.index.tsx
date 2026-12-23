@@ -1,5 +1,5 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute, notFound } from "@tanstack/react-router";
+import { queryOptions, useSuspenseQuery } from "@/adapters/query";
 
 import { admin, content } from "@/domain/cms";
 

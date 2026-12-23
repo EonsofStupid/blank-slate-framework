@@ -644,6 +644,20 @@
       },
       "remediation": "Make the recipe, props and rendered examples agree. Add a real interaction for each state; never force attributes in the contract test.",
       "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "deps/pinned-owner",
+      "version": 1,
+      "source": "fitness",
+      "scope": "listed package declarations and source imports",
+      "author": "project",
+      "problem": "A dependency has an unpinned version, a missing owner, or an import outside that owner.",
+      "pattern": {
+        "ref": ".ai/specs/adapters.md#pinned-versions",
+        "summary": "A listed package has an exact version and one existing owner; pending packages are explicitly listed."
+      },
+      "remediation": "Pin the approved version with bun add --exact. Restore the owning folder and import its entry instead of the package. Never bypass the release-age policy.",
+      "extend": "Add an approved package and its owner to deps.packages in fitness.config.json; platform build exceptions are explicit."
     }
   ]
 }

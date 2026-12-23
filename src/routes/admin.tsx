@@ -1,6 +1,6 @@
-import { useQueryClient } from "@tanstack/react-query";
 import { createFileRoute, Outlet, redirect, useLocation, useRouter } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { useQueryClient } from "@/adapters/query";
 
 import { admin, content } from "@/domain/cms";
 

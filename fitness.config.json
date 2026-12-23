@@ -229,5 +229,105 @@
       ],
       "exemptImporters": ["src/test/"]
     }
+  },
+  "deps": {
+    "packages": [
+      {
+        "name": "@tanstack/react-hotkeys",
+        "owner": "src/adapters/hotkeys",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/react-pacer",
+        "owner": "src/adapters/pacing",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/react-table",
+        "owner": "src/adapters/table",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/react-query",
+        "owner": "src/adapters/query",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/ai",
+        "owner": "src/adapters/ai",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/ai-react",
+        "owner": "src/adapters/ai",
+        "allowed": []
+      },
+      {
+        "name": "motion",
+        "owner": "src/adapters/motion",
+        "allowed": []
+      },
+      {
+        "name": "remotion",
+        "owner": "src/adapters/video",
+        "allowed": []
+      },
+      {
+        "name": "@remotion/player",
+        "owner": "src/adapters/video",
+        "allowed": []
+      },
+      {
+        "name": "@supabase/supabase-js",
+        "owner": "src/adapters/db/providers",
+        "allowed": []
+      },
+      {
+        "name": "style-dictionary",
+        "owner": "devtools/renderforge",
+        "allowed": []
+      },
+      {
+        "name": "tailwindcss",
+        "owner": "devtools/renderforge",
+        "allowed": []
+      },
+      {
+        "name": "@tailwindcss/vite",
+        "owner": "devtools/renderforge",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/react-start",
+        "owner": "src",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/react-router",
+        "owner": "src",
+        "allowed": []
+      },
+      {
+        "name": "@tanstack/router-plugin",
+        "owner": "src",
+        "allowed": []
+      },
+      {
+        "name": "@lovable.dev/vite-tanstack-config",
+        "owner": "devtools",
+        "allowed": ["vite.config.ts"]
+      },
+      {
+        "name": "vite",
+        "owner": "devtools",
+        "allowed": ["vite.config.ts"]
+      },
+      {
+        "name": "nitro",
+        "owner": "devtools",
+        "allowed": ["vite.config.ts"]
+      }
+    ],
+    "exempt": ["src/integrations/supabase/", "src/test/"]
   }
 }

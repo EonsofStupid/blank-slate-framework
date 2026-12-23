@@ -1,5 +1,5 @@
-import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useState } from "react";
+import { useMutation, useQueryClient } from "@/adapters/query";
 import { defineHook } from "@/core/contracts";
 import type { Saved } from "../content";
 

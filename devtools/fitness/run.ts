@@ -2,6 +2,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { type } from "arktype";
+import { checkDependencies } from "./checks/deps.ts";
 import { checkDomain } from "./checks/domain.ts";
 import { type Committed, checkKb } from "./checks/kb.ts";
 import { checkStructure } from "./checks/structure.ts";
@@ -41,6 +42,7 @@ export const RULE_IDS = [
   "structure/kind-pair",
   "structure/kind-entry",
   "structure/depth",
+  "deps/pinned-owner",
 ] as const;
 
 export function runFitness(options: FitnessOptions): FitnessResult {
@@ -62,8 +64,9 @@ export function runFitness(options: FitnessOptions): FitnessResult {
   const domain = config.domain ? checkDomain(project, config.domain) : [];
   const style = config.style ? checkStyle(project, config.style) : [];
   const structure = config.structure ? checkStructure(project, config.structure) : [];
+  const deps = config.deps ? checkDependencies(project, config.deps) : [];
   return {
-    findings: [...kb.findings, ...domain, ...style, ...structure].sort(order),
+    findings: [...kb.findings, ...domain, ...style, ...structure, ...deps].sort(order),
     notChecked: [...kb.notChecked],
   };
 }

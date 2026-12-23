@@ -126,6 +126,17 @@ export const StructureConfig = type({
 });
 export type StructureConfig = typeof StructureConfig.infer;
 
+export const DependencyConfig = type({
+  packages: type({
+    name: "string > 0",
+    owner: "string > 0",
+    allowed: "string[]",
+    "pending?": "boolean",
+  }).array(),
+  exempt: "string[]",
+});
+export type DependencyConfig = typeof DependencyConfig.infer;
+
 export const Config = type({
   /** Folder names never walked. */
   ignore: "string[]",
@@ -133,6 +144,7 @@ export const Config = type({
   "domain?": DomainConfig,
   "style?": StyleConfig,
   "structure?": StructureConfig,
+  "deps?": DependencyConfig,
 });
 export type Config = typeof Config.infer;
 

@@ -1,8 +1,9 @@
 // The stage setting: one value, three stages, and what follows from it for the developer
 // screens. The chain is setting -> stage -> route guard -> whether the screen's code loads.
-import { QueryClient } from "@tanstack/react-query";
+
 import { createRouter } from "@tanstack/react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { QueryClient } from "@/adapters/query";
 
 import { registry } from "@/domain/registry.gen";
 import { resolveStage } from "@/lib/stage";

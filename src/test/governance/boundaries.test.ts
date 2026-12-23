@@ -170,6 +170,12 @@ describe("governance: a borrowed library has one owning folder", () => {
     ["aria", "react-aria-components", "Button"],
     ["aria", "react-aria", "useButton"],
     ["aria", "react-stately", "useToggleState"],
+    ["query", "@tanstack/react-query", "QueryClient"],
+    ["query", "@tanstack/query-core", "QueryClient"],
+    ["ai", "@tanstack/ai", "chat"],
+    ["ai", "@tanstack/ai-react", "useChat"],
+    ["video", "remotion", "Composition"],
+    ["video", "@remotion/player", "Player"],
   ] as const;
 
   it.each(LIBRARIES)("blocks %s's package %s everywhere outside its folder", (owner, pkg, name) => {

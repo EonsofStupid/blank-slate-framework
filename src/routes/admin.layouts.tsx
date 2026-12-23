@@ -1,6 +1,6 @@
-import { queryOptions, useSuspenseQuery } from "@tanstack/react-query";
 import { createFileRoute } from "@tanstack/react-router";
 import { useServerFn } from "@tanstack/react-start";
+import { queryOptions, useSuspenseQuery } from "@/adapters/query";
 
 import { admin, content } from "@/domain/cms";
 

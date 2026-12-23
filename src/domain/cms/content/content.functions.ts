@@ -1,10 +1,11 @@
 // What the browser may call. A page is public; everything else asks who is signed in first
 // and hands that account to the service, which refuses anyone without an editing role.
-import { type QueryClient, queryOptions } from "@tanstack/react-query";
+
 import { notFound } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
 import { type } from "arktype";
 import { AuthRefusedError } from "@/adapters/auth";
+import { type QueryClient, queryOptions } from "@/adapters/query";
 import { getAuth } from "@/lib/auth.server";
 import { assertInput } from "@/lib/schemas/shared";
 import {
