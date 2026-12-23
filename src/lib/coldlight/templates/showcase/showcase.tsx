@@ -1,0 +1,145 @@
+import { type } from "arktype";
+import { useState } from "react";
+import { defineUi } from "@/core/contracts";
+import {
+  Button,
+  Card,
+  Grid,
+  Heading,
+  Link,
+  Page,
+  Region,
+  Select,
+  Text,
+  TextField,
+} from "../../components";
+import { examples } from "./showcase.examples";
+
+const Point = type({ title: "string > 0", body: "string > 0" });
+const Action = type({ label: "string > 0", href: "string > 0" });
+const Section = type({
+  heading: "string > 0",
+  lead: "string > 0",
+  points: Point.array().atLeastLength(1),
+});
+
+const Props = type({
+  title: "string > 0",
+  lead: "string > 0",
+  /** Links shown under the title. */
+  actions: Action.array(),
+  /** The first section, drawn in the retro style. */
+  retro: Section,
+  /** The left half of the split section, drawn in the retro style. */
+  splitRetro: Section,
+  /** The right half of the split section, drawn in the glass style. */
+  splitGlass: Section,
+  /** The last section, drawn in the flat style. */
+  flat: Section,
+  /** The label of the select in each sample, and what it offers. */
+  choiceLabel: "string > 0",
+  choices: type({ id: "string > 0", label: "string > 0" }).array().atLeastLength(1),
+});
+type Section = typeof Section.infer;
+type Props = typeof Props.infer;
+export type ShowcaseProps = Props;
+
+/** The same controls in every section, so only the section style differs. */
+function Controls({ choiceLabel, choices }: Pick<Props, "choiceLabel" | "choices">) {
+  const [name, setName] = useState("Ada");
+  const [choice, setChoice] = useState(choices[0]?.id ?? "");
+  const [saved, setSaved] = useState(0);
+  return (
+    <div className="flex w-full flex-col gap-4">
+      <TextField label="Name" value={name} onChange={setName} />
+      <Select label={choiceLabel} options={choices} selected={choice} onSelect={setChoice} />
+      <div className="flex flex-wrap items-center gap-3">
+        <Button onPress={() => setSaved((count) => count + 1)}>Save</Button>
+        <Button tone="accent">Publish</Button>
+        <Text level="label" live>{`Saved ${saved} times`}</Text>
+      </div>
+    </div>
+  );
+}
+
+function Points({ section, columns }: { section: Section; columns: "two" | "three" }) {
+  return (
+    <Grid columns={columns}>
+      {section.points.map((point) => (
+        <Card key={point.title} label={point.title}>
+          <Heading level="section">{point.title}</Heading>
+          <Text>{point.body}</Text>
+        </Card>
+      ))}
+    </Grid>
+  );
+}
+
+function Intro({ section }: { section: Section }) {
+  return (
+    <div className="flex flex-col gap-1">
+      <Heading>{section.heading}</Heading>
+      <Text>{section.lead}</Text>
+    </div>
+  );
+}
+
+function ShowcaseView(props: Props) {
+  const controls = <Controls choiceLabel={props.choiceLabel} choices={props.choices} />;
+  return (
+    <Page>
+      <div className="mx-auto flex max-w-5xl flex-col gap-8">
+        <header className="flex flex-col gap-3">
+          <Heading level="display">{props.title}</Heading>
+          <Text>{props.lead}</Text>
+          {props.actions.length > 0 ? (
+            <nav aria-label="Where to go next" className="flex flex-wrap gap-5">
+              {props.actions.map((action) => (
+                <Link key={action.href} href={action.href}>
+                  {action.label}
+                </Link>
+              ))}
+            </nav>
+          ) : null}
+        </header>
+
+        <Region label="Retro section" sectionStyle="retro">
+          <Intro section={props.retro} />
+          <Points section={props.retro} columns="three" />
+          {controls}
+        </Region>
+
+        <Region label="Split section">
+          <Heading>Two styles, side by side</Heading>
+          <Grid columns="two">
+            <Region label="Split left, retro" sectionStyle="retro">
+              <Intro section={props.splitRetro} />
+              <Points section={props.splitRetro} columns="two" />
+              {controls}
+            </Region>
+            <Region label="Split right, glass" sectionStyle="glass">
+              <Intro section={props.splitGlass} />
+              <Points section={props.splitGlass} columns="two" />
+              {controls}
+            </Region>
+          </Grid>
+        </Region>
+
+        <Region label="Flat section" sectionStyle="flat">
+          <Intro section={props.flat} />
+          <Points section={props.flat} columns="three" />
+          {controls}
+        </Region>
+      </div>
+    </Page>
+  );
+}
+
+/** A whole page that shows one set of kinds in three section styles: retro, a retro and glass split, and flat. */
+export const showcaseUi = defineUi({
+  name: "Showcase",
+  props: Props,
+  render: ShowcaseView,
+  examples,
+});
+export const Showcase = showcaseUi.Component;

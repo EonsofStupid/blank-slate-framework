@@ -1,6 +1,7 @@
 // RenderForge, runtime side. A kind, a preset and a state go in; the data attributes the
 // generated stylesheet selects on, and the CSS variables to set, come out. Pure: no DOM, no
 // hooks, nothing from React. Every name is checked against what the token build wrote.
+import type { AxesOf, PartOf, PresetOf, StateOf } from "../generated/kinds";
 import { type Kind, RECIPES } from "../generated/recipes";
 import { SECTION_STYLE_ATTRIBUTE, SECTION_STYLES } from "../generated/section-styles";
 import type { TokenName } from "../generated/token-names";
@@ -25,16 +26,22 @@ export class ResolveError extends Error {
   }
 }
 
-export interface ResolveInput {
-  kind: Kind;
+/** A set of named choices. A kind that declares none takes none: an empty object, never a stray name. */
+type Choices<T> = [keyof T] extends [never] ? Readonly<Record<string, never>> : T;
+
+/** What may be asked of one kind. Every name is checked against the kind's recipe as a type. */
+export interface ResolveInput<K extends Kind = Kind> {
+  kind: K;
   /** A part of the kind. Left out, the element is the kind's root. */
-  part?: string | undefined;
+  part?: PartOf<K> | undefined;
   /** A named set of variant choices from the recipe. */
-  preset?: string | undefined;
+  preset?: PresetOf<K> | undefined;
   /** Variant choices by axis; these win over the preset. */
-  variants?: Readonly<Record<string, string | undefined>> | undefined;
+  variants?:
+    | Choices<{ readonly [Axis in keyof AxesOf<K>]?: AxesOf<K>[Axis] | undefined }>
+    | undefined;
   /** States the element is in that the browser or a library does not mark itself. */
-  state?: Readonly<Record<string, boolean | undefined>> | undefined;
+  state?: Choices<{ readonly [State in StateOf<K>]?: boolean | undefined }> | undefined;
   /** Points one of the kind's bindable tokens at another token, for this element only. */
   bind?: Partial<Record<TokenName, TokenName>> | undefined;
   /** A section style this element starts: everything drawn inside it takes the style. */
@@ -49,7 +56,20 @@ export interface Resolved {
 
 const list = (names: readonly string[]) => (names.length > 0 ? names.join(", ") : "none");
 
-export function renderForge(input: ResolveInput): Resolved {
+/** The same checks at run time, for a name that only arrives as text. */
+interface LooseInput {
+  kind: string;
+  part?: string | undefined;
+  preset?: string | undefined;
+  variants?: Readonly<Record<string, string | undefined>> | undefined;
+  state?: Readonly<Record<string, boolean | undefined>> | undefined;
+  bind?: Partial<Record<TokenName, TokenName>> | undefined;
+  sectionStyle?: string | undefined;
+}
+
+export function renderForge<K extends Kind>(request: ResolveInput<K>): Resolved {
+  // The typed request is narrower than the text the checks below read; they re-check every name.
+  const input = request as unknown as LooseInput;
   const shape = SHAPES[input.kind];
   if (!shape)
     throw new ResolveError(
@@ -97,5 +117,5 @@ export function renderForge(input: ResolveInput): Resolved {
     cssVars[`--${target as `cl-${string}`}`] = `var(--${source}, var(--${fallback}))`;
   }
 
-  return { kind: input.kind, dataAttrs, cssVars };
+  return { kind: request.kind, dataAttrs, cssVars };
 }

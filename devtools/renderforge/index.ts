@@ -6,6 +6,7 @@ export {
   componentRulesFormat,
   FUNCTIONS,
   KEYWORDS,
+  kindsFormat,
   loadRecipes,
   Recipe,
   recipesFormat,

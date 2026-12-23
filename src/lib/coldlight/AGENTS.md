@@ -8,3 +8,6 @@ Adds to the root rules; repeats none of them. Overview: [README.md](README.md).
 - A `style` prop is given `clStyle()` and nothing else. Check: `style/inline-style`.
 - `color/chroma.ts` has no imports and no TypeScript that Node cannot strip: the token build loads it directly.
 - Nothing in `generated/` is edited by hand.
+- A unit is a folder with a fixed file set, made with `bun run new:kind <name>` or `bun run new:pattern <name>`, never by hand. Checks: `structure/kind-files`, `structure/kind-pair`.
+- A unit is imported through its folder or its layer, never by naming a file inside it. Check: `structure/kind-entry`.
+- An `index.ts` in a layer or a unit is generated: run `bun run gen`. Check: `gen/drift`.

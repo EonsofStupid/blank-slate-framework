@@ -23,6 +23,61 @@
     ],
     "server": ["{feature}.server.ts"]
   },
+  "library": {
+    "root": "src/lib/coldlight",
+    "layers": [
+      {
+        "path": "primitives"
+      },
+      {
+        "path": "components",
+        "units": "defineUi"
+      },
+      {
+        "path": "patterns",
+        "units": "defineUi"
+      },
+      {
+        "path": "templates",
+        "units": "defineUi"
+      }
+    ],
+    "new": {
+      "kind": {
+        "files": [
+          {
+            "template": "coldlight/kind.tokens.json.tpl",
+            "to": "tokens/component/{name}.json"
+          },
+          {
+            "template": "coldlight/kind.recipe.json.tpl",
+            "to": "tokens/recipes/{name}.json"
+          },
+          {
+            "template": "coldlight/kind.tsx.tpl",
+            "to": "src/lib/coldlight/components/{name}/{name}.tsx"
+          },
+          {
+            "template": "coldlight/kind.examples.ts.tpl",
+            "to": "src/lib/coldlight/components/{name}/{name}.examples.ts"
+          }
+        ],
+        "after": [["node", "devtools/renderforge/cli.ts", "build"]]
+      },
+      "pattern": {
+        "files": [
+          {
+            "template": "coldlight/pattern.tsx.tpl",
+            "to": "src/lib/coldlight/patterns/{name}/{name}.tsx"
+          },
+          {
+            "template": "coldlight/pattern.examples.ts.tpl",
+            "to": "src/lib/coldlight/patterns/{name}/{name}.examples.ts"
+          }
+        ]
+      }
+    }
+  },
   "redirects": {
     "roots": ["docs/"],
     "template": "redirect/stub.md.tpl",

@@ -41,6 +41,10 @@ The three adapters share one [`AGENTS.md`](../../AGENTS.md), and so do the devto
 
 Folders that hold a README until their milestone: `themes/` in [tokens](../../tokens/README.md), and four of the seven library adapters (motion, flow, pacing, hotkeys). Generated only: [styles](../../src/styles/README.md).
 
+## Depth
+
+Anything another folder may import sits at most 4 folders deep, counted from the project root: `src/domain/cms/content`. Inside [`src/lib/coldlight/`](../../src/lib/coldlight/README.md) the limit is 5: `src/lib/coldlight/components/button`. A deeper folder is private to the boundary above it and is reached only through that boundary's index file. Check: fitness `structure/depth`. Decision: [0031](../decisions/0031-unit-folders-and-depth.md). How a ColdLight unit is laid out: [kinds, units and the frame](coldlight-kinds.md).
+
 ## Rules
 
 - A new top-level folder, at the root or under `src/`, needs a decision.

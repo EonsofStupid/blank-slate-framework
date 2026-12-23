@@ -10,7 +10,7 @@
         "line-height": "{frame.leading}"
       }
     },
-    "header": {
+    "top": {
       "base": {
         "background-color": "{frame.bar-background}",
         "border-block-end-style": "solid",
@@ -20,13 +20,33 @@
         "padding-block": "{frame.bar-padding-block}"
       }
     },
-    "navigation": {
+    "rail": {
       "base": {
         "background-color": "{frame.bar-background}",
         "border-inline-end-style": "solid",
         "border-inline-end-width": "{frame.line-width}",
         "border-inline-end-color": "{frame.line}",
         "padding": "{frame.rail-padding}"
+      },
+      "variants": {
+        "mode": {
+          "full": {},
+          "icons": {
+            "base": {
+              "padding": "{frame.rail-padding-icons}"
+            }
+          }
+        }
+      }
+    },
+    "mark": {
+      "base": {
+        "width": "{frame.mark-size}",
+        "height": "{frame.mark-size}",
+        "border-radius": "{frame.mark-radius}",
+        "background-color": "{frame.mark-background}",
+        "color": "{frame.mark-text}",
+        "font-weight": "{frame.mark-weight}"
       }
     },
     "main": {
@@ -34,7 +54,7 @@
         "padding": "{frame.main-padding}"
       }
     },
-    "side": {
+    "panel": {
       "base": {
         "background-color": "{frame.panel-background}",
         "border-inline-start-style": "solid",
@@ -42,6 +62,19 @@
         "border-inline-start-color": "{frame.line}",
         "padding": "{frame.panel-padding}"
       }
-    }
+    },
+    "bottom": {
+      "base": {
+        "background-color": "{frame.bar-background}",
+        "border-block-start-style": "solid",
+        "border-block-start-width": "{frame.line-width}",
+        "border-block-start-color": "{frame.line}",
+        "padding-inline": "{frame.bar-padding-inline}",
+        "padding-block": "{frame.bar-padding-block}",
+        "color": "{frame.bottom-text}",
+        "font-size": "{frame.bottom-size}"
+      }
+    },
+    "overlay": {}
   }
 }

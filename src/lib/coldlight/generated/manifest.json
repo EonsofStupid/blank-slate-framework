@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1084,
+  "count": 1107,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -4143,6 +4143,17 @@
       ]
     },
     {
+      "name": "cl-frame-bar-height",
+      "cssVar": "--cl-frame-bar-height",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.bar-height",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.14}"
+      ]
+    },
+    {
       "name": "cl-frame-bar-padding-block",
       "cssVar": "--cl-frame-bar-padding-block",
       "type": "dimension",
@@ -4165,6 +4176,39 @@
       ]
     },
     {
+      "name": "cl-frame-bottom-height",
+      "cssVar": "--cl-frame-bottom-height",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.bottom-height",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.10}"
+      ]
+    },
+    {
+      "name": "cl-frame-bottom-size",
+      "cssVar": "--cl-frame-bottom-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.bottom-size",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-frame-bottom-text",
+      "cssVar": "--cl-frame-bottom-text",
+      "type": "color",
+      "tier": "component",
+      "path": "frame.bottom-text",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{text.muted}"
+      ]
+    },
+    {
       "name": "cl-frame-font",
       "cssVar": "--cl-frame-font",
       "type": "fontFamily",
@@ -4173,6 +4217,28 @@
       "source": "tokens/component/frame.json",
       "references": [
         "{font-family.sans}"
+      ]
+    },
+    {
+      "name": "cl-frame-layer-bar",
+      "cssVar": "--cl-frame-layer-bar",
+      "type": "number",
+      "tier": "component",
+      "path": "frame.layer-bar",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{layer.bar}"
+      ]
+    },
+    {
+      "name": "cl-frame-layer-overlay",
+      "cssVar": "--cl-frame-layer-overlay",
+      "type": "number",
+      "tier": "component",
+      "path": "frame.layer-overlay",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{layer.overlay}"
       ]
     },
     {
@@ -4220,6 +4286,72 @@
       ]
     },
     {
+      "name": "cl-frame-mark-background",
+      "cssVar": "--cl-frame-mark-background",
+      "type": "color",
+      "tier": "component",
+      "path": "frame.mark-background",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{surface.sunken}"
+      ]
+    },
+    {
+      "name": "cl-frame-mark-radius",
+      "cssVar": "--cl-frame-mark-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.mark-radius",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{shape.corner-field}"
+      ]
+    },
+    {
+      "name": "cl-frame-mark-size",
+      "cssVar": "--cl-frame-mark-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.mark-size",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.8}"
+      ]
+    },
+    {
+      "name": "cl-frame-mark-text",
+      "cssVar": "--cl-frame-mark-text",
+      "type": "color",
+      "tier": "component",
+      "path": "frame.mark-text",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-frame-mark-weight",
+      "cssVar": "--cl-frame-mark-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "frame.mark-weight",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{type.weight-control}"
+      ]
+    },
+    {
+      "name": "cl-frame-overlay-gap",
+      "cssVar": "--cl-frame-overlay-gap",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.overlay-gap",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.4}"
+      ]
+    },
+    {
       "name": "cl-frame-panel-background",
       "cssVar": "--cl-frame-panel-background",
       "type": "color",
@@ -4242,6 +4374,17 @@
       ]
     },
     {
+      "name": "cl-frame-panel-width",
+      "cssVar": "--cl-frame-panel-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.panel-width",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.72}"
+      ]
+    },
+    {
       "name": "cl-frame-rail-padding",
       "cssVar": "--cl-frame-rail-padding",
       "type": "dimension",
@@ -4250,6 +4393,39 @@
       "source": "tokens/component/frame.json",
       "references": [
         "{size.4}"
+      ]
+    },
+    {
+      "name": "cl-frame-rail-padding-icons",
+      "cssVar": "--cl-frame-rail-padding-icons",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.rail-padding-icons",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-frame-rail-width",
+      "cssVar": "--cl-frame-rail-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.rail-width",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.56}"
+      ]
+    },
+    {
+      "name": "cl-frame-rail-width-icons",
+      "cssVar": "--cl-frame-rail-width-icons",
+      "type": "dimension",
+      "tier": "component",
+      "path": "frame.rail-width-icons",
+      "source": "tokens/component/frame.json",
+      "references": [
+        "{size.20}"
       ]
     },
     {
@@ -6860,6 +7036,33 @@
       "references": [
         "{size.10}"
       ]
+    },
+    {
+      "name": "cl-layer-bar",
+      "cssVar": "--cl-layer-bar",
+      "type": "number",
+      "tier": "primitive",
+      "path": "layer.bar",
+      "source": "tokens/primitive/layer.json",
+      "references": []
+    },
+    {
+      "name": "cl-layer-base",
+      "cssVar": "--cl-layer-base",
+      "type": "number",
+      "tier": "primitive",
+      "path": "layer.base",
+      "source": "tokens/primitive/layer.json",
+      "references": []
+    },
+    {
+      "name": "cl-layer-overlay",
+      "cssVar": "--cl-layer-overlay",
+      "type": "number",
+      "tier": "primitive",
+      "path": "layer.overlay",
+      "source": "tokens/primitive/layer.json",
+      "references": []
     },
     {
       "name": "cl-leading-normal",
@@ -9704,11 +9907,29 @@
       "references": []
     },
     {
+      "name": "cl-size-14",
+      "cssVar": "--cl-size-14",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "size.14",
+      "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
       "name": "cl-size-2",
       "cssVar": "--cl-size-2",
       "type": "dimension",
       "tier": "primitive",
       "path": "size.2",
+      "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
+      "name": "cl-size-20",
+      "cssVar": "--cl-size-20",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "size.20",
       "source": "tokens/primitive/size.json",
       "references": []
     },
@@ -9740,11 +9961,29 @@
       "references": []
     },
     {
+      "name": "cl-size-56",
+      "cssVar": "--cl-size-56",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "size.56",
+      "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
       "name": "cl-size-6",
       "cssVar": "--cl-size-6",
       "type": "dimension",
       "tier": "primitive",
       "path": "size.6",
+      "source": "tokens/primitive/size.json",
+      "references": []
+    },
+    {
+      "name": "cl-size-72",
+      "cssVar": "--cl-size-72",
+      "type": "dimension",
+      "tier": "primitive",
+      "path": "size.72",
       "source": "tokens/primitive/size.json",
       "references": []
     },

@@ -51,12 +51,20 @@ export const RECIPES = {
   "frame": {
     "parts": [
       "root",
-      "header",
-      "navigation",
+      "top",
+      "rail",
+      "mark",
       "main",
-      "side"
+      "panel",
+      "bottom",
+      "overlay"
     ],
-    "axes": {},
+    "axes": {
+      "mode": [
+        "full",
+        "icons"
+      ]
+    },
     "presets": {},
     "states": [],
     "fallbacks": {}

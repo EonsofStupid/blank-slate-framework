@@ -6,6 +6,7 @@ import { describe, expect, it, vi } from "vitest";
 
 import { Card, Frame, Grid, Heading, Link, Page, Table } from "@/lib/coldlight/components";
 import { RECIPES } from "@/lib/coldlight/generated/recipes";
+import { TOKEN_NAMES } from "@/lib/coldlight/generated/token-names";
 import { NavigationProvider } from "@/lib/coldlight/primitives";
 import { Showcase, UNITS as TEMPLATES } from "@/lib/coldlight/templates";
 import { describeModuleContracts } from "@/test/contracts/unit.contract";
@@ -103,26 +104,33 @@ describe("coldlight: link", () => {
 });
 
 describe("coldlight: frame", () => {
-  const frame = (props: { side?: string; embedded?: boolean }) =>
+  const rail = [
+    { href: "/x", label: "A screen", mark: "A", current: true },
+    { href: "/y", label: "Another", mark: "An" },
+  ];
+  const frame = (props: Partial<Parameters<typeof Frame>[0]> = {}) =>
     render(
-      <Frame
-        header="Header text"
-        navigation={<Link href="/x">A screen</Link>}
-        navigationLabel="Screens"
-        {...(props.side ? { side: props.side, sideLabel: "Details" } : {})}
-        {...(props.embedded ? { embedded: true } : {})}
-      >
+      <Frame title="Top text" rail={rail} railLabel="Screens" {...props}>
         The screen
       </Frame>,
     );
 
-  it("draws a header, a named navigation, the screen and a named side panel as landmarks", () => {
-    frame({ side: "Panel text" });
+  it("draws every section it is given as a landmark and as a part of the frame", () => {
+    frame({
+      actions: "Top right",
+      panel: "Panel text",
+      panelLabel: "Details",
+      bottom: "Bottom text",
+      overlay: "Overlay text",
+    });
+    const overlay = screen.getByText("Overlay text");
     const parts = [
-      [screen.getByRole("banner"), "header", "Header text"],
-      [screen.getByRole("navigation", { name: "Screens" }), "navigation", "A screen"],
+      [screen.getByRole("banner"), "top", "Top textTop right"],
+      [screen.getByRole("navigation", { name: "Screens" }), "rail", "AA screenAnAnother"],
       [screen.getByRole("main"), "main", "The screen"],
-      [screen.getByRole("complementary", { name: "Details" }), "side", "Panel text"],
+      [screen.getByRole("complementary", { name: "Details" }), "panel", "Panel text"],
+      [screen.getByRole("contentinfo"), "bottom", "Bottom text"],
+      [overlay, "overlay", "Overlay text"],
     ] as const;
     for (const [element, name, text] of parts) {
       expect(kind(element)).toBe("frame");
@@ -132,16 +140,115 @@ describe("coldlight: frame", () => {
     }
   });
 
-  it("draws no side panel when it is given none", () => {
-    frame({});
+  it("draws only the top bar, the rail and the screen when given nothing more", () => {
+    frame();
     expect(screen.queryByRole("complementary")).toBeNull();
-    expect(document.querySelector('[data-cl-part="side"]')).toBeNull();
+    expect(screen.queryByRole("contentinfo")).toBeNull();
+    for (const name of ["panel", "bottom", "overlay"])
+      expect(document.querySelector(`[data-cl-part="${name}"]`)).toBeNull();
+    expect(screen.queryByRole("button")).toBeNull();
+  });
+
+  it("names each rail link by its label, hides its mark from screen readers and marks the current one", () => {
+    frame();
+    const nav = within(screen.getByRole("navigation", { name: "Screens" }));
+    const here = nav.getByRole("link", { name: "A screen" });
+    const other = nav.getByRole("link", { name: "Another" });
+    expect(here).toHaveAttribute("href", "/x");
+    expect(here).toHaveAttribute("aria-current", "page");
+    expect(other).not.toHaveAttribute("aria-current");
+    expect(here).toHaveAttribute("data-standing", "navigation");
+    const mark = here.querySelector('[data-cl-part="mark"]');
+    expect(mark).toHaveTextContent("A");
+    expect(mark).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("shrinks the rail to marks only: the labels leave the screen and stay for screen readers", () => {
+    const full = frame();
+    const fullRail = screen.getByRole("navigation", { name: "Screens" });
+    expect(fullRail).toHaveAttribute("data-mode", "full");
+    expect(fullRail.className).toContain("md:w-(--cl-frame-rail-width)");
+    expect(screen.getByText("Another").className).not.toContain("sr-only");
+    full.unmount();
+
+    frame({ railMode: "icons" });
+    const iconRail = screen.getByRole("navigation", { name: "Screens" });
+    expect(iconRail).toHaveAttribute("data-mode", "icons");
+    expect(iconRail.className).toContain("md:w-(--cl-frame-rail-width-icons)");
+    expect(screen.getByText("Another").className).toContain("sr-only");
+    const link = screen.getByRole("link", { name: "Another" });
+    const mark = link.querySelector('[data-cl-part="mark"]');
+    expect(mark).toHaveTextContent("An");
+    // With the label off screen, resting the pointer on the mark shows it.
+    expect(mark).toHaveAttribute("title", "Another");
+  });
+
+  it("offers a rail switch and a panel switch only when it is told who to tell", () => {
+    const onRailModeChange = vi.fn();
+    const onPanelOpenChange = vi.fn();
+    const first = frame({ onRailModeChange, panel: "Panel text", onPanelOpenChange });
+    fireEvent.click(screen.getByRole("button", { name: "Icons only" }));
+    expect(onRailModeChange).toHaveBeenLastCalledWith("icons");
+    fireEvent.click(screen.getByRole("button", { name: "Hide panel" }));
+    expect(onPanelOpenChange).toHaveBeenLastCalledWith(false);
+    first.unmount();
+
+    frame({
+      railMode: "icons",
+      onRailModeChange,
+      panel: "Panel text",
+      panelOpen: false,
+      onPanelOpenChange,
+    });
+    expect(screen.queryByText("Panel text")).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Show labels" }));
+    expect(onRailModeChange).toHaveBeenLastCalledWith("full");
+    fireEvent.click(screen.getByRole("button", { name: "Show panel" }));
+    expect(onPanelOpenChange).toHaveBeenLastCalledWith(true);
+  });
+
+  it("offers no panel switch when there is no panel to switch", () => {
+    frame({ onPanelOpenChange: vi.fn() });
+    expect(screen.queryByRole("button", { name: /panel/ })).toBeNull();
+  });
+
+  it("reads every measure it lays out with from a frame token that exists", () => {
+    const { container } = frame({
+      railMode: "icons",
+      panel: "p",
+      bottom: "b",
+      overlay: "o",
+    });
+    const full = frame();
+    const used = new Set(
+      [...container.querySelectorAll("[class]"), ...full.container.querySelectorAll("[class]")]
+        .flatMap((element) => [...element.className.matchAll(/\(--(cl-[a-z0-9-]+)\)/g)])
+        .map((match) => match[1]),
+    );
+    expect([...used].sort()).toEqual([
+      "cl-frame-bar-height",
+      "cl-frame-bottom-height",
+      "cl-frame-layer-bar",
+      "cl-frame-layer-overlay",
+      "cl-frame-overlay-gap",
+      "cl-frame-panel-width",
+      "cl-frame-rail-width",
+      "cl-frame-rail-width-icons",
+    ]);
+    for (const name of used) expect(TOKEN_NAMES).toContain(name);
+  });
+
+  it("refuses a rail item with no mark, or a mark longer than two characters", () => {
+    expect(() => frame({ rail: [{ href: "/x", label: "X", mark: "" }] })).toThrow(/props rejected/);
+    expect(() => frame({ rail: [{ href: "/x", label: "X", mark: "Xyz" }] })).toThrow(
+      /props rejected/,
+    );
   });
 
   it("adds no page landmark when it is drawn inside another screen", () => {
     render(
       <Page>
-        <Frame header="h" navigation="n" navigationLabel="Inner" side="s" embedded>
+        <Frame title="h" rail={rail} railLabel="Inner" panel="s" bottom="b" embedded>
           inner
         </Frame>
       </Page>,
@@ -149,7 +256,12 @@ describe("coldlight: frame", () => {
     expect(screen.getAllByRole("main")).toHaveLength(1);
     expect(screen.queryByRole("banner")).toBeNull();
     expect(screen.queryByRole("navigation")).toBeNull();
-    expect(document.querySelectorAll('[data-cl-component="frame"][data-cl-part]')).toHaveLength(4);
+    expect(screen.queryByRole("contentinfo")).toBeNull();
+    expect(
+      [...document.querySelectorAll('[data-cl-component="frame"][data-cl-part]')]
+        .map(part)
+        .filter((name) => name !== "mark"),
+    ).toEqual(["top", "rail", "main", "panel", "bottom"]);
   });
 });
 

@@ -55,6 +55,70 @@
     "panel-padding": {
       "$type": "dimension",
       "$value": "{size.5}"
+    },
+    "rail-padding-icons": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "rail-width": {
+      "$type": "dimension",
+      "$value": "{size.56}"
+    },
+    "rail-width-icons": {
+      "$type": "dimension",
+      "$value": "{size.20}"
+    },
+    "panel-width": {
+      "$type": "dimension",
+      "$value": "{size.72}"
+    },
+    "bar-height": {
+      "$type": "dimension",
+      "$value": "{size.14}"
+    },
+    "bottom-height": {
+      "$type": "dimension",
+      "$value": "{size.10}"
+    },
+    "bottom-text": {
+      "$type": "color",
+      "$value": "{text.muted}"
+    },
+    "bottom-size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "mark-size": {
+      "$type": "dimension",
+      "$value": "{size.8}"
+    },
+    "mark-radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-field}"
+    },
+    "mark-background": {
+      "$type": "color",
+      "$value": "{surface.sunken}"
+    },
+    "mark-text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "mark-weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "overlay-gap": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "layer-bar": {
+      "$type": "number",
+      "$value": "{layer.bar}"
+    },
+    "layer-overlay": {
+      "$type": "number",
+      "$value": "{layer.overlay}"
     }
   }
 }

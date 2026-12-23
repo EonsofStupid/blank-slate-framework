@@ -19,6 +19,34 @@ export const Redirect = type({
 });
 export type Redirect = typeof Redirect.infer;
 
+export const UnitFile = type({
+  /** Template for one file, inside the templates folder. */
+  template: "string > 0",
+  /** Where it is written, from the project root. `{name}` is the unit's name. */
+  to: "string > 0",
+});
+
+export const Library = type({
+  /** A folder of layers; each layer holds one folder per unit. */
+  root: "string > 0",
+  layers: type({
+    path: "string > 0",
+    /** The define function whose results the layer's index collects into `UNITS`. */
+    "units?": "string > 0",
+  })
+    .array()
+    .atLeastLength(1),
+  /** What `new-unit <type> <name>` writes, by type. */
+  new: {
+    "[string]": {
+      files: UnitFile.array().atLeastLength(1),
+      /** Commands run once the files are written, before `gen`. */
+      "after?": "string[][]",
+    },
+  },
+});
+export type Library = typeof Library.infer;
+
 export const Config = type({
   /** First line of every generated file, inside that file type's comment marks. */
   header: "string > 0",
@@ -32,6 +60,7 @@ export const Config = type({
     /** Files re-exported by a feature's index.server.ts. */
     server: "string[]",
   },
+  "library?": Library,
   "redirects?": {
     /** Folders that hold nothing but generated stubs. A stub left there with no entry is removed. */
     roots: "string[] >= 1",

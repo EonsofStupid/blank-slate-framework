@@ -504,6 +504,62 @@
       },
       "remediation": "Run `bun run tokens:build` and commit the result. Never edit a generated file by hand; change the token JSON it is built from.",
       "extend": "A new output file is a new format registered in style-dictionary.config.mjs."
+    },
+    {
+      "id": "structure/kind-files",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/lib/coldlight/{primitives,components,patterns,templates}/**",
+      "author": "project",
+      "problem": "A unit folder of the UI library is missing a file its layer requires, holds a file or folder the layer does not know, or a file sits loose in the layer.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-kinds.md#the-file-set",
+        "summary": "Every unit is a folder named after it. A component, a pattern and a template hold <unit>.tsx, <unit>.examples.ts and a generated index.ts; a primitive holds <unit>.tsx or <unit>.ts and a generated index.ts."
+      },
+      "remediation": "Create the unit with `bun run new:kind <name>` or `bun run new:pattern <name>` so every file is written for you. Missing index.ts: run `bun run gen`. Missing examples: add <unit>.examples.ts exporting `examples`. Unknown file: move its content into <unit>.tsx, or make it a unit of its own. Loose file: move it into a folder named after it.",
+      "extend": "A new file in the set is added to the layer's list in fitness.config.json, to the templates in devtools/templates/coldlight/ and to the kinds spec, through a decision."
+    },
+    {
+      "id": "structure/kind-pair",
+      "version": 1,
+      "source": "fitness",
+      "scope": "tokens/recipes/*.json, tokens/component/*.json, src/lib/coldlight/components/*",
+      "author": "project",
+      "problem": "A kind exists on one side only: a recipe with no unit folder or no tokens file, or a component folder with no recipe or no tokens file.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-kinds.md#the-file-set",
+        "summary": "A kind is five files: tokens/component/<kind>.json, tokens/recipes/<kind>.json, and <kind>.tsx, <kind>.examples.ts and index.ts in src/lib/coldlight/components/<kind>/ (or patterns/<kind>/ for a pattern with a look of its own)."
+      },
+      "remediation": "Run `bun run new:kind <name>` for a new kind: it writes both sides and runs the token build. For a half that already exists, add the missing file by hand with the same name as the kind, then run `bun run tokens:build` and `bun run gen`. To remove a kind, delete all five files.",
+      "extend": "A layer whose units may or must have a recipe says so in its `recipe` setting in fitness.config.json."
+    },
+    {
+      "id": "structure/kind-entry",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/**",
+      "author": "project",
+      "problem": "An import names a file inside another unit's folder instead of the folder.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-kinds.md#importing-a-unit",
+        "summary": "A unit is imported through its folder or its layer: `@/lib/coldlight/components`, `../button`. Only files inside a unit's folder name its other files."
+      },
+      "remediation": "Change the import to the unit's folder (`../button`, not `../button/button`) or to the layer (`@/lib/coldlight/components`). If what you need is not exported, export it from the unit's main file and run `bun run gen`.",
+      "extend": "Nothing to configure: the generated index.ts re-exports everything the unit's main file exports."
+    },
+    {
+      "id": "structure/depth",
+      "version": 1,
+      "source": "fitness",
+      "scope": "src/**",
+      "author": "project",
+      "problem": "An import reaches a file that sits deeper than the depth limit, from outside the boundary that owns it.",
+      "pattern": {
+        "ref": ".ai/specs/structure.md#depth",
+        "summary": "Anything another folder may import sits at most 4 folders deep, 5 inside src/lib/coldlight. A deeper folder is private to the boundary above it and is reached only through that boundary's index file."
+      },
+      "remediation": "Import the boundary's entry instead (the folder the message names). If the entry does not export what you need, export it from there. Do not move the file up to make the import legal unless it truly is a boundary of its own.",
+      "extend": "A folder that needs a different limit gets an entry under `structure.depth.deeper` in fitness.config.json, through a decision."
     }
   ]
 }

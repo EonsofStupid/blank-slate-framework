@@ -6,14 +6,16 @@ How a component gets its look without anyone writing CSS. Part of [the ColdLight
 
 Practice elsewhere is a hand-written stylesheet per component that reads only variables. Here that stylesheet is generated, because a rule nobody writes cannot hold a raw value.
 
-## The four files of a kind
+## The files of a kind
 
-| File                                      | Holds                                                                |
-| ----------------------------------------- | -------------------------------------------------------------------- |
-| `tokens/component/<kind>.json`            | The kind's values, each a reference to a semantic or primitive token |
-| `tokens/recipes/<kind>.json`              | Which property of which part reads which of those tokens             |
-| `src/lib/coldlight/primitives/`           | Behavior and accessibility; no look                                  |
-| `src/lib/coldlight/components/<kind>.tsx` | The primitive plus the resolver's output, built with `defineUi`      |
+| File                                             | Holds                                                                |
+| ------------------------------------------------ | -------------------------------------------------------------------- |
+| `tokens/component/<kind>.json`                   | The kind's values, each a reference to a semantic or primitive token |
+| `tokens/recipes/<kind>.json`                     | Which property of which part reads which of those tokens             |
+| `src/lib/coldlight/primitives/<name>/`           | Behavior and accessibility; no look                                  |
+| `src/lib/coldlight/components/<kind>/<kind>.tsx` | The primitive plus the resolver's output, built with `defineUi`      |
+
+`bun run new:kind <name>` writes them. The whole file set, and the rules that check it: [kinds, units and the frame](coldlight-kinds.md).
 
 ## Shape
 

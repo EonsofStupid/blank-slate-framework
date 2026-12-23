@@ -12,9 +12,40 @@ export interface GlobalState<T> {
   get(): T;
 }
 
-/** Global state: one store shared by every component that reads it. */
-export function createGlobalState<T extends object>(initial: T): GlobalState<T> {
+export interface Stored<T> {
+  /** The name the state is kept under in this browser. */
+  key: string;
+  /** Checks what was kept. Anything it returns undefined for is ignored. */
+  read: (kept: unknown) => T | undefined;
+}
+
+/**
+ * Global state: one store shared by every component that reads it. With `stored`, the state is
+ * kept in this browser and comes back on the next visit. The server and the first draw in the
+ * browser always use `initial`, so what the server sent and what the browser draws first agree;
+ * the kept value is applied straight after.
+ */
+export function createGlobalState<T extends object>(
+  initial: T,
+  stored?: Stored<T>,
+): GlobalState<T> {
   const useStore = create<T>(() => initial);
+  if (stored && typeof window !== "undefined") {
+    try {
+      const kept = window.localStorage.getItem(stored.key);
+      const value = kept === null ? undefined : stored.read(JSON.parse(kept));
+      if (value !== undefined) useStore.setState(value);
+    } catch {
+      // Storage that is blocked or holds something unreadable leaves the starting state.
+    }
+    useStore.subscribe((state) => {
+      try {
+        window.localStorage.setItem(stored.key, JSON.stringify(state));
+      } catch {
+        // A choice that cannot be kept still holds for this visit.
+      }
+    });
+  }
   return {
     use: (select) => useStore(select),
     set: (patch) => useStore.setState(patch),

@@ -1,5 +1,6 @@
-// `node devtools/scaffold/cli.ts gen [--check] [--sarif]` and `... new <domain>/<feature> [--root <path>]`.
-import { generate, scaffoldFeature, toSarif } from "./run.ts";
+// `node devtools/scaffold/cli.ts gen [--check] [--sarif]`, `... new <domain>/<feature> [--root <path>]`
+// and `... new-unit <type> <name>`.
+import { generate, scaffoldFeature, scaffoldUnit, toSarif } from "./run.ts";
 import { ScaffoldError } from "./schema.ts";
 
 const [command, ...args] = process.argv.slice(2);
@@ -36,7 +37,14 @@ try {
     if (!target) throw new ScaffoldError("Usage: new <domain>/<feature> [--root <path>]");
     for (const file of scaffoldFeature({ cwd, target, ...(root ? { root } : {}) }))
       console.log(`wrote  ${file}`);
-  } else throw new ScaffoldError("Usage: gen [--check] [--sarif] | new <domain>/<feature>");
+  } else if (command === "new-unit") {
+    const [type, name] = args;
+    if (!type || !name) throw new ScaffoldError("Usage: new-unit <type> <name>");
+    for (const file of scaffoldUnit({ cwd, type, name })) console.log(`wrote  ${file}`);
+  } else
+    throw new ScaffoldError(
+      "Usage: gen [--check] [--sarif] | new <domain>/<feature> | new-unit <type> <name>",
+    );
 } catch (error) {
   if (!(error instanceof ScaffoldError)) throw error;
   console.error(error.message);

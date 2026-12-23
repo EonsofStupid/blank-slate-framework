@@ -31,7 +31,7 @@ What is undecided or unverified, and what it blocks. Nothing here may be relied 
 
 ## ColdLight
 
-Items 30 to 35 are in [the ColdLight parking lot](parking-lot-coldlight.md).
+Items 30 to 35 and 65 to 72 are in [the ColdLight parking lot](parking-lot-coldlight.md).
 
 ## Gate verification
 
@@ -39,4 +39,4 @@ Items 25, 27 and 28 continue in [the gate-verification parking lot](parking-lot-
 
 ## Self-hosting and the showcase
 
-Items 37 to 47 are in [the server parking lot](parking-lot-server.md). Items 48 to 63 are in [the magazine parking lot](parking-lot-magazine.md).
+Items 37 to 47 are in [the server parking lot](parking-lot-server.md). Items 48 to 64 and 73 are in [the magazine parking lot](parking-lot-magazine.md).

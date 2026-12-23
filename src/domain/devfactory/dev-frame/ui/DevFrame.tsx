@@ -1,8 +1,8 @@
 import { type } from "arktype";
 import type { ReactNode } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Frame, Heading, Link, Text } from "@/lib/coldlight/components";
-import { useFramePanel } from "../hooks";
+import { Frame, Heading, markOf, Text } from "@/lib/coldlight/components";
+import { useFrameState } from "@/lib/coldlight/primitives";
 import { DevScreen } from "../schema";
 
 const Props = type({
@@ -17,50 +17,41 @@ const Props = type({
 });
 
 function DevFrameView({ screens, current, stage, children, embedded }: typeof Props.infer) {
-  const panel = useFramePanel.use();
+  const frame = useFrameState();
   const shown = screens.find((screen) => screen.path === current);
   return (
     <Frame
       {...(embedded ? { embedded } : {})}
-      header={
+      title={<Text level="label">ColdLight developer screens</Text>}
+      railLabel="Developer screens"
+      rail={[
+        { href: "/", label: "The site", mark: "↖" },
+        {
+          href: "/dev/showcase",
+          label: "Showcase",
+          mark: markOf("Showcase"),
+          current: current === "/dev/showcase",
+        },
+        ...screens.map((screen) => ({
+          href: screen.path,
+          label: screen.title,
+          mark: markOf(screen.title),
+          current: screen.path === current,
+        })),
+      ]}
+      railMode={frame.railMode}
+      onRailModeChange={frame.onRailModeChange}
+      panelLabel="About this screen"
+      panel={
         <>
-          <Text level="label">ColdLight developer screens</Text>
-          <Button onPress={panel.toggle}>{panel.open ? "Hide panel" : "Show panel"}</Button>
+          <Heading level="section">{shown?.title ?? "Developer screens"}</Heading>
+          <Text>{shown?.summary ?? "Pick a screen from the navigation."}</Text>
+          <Text level="caption">{`Stage: ${stage}`}</Text>
         </>
       }
-      navigationLabel="Developer screens"
-      navigation={
-        <>
-          <Link href="/" standing="navigation">
-            The site
-          </Link>
-          <Link href="/dev/showcase" standing="navigation" current={current === "/dev/showcase"}>
-            Showcase
-          </Link>
-          {screens.map((screen) => (
-            <Link
-              key={screen.path}
-              href={screen.path}
-              standing="navigation"
-              current={screen.path === current}
-            >
-              {screen.title}
-            </Link>
-          ))}
-        </>
-      }
-      {...(panel.open
-        ? {
-            sideLabel: "About this screen",
-            side: (
-              <>
-                <Heading level="section">{shown?.title ?? "Developer screens"}</Heading>
-                <Text>{shown?.summary ?? "Pick a screen from the navigation."}</Text>
-                <Text level="caption">{`Stage: ${stage}`}</Text>
-              </>
-            ),
-          }
-        : {})}
+      panelOpen={frame.panelOpen}
+      onPanelOpenChange={frame.onPanelOpenChange}
+      bottom={`${screens.length} developer screens. Off in production.`}
     >
       {children}
     </Frame>

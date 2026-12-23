@@ -7,6 +7,7 @@
 import {
   chromaScale,
   componentRulesFormat,
+  kindsFormat,
   manifestFormat,
   numbersFormat,
   recipesFormat,
@@ -55,6 +56,7 @@ export default {
       "renderforge/numbers": numbersFormat,
       "renderforge/hues": scale.huesFormat,
       "renderforge/recipes": recipesFormat,
+      "renderforge/kinds": kindsFormat,
       "renderforge/component-rules": componentRulesFormat,
       "renderforge/section-styles": sectionStylesFormat,
       "renderforge/section-style-names": sectionStyleNamesFormat,
@@ -93,6 +95,7 @@ export default {
         { destination: "numbers.ts", format: "renderforge/numbers" },
         { destination: "hues.ts", format: "renderforge/hues" },
         { destination: "recipes.ts", format: "renderforge/recipes", options: recipes },
+        { destination: "kinds.ts", format: "renderforge/kinds", options: recipes },
         {
           destination: "section-styles.ts",
           format: "renderforge/section-style-names",

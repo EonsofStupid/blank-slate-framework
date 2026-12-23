@@ -275,3 +275,56 @@ export function recipesFormat({
     "",
   ].join("\n");
 }
+
+const union = (names: readonly string[]) =>
+  names.length > 0 ? names.map((name) => JSON.stringify(name)).join(" | ") : "never";
+
+/** kinds.ts: every kind with its parts, presets, variant values and states as types. */
+export function kindsFormat({ options }: { options: { recipes?: string } }): string {
+  const recipes = loadRecipes(options.recipes ?? "tokens/recipes");
+  const shapes = recipes.map(({ recipe }) => {
+    const axes: Record<string, string[]> = {};
+    const states = new Set<string>();
+    const collect = (block: { states?: Record<string, unknown> | undefined }) => {
+      for (const state of Object.keys(block.states ?? {})) states.add(state);
+    };
+    for (const shape of Object.values(recipe.parts)) {
+      collect(shape);
+      for (const [axis, values] of Object.entries(shape.variants ?? {})) {
+        axes[axis] = [...new Set([...(axes[axis] ?? []), ...Object.keys(values)])].sort();
+        for (const block of Object.values(values)) collect(block);
+      }
+    }
+    const axisLines = Object.entries(axes).map(
+      ([axis, values]) => `      ${JSON.stringify(axis)}: ${union(values)};`,
+    );
+    return [
+      `  ${JSON.stringify(recipe.component)}: {`,
+      `    part: ${union(Object.keys(recipe.parts))};`,
+      `    preset: ${union(Object.keys(recipe.presets ?? {}))};`,
+      axisLines.length > 0 ? `    axes: {\n${axisLines.join("\n")}\n    };` : "    axes: {};",
+      `    state: ${union([...states].sort())};`,
+      "  };",
+    ].join("\n");
+  });
+  return [
+    `// ${HEADER}`,
+    "/** What each kind may be asked for. A name that is not here is a type error. */",
+    "export interface KindShapes {",
+    ...shapes,
+    "}",
+    "",
+    `export const KINDS = ${JSON.stringify(
+      recipes.map(({ recipe }) => recipe.component),
+      null,
+      2,
+    )} as const;`,
+    "",
+    "export type KindName = keyof KindShapes;",
+    'export type PartOf<K extends KindName> = KindShapes[K]["part"];',
+    'export type PresetOf<K extends KindName> = KindShapes[K]["preset"];',
+    'export type AxesOf<K extends KindName> = KindShapes[K]["axes"];',
+    'export type StateOf<K extends KindName> = KindShapes[K]["state"];',
+    "",
+  ].join("\n");
+}

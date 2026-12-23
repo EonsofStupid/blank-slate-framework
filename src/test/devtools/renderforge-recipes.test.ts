@@ -11,7 +11,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { css, groundRamp, onAccentStep, RECIPE, ramp } from "@/lib/coldlight/color/chroma";
 import { runBebop } from "../../../devtools/bebop";
-import { FUNCTIONS, KEYWORDS } from "../../../devtools/renderforge";
+import { FUNCTIONS, KEYWORDS, kindsFormat } from "../../../devtools/renderforge";
 
 const CLI = resolve("devtools/renderforge/cli.ts");
 const HOOKS = pathToFileURL(resolve("devtools/renderforge/index.ts")).href;
@@ -425,5 +425,75 @@ describe("renderforge recipes: through BeBop", () => {
     expect(result.findings.map((item) => item.finding.ruleId)).toEqual(["RF300"]);
     expect(result.xml).toContain(`<location file="${RECIPE_FILE}"`);
     expect(result.xml).toContain("it never holds a number or a color");
+  });
+});
+
+describe("renderforge: the typed list of kinds", () => {
+  const folders: string[] = [];
+  afterEach(() => {
+    for (const folder of folders.splice(0)) rmSync(folder, { recursive: true, force: true });
+  });
+  const kinds = (recipes: Record<string, unknown>) => {
+    const folder = mkdtempSync(join(tmpdir(), "kinds-"));
+    folders.push(folder);
+    for (const [name, recipe] of Object.entries(recipes))
+      writeFileSync(join(folder, `${name}.json`), JSON.stringify(recipe));
+    return kindsFormat({ options: { recipes: folder } });
+  };
+
+  it("writes each kind's parts, presets, variant values and states as types", () => {
+    const out = kinds({
+      chip: {
+        component: "chip",
+        presets: { loud: { tone: "accent" } },
+        parts: {
+          root: {
+            states: { hovered: {} },
+            variants: { tone: { neutral: {}, accent: { states: { pressed: {} } } } },
+          },
+          icon: {},
+        },
+      },
+      page: { component: "page", parts: { root: {} } },
+    });
+    expect(out).toContain(
+      [
+        '  "chip": {',
+        '    part: "root" | "icon";',
+        '    preset: "loud";',
+        "    axes: {",
+        '      "tone": "accent" | "neutral";',
+        "    };",
+        '    state: "hovered" | "pressed";',
+        "  };",
+      ].join("\n"),
+    );
+    // A kind with nothing to choose offers nothing: `never`, so any name is a type error.
+    expect(out).toContain(
+      [
+        '  "page": {',
+        '    part: "root";',
+        "    preset: never;",
+        "    axes: {};",
+        "    state: never;",
+      ].join("\n"),
+    );
+    expect(out).toContain('export const KINDS = [\n  "chip",\n  "page"\n] as const;');
+    expect(kinds({ page: { component: "page", parts: { root: {} } } })).toBe(
+      kinds({ page: { component: "page", parts: { root: {} } } }),
+    );
+  });
+
+  it("RF301: refuses a recipe that is not one, as the other formats do", () => {
+    expect(() => kinds({ chip: { component: "chip" } })).toThrow(/RF301/);
+  });
+
+  it("is committed for this repository and lists exactly the kinds the recipes do", async () => {
+    const { KINDS } = await import("@/lib/coldlight/generated/kinds");
+    const { RECIPES: written } = await import("@/lib/coldlight/generated/recipes");
+    expect([...KINDS]).toEqual(Object.keys(written));
+    expect(readFileSync("src/lib/coldlight/generated/kinds.ts", "utf8")).toBe(
+      kindsFormat({ options: { recipes: "tokens/recipes" } }),
+    );
   });
 });

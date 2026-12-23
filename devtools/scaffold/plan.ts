@@ -141,6 +141,45 @@ function planRoot(cwd: string, config: Config, root: Root, plan: Plan) {
   );
 }
 
+/** A unit library: each unit folder exports through its index, and each layer through its own. */
+function planLibrary(cwd: string, config: Config, plan: Plan) {
+  const library = config.library;
+  if (!library) return;
+  const code = `// ${config.header}\n`;
+  for (const layer of library.layers) {
+    const layerPath = `${library.root}/${layer.path}`;
+    if (!isDir(join(cwd, layerPath)))
+      throw new ScaffoldError(`Library layer does not exist: ${layerPath}`);
+    const units = dirs(cwd, layerPath);
+    const collected: [string, string][] = [];
+    for (const unit of units) {
+      const source = ["tsx", "ts"]
+        .map((ending) => `${layerPath}/${unit}/${unit}.${ending}`)
+        .find((path) => existsSync(join(cwd, path)));
+      plan.files.set(
+        `${layerPath}/${unit}/index.ts`,
+        code + (source ? `export * from "./${unit}";\n` : "export {};\n"),
+      );
+      if (!source || !layer.units) continue;
+      const made = new RegExp(`export const\\s+(\\w+)\\s*=\\s*${layer.units}\\s*[<(]`, "g");
+      for (const match of readFileSync(join(cwd, source), "utf8").matchAll(made))
+        collected.push([match[1] ?? "", unit]);
+    }
+    const names = collected.map(([name]) => name).sort();
+    plan.files.set(
+      `${layerPath}/index.ts`,
+      code +
+        collected.map(([name, unit]) => `import { ${name} } from "./${unit}";\n`).join("") +
+        (collected.length ? "\n" : "") +
+        units.map((unit) => `export * from "./${unit}";\n`).join("") +
+        (units.length ? "" : "export {};\n") +
+        (layer.units
+          ? `\n/** Every unit in this folder, for the contract suite and the screens that draw examples. */\nexport const UNITS = {${names.map((name) => `\n  ${name},`).join("")}${names.length ? "\n" : ""}};\n`
+          : ""),
+    );
+  }
+}
+
 const filesUnder = (cwd: string, path: string): string[] =>
   isDir(join(cwd, path))
     ? readdirSync(join(cwd, path))
@@ -273,6 +312,7 @@ export function planAll(cwd: string, config: Config): Plan {
     if (!isDir(join(cwd, root.path))) throw new ScaffoldError(`Root does not exist: ${root.path}`);
     planRoot(cwd, config, root, plan);
   }
+  planLibrary(cwd, config, plan);
   planRedirects(cwd, config, plan);
   planInstructions(cwd, config, plan);
   if (config.tree) planTree(cwd, config.tree, plan);

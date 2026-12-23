@@ -1,0 +1,14 @@
+{
+  "layer": {
+    "$type": "number",
+    "base": {
+      "$value": 0
+    },
+    "bar": {
+      "$value": 20
+    },
+    "overlay": {
+      "$value": 40
+    }
+  }
+}

@@ -34,6 +34,7 @@ const ROUTES = {
   "/dev/hues": "@/routes/dev.hues",
   "/dev/sections": "@/routes/dev.sections",
   "/dev/kinds": "@/routes/dev.kinds",
+  "/dev/patterns": "@/routes/dev.patterns",
 } as const;
 
 describe("stage: developer screens", () => {
@@ -103,6 +104,7 @@ describe("stage: developer screens", () => {
       "/dev",
       "/dev/hues",
       "/dev/kinds",
+      "/dev/patterns",
       "/dev/sections",
     ]);
     const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });

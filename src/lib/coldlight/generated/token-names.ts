@@ -446,16 +446,32 @@ export type TokenName =
   | "cl-font-weight-regular"
   | "cl-frame-background"
   | "cl-frame-bar-background"
+  | "cl-frame-bar-height"
   | "cl-frame-bar-padding-block"
   | "cl-frame-bar-padding-inline"
+  | "cl-frame-bottom-height"
+  | "cl-frame-bottom-size"
+  | "cl-frame-bottom-text"
   | "cl-frame-font"
+  | "cl-frame-layer-bar"
+  | "cl-frame-layer-overlay"
   | "cl-frame-leading"
   | "cl-frame-line"
   | "cl-frame-line-width"
   | "cl-frame-main-padding"
+  | "cl-frame-mark-background"
+  | "cl-frame-mark-radius"
+  | "cl-frame-mark-size"
+  | "cl-frame-mark-text"
+  | "cl-frame-mark-weight"
+  | "cl-frame-overlay-gap"
   | "cl-frame-panel-background"
   | "cl-frame-panel-padding"
+  | "cl-frame-panel-width"
   | "cl-frame-rail-padding"
+  | "cl-frame-rail-padding-icons"
+  | "cl-frame-rail-width"
+  | "cl-frame-rail-width-icons"
   | "cl-frame-size"
   | "cl-frame-text"
   | "cl-glow-color"
@@ -739,6 +755,9 @@ export type TokenName =
   | "cl-hue-preview-swatch-color"
   | "cl-hue-preview-swatch-radius"
   | "cl-hue-preview-swatch-size"
+  | "cl-layer-bar"
+  | "cl-layer-base"
+  | "cl-layer-overlay"
   | "cl-leading-normal"
   | "cl-leading-tight"
   | "cl-line-subtle"
@@ -1001,11 +1020,15 @@ export type TokenName =
   | "cl-shape-line"
   | "cl-size-1"
   | "cl-size-10"
+  | "cl-size-14"
   | "cl-size-2"
+  | "cl-size-20"
   | "cl-size-3"
   | "cl-size-4"
   | "cl-size-5"
+  | "cl-size-56"
   | "cl-size-6"
+  | "cl-size-72"
   | "cl-size-8"
   | "cl-strength-disabled"
   | "cl-strength-glass"
@@ -1532,16 +1555,32 @@ export const TOKEN_NAMES = [
   "cl-font-weight-regular",
   "cl-frame-background",
   "cl-frame-bar-background",
+  "cl-frame-bar-height",
   "cl-frame-bar-padding-block",
   "cl-frame-bar-padding-inline",
+  "cl-frame-bottom-height",
+  "cl-frame-bottom-size",
+  "cl-frame-bottom-text",
   "cl-frame-font",
+  "cl-frame-layer-bar",
+  "cl-frame-layer-overlay",
   "cl-frame-leading",
   "cl-frame-line",
   "cl-frame-line-width",
   "cl-frame-main-padding",
+  "cl-frame-mark-background",
+  "cl-frame-mark-radius",
+  "cl-frame-mark-size",
+  "cl-frame-mark-text",
+  "cl-frame-mark-weight",
+  "cl-frame-overlay-gap",
   "cl-frame-panel-background",
   "cl-frame-panel-padding",
+  "cl-frame-panel-width",
   "cl-frame-rail-padding",
+  "cl-frame-rail-padding-icons",
+  "cl-frame-rail-width",
+  "cl-frame-rail-width-icons",
   "cl-frame-size",
   "cl-frame-text",
   "cl-glow-color",
@@ -1825,6 +1864,9 @@ export const TOKEN_NAMES = [
   "cl-hue-preview-swatch-color",
   "cl-hue-preview-swatch-radius",
   "cl-hue-preview-swatch-size",
+  "cl-layer-bar",
+  "cl-layer-base",
+  "cl-layer-overlay",
   "cl-leading-normal",
   "cl-leading-tight",
   "cl-line-subtle",
@@ -2087,11 +2129,15 @@ export const TOKEN_NAMES = [
   "cl-shape-line",
   "cl-size-1",
   "cl-size-10",
+  "cl-size-14",
   "cl-size-2",
+  "cl-size-20",
   "cl-size-3",
   "cl-size-4",
   "cl-size-5",
+  "cl-size-56",
   "cl-size-6",
+  "cl-size-72",
   "cl-size-8",
   "cl-strength-disabled",
   "cl-strength-glass",

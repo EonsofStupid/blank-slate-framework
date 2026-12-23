@@ -36,3 +36,5 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0028: The content model, a table contract for dbAdapter and a Supabase provider](0028-content-model-and-table-contract.md)
 - [0029: authAdapter, a cookie session, and the first account owns the site](0029-auth-adapter-and-site-owner.md)
 - [0030: The magazine: a `cms` domain, public pages from layout rows, an admin in plain words](0030-magazine-domain.md)
+- [0031: A unit is a folder with a fixed file set; imports stop at a depth limit](0031-unit-folders-and-depth.md)
+- [0032: The frame has named sections and an icon-only rail](0032-frame-sections.md)

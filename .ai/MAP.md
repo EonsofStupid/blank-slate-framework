@@ -21,6 +21,7 @@ Status: **enforced** (a check fails when it is broken), **partial** (some of it 
 | How do tokens become styles, and what may be written by hand?    | [`.ai/specs/coldlight.md`](specs/coldlight.md)                               | partial   |
 | How does a hue become colors, and where is the maths?            | [`.ai/specs/coldlight-color.md`](specs/coldlight-color.md)                   | enforced  |
 | How does a component get its look without CSS?                   | [`.ai/specs/coldlight-recipes.md`](specs/coldlight-recipes.md)               | enforced  |
+| Which files make a kind, and what is the frame made of?          | [`.ai/specs/coldlight-kinds.md`](specs/coldlight-kinds.md)                   | enforced  |
 | How does a region restyle everything inside it?                  | [`.ai/specs/coldlight-section-styles.md`](specs/coldlight-section-styles.md) | enforced  |
 | Which check enforces which ColdLight rule?                       | [`.ai/specs/coldlight-checks.md`](specs/coldlight-checks.md)                 | partial   |
 | Which ColdLight milestone is next?                               | [`.ai/specs/coldlight-milestones.md`](specs/coldlight-milestones.md)         | partial   |

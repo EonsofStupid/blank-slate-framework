@@ -4,6 +4,7 @@
 
 What is being built, what was built, and what is waiting for the owner. An approved plan is archived by Lovable under `.lovable/plan/`; the files here track what each one produced.
 
+- [Pass 7a: one shape for every kind, and the frame](pass-7a.md), and [its proof](pass-7a-proof.md)
 - [Pass 6a: the magazine](pass-6a.md), and [its proof](pass-6a-proof.md)
 - [Pass 5a: the showcase, the frame, stages, a Node server and Postgres](pass-5a.md), and [its proof](pass-5a-proof.md)
 - [Pass 4a: section styles](pass-4a.md), and [its proof](pass-4a-proof.md) and [browser run](pass-4a-browser.md)

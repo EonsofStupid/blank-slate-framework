@@ -24,6 +24,7 @@ import { Route as CategorySlugRouteImport } from './routes/category.$slug'
 import { Route as DevIndexRouteImport } from './routes/dev.index'
 import { Route as DevHuesRouteImport } from './routes/dev.hues'
 import { Route as DevKindsRouteImport } from './routes/dev.kinds'
+import { Route as DevPatternsRouteImport } from './routes/dev.patterns'
 import { Route as DevSectionsRouteImport } from './routes/dev.sections'
 import { Route as DevShowcaseRouteImport } from './routes/dev.showcase'
 import { Route as PostsSlugRouteImport } from './routes/posts.$slug'
@@ -108,6 +109,11 @@ const DevKindsRoute = DevKindsRouteImport.update({
   path: '/kinds',
   getParentRoute: () => DevRoute,
 } as any)
+const DevPatternsRoute = DevPatternsRouteImport.update({
+  id: '/patterns',
+  path: '/patterns',
+  getParentRoute: () => DevRoute,
+} as any)
 const DevSectionsRoute = DevSectionsRouteImport.update({
   id: '/sections',
   path: '/sections',
@@ -164,6 +170,7 @@ export interface FileRoutesByFullPath {
   '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
+  '/dev/patterns': typeof DevPatternsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev/showcase': typeof DevShowcaseRoute
   '/posts/$slug': typeof PostsSlugRoute
@@ -187,6 +194,7 @@ export interface FileRoutesByTo {
   '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
+  '/dev/patterns': typeof DevPatternsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev/showcase': typeof DevShowcaseRoute
   '/posts/$slug': typeof PostsSlugRoute
@@ -213,6 +221,7 @@ export interface FileRoutesById {
   '/category/$slug': typeof CategorySlugRoute
   '/dev/hues': typeof DevHuesRoute
   '/dev/kinds': typeof DevKindsRoute
+  '/dev/patterns': typeof DevPatternsRoute
   '/dev/sections': typeof DevSectionsRoute
   '/dev/showcase': typeof DevShowcaseRoute
   '/posts/$slug': typeof PostsSlugRoute
@@ -240,6 +249,7 @@ export interface FileRouteTypes {
     | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
+    | '/dev/patterns'
     | '/dev/sections'
     | '/dev/showcase'
     | '/posts/$slug'
@@ -263,6 +273,7 @@ export interface FileRouteTypes {
     | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
+    | '/dev/patterns'
     | '/dev/sections'
     | '/dev/showcase'
     | '/posts/$slug'
@@ -288,6 +299,7 @@ export interface FileRouteTypes {
     | '/category/$slug'
     | '/dev/hues'
     | '/dev/kinds'
+    | '/dev/patterns'
     | '/dev/sections'
     | '/dev/showcase'
     | '/posts/$slug'
@@ -421,6 +433,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof DevKindsRouteImport
       parentRoute: typeof DevRoute
     }
+    '/dev/patterns': {
+      id: '/dev/patterns'
+      path: '/patterns'
+      fullPath: '/dev/patterns'
+      preLoaderRoute: typeof DevPatternsRouteImport
+      parentRoute: typeof DevRoute
+    }
     '/dev/sections': {
       id: '/dev/sections'
       path: '/sections'
@@ -505,6 +524,7 @@ const AdminRouteWithChildren = AdminRoute._addFileChildren(AdminRouteChildren)
 interface DevRouteChildren {
   DevHuesRoute: typeof DevHuesRoute
   DevKindsRoute: typeof DevKindsRoute
+  DevPatternsRoute: typeof DevPatternsRoute
   DevSectionsRoute: typeof DevSectionsRoute
   DevShowcaseRoute: typeof DevShowcaseRoute
   DevIndexRoute: typeof DevIndexRoute
@@ -513,6 +533,7 @@ interface DevRouteChildren {
 const DevRouteChildren: DevRouteChildren = {
   DevHuesRoute: DevHuesRoute,
   DevKindsRoute: DevKindsRoute,
+  DevPatternsRoute: DevPatternsRoute,
   DevSectionsRoute: DevSectionsRoute,
   DevShowcaseRoute: DevShowcaseRoute,
   DevIndexRoute: DevIndexRoute,

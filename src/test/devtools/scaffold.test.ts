@@ -18,7 +18,7 @@ import { afterEach, describe, expect, it } from "vitest";
 
 import { runBebop } from "../../../devtools/bebop";
 import { runFitness } from "../../../devtools/fitness";
-import { generate, scaffoldFeature } from "../../../devtools/scaffold";
+import { generate, scaffoldFeature, scaffoldUnit } from "../../../devtools/scaffold";
 
 const roots: string[] = [];
 afterEach(() => {
@@ -29,19 +29,23 @@ function project(extra: Record<string, unknown> = {}) {
   const root = mkdtempSync(join(tmpdir(), "scaffold-"));
   roots.push(root);
   // The real settings, limited to the app's own root: the fixture root is this repository's.
-  // Redirects and the Instructions text are this repository's too; a test that needs them asks.
+  // Redirects, the Instructions text and the unit library are this repository's too; a test
+  // that needs them asks.
   const {
     redirects: _redirects,
     instructions: _instructions,
+    library: _library,
     ...scaffold
   } = JSON.parse(readFileSync("scaffold.config.json", "utf8")) as {
     roots: unknown[];
     redirects: unknown;
     instructions: unknown;
+    library: unknown;
   };
-  const fitness = JSON.parse(readFileSync("fitness.config.json", "utf8")) as {
-    domain: { roots: string[] };
-  };
+  // The structure rules look at the unit library, which a throwaway project has only on request.
+  const { structure: _structure, ...fitness } = JSON.parse(
+    readFileSync("fitness.config.json", "utf8"),
+  ) as { domain: { roots: string[] }; structure: unknown };
   writeFileSync(
     join(root, "scaffold.config.json"),
     JSON.stringify({ ...scaffold, roots: scaffold.roots.slice(0, 1), ...extra }),
@@ -371,6 +375,173 @@ describe("scaffold: Instructions text", () => {
     expect(() => p.check()).toThrow(/has no table of tasks/);
     p.write(".ai/TASKS.md", tasks("| Guessing | the usual places |"));
     expect(() => p.check()).toThrow(/the row "Guessing" links to no file/);
+  });
+});
+
+describe("scaffold: the unit library", () => {
+  const real = JSON.parse(readFileSync("scaffold.config.json", "utf8")) as {
+    library: {
+      root: string;
+      layers: { path: string }[];
+      new: { kind?: { files: unknown[]; after?: string[][] } };
+    };
+  };
+  const structure = (
+    JSON.parse(readFileSync("fitness.config.json", "utf8")) as { structure: unknown }
+  ).structure;
+  const LIB = real.library.root;
+
+  /** The real library settings. The token build a new kind runs afterwards is left to the clean-copy proof. */
+  function library() {
+    const { after: _after, ...kind } = real.library.new.kind ?? { files: [] };
+    const p = project({ library: { ...real.library, new: { ...real.library.new, kind } } });
+    for (const layer of real.library.layers)
+      mkdirSync(join(p.root, LIB, layer.path), { recursive: true });
+    const fitness = JSON.parse(p.read("fitness.config.json")) as object;
+    p.write("fitness.config.json", JSON.stringify({ ...fitness, structure }));
+    return p;
+  }
+  const structureFindings = (root: string) =>
+    runFitness({ cwd: root, committed: () => "new" })
+      .findings.filter((finding) => finding.ruleId.startsWith("structure/"))
+      .map((finding) => `${finding.ruleId} ${finding.file}`);
+
+  it("writes a kind's five files, and what it writes passes the structure rules as it stands", () => {
+    const p = library();
+    const written = scaffoldUnit({ cwd: p.root, type: "kind", name: "status-badge" });
+    // The four authored files first, in the order the config lists them, then what `gen` wrote.
+    expect(written.slice(0, 4)).toEqual([
+      "tokens/component/status-badge.json",
+      "tokens/recipes/status-badge.json",
+      `${LIB}/components/status-badge/status-badge.tsx`,
+      `${LIB}/components/status-badge/status-badge.examples.ts`,
+    ]);
+    expect(written).toContain(`${LIB}/components/status-badge/index.ts`);
+    expect(written).toContain(`${LIB}/components/index.ts`);
+    expect(structureFindings(p.root)).toEqual([]);
+    expect(p.check()).toEqual([]);
+
+    expect(p.read(`${LIB}/components/status-badge/index.ts`)).toBe(
+      `${HEADER}export * from "./status-badge";\n`,
+    );
+    expect(p.read(`${LIB}/components/index.ts`)).toBe(
+      `${HEADER}import { statusBadgeUi } from "./status-badge";\n\nexport * from "./status-badge";\n\n/** Every unit in this folder, for the contract suite and the screens that draw examples. */\nexport const UNITS = {\n  statusBadgeUi,\n};\n`,
+    );
+    const component = p.read(`${LIB}/components/status-badge/status-badge.tsx`);
+    expect(component).toContain("export const statusBadgeUi = defineUi({");
+    expect(component).toContain('renderForge({ kind: "status-badge" })');
+    expect(component).toContain("export const StatusBadge = statusBadgeUi.Component;");
+    expect(p.read(`${LIB}/components/status-badge/status-badge.examples.ts`)).toContain(
+      "export const examples: readonly StatusBadgeProps[]",
+    );
+    // The recipe reads the kind's own tokens, and the tokens reference tokens, never a value.
+    const recipe = JSON.parse(p.read("tokens/recipes/status-badge.json")) as {
+      component: string;
+      parts: { root: { base: Record<string, string> } };
+    };
+    expect(recipe.component).toBe("status-badge");
+    expect(recipe.parts.root.base).toEqual({
+      "background-color": "{status-badge.background}",
+      color: "{status-badge.text}",
+      padding: "{status-badge.padding}",
+    });
+    const tokens = JSON.parse(p.read("tokens/component/status-badge.json")) as Record<
+      string,
+      Record<string, { $value: string }>
+    >;
+    expect(Object.keys(tokens)).toEqual(["status-badge"]);
+    for (const token of Object.values(tokens["status-badge"] ?? {}))
+      expect(token.$value).toMatch(/^\{[a-z0-9.-]+\}$/);
+  });
+
+  it("writes a pattern's files, and collects every unit a file defines", () => {
+    const p = library();
+    scaffoldUnit({ cwd: p.root, type: "pattern", name: "price-table" });
+    expect(structureFindings(p.root)).toEqual([]);
+    expect(p.read(`${LIB}/patterns/index.ts`)).toContain(
+      "export const UNITS = {\n  priceTableUi,\n};",
+    );
+
+    // A second unit in the same file joins the list; a deleted folder leaves it.
+    const file = `${LIB}/patterns/price-table/price-table.tsx`;
+    p.write(file, `${p.read(file)}export const priceRowUi = defineUi({ name: "PriceRow" });\n`);
+    expect(p.check().map((item) => `${item.problem} ${item.file}`)).toEqual([
+      `differs ${LIB}/patterns/index.ts`,
+    ]);
+    p.gen();
+    expect(p.read(`${LIB}/patterns/index.ts`)).toContain(
+      'import { priceTableUi } from "./price-table";\nimport { priceRowUi } from "./price-table";',
+    );
+    expect(p.read(`${LIB}/patterns/index.ts`)).toContain(
+      "export const UNITS = {\n  priceRowUi,\n  priceTableUi,\n};",
+    );
+    rmSync(join(p.root, LIB, "patterns/price-table"), { recursive: true });
+    p.gen();
+    expect(p.read(`${LIB}/patterns/index.ts`)).toBe(
+      `${HEADER}export {};\n\n/** Every unit in this folder, for the contract suite and the screens that draw examples. */\nexport const UNITS = {};\n`,
+    );
+  });
+
+  it("reports a hand-edited unit entry, and puts it back", () => {
+    const p = library();
+    scaffoldUnit({ cwd: p.root, type: "kind", name: "badge" });
+    p.write(`${LIB}/components/badge/index.ts`, 'export { Badge } from "./badge";\n');
+    expect(p.check()).toEqual([{ file: `${LIB}/components/badge/index.ts`, problem: "differs" }]);
+    p.gen();
+    expect(p.read(`${LIB}/components/badge/index.ts`)).toBe(`${HEADER}export * from "./badge";\n`);
+  });
+
+  it("refuses an existing unit, a badly formed name and an unknown type, and writes nothing", () => {
+    const p = library();
+    scaffoldUnit({ cwd: p.root, type: "kind", name: "badge" });
+    expect(() => scaffoldUnit({ cwd: p.root, type: "kind", name: "badge" })).toThrow(
+      /already exists\. Nothing was written/,
+    );
+    expect(() => scaffoldUnit({ cwd: p.root, type: "kind", name: "BigBadge" })).toThrow(
+      /lowercase words joined by hyphens/,
+    );
+    expect(() => scaffoldUnit({ cwd: p.root, type: "widget", name: "thing" })).toThrow(
+      /Unknown unit type "widget"\. Known types: kind, pattern/,
+    );
+    expect(existsSync(join(p.root, LIB, "components/BigBadge"))).toBe(false);
+    // One taken file is enough to refuse the whole kind.
+    p.write("tokens/recipes/chip.json", "{}\n");
+    expect(() => scaffoldUnit({ cwd: p.root, type: "kind", name: "chip" })).toThrow(
+      /already exists/,
+    );
+    expect(existsSync(join(p.root, LIB, "components/chip"))).toBe(false);
+  });
+
+  it("says so when a step after the files fails, and leaves the files for the fix", () => {
+    const base = library();
+    const config = JSON.parse(base.read("scaffold.config.json")) as {
+      library: { new: { kind?: { after?: string[][] } } };
+    };
+    const kind = config.library.new.kind;
+    if (kind)
+      kind.after = [["node", "-e", "process.stderr.write('token build broke'); process.exit(3)"]];
+    base.write("scaffold.config.json", JSON.stringify(config));
+    expect(() => scaffoldUnit({ cwd: base.root, type: "kind", name: "badge" })).toThrow(
+      /The files were written, but .* failed: token build broke/,
+    );
+    expect(existsSync(join(base.root, LIB, "components/badge/badge.tsx"))).toBe(true);
+  });
+
+  it("starts a unit from the command line", () => {
+    const p = library();
+    const run = spawnSync(
+      "node",
+      [resolve("devtools/scaffold/cli.ts"), "new-unit", "pattern", "price-table"],
+      { cwd: p.root, encoding: "utf8" },
+    );
+    expect(run.status, run.stderr).toBe(0);
+    expect(run.stdout).toContain(`wrote  ${LIB}/patterns/price-table/price-table.tsx`);
+    const usage = spawnSync("node", [resolve("devtools/scaffold/cli.ts"), "new-unit", "pattern"], {
+      cwd: p.root,
+      encoding: "utf8",
+    });
+    expect(usage.status).toBe(2);
+    expect(usage.stderr).toContain("Usage: new-unit <type> <name>");
   });
 });
 

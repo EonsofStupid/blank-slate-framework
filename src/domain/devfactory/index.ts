@@ -2,4 +2,5 @@
 export * as devFrame from "./dev-frame";
 export * as hueLab from "./hue-lab";
 export * as kindGallery from "./kind-gallery";
+export * as patternLibrary from "./pattern-library";
 export * as sectionLab from "./section-lab";

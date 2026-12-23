@@ -15,6 +15,7 @@ Rules:
 - Nothing here imports from [`src/domain/`](../../domain/) or [`src/routes/`](../../routes/). Lint rule `boundary/coldlight-upward` fails the build otherwise.
 - A borrowed library is reached through its folder in [`src/adapters/`](../../adapters/README.md), never imported here directly.
 - No ColdLight file sits loose in [`src/lib/`](../).
+- A primitive, component, pattern or template is a folder with a fixed file set: [kinds, units and the frame](../../../.ai/specs/coldlight-kinds.md).
 - A component is built with `defineUi` from [`src/core/`](../../core/README.md) and gets its look from a recipe: [recipes and the resolver](../../../.ai/specs/coldlight-recipes.md).
 - A template takes its content through props; a route hands it the words.
 

@@ -45,7 +45,7 @@ The build measures two pairs for every hue and fails with RF200 below 4.5:1: the
 
 ## The hue lab
 
-[`/dev/hues`](../../src/routes/dev.hues.tsx), development only ([0019](../decisions/0019-development-only-screens.md)), from [`src/domain/devfactory/hue-lab/`](../../src/domain/devfactory/hue-lab/README.md). It previews a hue with the pattern [`HuePreview`](../../src/lib/coldlight/patterns/hue-preview.tsx), which computes the ramp in the browser and sets it as ColdLight variables on its root. It writes nothing: it shows the entry to copy into the scale.
+[`/dev/hues`](../../src/routes/dev.hues.tsx), development only ([0019](../decisions/0019-development-only-screens.md)), from [`src/domain/devfactory/hue-lab/`](../../src/domain/devfactory/hue-lab/README.md). It previews a hue with the pattern [`HuePreview`](../../src/lib/coldlight/patterns/hue-preview/hue-preview.tsx), which computes the ramp in the browser and sets it as ColdLight variables on its root. It writes nothing: it shows the entry to copy into the scale.
 
 React Aria's wheel is an HSL wheel. Only its angle is used, read as the OKLCH hue; its ring and thumb colors are removed and its spoken value is replaced, in [the adapter](../../src/adapters/aria/README.md).
 

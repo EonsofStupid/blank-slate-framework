@@ -35,3 +35,28 @@ export function walk(project: Project, keep: (path: string) => boolean, dir = ""
 /** Resolves `target` against the folder of `from`. Returns a root-relative path; may start with `..`. */
 export const resolveFrom = (from: string, target: string) =>
   posix.normalize(posix.join(posix.dirname(from), target)).replace(/\/$/, "");
+
+const IMPORT = /(?:\bfrom|\bimport)\s*\(?\s*["']([^"']+)["']/g;
+
+/** Every module a source text imports, with the line it is on. */
+export function importsOf(text: string): { specifier: string; line: number }[] {
+  return text
+    .split("\n")
+    .flatMap((line, index) =>
+      [...line.matchAll(IMPORT)].map((match) => ({ specifier: match[1] ?? "", line: index + 1 })),
+    );
+}
+
+/** Where an import points, as a path from the project root without its ending; undefined for a package. */
+export function targetOf(
+  file: string,
+  specifier: string,
+  alias: { prefix: string; path: string },
+): string | undefined {
+  const target = specifier.startsWith(alias.prefix)
+    ? `${alias.path}${specifier.slice(alias.prefix.length)}`.replace(/\/$/, "")
+    : specifier.startsWith(".")
+      ? resolveFrom(file, specifier)
+      : undefined;
+  return target?.replace(/\.tsx?$/, "");
+}

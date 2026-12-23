@@ -626,6 +626,9 @@
   --cl-shade-hard: oklch(0.2 0.02 250);
   --cl-shade-light: oklch(1 0 0 / 0.7);
   --cl-shade-dark: oklch(0 0 0 / 0.3);
+  --cl-layer-base: 0;
+  --cl-layer-bar: 20;
+  --cl-layer-overlay: 40;
   --cl-duration-fast: 0.12s;
   --cl-duration-base: 0.2s;
   --cl-size-1: 0.25rem;
@@ -636,6 +639,10 @@
   --cl-size-6: 1.5rem;
   --cl-size-8: 2rem;
   --cl-size-10: 2.5rem;
+  --cl-size-14: 3.5rem;
+  --cl-size-20: 5rem;
+  --cl-size-56: 14rem;
+  --cl-size-72: 18rem;
   --cl-radius-none: 0rem;
   --cl-radius-sm: 0.375rem;
   --cl-radius-md: 0.625rem;

@@ -142,11 +142,27 @@
     --cl-frame-rail-padding: var(--cl-size-4);
     --cl-frame-main-padding: var(--cl-size-8);
     --cl-frame-panel-padding: var(--cl-size-5);
+    --cl-frame-rail-padding-icons: var(--cl-size-2);
+    --cl-frame-rail-width: var(--cl-size-56);
+    --cl-frame-rail-width-icons: var(--cl-size-20);
+    --cl-frame-panel-width: var(--cl-size-72);
+    --cl-frame-bar-height: var(--cl-size-14);
+    --cl-frame-bottom-height: var(--cl-size-10);
+    --cl-frame-bottom-size: var(--cl-font-size-sm);
+    --cl-frame-mark-size: var(--cl-size-8);
+    --cl-frame-overlay-gap: var(--cl-size-4);
+    --cl-frame-layer-bar: var(--cl-layer-bar);
+    --cl-frame-layer-overlay: var(--cl-layer-overlay);
     --cl-frame-background: var(--cl-surface-page);
     --cl-frame-text: var(--cl-text-primary);
     --cl-frame-bar-background: var(--cl-surface-raised);
     --cl-frame-panel-background: var(--cl-surface-sunken);
     --cl-frame-line: var(--cl-line-subtle);
+    --cl-frame-bottom-text: var(--cl-text-muted);
+    --cl-frame-mark-radius: var(--cl-shape-corner-field);
+    --cl-frame-mark-background: var(--cl-surface-sunken);
+    --cl-frame-mark-text: var(--cl-text-primary);
+    --cl-frame-mark-weight: var(--cl-type-weight-control);
   }
   [data-cl-component="frame"]:not([data-cl-part]) {
     background-color: var(--cl-frame-background);
@@ -155,7 +171,7 @@
     font-size: var(--cl-frame-size);
     line-height: var(--cl-frame-leading);
   }
-  [data-cl-component="frame"][data-cl-part="header"] {
+  [data-cl-component="frame"][data-cl-part="top"] {
     background-color: var(--cl-frame-bar-background);
     border-block-end-style: solid;
     border-block-end-width: var(--cl-frame-line-width);
@@ -163,22 +179,43 @@
     padding-inline: var(--cl-frame-bar-padding-inline);
     padding-block: var(--cl-frame-bar-padding-block);
   }
-  [data-cl-component="frame"][data-cl-part="navigation"] {
+  [data-cl-component="frame"][data-cl-part="rail"] {
     background-color: var(--cl-frame-bar-background);
     border-inline-end-style: solid;
     border-inline-end-width: var(--cl-frame-line-width);
     border-inline-end-color: var(--cl-frame-line);
     padding: var(--cl-frame-rail-padding);
   }
+  [data-cl-component="frame"][data-cl-part="rail"][data-mode="icons"] {
+    padding: var(--cl-frame-rail-padding-icons);
+  }
+  [data-cl-component="frame"][data-cl-part="mark"] {
+    width: var(--cl-frame-mark-size);
+    height: var(--cl-frame-mark-size);
+    border-radius: var(--cl-frame-mark-radius);
+    background-color: var(--cl-frame-mark-background);
+    color: var(--cl-frame-mark-text);
+    font-weight: var(--cl-frame-mark-weight);
+  }
   [data-cl-component="frame"][data-cl-part="main"] {
     padding: var(--cl-frame-main-padding);
   }
-  [data-cl-component="frame"][data-cl-part="side"] {
+  [data-cl-component="frame"][data-cl-part="panel"] {
     background-color: var(--cl-frame-panel-background);
     border-inline-start-style: solid;
     border-inline-start-width: var(--cl-frame-line-width);
     border-inline-start-color: var(--cl-frame-line);
     padding: var(--cl-frame-panel-padding);
+  }
+  [data-cl-component="frame"][data-cl-part="bottom"] {
+    background-color: var(--cl-frame-bar-background);
+    border-block-start-style: solid;
+    border-block-start-width: var(--cl-frame-line-width);
+    border-block-start-color: var(--cl-frame-line);
+    padding-inline: var(--cl-frame-bar-padding-inline);
+    padding-block: var(--cl-frame-bar-padding-block);
+    color: var(--cl-frame-bottom-text);
+    font-size: var(--cl-frame-bottom-size);
   }
   [data-cl-component="grid"]:not([data-cl-part]) {
     --cl-grid-gap: var(--cl-size-6);

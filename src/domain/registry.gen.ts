@@ -5,6 +5,7 @@ import * as cmsSite from "./cms/site";
 import * as devfactoryDevFrame from "./devfactory/dev-frame";
 import * as devfactoryHueLab from "./devfactory/hue-lab";
 import * as devfactoryKindGallery from "./devfactory/kind-gallery";
+import * as devfactoryPatternLibrary from "./devfactory/pattern-library";
 import * as devfactorySectionLab from "./devfactory/section-lab";
 
 /** Every feature, keyed "<domain>/<feature>": its manifest and the units safe to import anywhere. */
@@ -15,5 +16,6 @@ export const registry = {
   "devfactory/dev-frame": devfactoryDevFrame,
   "devfactory/hue-lab": devfactoryHueLab,
   "devfactory/kind-gallery": devfactoryKindGallery,
+  "devfactory/pattern-library": devfactoryPatternLibrary,
   "devfactory/section-lab": devfactorySectionLab,
 } as const;

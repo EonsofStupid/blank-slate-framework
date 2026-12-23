@@ -41,6 +41,8 @@ One word, one meaning. No synonyms are invented; if a word is missing, add it he
 
 ## ColdLight terms
 
+A **unit** is one primitive, component, pattern or template: a folder with a fixed file set. A **kind** is a unit with a recipe. A **mark** is the one or two characters a frame's rail item shows when its label is off screen. All three: [kinds, units and the frame](../specs/coldlight-kinds.md).
+
 - [Token pipeline](token-pipeline.md)
 - [Styling contract](styling-contract.md)
 - [Structure and targets](coldlight-structure.md)

@@ -180,5 +180,54 @@
       "helper": "clStyle",
       "exempt": ["src/adapters/aria/", "src/test/"]
     }
+  },
+  "structure": {
+    "library": {
+      "root": "src/lib/coldlight",
+      "files": ["README.md", "index.ts"],
+      "layers": [
+        {
+          "path": "primitives",
+          "required": [["{unit}.tsx", "{unit}.ts"], "index.ts"],
+          "optional": [],
+          "recipe": "none"
+        },
+        {
+          "path": "components",
+          "required": ["{unit}.tsx", "{unit}.examples.ts", "index.ts"],
+          "optional": [],
+          "recipe": "required"
+        },
+        {
+          "path": "patterns",
+          "required": ["{unit}.tsx", "{unit}.examples.ts", "index.ts"],
+          "optional": [],
+          "recipe": "optional"
+        },
+        {
+          "path": "templates",
+          "required": ["{unit}.tsx", "{unit}.examples.ts", "index.ts"],
+          "optional": [],
+          "recipe": "none"
+        }
+      ],
+      "recipes": "tokens/recipes",
+      "tokens": "tokens/component"
+    },
+    "depth": {
+      "scan": ["src"],
+      "alias": {
+        "prefix": "@/",
+        "path": "src/"
+      },
+      "limit": 4,
+      "deeper": [
+        {
+          "under": "src/lib/coldlight/",
+          "limit": 5
+        }
+      ],
+      "exemptImporters": ["src/test/"]
+    }
   }
 }

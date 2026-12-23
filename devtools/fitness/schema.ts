@@ -89,12 +89,50 @@ export const StyleConfig = type({
 });
 export type StyleConfig = typeof StyleConfig.infer;
 
+export const LayerRule = type({
+  /** The layer's folder, below the library root. It holds one folder per unit. */
+  path: "string > 0",
+  /** Files every unit folder holds. `{unit}` is the folder's name; a list means any one of them. */
+  required: type("string | string[]").array(),
+  /** Files a unit folder may hold. */
+  optional: "string[]",
+  /** A unit here is a kind with a recipe: it must have one, may have one, or never has one. */
+  recipe: "'required' | 'optional' | 'none'",
+});
+export type LayerRule = typeof LayerRule.infer;
+
+export const StructureConfig = type({
+  library: {
+    root: "string > 0",
+    /** Files a layer folder may hold beside its unit folders. */
+    files: "string[]",
+    layers: LayerRule.array().atLeastLength(1),
+    /** Folder of recipes, one `<kind>.json` each. */
+    recipes: "string > 0",
+    /** Folder of a kind's own tokens, one `<kind>.json` each. */
+    tokens: "string > 0",
+  },
+  depth: {
+    /** Folders whose source files have their imports checked. */
+    scan: "string[]",
+    alias: { prefix: "string > 0", path: "string > 0" },
+    /** How many folders deep a file may sit and still be imported from outside its boundary. */
+    limit: "number.integer >= 1",
+    /** Folders with their own limit. The longest match wins. */
+    deeper: type({ under: "string > 0", limit: "number.integer >= 1" }).array(),
+    /** Importers under these prefixes are not checked (tests). */
+    exemptImporters: "string[]",
+  },
+});
+export type StructureConfig = typeof StructureConfig.infer;
+
 export const Config = type({
   /** Folder names never walked. */
   ignore: "string[]",
   kb: KbConfig,
   "domain?": DomainConfig,
   "style?": StyleConfig,
+  "structure?": StructureConfig,
 });
 export type Config = typeof Config.infer;
 

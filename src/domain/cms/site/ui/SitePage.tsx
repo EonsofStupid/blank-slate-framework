@@ -2,7 +2,6 @@ import { useState } from "react";
 import { defineUi } from "@/core/contracts";
 import {
   Button,
-  Card,
   Grid,
   Heading,
   Link,
@@ -11,39 +10,25 @@ import {
   Text,
   TextField,
 } from "@/lib/coldlight/components";
+import { LeadStory, StoryList, TopicRail } from "@/lib/coldlight/patterns";
 import { dayOf, type PostCard, type SectionView } from "../../content";
 import { EXAMPLE_PAGE, SECTION_NAMES, SitePageProps } from "../schema";
 
-function Byline({ post }: { post: PostCard }) {
-  const day = dayOf.fn(post.date);
-  return (
-    <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-      {post.categories.map((category) => (
-        <Link key={category.slug} href={`/category/${category.slug}`}>
-          {category.name}
-        </Link>
-      ))}
-      <Text level="caption" tone="muted">
-        {post.author ? `${post.author.name} · ${day}` : day}
-      </Text>
-    </div>
-  );
-}
+const topicOf = (kind: "category" | "tag", topic: { name: string; slug: string }) => ({
+  label: topic.name,
+  href: `/${kind}/${topic.slug}`,
+});
 
-function Posts({ posts, columns }: { posts: readonly PostCard[]; columns: "two" | "three" }) {
-  return (
-    <Grid columns={columns}>
-      {posts.map((post) => (
-        <Card key={post.slug} label={post.title}>
-          <Heading level="section">
-            <Link href={`/posts/${post.slug}`}>{post.title}</Link>
-          </Heading>
-          <Text>{post.excerpt}</Text>
-          <Byline post={post} />
-        </Card>
-      ))}
-    </Grid>
-  );
+/** A post as the story list draws it: where it is, what it says, and its byline. */
+function storyOf(post: PostCard) {
+  const day = dayOf.fn(post.date);
+  return {
+    title: post.title,
+    href: `/posts/${post.slug}`,
+    excerpt: post.excerpt,
+    topics: post.categories.map((category) => topicOf("category", category)),
+    note: post.author ? `${post.author.name} · ${day}` : day,
+  };
 }
 
 /** A post's text: an empty line starts a new paragraph, and a line starting ## is a heading. */
@@ -90,53 +75,51 @@ function sectionBody(section: SectionView, onSearch: (query: string) => void) {
     case "related-posts":
       if (section.posts.length === 0) return null;
       return (
-        <>
-          {heading}
-          <Posts posts={section.posts} columns="three" />
-          {section.more ? <Link href={section.more}>{`More in ${section.title}`}</Link> : null}
-        </>
+        <StoryList
+          {...(section.title ? { title: section.title } : {})}
+          stories={section.posts.map(storyOf)}
+          columns="three"
+          {...(section.more
+            ? { more: { label: `More in ${section.title}`, href: section.more } }
+            : {})}
+        />
       );
     case "latest-list":
       if (section.posts.length === 0) return null;
       return (
-        <>
-          {heading}
-          <Posts posts={section.posts} columns="two" />
-        </>
+        <StoryList
+          {...(section.title ? { title: section.title } : {})}
+          stories={section.posts.map(storyOf)}
+          columns="two"
+        />
       );
     case "archive-list":
       return (
-        <>
-          {heading}
-          {section.posts.length > 0 ? (
-            <Posts posts={section.posts} columns="two" />
-          ) : (
-            <Text tone="muted">{section.query ? "Nothing matched." : "Nothing here yet."}</Text>
-          )}
-        </>
+        <StoryList
+          {...(section.title ? { title: section.title } : {})}
+          stories={section.posts.map(storyOf)}
+          columns="two"
+          empty={section.query ? "Nothing matched." : "Nothing here yet."}
+        />
       );
     case "post-header":
       if (!entry) return null;
       return (
-        <>
-          <Heading level="display">{entry.title}</Heading>
-          {entry.subtitle ? <Text level="heading">{entry.subtitle}</Text> : null}
-          {entry.kind === "post" ? (
-            <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
-              {entry.categories.map((category) => (
-                <Link key={category.slug} href={`/category/${category.slug}`}>
-                  {category.name}
-                </Link>
-              ))}
-              {entry.author ? (
-                <Link href={`/author/${entry.author.slug}`}>{`By ${entry.author.name}`}</Link>
-              ) : null}
-              <Text level="caption" tone="muted">
-                {dayOf.fn(entry.date)}
-              </Text>
-            </div>
-          ) : null}
-        </>
+        <LeadStory
+          title={entry.title}
+          {...(entry.subtitle ? { subtitle: entry.subtitle } : {})}
+          {...(entry.kind === "post"
+            ? {
+                topics: [
+                  ...entry.categories.map((category) => topicOf("category", category)),
+                  ...(entry.author
+                    ? [{ label: `By ${entry.author.name}`, href: `/author/${entry.author.slug}` }]
+                    : []),
+                ],
+                note: dayOf.fn(entry.date),
+              }
+            : {})}
+        />
       );
     case "post-body":
       if (!entry) return null;
@@ -144,14 +127,7 @@ function sectionBody(section: SectionView, onSearch: (query: string) => void) {
         <>
           <Body text={entry.body} />
           {entry.tags.length > 0 ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <Text level="label">Tags</Text>
-              {entry.tags.map((tag) => (
-                <Link key={tag.slug} href={`/tag/${tag.slug}`}>
-                  {tag.name}
-                </Link>
-              ))}
-            </div>
+            <TopicRail label="Tags" topics={entry.tags.map((tag) => topicOf("tag", tag))} />
           ) : null}
         </>
       );

@@ -16,4 +16,5 @@ The shape of a domain is in the architecture spec; what goes in each file is in 
   - [dev-frame](devfactory/dev-frame/README.md): Draw the app frame around every developer screen and list the screens there are.
   - [hue-lab](devfactory/hue-lab/README.md): Preview the ramp and accent a hue would produce, and propose it for the chroma scale.
   - [kind-gallery](devfactory/kind-gallery/README.md): Render every ColdLight kind from its own examples, with a table of the kinds.
+  - [pattern-library](devfactory/pattern-library/README.md): Draw every pattern and every kind from its own examples, inside each section style.
   - [section-lab](devfactory/section-lab/README.md): Show the same components inside each section style, alone and side by side.

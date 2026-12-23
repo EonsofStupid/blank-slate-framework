@@ -1,9 +1,10 @@
 // The two commands: `gen` writes or checks the generated files, `new` starts a feature.
+import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
 import { type } from "arktype";
 import { planAll, readTemplate, render } from "./plan.ts";
-import { Config, KEBAB, pascal, ScaffoldError } from "./schema.ts";
+import { Config, camel, KEBAB, pascal, ScaffoldError } from "./schema.ts";
 
 export interface Drift {
   file: string;
@@ -106,6 +107,56 @@ export function scaffoldFeature(options: {
   };
   if (!existsSync(join(cwd, domainPath))) copy("domain", domainPath);
   copy("feature", featurePath);
+  const generated = generate({
+    cwd,
+    write: true,
+    ...(options.configPath ? { configPath: options.configPath } : {}),
+  });
+  return [...written, ...generated.drift.map((item) => item.file)];
+}
+
+/** Writes the authored starting files of one library unit, runs what must follow, then regenerates. */
+export function scaffoldUnit(options: {
+  cwd: string;
+  /** A key of `library.new` in the config, such as `kind` or `pattern`. */
+  type: string;
+  name: string;
+  configPath?: string;
+}): string[] {
+  const { cwd, name } = options;
+  const config = loadConfig(cwd, options.configPath);
+  const types = config.library?.new ?? {};
+  const shape = types[options.type];
+  if (!shape)
+    throw new ScaffoldError(
+      `Unknown unit type "${options.type}". Known types: ${Object.keys(types).join(", ") || "none"}.`,
+    );
+  if (!KEBAB.test(name))
+    throw new ScaffoldError(`Expected a name in lowercase words joined by hyphens, got "${name}".`);
+  const targets = shape.files.map((file) => ({
+    template: file.template,
+    to: file.to.replaceAll("{name}", name),
+  }));
+  const taken = targets.filter((file) => existsSync(join(cwd, file.to)));
+  if (taken.length > 0)
+    throw new ScaffoldError(
+      `${taken.map((file) => file.to).join(", ")} already exists. Nothing was written.`,
+    );
+  const values = { header: config.header, name, Name: pascal(name), camel: camel(name) };
+  const written: string[] = [];
+  for (const file of targets) {
+    mkdirSync(dirname(join(cwd, file.to)), { recursive: true });
+    writeFileSync(join(cwd, file.to), render(readTemplate(cwd, config, file.template), values));
+    written.push(file.to);
+  }
+  for (const [program, ...args] of shape.after ?? []) {
+    if (!program) continue;
+    const run = spawnSync(program, args, { cwd, encoding: "utf8" });
+    if (run.error || run.status !== 0)
+      throw new ScaffoldError(
+        `The files were written, but \`${[program, ...args].join(" ")}\` failed: ${(run.error?.message ?? run.stderr ?? "").trim().slice(0, 800)}`,
+      );
+  }
   const generated = generate({
     cwd,
     write: true,

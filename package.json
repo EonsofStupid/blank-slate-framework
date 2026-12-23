@@ -25,6 +25,8 @@
     "fitness": "node devtools/fitness/cli.ts",
     "gen": "node devtools/scaffold/cli.ts gen",
     "new": "node devtools/scaffold/cli.ts new",
+    "new:kind": "node devtools/scaffold/cli.ts new-unit kind",
+    "new:pattern": "node devtools/scaffold/cli.ts new-unit pattern",
     "tokens:build": "node devtools/renderforge/cli.ts build",
     "tokens:check": "node devtools/renderforge/cli.ts check",
     "tokens:test": "vitest run src/test/devtools/renderforge.test.ts"

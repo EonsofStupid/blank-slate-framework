@@ -12,6 +12,7 @@ The first milestones of [the ColdLight spec](coldlight.md). One at a time; each 
 | 4   | One BeBop feedback path      | built earlier, in Pass 2 and 2b: [the feedback test](../plans/bebop-feedback-test.md), [the proof](../plans/pass-2b-proof.md) |
 | 5   | Section styles               | built in Pass 4a; [its record](../plans/pass-4a.md). How it works: [section styles](coldlight-section-styles.md)              |
 | 6   | First template and the frame | built in Pass 5a; [its record](../plans/pass-5a.md), [decision 0024](../decisions/0024-showcase-frame-and-kinds.md)           |
+| 7   | Unit folders and the frame   | built in Pass 7a; [its record](../plans/pass-7a.md). How it works: [kinds, units and the frame](coldlight-kinds.md)           |
 
 ## Rules for every milestone
 
