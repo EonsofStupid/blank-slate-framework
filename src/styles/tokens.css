@@ -871,6 +871,12 @@
   --cl-text-muted: var(--cl-ground-slate-600);
   --cl-text-warning: var(--cl-color-amber-800);
   --cl-line-subtle: var(--cl-ground-slate-200);
+  --cl-positive-background: var(--cl-palette-emerald-accent-base);
+  --cl-positive-text: var(--cl-palette-emerald-text-on-accent);
+  --cl-caution-background: var(--cl-palette-amber-accent-base);
+  --cl-caution-text: var(--cl-palette-amber-text-on-accent);
+  --cl-critical-background: var(--cl-palette-crimson-accent-base);
+  --cl-critical-text: var(--cl-palette-crimson-text-on-accent);
   --cl-text-on-accent: var(--cl-palette-cyan-text-on-accent);
   --cl-accent-base: var(--cl-palette-cyan-accent-base);
   --cl-accent-hover: var(--cl-palette-cyan-accent-hover);

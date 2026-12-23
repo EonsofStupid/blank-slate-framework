@@ -14,3 +14,7 @@ Every "must" of [the ColdLight spec](coldlight.md) and the check that enforces i
 Recipes and section styles have their own tables: [recipes](coldlight-recipes.md#checks), [section styles](coldlight-section-styles.md#checks).
 
 A rule with no check is labelled guidance in the table of [the ColdLight spec](coldlight.md#no-authored-css).
+
+## Complete kinds
+
+RF302, RF303 and the four rendered `kind/` checks: [kind completeness](coldlight-completeness.md). All six were broken on purpose in [Pass 7b](../plans/pass-7b-proof.md).

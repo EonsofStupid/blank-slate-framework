@@ -1,0 +1,66 @@
+{
+  "component": "switch",
+  "parts": {
+    "root": {
+      "states": {
+        "selected": {},
+        "hovered": {},
+        "pressed": {},
+        "focus-visible": {},
+        "disabled": {
+          "opacity": "{switch.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "track": {
+      "base": {
+        "background-color": "mix({switch.background}, {switch.material-strength})",
+        "color": "{switch.text}",
+        "border-style": "solid",
+        "border-width": "{switch.line-width}",
+        "border-color": "{switch.line}",
+        "border-radius": "{switch.radius}",
+        "padding-inline": "{switch.line-width}",
+        "padding-block": "{switch.line-width}",
+        "font-size": "{switch.size}",
+        "font-weight": "{switch.weight}",
+        "box-shadow": "depth({switch.edge}, {switch.edge-light}, {switch.edge-dark}, {switch.shadow-x}, {switch.shadow-y}, {switch.shadow-blur}, {switch.shadow-color})",
+        "width": "{switch.track-width}",
+        "height": "{switch.control-height}"
+      },
+      "states": {
+        "selected": {
+          "background-color": "{switch.accent}",
+          "color": "{switch.accent-text}"
+        },
+        "hovered": {
+          "border-color": "{switch.focus}"
+        },
+        "pressed": {
+          "background-color": "{switch.accent}",
+          "color": "{switch.accent-text}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{switch.focus-width}",
+          "outline-color": "{switch.focus}"
+        }
+      }
+    },
+    "thumb": {
+      "base": {
+        "width": "{switch.thumb-size}",
+        "height": "{switch.thumb-size}",
+        "border-radius": "{switch.thumb-radius}",
+        "background-color": "{switch.thumb-color}"
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{switch.size}",
+        "color": "{switch.text}"
+      }
+    }
+  }
+}

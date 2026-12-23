@@ -1,8 +1,17 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Heading, Link, Page, Region, Text, TextField } from "@/lib/coldlight/components";
-import { SecretField } from "@/lib/coldlight/patterns";
+import {
+  Button,
+  Heading,
+  Link,
+  Notice,
+  Page,
+  Region,
+  SecretField,
+  Text,
+  TextField,
+} from "@/lib/coldlight/components";
 import { Callback } from "../schema";
 
 const Props = type({
@@ -46,9 +55,11 @@ function SignInView({ hasOwner, message, busy, onSubmit, embedded }: typeof Prop
               </Button>
             )}
           </div>
-          <Text level="label" tone="warning" live>
-            {message}
-          </Text>
+          {message ? (
+            <Notice title="Update" tone="info">
+              {message}
+            </Notice>
+          ) : null}
         </Region>
         <Link href="/">Back to the site</Link>
       </div>

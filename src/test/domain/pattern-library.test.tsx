@@ -23,7 +23,12 @@ function choose(label: string, option: string) {
 describe("pattern library", () => {
   it("opens on every pattern, drawn once in each section style", () => {
     render(<PatternLibrary />);
-    expect(patterns.length).toBeGreaterThanOrEqual(6);
+    expect(patterns.map((unit) => unit.name).sort()).toEqual([
+      "HuePreview",
+      "LeadStory",
+      "StoryList",
+      "TopicRail",
+    ]);
     expect(SECTION_STYLES.length).toBeGreaterThanOrEqual(3);
     for (const style of SECTION_STYLES) {
       const region = screen.getByRole("region", { name: `${style} style` });

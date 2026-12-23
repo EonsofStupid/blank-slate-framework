@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Card, Heading, Select, Text, TextField } from "@/lib/coldlight/components";
+import { Button, Card, Heading, Notice, Select, Text, TextField } from "@/lib/coldlight/components";
 import {
   type LayoutSection,
   LayoutsData,
@@ -168,9 +168,11 @@ function LayoutsView({ data, message, busy, onSave }: Props) {
           onSave={onSave}
         />
       ) : null}
-      <Text level="label" tone="warning" live>
-        {message}
-      </Text>
+      {message ? (
+        <Notice title="Update" tone="info">
+          {message}
+        </Notice>
+      ) : null}
     </>
   );
 }

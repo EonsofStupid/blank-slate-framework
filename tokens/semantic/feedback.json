@@ -1,0 +1,29 @@
+{
+  "positive": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.emerald.accent.base}"
+    },
+    "text": {
+      "$value": "{palette.emerald.text.on-accent}"
+    }
+  },
+  "caution": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.amber.accent.base}"
+    },
+    "text": {
+      "$value": "{palette.amber.text.on-accent}"
+    }
+  },
+  "critical": {
+    "$type": "color",
+    "background": {
+      "$value": "{palette.crimson.accent.base}"
+    },
+    "text": {
+      "$value": "{palette.crimson.text.on-accent}"
+    }
+  }
+}

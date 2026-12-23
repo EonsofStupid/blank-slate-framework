@@ -4,4 +4,5 @@ import type { ButtonProps } from "./button";
 export const examples: readonly ButtonProps[] = [
   { children: "Save" },
   { children: "Publish", tone: "accent" },
+  { children: "Disabled save", isDisabled: true },
 ];

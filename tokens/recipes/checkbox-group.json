@@ -1,0 +1,36 @@
+{
+  "component": "checkbox-group",
+  "parts": {
+    "root": {
+      "states": {
+        "invalid": {
+          "border-color": "{checkbox-group.focus}"
+        },
+        "disabled": {
+          "opacity": "{checkbox-group.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "label": {
+      "base": {
+        "color": "{checkbox-group.text}",
+        "font-size": "{checkbox-group.size}"
+      }
+    },
+    "items": {
+      "variants": {
+        "direction": {
+          "row": {},
+          "column": {}
+        }
+      }
+    },
+    "note": {
+      "base": {
+        "color": "{checkbox-group.text}",
+        "font-size": "{checkbox-group.size}"
+      }
+    }
+  }
+}

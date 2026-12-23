@@ -60,3 +60,7 @@ Each of these is an item in [the parking lot](../parking-lot.md): whether the to
 ## Verified
 
 Outside Lovable, by the owner: the three scripts pass with Style Dictionary 5.8.1 on Node 22, bun 1.4.4 and pnpm. In this project: see [the Pass 3a record](../plans/pass-3a.md).
+
+## Milestone 8: library batch one
+
+Eight kinds, six behaviour primitives, generated names and types, a completeness contract, admin integration and visible state matrices. Built in [Pass 7b](../plans/pass-7b.md); acceptance and limits are in its proof.

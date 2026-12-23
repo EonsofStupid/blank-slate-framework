@@ -1,0 +1,62 @@
+{
+  "component": "badge",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({badge.background}, {badge.material-strength})",
+        "color": "{badge.text}",
+        "border-style": "solid",
+        "border-width": "{badge.line-width}",
+        "border-color": "{badge.line}",
+        "border-radius": "{badge.radius}",
+        "padding-inline": "{badge.padding-inline}",
+        "padding-block": "{badge.padding-block}",
+        "font-size": "{badge.size}",
+        "font-weight": "{badge.weight}",
+        "box-shadow": "depth({badge.edge}, {badge.edge-light}, {badge.edge-dark}, {badge.shadow-x}, {badge.shadow-y}, {badge.shadow-blur}, {badge.shadow-color})"
+      },
+      "variants": {
+        "tone": {
+          "neutral": {
+            "base": {
+              "background-color": "{badge.neutral-background}",
+              "color": "{badge.neutral-text}"
+            }
+          },
+          "accent": {
+            "base": {
+              "background-color": "{badge.accent-background}",
+              "color": "{badge.accent-text}"
+            }
+          },
+          "positive": {
+            "base": {
+              "background-color": "{badge.positive-background}",
+              "color": "{badge.positive-text}"
+            }
+          },
+          "caution": {
+            "base": {
+              "background-color": "{badge.caution-background}",
+              "color": "{badge.caution-text}"
+            }
+          }
+        }
+      }
+    }
+  },
+  "presets": {
+    "neutral": {
+      "tone": "neutral"
+    },
+    "accent": {
+      "tone": "accent"
+    },
+    "positive": {
+      "tone": "positive"
+    },
+    "caution": {
+      "tone": "caution"
+    }
+  }
+}

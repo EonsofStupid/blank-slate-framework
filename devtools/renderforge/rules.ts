@@ -42,6 +42,14 @@ export const RULES = {
     name: "recipe-shape",
     fix: "A recipe is { component, presets?, parts: { root, ... } }; a part holds base, states and variants; the file is named after its component and every preset names a variant that exists.",
   },
+  RF302: {
+    name: "recipe-token-unused",
+    fix: "Read the component token in its recipe, declare it bindable or list it under layout if code reads it for geometry. Remove a token that nothing consumes.",
+  },
+  RF303: {
+    name: "recipe-state-unknown",
+    fix: "Use a state the behaviour primitive supplies, or add and test that state in the primitive before naming it in a recipe.",
+  },
   RF400: {
     name: "section-style-value-is-reference",
     fix: "Point the token at another token of the same type, as {group.name}, and put any new raw value in tokens/primitive/. A section style never holds a number or a color, and never points a token at itself or at a token built on it.",

@@ -4,6 +4,8 @@
 import { type ReactNode, type Ref, useLayoutEffect, useRef } from "react";
 import {
   Button,
+  Checkbox,
+  CheckboxGroup,
   ColorThumb,
   type ColorThumbProps,
   ColorWheel,
@@ -19,6 +21,8 @@ import {
   RouterProvider,
   Select,
   SelectValue,
+  Switch,
+  Text,
   TextArea,
   TextField,
 } from "react-aria-components";
@@ -39,6 +43,8 @@ export type {
 
 export {
   Button as AriaButton,
+  Checkbox as AriaCheckbox,
+  CheckboxGroup as AriaCheckboxGroup,
   ColorWheel as AriaColorWheel,
   Input as AriaInput,
   Label as AriaLabel,
@@ -49,6 +55,8 @@ export {
   RouterProvider as AriaRouterProvider,
   Select as AriaSelect,
   SelectValue as AriaSelectValue,
+  Switch as AriaSwitch,
+  Text as AriaText,
   TextArea as AriaTextArea,
   TextField as AriaTextField,
 };

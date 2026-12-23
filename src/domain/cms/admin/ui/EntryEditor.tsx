@@ -1,8 +1,19 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Heading, Link, Region, Select, Text, TextField } from "@/lib/coldlight/components";
-import { LongTextField } from "@/lib/coldlight/patterns";
+import {
+  Button,
+  CheckboxGroup,
+  Heading,
+  Link,
+  Notice,
+  Region,
+  Select,
+  Switch,
+  Text,
+  TextArea,
+  TextField,
+} from "@/lib/coldlight/components";
 import { EditorData, type EntryDraft, type FieldDef } from "../../content";
 import { Callback, CONTENT_WORDS } from "../schema";
 
@@ -15,10 +26,6 @@ const Props = type({
   "onRemove?": Callback.as<() => void>(),
 });
 
-const YES_NO = [
-  { id: "no", label: "No" },
-  { id: "yes", label: "Yes" },
-];
 type Value = EntryDraft["fields"][string];
 
 function CustomField({
@@ -34,14 +41,7 @@ function CustomField({
   const shown = value === undefined || value === null ? "" : String(value);
   switch (field.type) {
     case "yes_no":
-      return (
-        <Select
-          label={label}
-          options={YES_NO}
-          selected={value === true ? "yes" : "no"}
-          onSelect={(id) => onChange(id === "yes")}
-        />
-      );
+      return <Switch label={label} isSelected={value === true} onChange={onChange} />;
     case "choice":
       return (
         <Select
@@ -66,7 +66,7 @@ function CustomField({
         />
       );
     case "long_text":
-      return <LongTextField label={label} value={shown} onChange={onChange} />;
+      return <TextArea label={label} value={shown} onChange={onChange} />;
     default:
       return <TextField label={label} value={shown} onChange={onChange} />;
   }
@@ -85,23 +85,16 @@ function Picker({
 }) {
   if (choices.length === 0) return null;
   return (
-    <div className="flex flex-col gap-2">
-      <Text level="label">{label}</Text>
-      <div className="flex flex-wrap gap-2">
-        {choices.map((choice) => {
-          const on = chosen.includes(choice.id);
-          return (
-            <Button
-              key={choice.id}
-              tone={on ? "accent" : "neutral"}
-              onPress={() => onToggle(choice.id)}
-            >
-              {on ? `${choice.name} (chosen)` : choice.name}
-            </Button>
-          );
-        })}
-      </div>
-    </div>
+    <CheckboxGroup
+      label={label}
+      options={choices.map((choice) => ({ id: choice.id, label: choice.name }))}
+      value={[...chosen]}
+      onChange={(next) => {
+        for (const id of new Set([...chosen, ...next])) {
+          if (chosen.includes(id) !== next.includes(id)) onToggle(id);
+        }
+      }}
+    />
   );
 }
 
@@ -128,17 +121,17 @@ function EditorView({ data, message, busy, onSave, onRemove }: typeof Props.infe
           value={draft.slug}
           onChange={(slug) => set({ slug })}
         />
-        <LongTextField
+        <TextArea
           label="Summary, shown in lists"
           value={draft.excerpt}
           onChange={(excerpt) => set({ excerpt })}
-          lines={3}
+          size="short"
         />
-        <LongTextField
+        <TextArea
           label="Text. Leave an empty line between paragraphs; start a line with ## for a heading"
           value={draft.body}
           onChange={(body) => set({ body })}
-          lines={16}
+          size="tall"
         />
       </Region>
       <Region label="Where it shows">
@@ -162,11 +155,10 @@ function EditorView({ data, message, busy, onSave, onRemove }: typeof Props.infe
               selected={draft.authorId || "-"}
               onSelect={(id) => set({ authorId: id === "-" ? "" : id })}
             />
-            <Select
+            <Switch
               label="Show in top stories"
-              options={YES_NO}
-              selected={draft.featured ? "yes" : "no"}
-              onSelect={(id) => set({ featured: id === "yes" })}
+              isSelected={draft.featured}
+              onChange={(featured) => set({ featured })}
             />
             <Picker
               label="Categories"
@@ -208,9 +200,11 @@ function EditorView({ data, message, busy, onSave, onRemove }: typeof Props.infe
             {sure ? `Yes, delete this ${words.one}` : "Delete"}
           </Button>
         ) : null}
-        <Text level="label" tone="warning" live>
-          {message}
-        </Text>
+        {message ? (
+          <Notice title="Update" tone="info">
+            {message}
+          </Notice>
+        ) : null}
       </div>
     </>
   );

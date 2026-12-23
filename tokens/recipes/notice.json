@@ -1,0 +1,68 @@
+{
+  "component": "notice",
+  "parts": {
+    "root": {
+      "base": {
+        "background-color": "mix({notice.background}, {notice.material-strength})",
+        "color": "{notice.text}",
+        "border-style": "solid",
+        "border-width": "{notice.line-width}",
+        "border-color": "{notice.line}",
+        "border-radius": "{notice.radius}",
+        "padding-inline": "{notice.padding-inline}",
+        "padding-block": "{notice.padding-block}",
+        "font-size": "{notice.size}",
+        "font-weight": "{notice.weight}",
+        "box-shadow": "depth({notice.edge}, {notice.edge-light}, {notice.edge-dark}, {notice.shadow-x}, {notice.shadow-y}, {notice.shadow-blur}, {notice.shadow-color})"
+      },
+      "variants": {
+        "tone": {
+          "info": {
+            "base": {
+              "background-color": "{notice.info-background}",
+              "color": "{notice.info-text}"
+            }
+          },
+          "positive": {
+            "base": {
+              "background-color": "{notice.positive-background}",
+              "color": "{notice.positive-text}"
+            }
+          },
+          "caution": {
+            "base": {
+              "background-color": "{notice.caution-background}",
+              "color": "{notice.caution-text}"
+            }
+          },
+          "critical": {
+            "base": {
+              "background-color": "{notice.critical-background}",
+              "color": "{notice.critical-text}"
+            }
+          }
+        }
+      }
+    },
+    "title": {
+      "base": {
+        "font-weight": "{notice.weight}"
+      }
+    },
+    "body": {}
+  },
+  "presets": {
+    "info": {
+      "tone": "info"
+    },
+    "positive": {
+      "tone": "positive"
+    },
+    "caution": {
+      "tone": "caution"
+    },
+    "critical": {
+      "tone": "critical"
+    }
+  }
+}

@@ -75,6 +75,14 @@
             "to": "src/lib/coldlight/patterns/{name}/{name}.examples.ts"
           }
         ]
+      },
+      "primitive": {
+        "files": [
+          {
+            "template": "coldlight/primitive.tsx.tpl",
+            "to": "src/lib/coldlight/primitives/{name}/{name}.tsx"
+          }
+        ]
       }
     }
   },

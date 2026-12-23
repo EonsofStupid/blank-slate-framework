@@ -21,6 +21,11 @@
       "tool": "renderforge",
       "format": "sarif",
       "command": ["node", "devtools/renderforge/cli.ts", "check", "--sarif"]
+    },
+    {
+      "tool": "kinds",
+      "format": "sarif",
+      "command": ["node", "devtools/bebop/kinds.ts"]
     }
   ]
 }

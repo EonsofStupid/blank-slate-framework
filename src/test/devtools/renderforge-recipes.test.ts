@@ -497,3 +497,29 @@ describe("renderforge: the typed list of kinds", () => {
     );
   });
 });
+
+describe("recipe completeness rules", () => {
+  it("RF302 refuses an unused token through the real build", () => {
+    const p = project((files) => {
+      (files[CARD] as { card: { unused?: unknown } }).card.unused = {
+        $type: "color",
+        $value: "{accent.base}",
+      };
+    });
+    const run = p.cli("build");
+    expect(run.status).not.toBe(0);
+    expect(run.err).toContain("RF302");
+    expect(run.err).toContain("card.unused");
+  });
+  it("RF303 refuses a state no behaviour primitive supplies", () => {
+    const p = project((files) => {
+      (rootOf(files) as unknown as { states: unknown }).states = {
+        teleported: { color: "{card.background}" },
+      } as never;
+    });
+    const run = p.cli("build");
+    expect(run.status).not.toBe(0);
+    expect(run.err).toContain("RF303");
+    expect(run.err).toContain("teleported");
+  });
+});

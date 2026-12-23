@@ -38,3 +38,6 @@ The AI writes a decision only when an approved plan lists it. Otherwise it draft
 - [0030: The magazine: a `cms` domain, public pages from layout rows, an admin in plain words](0030-magazine-domain.md)
 - [0031: A unit is a folder with a fixed file set; imports stop at a depth limit](0031-unit-folders-and-depth.md)
 - [0032: The frame has named sections and an icon-only rail](0032-frame-sections.md)
+
+- [0033: A kind is fully drawn, reachable and typed](0033-kind-completeness.md)
+- [0034: Library batch one replaces admin stand-ins](0034-library-batch-one.md)

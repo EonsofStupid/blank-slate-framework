@@ -1,6 +1,6 @@
 import { type } from "arktype";
 import { defineUi } from "@/core/contracts";
-import { Card, Heading, Link, Text } from "@/lib/coldlight/components";
+import { Badge, Heading, Link, List, Text } from "@/lib/coldlight/components";
 import { dayOf, EntryKind, EntrySummary } from "../../content";
 import { CONTENT_WORDS } from "../schema";
 
@@ -18,24 +18,24 @@ export const EntryList = defineUi({
         <Heading level="display">{words.many}</Heading>
         <Link href={`${base}/new`}>{`Write a new ${words.one}`}</Link>
         {items.length === 0 ? <Text tone="muted">{`No ${words.segment} yet.`}</Text> : null}
-        <ul className="flex w-full flex-col gap-3">
-          {items.map((item) => (
-            <li key={item.id}>
-              <Card label={item.title}>
+        <List
+          label={words.many}
+          items={items.map((item) => ({
+            id: item.id,
+            label: item.title,
+            body: (
+              <div className="flex flex-col gap-2">
                 <Link href={`${base}/${item.id}`}>{item.title}</Link>
+                <Badge tone={item.status === "published" ? "positive" : "neutral"}>
+                  {item.status === "published" ? "Published" : "Draft"}
+                </Badge>
                 <Text level="caption" tone="muted">
-                  {[
-                    item.status === "published" ? "Published" : "Draft",
-                    `Changed ${dayOf.fn(item.updated)}`,
-                    item.author,
-                  ]
-                    .filter(Boolean)
-                    .join(" · ")}
+                  {[`Changed ${dayOf.fn(item.updated)}`, item.author].filter(Boolean).join(" · ")}
                 </Text>
-              </Card>
-            </li>
-          ))}
-        </ul>
+              </div>
+            ),
+          }))}
+        />
       </>
     );
   },

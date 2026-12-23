@@ -1,6 +1,6 @@
 {
   "generatedBy": "renderforge",
-  "count": 1107,
+  "count": 1277,
   "tokens": [
     {
       "name": "cl-accent-base",
@@ -33,6 +33,281 @@
       "source": "tokens/semantic/surface.json",
       "references": [
         "{palette.cyan.accent.pressed}"
+      ]
+    },
+    {
+      "name": "cl-badge-accent-background",
+      "cssVar": "--cl-badge-accent-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.accent-background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{accent.base}"
+      ]
+    },
+    {
+      "name": "cl-badge-accent-text",
+      "cssVar": "--cl-badge-accent-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.accent-text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{text.on-accent}"
+      ]
+    },
+    {
+      "name": "cl-badge-background",
+      "cssVar": "--cl-badge-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-badge-caution-background",
+      "cssVar": "--cl-badge-caution-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.caution-background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{caution.background}"
+      ]
+    },
+    {
+      "name": "cl-badge-caution-text",
+      "cssVar": "--cl-badge-caution-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.caution-text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{caution.text}"
+      ]
+    },
+    {
+      "name": "cl-badge-edge",
+      "cssVar": "--cl-badge-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.edge",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-badge-edge-dark",
+      "cssVar": "--cl-badge-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.edge-dark",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-badge-edge-light",
+      "cssVar": "--cl-badge-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.edge-light",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-badge-line",
+      "cssVar": "--cl-badge-line",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.line",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-badge-line-width",
+      "cssVar": "--cl-badge-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.line-width",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-badge-material-strength",
+      "cssVar": "--cl-badge-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "badge.material-strength",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-badge-neutral-background",
+      "cssVar": "--cl-badge-neutral-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.neutral-background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-badge-neutral-text",
+      "cssVar": "--cl-badge-neutral-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.neutral-text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-badge-padding-block",
+      "cssVar": "--cl-badge-padding-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.padding-block",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-badge-padding-inline",
+      "cssVar": "--cl-badge-padding-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.padding-inline",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-badge-positive-background",
+      "cssVar": "--cl-badge-positive-background",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.positive-background",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{positive.background}"
+      ]
+    },
+    {
+      "name": "cl-badge-positive-text",
+      "cssVar": "--cl-badge-positive-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.positive-text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{positive.text}"
+      ]
+    },
+    {
+      "name": "cl-badge-radius",
+      "cssVar": "--cl-badge-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.radius",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-badge-shadow-blur",
+      "cssVar": "--cl-badge-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.shadow-blur",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-badge-shadow-color",
+      "cssVar": "--cl-badge-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.shadow-color",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-badge-shadow-x",
+      "cssVar": "--cl-badge-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.shadow-x",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-badge-shadow-y",
+      "cssVar": "--cl-badge-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.shadow-y",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-badge-size",
+      "cssVar": "--cl-badge-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "badge.size",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-badge-text",
+      "cssVar": "--cl-badge-text",
+      "type": "color",
+      "tier": "component",
+      "path": "badge.text",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-badge-weight",
+      "cssVar": "--cl-badge-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "badge.weight",
+      "source": "tokens/component/badge.json",
+      "references": [
+        "{type.weight-control}"
       ]
     },
     {
@@ -542,6 +817,314 @@
       "source": "tokens/component/card.json",
       "references": [
         "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-caution-background",
+      "cssVar": "--cl-caution-background",
+      "type": "color",
+      "tier": "semantic",
+      "path": "caution.background",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.amber.accent.base}"
+      ]
+    },
+    {
+      "name": "cl-caution-text",
+      "cssVar": "--cl-caution-text",
+      "type": "color",
+      "tier": "semantic",
+      "path": "caution.text",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.amber.text.on-accent}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-accent",
+      "cssVar": "--cl-checkbox-accent",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.accent",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{accent.base}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-accent-text",
+      "cssVar": "--cl-checkbox-accent-text",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.accent-text",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{text.on-accent}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-background",
+      "cssVar": "--cl-checkbox-background",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.background",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-control-height",
+      "cssVar": "--cl-checkbox-control-height",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.control-height",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{size.8}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-control-width",
+      "cssVar": "--cl-checkbox-control-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.control-width",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{size.8}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-disabled-strength",
+      "cssVar": "--cl-checkbox-disabled-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "checkbox.disabled-strength",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{strength.disabled}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-edge",
+      "cssVar": "--cl-checkbox-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.edge",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-edge-dark",
+      "cssVar": "--cl-checkbox-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.edge-dark",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-edge-light",
+      "cssVar": "--cl-checkbox-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.edge-light",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-focus",
+      "cssVar": "--cl-checkbox-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.focus",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-focus-width",
+      "cssVar": "--cl-checkbox-focus-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.focus-width",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-group-disabled-strength",
+      "cssVar": "--cl-checkbox-group-disabled-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "checkbox-group.disabled-strength",
+      "source": "tokens/component/checkbox-group.json",
+      "references": [
+        "{strength.disabled}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-group-focus",
+      "cssVar": "--cl-checkbox-group-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox-group.focus",
+      "source": "tokens/component/checkbox-group.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-group-size",
+      "cssVar": "--cl-checkbox-group-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox-group.size",
+      "source": "tokens/component/checkbox-group.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-group-text",
+      "cssVar": "--cl-checkbox-group-text",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox-group.text",
+      "source": "tokens/component/checkbox-group.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-line",
+      "cssVar": "--cl-checkbox-line",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.line",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-line-width",
+      "cssVar": "--cl-checkbox-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.line-width",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-material-strength",
+      "cssVar": "--cl-checkbox-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "checkbox.material-strength",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-radius",
+      "cssVar": "--cl-checkbox-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.radius",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-shadow-blur",
+      "cssVar": "--cl-checkbox-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.shadow-blur",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-shadow-color",
+      "cssVar": "--cl-checkbox-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.shadow-color",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-shadow-x",
+      "cssVar": "--cl-checkbox-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.shadow-x",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-shadow-y",
+      "cssVar": "--cl-checkbox-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.shadow-y",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-size",
+      "cssVar": "--cl-checkbox-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "checkbox.size",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-text",
+      "cssVar": "--cl-checkbox-text",
+      "type": "color",
+      "tier": "component",
+      "path": "checkbox.text",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-checkbox-weight",
+      "cssVar": "--cl-checkbox-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "checkbox.weight",
+      "source": "tokens/component/checkbox.json",
+      "references": [
+        "{type.weight-control}"
       ]
     },
     {
@@ -3940,6 +4523,28 @@
       "references": []
     },
     {
+      "name": "cl-critical-background",
+      "cssVar": "--cl-critical-background",
+      "type": "color",
+      "tier": "semantic",
+      "path": "critical.background",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.crimson.accent.base}"
+      ]
+    },
+    {
+      "name": "cl-critical-text",
+      "cssVar": "--cl-critical-text",
+      "type": "color",
+      "tier": "semantic",
+      "path": "critical.text",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.crimson.text.on-accent}"
+      ]
+    },
+    {
       "name": "cl-depth-blur",
       "cssVar": "--cl-depth-blur",
       "type": "dimension",
@@ -7215,6 +7820,237 @@
       ]
     },
     {
+      "name": "cl-list-accent",
+      "cssVar": "--cl-list-accent",
+      "type": "color",
+      "tier": "component",
+      "path": "list.accent",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{accent.base}"
+      ]
+    },
+    {
+      "name": "cl-list-accent-text",
+      "cssVar": "--cl-list-accent-text",
+      "type": "color",
+      "tier": "component",
+      "path": "list.accent-text",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{text.on-accent}"
+      ]
+    },
+    {
+      "name": "cl-list-background",
+      "cssVar": "--cl-list-background",
+      "type": "color",
+      "tier": "component",
+      "path": "list.background",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-list-edge",
+      "cssVar": "--cl-list-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.edge",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-list-edge-dark",
+      "cssVar": "--cl-list-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "list.edge-dark",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-list-edge-light",
+      "cssVar": "--cl-list-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "list.edge-light",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-list-focus",
+      "cssVar": "--cl-list-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "list.focus",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-list-focus-width",
+      "cssVar": "--cl-list-focus-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.focus-width",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-list-line",
+      "cssVar": "--cl-list-line",
+      "type": "color",
+      "tier": "component",
+      "path": "list.line",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-list-line-width",
+      "cssVar": "--cl-list-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.line-width",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-list-material-strength",
+      "cssVar": "--cl-list-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "list.material-strength",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-list-padding-block",
+      "cssVar": "--cl-list-padding-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.padding-block",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-list-padding-inline",
+      "cssVar": "--cl-list-padding-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.padding-inline",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-list-radius",
+      "cssVar": "--cl-list-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.radius",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-list-shadow-blur",
+      "cssVar": "--cl-list-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.shadow-blur",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-list-shadow-color",
+      "cssVar": "--cl-list-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "list.shadow-color",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-list-shadow-x",
+      "cssVar": "--cl-list-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.shadow-x",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-list-shadow-y",
+      "cssVar": "--cl-list-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.shadow-y",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-list-size",
+      "cssVar": "--cl-list-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "list.size",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-list-text",
+      "cssVar": "--cl-list-text",
+      "type": "color",
+      "tier": "component",
+      "path": "list.text",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-list-weight",
+      "cssVar": "--cl-list-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "list.weight",
+      "source": "tokens/component/list.json",
+      "references": [
+        "{type.weight-control}"
+      ]
+    },
+    {
       "name": "cl-material-blur",
       "cssVar": "--cl-material-blur",
       "type": "dimension",
@@ -7286,6 +8122,281 @@
       "path": "measure.wheel-outer",
       "source": "tokens/primitive/size.json",
       "references": []
+    },
+    {
+      "name": "cl-notice-background",
+      "cssVar": "--cl-notice-background",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.background",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-notice-caution-background",
+      "cssVar": "--cl-notice-caution-background",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.caution-background",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{caution.background}"
+      ]
+    },
+    {
+      "name": "cl-notice-caution-text",
+      "cssVar": "--cl-notice-caution-text",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.caution-text",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{caution.text}"
+      ]
+    },
+    {
+      "name": "cl-notice-critical-background",
+      "cssVar": "--cl-notice-critical-background",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.critical-background",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{critical.background}"
+      ]
+    },
+    {
+      "name": "cl-notice-critical-text",
+      "cssVar": "--cl-notice-critical-text",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.critical-text",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{critical.text}"
+      ]
+    },
+    {
+      "name": "cl-notice-edge",
+      "cssVar": "--cl-notice-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.edge",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-notice-edge-dark",
+      "cssVar": "--cl-notice-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.edge-dark",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-notice-edge-light",
+      "cssVar": "--cl-notice-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.edge-light",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-notice-info-background",
+      "cssVar": "--cl-notice-info-background",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.info-background",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-notice-info-text",
+      "cssVar": "--cl-notice-info-text",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.info-text",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-notice-line",
+      "cssVar": "--cl-notice-line",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.line",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-notice-line-width",
+      "cssVar": "--cl-notice-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.line-width",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-notice-material-strength",
+      "cssVar": "--cl-notice-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "notice.material-strength",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-notice-padding-block",
+      "cssVar": "--cl-notice-padding-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.padding-block",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-notice-padding-inline",
+      "cssVar": "--cl-notice-padding-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.padding-inline",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-notice-positive-background",
+      "cssVar": "--cl-notice-positive-background",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.positive-background",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{positive.background}"
+      ]
+    },
+    {
+      "name": "cl-notice-positive-text",
+      "cssVar": "--cl-notice-positive-text",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.positive-text",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{positive.text}"
+      ]
+    },
+    {
+      "name": "cl-notice-radius",
+      "cssVar": "--cl-notice-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.radius",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-notice-shadow-blur",
+      "cssVar": "--cl-notice-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.shadow-blur",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-notice-shadow-color",
+      "cssVar": "--cl-notice-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.shadow-color",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-notice-shadow-x",
+      "cssVar": "--cl-notice-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.shadow-x",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-notice-shadow-y",
+      "cssVar": "--cl-notice-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.shadow-y",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-notice-size",
+      "cssVar": "--cl-notice-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "notice.size",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-notice-text",
+      "cssVar": "--cl-notice-text",
+      "type": "color",
+      "tier": "component",
+      "path": "notice.text",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-notice-weight",
+      "cssVar": "--cl-notice-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "notice.weight",
+      "source": "tokens/component/notice.json",
+      "references": [
+        "{type.weight-control}"
+      ]
     },
     {
       "name": "cl-offset-lg",
@@ -9229,6 +10340,28 @@
       ]
     },
     {
+      "name": "cl-positive-background",
+      "cssVar": "--cl-positive-background",
+      "type": "color",
+      "tier": "semantic",
+      "path": "positive.background",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.emerald.accent.base}"
+      ]
+    },
+    {
+      "name": "cl-positive-text",
+      "cssVar": "--cl-positive-text",
+      "type": "color",
+      "tier": "semantic",
+      "path": "positive.text",
+      "source": "tokens/semantic/feedback.json",
+      "references": [
+        "{palette.emerald.text.on-accent}"
+      ]
+    },
+    {
       "name": "cl-radius-full",
       "cssVar": "--cl-radius-full",
       "type": "dimension",
@@ -9489,6 +10622,226 @@
       "source": "tokens/component/region.json",
       "references": [
         "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-background",
+      "cssVar": "--cl-secret-field-background",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.background",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-disabled-strength",
+      "cssVar": "--cl-secret-field-disabled-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "secret-field.disabled-strength",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{strength.disabled}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-edge",
+      "cssVar": "--cl-secret-field-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.edge",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-edge-dark",
+      "cssVar": "--cl-secret-field-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.edge-dark",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-edge-light",
+      "cssVar": "--cl-secret-field-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.edge-light",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-focus",
+      "cssVar": "--cl-secret-field-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.focus",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-focus-width",
+      "cssVar": "--cl-secret-field-focus-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.focus-width",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-line",
+      "cssVar": "--cl-secret-field-line",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.line",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-line-width",
+      "cssVar": "--cl-secret-field-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.line-width",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-material-strength",
+      "cssVar": "--cl-secret-field-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "secret-field.material-strength",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-padding-block",
+      "cssVar": "--cl-secret-field-padding-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.padding-block",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-padding-inline",
+      "cssVar": "--cl-secret-field-padding-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.padding-inline",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-radius",
+      "cssVar": "--cl-secret-field-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.radius",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-shadow-blur",
+      "cssVar": "--cl-secret-field-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.shadow-blur",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-shadow-color",
+      "cssVar": "--cl-secret-field-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.shadow-color",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-shadow-x",
+      "cssVar": "--cl-secret-field-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.shadow-x",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-shadow-y",
+      "cssVar": "--cl-secret-field-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.shadow-y",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-size",
+      "cssVar": "--cl-secret-field-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "secret-field.size",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-text",
+      "cssVar": "--cl-secret-field-text",
+      "type": "color",
+      "tier": "component",
+      "path": "secret-field.text",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-secret-field-weight",
+      "cssVar": "--cl-secret-field-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "secret-field.weight",
+      "source": "tokens/component/secret-field.json",
+      "references": [
+        "{type.weight-control}"
       ]
     },
     {
@@ -10113,6 +11466,281 @@
       ]
     },
     {
+      "name": "cl-switch-accent",
+      "cssVar": "--cl-switch-accent",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.accent",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{accent.base}"
+      ]
+    },
+    {
+      "name": "cl-switch-accent-text",
+      "cssVar": "--cl-switch-accent-text",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.accent-text",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{text.on-accent}"
+      ]
+    },
+    {
+      "name": "cl-switch-background",
+      "cssVar": "--cl-switch-background",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.background",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-switch-control-height",
+      "cssVar": "--cl-switch-control-height",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.control-height",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{size.8}"
+      ]
+    },
+    {
+      "name": "cl-switch-disabled-strength",
+      "cssVar": "--cl-switch-disabled-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "switch.disabled-strength",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{strength.disabled}"
+      ]
+    },
+    {
+      "name": "cl-switch-edge",
+      "cssVar": "--cl-switch-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.edge",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-switch-edge-dark",
+      "cssVar": "--cl-switch-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.edge-dark",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-switch-edge-light",
+      "cssVar": "--cl-switch-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.edge-light",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-switch-focus",
+      "cssVar": "--cl-switch-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.focus",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-switch-focus-width",
+      "cssVar": "--cl-switch-focus-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.focus-width",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-switch-line",
+      "cssVar": "--cl-switch-line",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.line",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-switch-line-width",
+      "cssVar": "--cl-switch-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.line-width",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-switch-material-strength",
+      "cssVar": "--cl-switch-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "switch.material-strength",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-switch-radius",
+      "cssVar": "--cl-switch-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.radius",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-switch-shadow-blur",
+      "cssVar": "--cl-switch-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.shadow-blur",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-switch-shadow-color",
+      "cssVar": "--cl-switch-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.shadow-color",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-switch-shadow-x",
+      "cssVar": "--cl-switch-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.shadow-x",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-switch-shadow-y",
+      "cssVar": "--cl-switch-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.shadow-y",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-switch-size",
+      "cssVar": "--cl-switch-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.size",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-switch-text",
+      "cssVar": "--cl-switch-text",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.text",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-switch-thumb-color",
+      "cssVar": "--cl-switch-thumb-color",
+      "type": "color",
+      "tier": "component",
+      "path": "switch.thumb-color",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-switch-thumb-radius",
+      "cssVar": "--cl-switch-thumb-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.thumb-radius",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-switch-thumb-size",
+      "cssVar": "--cl-switch-thumb-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.thumb-size",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{size.4}"
+      ]
+    },
+    {
+      "name": "cl-switch-track-width",
+      "cssVar": "--cl-switch-track-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "switch.track-width",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{size.10}"
+      ]
+    },
+    {
+      "name": "cl-switch-weight",
+      "cssVar": "--cl-switch-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "switch.weight",
+      "source": "tokens/component/switch.json",
+      "references": [
+        "{type.weight-control}"
+      ]
+    },
+    {
       "name": "cl-table-background",
       "cssVar": "--cl-table-background",
       "type": "color",
@@ -10363,6 +11991,248 @@
       "source": "tokens/component/table.json",
       "references": [
         "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-text-area-background",
+      "cssVar": "--cl-text-area-background",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.background",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{surface.raised}"
+      ]
+    },
+    {
+      "name": "cl-text-area-disabled-strength",
+      "cssVar": "--cl-text-area-disabled-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "text-area.disabled-strength",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{strength.disabled}"
+      ]
+    },
+    {
+      "name": "cl-text-area-edge",
+      "cssVar": "--cl-text-area-edge",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.edge",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{material.edge}"
+      ]
+    },
+    {
+      "name": "cl-text-area-edge-dark",
+      "cssVar": "--cl-text-area-edge-dark",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.edge-dark",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{material.edge-dark}"
+      ]
+    },
+    {
+      "name": "cl-text-area-edge-light",
+      "cssVar": "--cl-text-area-edge-light",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.edge-light",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{material.edge-light}"
+      ]
+    },
+    {
+      "name": "cl-text-area-focus",
+      "cssVar": "--cl-text-area-focus",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.focus",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{focus.color}"
+      ]
+    },
+    {
+      "name": "cl-text-area-focus-width",
+      "cssVar": "--cl-text-area-focus-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.focus-width",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{stroke.thick}"
+      ]
+    },
+    {
+      "name": "cl-text-area-height-short",
+      "cssVar": "--cl-text-area-height-short",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.height-short",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{size.20}"
+      ]
+    },
+    {
+      "name": "cl-text-area-height-tall",
+      "cssVar": "--cl-text-area-height-tall",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.height-tall",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{size.56}"
+      ]
+    },
+    {
+      "name": "cl-text-area-line",
+      "cssVar": "--cl-text-area-line",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.line",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{line.subtle}"
+      ]
+    },
+    {
+      "name": "cl-text-area-line-width",
+      "cssVar": "--cl-text-area-line-width",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.line-width",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{shape.line}"
+      ]
+    },
+    {
+      "name": "cl-text-area-material-strength",
+      "cssVar": "--cl-text-area-material-strength",
+      "type": "number",
+      "tier": "component",
+      "path": "text-area.material-strength",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{material.strength}"
+      ]
+    },
+    {
+      "name": "cl-text-area-padding-block",
+      "cssVar": "--cl-text-area-padding-block",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.padding-block",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{size.2}"
+      ]
+    },
+    {
+      "name": "cl-text-area-padding-inline",
+      "cssVar": "--cl-text-area-padding-inline",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.padding-inline",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{size.3}"
+      ]
+    },
+    {
+      "name": "cl-text-area-radius",
+      "cssVar": "--cl-text-area-radius",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.radius",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{shape.corner-control}"
+      ]
+    },
+    {
+      "name": "cl-text-area-shadow-blur",
+      "cssVar": "--cl-text-area-shadow-blur",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.shadow-blur",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{depth.blur}"
+      ]
+    },
+    {
+      "name": "cl-text-area-shadow-color",
+      "cssVar": "--cl-text-area-shadow-color",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.shadow-color",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{depth.color}"
+      ]
+    },
+    {
+      "name": "cl-text-area-shadow-x",
+      "cssVar": "--cl-text-area-shadow-x",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.shadow-x",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{depth.offset-x}"
+      ]
+    },
+    {
+      "name": "cl-text-area-shadow-y",
+      "cssVar": "--cl-text-area-shadow-y",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.shadow-y",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{depth.offset-y}"
+      ]
+    },
+    {
+      "name": "cl-text-area-size",
+      "cssVar": "--cl-text-area-size",
+      "type": "dimension",
+      "tier": "component",
+      "path": "text-area.size",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{font-size.sm}"
+      ]
+    },
+    {
+      "name": "cl-text-area-text",
+      "cssVar": "--cl-text-area-text",
+      "type": "color",
+      "tier": "component",
+      "path": "text-area.text",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{text.primary}"
+      ]
+    },
+    {
+      "name": "cl-text-area-weight",
+      "cssVar": "--cl-text-area-weight",
+      "type": "fontWeight",
+      "tier": "component",
+      "path": "text-area.weight",
+      "source": "tokens/component/text-area.json",
+      "references": [
+        "{type.weight-control}"
       ]
     },
     {

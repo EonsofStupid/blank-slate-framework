@@ -1,6 +1,21 @@
 {
   "component": "hue-preview",
-  "bindable": ["hue-preview.swatch.color"],
+  "bindable": [
+    "hue-preview.swatch.color",
+    "hue-preview.step.25",
+    "hue-preview.step.50",
+    "hue-preview.step.100",
+    "hue-preview.step.200",
+    "hue-preview.step.300",
+    "hue-preview.step.400",
+    "hue-preview.step.500",
+    "hue-preview.step.600",
+    "hue-preview.step.700",
+    "hue-preview.step.800",
+    "hue-preview.step.900",
+    "hue-preview.step.950",
+    "hue-preview.step.975"
+  ],
   "parts": {
     "root": {},
     "swatch": {

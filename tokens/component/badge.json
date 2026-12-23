@@ -1,0 +1,104 @@
+{
+  "badge": {
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "padding-block": {
+      "$type": "dimension",
+      "$value": "{size.2}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "caution-background": {
+      "$type": "color",
+      "$value": "{caution.background}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "positive-background": {
+      "$type": "color",
+      "$value": "{positive.background}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "neutral-background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "accent-background": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "positive-text": {
+      "$type": "color",
+      "$value": "{positive.text}"
+    },
+    "padding-inline": {
+      "$type": "dimension",
+      "$value": "{size.3}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "caution-text": {
+      "$type": "color",
+      "$value": "{caution.text}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    },
+    "neutral-text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    }
+  }
+}

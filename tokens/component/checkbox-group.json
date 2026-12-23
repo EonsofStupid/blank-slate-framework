@@ -1,0 +1,20 @@
+{
+  "checkbox-group": {
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    }
+  }
+}

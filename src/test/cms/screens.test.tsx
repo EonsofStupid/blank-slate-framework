@@ -91,15 +91,17 @@ describe("the post editor", () => {
     fireEvent.change(screen.getByRole("textbox", { name: "Subtitle" }), {
       target: { value: "When to launch" },
     });
-    fireEvent.click(screen.getByRole("button", { name: "Outdoors" }));
-    fireEvent.click(screen.getByRole("button", { name: "Weekend" }));
-    fireEvent.click(screen.getByRole("button", { name: "Weekend (chosen)" }));
+    fireEvent.click(screen.getByRole("switch", { name: "Show in top stories" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Outdoors" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Weekend" }));
+    fireEvent.click(screen.getByRole("checkbox", { name: "Weekend" }));
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     const outdoors = data.categories.find((choice) => choice.name === "Outdoors");
     expect(onSave).toHaveBeenCalledWith({
       ...data.draft,
       id: "an-id",
       title: "Tide tables for June",
+      featured: true,
       body: "High water at six.",
       fields: { subtitle: "When to launch" },
       termIds: [outdoors?.id],

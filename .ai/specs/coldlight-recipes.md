@@ -87,3 +87,7 @@ An element's `style` prop is given `clStyle(...)` and nothing else. `clStyle` ac
 | The resolver is pure and refuses unknown names                  | [`src/test/coldlight/resolver.test.ts`](../../src/test/coldlight/resolver.test.ts)                 |
 | Every component passes the UI contract and sets no color inline | [`src/test/coldlight/components.test.tsx`](../../src/test/coldlight/components.test.tsx)           |
 | A `style` prop carries variables only                           | `style/inline-style`; [`fitness-style.test.ts`](../../src/test/devtools/fitness-style.test.ts)     |
+
+## Completeness
+
+RF302 checks unused component tokens; RF303 checks state vocabulary. `layout?: string[]` names tokens consumed by geometry code. Rendered parts, variants, states and exact props axes are checked separately: [kind completeness](coldlight-completeness.md).

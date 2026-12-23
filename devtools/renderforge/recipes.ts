@@ -9,6 +9,19 @@ import { HEADER } from "./formats.ts";
 import { formatViolations, type Violation } from "./rules.ts";
 import { tierOf } from "./validate.ts";
 
+/** States supplied by the behaviour adapters; rendered interaction tests prove their use. */
+export const BEHAVIOUR_STATES: readonly string[] = [
+  "hovered",
+  "pressed",
+  "focused",
+  "focus-visible",
+  "disabled",
+  "selected",
+  "indeterminate",
+  "invalid",
+  "current",
+];
+
 const NAME = /^[a-z][a-z0-9]*(-[a-z0-9]+)*$/;
 const REFERENCE = /^\{([a-z0-9.-]+)\}$/;
 const CALL = /^([a-z]+)\((.*)\)$/;
@@ -56,6 +69,7 @@ export const Recipe = type({
   component: NAME,
   "presets?": { "[string]": { "[string]": "string" } },
   "bindable?": "string[]",
+  "layout?": "string[]",
   parts: { "[string]": Part },
 });
 export type Recipe = typeof Recipe.infer;
@@ -78,7 +92,7 @@ export interface LoadedRecipe {
 
 class Collector {
   readonly violations: Violation[] = [];
-  add(rule: "RF300" | "RF301", path: string, file: string) {
+  add(rule: "RF300" | "RF301" | "RF302" | "RF303", path: string, file: string) {
     this.violations.push({ rule, path, file });
   }
   finish() {
@@ -157,6 +171,20 @@ export function componentRulesFormat({
   for (const { file, recipe } of recipes) {
     const { component } = recipe;
     const tokens = componentTokens(dictionary, component);
+    const used = new Set(
+      [...JSON.stringify(recipe.parts).matchAll(/\{([a-z0-9.-]+)\}/g)].map((match) => match[1]),
+    );
+    for (const path of [...(recipe.bindable ?? []), ...(recipe.layout ?? [])]) {
+      if (!tokens.some((token) => token.path.join(".") === path))
+        problems.add(
+          "RF301",
+          `${component}.${(recipe.bindable ?? []).includes(path) ? "bindable" : "layout"}.${path}`,
+          file,
+        );
+      used.add(path);
+    }
+    for (const token of tokens)
+      if (!used.has(token.path.join("."))) problems.add("RF302", token.path.join("."), file);
     const vars = new Map(tokens.map((token) => [token.path.join("."), token.name]));
     const declare = (declarations: Record<string, string> | undefined, path: string) =>
       Object.entries(declarations ?? {}).flatMap(([property, value]) => {
@@ -166,6 +194,7 @@ export function componentRulesFormat({
       });
     const stateOf = (state: string, path: string) => {
       if (!NAME.test(state)) problems.add("RF301", path, file);
+      if (!BEHAVIOUR_STATES.includes(state)) problems.add("RF303", path, file);
       return `[data-${state}]`;
     };
 
@@ -320,6 +349,13 @@ export function kindsFormat({ options }: { options: { recipes?: string } }): str
       2,
     )} as const;`,
     "",
+    ...recipes.map(
+      ({ recipe }) =>
+        `export type ${recipe.component
+          .split("-")
+          .map((word) => word[0]?.toUpperCase() + word.slice(1))
+          .join("")}Axes = KindShapes[${JSON.stringify(recipe.component)}]["axes"];`,
+    ),
     "export type KindName = keyof KindShapes;",
     'export type PartOf<K extends KindName> = KindShapes[K]["part"];',
     'export type PresetOf<K extends KindName> = KindShapes[K]["preset"];',

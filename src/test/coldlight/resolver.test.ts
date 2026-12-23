@@ -4,6 +4,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
+import { RECIPES } from "@/lib/coldlight/generated/recipes";
 import { clStyle } from "@/lib/coldlight/primitives";
 import { type Kind, ResolveError, renderForge } from "@/lib/coldlight/resolver";
 
@@ -92,7 +93,10 @@ describe("resolver: renderForge", () => {
   });
 
   it.each([
-    [{ kind: "nope" as Kind }, /Unknown kind "nope"\. Valid kinds: button, card, color-wheel, /],
+    [
+      { kind: "nope" as Kind },
+      `Unknown kind "nope". Valid kinds: ${Object.keys(RECIPES).join(", ")}.`,
+    ],
     [
       { kind: "button", preset: "loud" },
       /Unknown preset "loud" for button\. Valid names: neutral, accent\./,

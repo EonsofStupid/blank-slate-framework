@@ -49,3 +49,7 @@ A **unit** is one primitive, component, pattern or template: a folder with a fix
 - [File layout when extracted](coldlight-layout.md)
 - [Scope and enforcement](scope-and-enforcement.md)
 - [Retired terms](retired-terms.md)
+
+## Library batch one
+
+TextArea: multiline input. SecretField: password input with reveal. Switch: yes/no toggle. Checkbox: one choice. CheckboxGroup: related choices. Badge: compact status. Notice: announced feedback. List: semantic rows, or single-select listbox when selection is supplied. [Decision 0034](../decisions/0034-library-batch-one.md).

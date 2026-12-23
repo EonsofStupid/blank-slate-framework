@@ -3,6 +3,31 @@ export type TokenName =
   | "cl-accent-base"
   | "cl-accent-hover"
   | "cl-accent-pressed"
+  | "cl-badge-accent-background"
+  | "cl-badge-accent-text"
+  | "cl-badge-background"
+  | "cl-badge-caution-background"
+  | "cl-badge-caution-text"
+  | "cl-badge-edge"
+  | "cl-badge-edge-dark"
+  | "cl-badge-edge-light"
+  | "cl-badge-line"
+  | "cl-badge-line-width"
+  | "cl-badge-material-strength"
+  | "cl-badge-neutral-background"
+  | "cl-badge-neutral-text"
+  | "cl-badge-padding-block"
+  | "cl-badge-padding-inline"
+  | "cl-badge-positive-background"
+  | "cl-badge-positive-text"
+  | "cl-badge-radius"
+  | "cl-badge-shadow-blur"
+  | "cl-badge-shadow-color"
+  | "cl-badge-shadow-x"
+  | "cl-badge-shadow-y"
+  | "cl-badge-size"
+  | "cl-badge-text"
+  | "cl-badge-weight"
   | "cl-blur-glass"
   | "cl-blur-glow"
   | "cl-blur-none"
@@ -50,6 +75,34 @@ export type TokenName =
   | "cl-card-shadow-x"
   | "cl-card-shadow-y"
   | "cl-card-text"
+  | "cl-caution-background"
+  | "cl-caution-text"
+  | "cl-checkbox-accent"
+  | "cl-checkbox-accent-text"
+  | "cl-checkbox-background"
+  | "cl-checkbox-control-height"
+  | "cl-checkbox-control-width"
+  | "cl-checkbox-disabled-strength"
+  | "cl-checkbox-edge"
+  | "cl-checkbox-edge-dark"
+  | "cl-checkbox-edge-light"
+  | "cl-checkbox-focus"
+  | "cl-checkbox-focus-width"
+  | "cl-checkbox-group-disabled-strength"
+  | "cl-checkbox-group-focus"
+  | "cl-checkbox-group-size"
+  | "cl-checkbox-group-text"
+  | "cl-checkbox-line"
+  | "cl-checkbox-line-width"
+  | "cl-checkbox-material-strength"
+  | "cl-checkbox-radius"
+  | "cl-checkbox-shadow-blur"
+  | "cl-checkbox-shadow-color"
+  | "cl-checkbox-shadow-x"
+  | "cl-checkbox-shadow-y"
+  | "cl-checkbox-size"
+  | "cl-checkbox-text"
+  | "cl-checkbox-weight"
   | "cl-color-amber-100"
   | "cl-color-amber-200"
   | "cl-color-amber-25"
@@ -425,6 +478,8 @@ export type TokenName =
   | "cl-color-wheel-thumb-size"
   | "cl-color-wheel-track-background"
   | "cl-color-white"
+  | "cl-critical-background"
+  | "cl-critical-text"
   | "cl-depth-blur"
   | "cl-depth-color"
   | "cl-depth-offset-x"
@@ -772,6 +827,27 @@ export type TokenName =
   | "cl-link-padding-inline"
   | "cl-link-radius"
   | "cl-link-weight"
+  | "cl-list-accent"
+  | "cl-list-accent-text"
+  | "cl-list-background"
+  | "cl-list-edge"
+  | "cl-list-edge-dark"
+  | "cl-list-edge-light"
+  | "cl-list-focus"
+  | "cl-list-focus-width"
+  | "cl-list-line"
+  | "cl-list-line-width"
+  | "cl-list-material-strength"
+  | "cl-list-padding-block"
+  | "cl-list-padding-inline"
+  | "cl-list-radius"
+  | "cl-list-shadow-blur"
+  | "cl-list-shadow-color"
+  | "cl-list-shadow-x"
+  | "cl-list-shadow-y"
+  | "cl-list-size"
+  | "cl-list-text"
+  | "cl-list-weight"
   | "cl-material-blur"
   | "cl-material-edge"
   | "cl-material-edge-dark"
@@ -779,6 +855,31 @@ export type TokenName =
   | "cl-material-strength"
   | "cl-measure-wheel-inner"
   | "cl-measure-wheel-outer"
+  | "cl-notice-background"
+  | "cl-notice-caution-background"
+  | "cl-notice-caution-text"
+  | "cl-notice-critical-background"
+  | "cl-notice-critical-text"
+  | "cl-notice-edge"
+  | "cl-notice-edge-dark"
+  | "cl-notice-edge-light"
+  | "cl-notice-info-background"
+  | "cl-notice-info-text"
+  | "cl-notice-line"
+  | "cl-notice-line-width"
+  | "cl-notice-material-strength"
+  | "cl-notice-padding-block"
+  | "cl-notice-padding-inline"
+  | "cl-notice-positive-background"
+  | "cl-notice-positive-text"
+  | "cl-notice-radius"
+  | "cl-notice-shadow-blur"
+  | "cl-notice-shadow-color"
+  | "cl-notice-shadow-x"
+  | "cl-notice-shadow-y"
+  | "cl-notice-size"
+  | "cl-notice-text"
+  | "cl-notice-weight"
   | "cl-offset-lg"
   | "cl-offset-none"
   | "cl-offset-sm"
@@ -956,6 +1057,8 @@ export type TokenName =
   | "cl-palette-violet-focus-color"
   | "cl-palette-violet-glow-color"
   | "cl-palette-violet-text-on-accent"
+  | "cl-positive-background"
+  | "cl-positive-text"
   | "cl-radius-full"
   | "cl-radius-lg"
   | "cl-radius-md"
@@ -981,6 +1084,26 @@ export type TokenName =
   | "cl-region-shadow-color"
   | "cl-region-shadow-x"
   | "cl-region-shadow-y"
+  | "cl-secret-field-background"
+  | "cl-secret-field-disabled-strength"
+  | "cl-secret-field-edge"
+  | "cl-secret-field-edge-dark"
+  | "cl-secret-field-edge-light"
+  | "cl-secret-field-focus"
+  | "cl-secret-field-focus-width"
+  | "cl-secret-field-line"
+  | "cl-secret-field-line-width"
+  | "cl-secret-field-material-strength"
+  | "cl-secret-field-padding-block"
+  | "cl-secret-field-padding-inline"
+  | "cl-secret-field-radius"
+  | "cl-secret-field-shadow-blur"
+  | "cl-secret-field-shadow-color"
+  | "cl-secret-field-shadow-x"
+  | "cl-secret-field-shadow-y"
+  | "cl-secret-field-size"
+  | "cl-secret-field-text"
+  | "cl-secret-field-weight"
   | "cl-select-background"
   | "cl-select-edge"
   | "cl-select-edge-dark"
@@ -1042,6 +1165,31 @@ export type TokenName =
   | "cl-surface-page"
   | "cl-surface-raised"
   | "cl-surface-sunken"
+  | "cl-switch-accent"
+  | "cl-switch-accent-text"
+  | "cl-switch-background"
+  | "cl-switch-control-height"
+  | "cl-switch-disabled-strength"
+  | "cl-switch-edge"
+  | "cl-switch-edge-dark"
+  | "cl-switch-edge-light"
+  | "cl-switch-focus"
+  | "cl-switch-focus-width"
+  | "cl-switch-line"
+  | "cl-switch-line-width"
+  | "cl-switch-material-strength"
+  | "cl-switch-radius"
+  | "cl-switch-shadow-blur"
+  | "cl-switch-shadow-color"
+  | "cl-switch-shadow-x"
+  | "cl-switch-shadow-y"
+  | "cl-switch-size"
+  | "cl-switch-text"
+  | "cl-switch-thumb-color"
+  | "cl-switch-thumb-radius"
+  | "cl-switch-thumb-size"
+  | "cl-switch-track-width"
+  | "cl-switch-weight"
   | "cl-table-background"
   | "cl-table-cell-padding-block"
   | "cl-table-cell-padding-inline"
@@ -1065,6 +1213,28 @@ export type TokenName =
   | "cl-table-shadow-y"
   | "cl-table-size"
   | "cl-table-text"
+  | "cl-text-area-background"
+  | "cl-text-area-disabled-strength"
+  | "cl-text-area-edge"
+  | "cl-text-area-edge-dark"
+  | "cl-text-area-edge-light"
+  | "cl-text-area-focus"
+  | "cl-text-area-focus-width"
+  | "cl-text-area-height-short"
+  | "cl-text-area-height-tall"
+  | "cl-text-area-line"
+  | "cl-text-area-line-width"
+  | "cl-text-area-material-strength"
+  | "cl-text-area-padding-block"
+  | "cl-text-area-padding-inline"
+  | "cl-text-area-radius"
+  | "cl-text-area-shadow-blur"
+  | "cl-text-area-shadow-color"
+  | "cl-text-area-shadow-x"
+  | "cl-text-area-shadow-y"
+  | "cl-text-area-size"
+  | "cl-text-area-text"
+  | "cl-text-area-weight"
   | "cl-text-block-body-size"
   | "cl-text-block-bold"
   | "cl-text-block-caption-size"
@@ -1112,6 +1282,31 @@ export const TOKEN_NAMES = [
   "cl-accent-base",
   "cl-accent-hover",
   "cl-accent-pressed",
+  "cl-badge-accent-background",
+  "cl-badge-accent-text",
+  "cl-badge-background",
+  "cl-badge-caution-background",
+  "cl-badge-caution-text",
+  "cl-badge-edge",
+  "cl-badge-edge-dark",
+  "cl-badge-edge-light",
+  "cl-badge-line",
+  "cl-badge-line-width",
+  "cl-badge-material-strength",
+  "cl-badge-neutral-background",
+  "cl-badge-neutral-text",
+  "cl-badge-padding-block",
+  "cl-badge-padding-inline",
+  "cl-badge-positive-background",
+  "cl-badge-positive-text",
+  "cl-badge-radius",
+  "cl-badge-shadow-blur",
+  "cl-badge-shadow-color",
+  "cl-badge-shadow-x",
+  "cl-badge-shadow-y",
+  "cl-badge-size",
+  "cl-badge-text",
+  "cl-badge-weight",
   "cl-blur-glass",
   "cl-blur-glow",
   "cl-blur-none",
@@ -1159,6 +1354,34 @@ export const TOKEN_NAMES = [
   "cl-card-shadow-x",
   "cl-card-shadow-y",
   "cl-card-text",
+  "cl-caution-background",
+  "cl-caution-text",
+  "cl-checkbox-accent",
+  "cl-checkbox-accent-text",
+  "cl-checkbox-background",
+  "cl-checkbox-control-height",
+  "cl-checkbox-control-width",
+  "cl-checkbox-disabled-strength",
+  "cl-checkbox-edge",
+  "cl-checkbox-edge-dark",
+  "cl-checkbox-edge-light",
+  "cl-checkbox-focus",
+  "cl-checkbox-focus-width",
+  "cl-checkbox-group-disabled-strength",
+  "cl-checkbox-group-focus",
+  "cl-checkbox-group-size",
+  "cl-checkbox-group-text",
+  "cl-checkbox-line",
+  "cl-checkbox-line-width",
+  "cl-checkbox-material-strength",
+  "cl-checkbox-radius",
+  "cl-checkbox-shadow-blur",
+  "cl-checkbox-shadow-color",
+  "cl-checkbox-shadow-x",
+  "cl-checkbox-shadow-y",
+  "cl-checkbox-size",
+  "cl-checkbox-text",
+  "cl-checkbox-weight",
   "cl-color-amber-100",
   "cl-color-amber-200",
   "cl-color-amber-25",
@@ -1534,6 +1757,8 @@ export const TOKEN_NAMES = [
   "cl-color-wheel-thumb-size",
   "cl-color-wheel-track-background",
   "cl-color-white",
+  "cl-critical-background",
+  "cl-critical-text",
   "cl-depth-blur",
   "cl-depth-color",
   "cl-depth-offset-x",
@@ -1881,6 +2106,27 @@ export const TOKEN_NAMES = [
   "cl-link-padding-inline",
   "cl-link-radius",
   "cl-link-weight",
+  "cl-list-accent",
+  "cl-list-accent-text",
+  "cl-list-background",
+  "cl-list-edge",
+  "cl-list-edge-dark",
+  "cl-list-edge-light",
+  "cl-list-focus",
+  "cl-list-focus-width",
+  "cl-list-line",
+  "cl-list-line-width",
+  "cl-list-material-strength",
+  "cl-list-padding-block",
+  "cl-list-padding-inline",
+  "cl-list-radius",
+  "cl-list-shadow-blur",
+  "cl-list-shadow-color",
+  "cl-list-shadow-x",
+  "cl-list-shadow-y",
+  "cl-list-size",
+  "cl-list-text",
+  "cl-list-weight",
   "cl-material-blur",
   "cl-material-edge",
   "cl-material-edge-dark",
@@ -1888,6 +2134,31 @@ export const TOKEN_NAMES = [
   "cl-material-strength",
   "cl-measure-wheel-inner",
   "cl-measure-wheel-outer",
+  "cl-notice-background",
+  "cl-notice-caution-background",
+  "cl-notice-caution-text",
+  "cl-notice-critical-background",
+  "cl-notice-critical-text",
+  "cl-notice-edge",
+  "cl-notice-edge-dark",
+  "cl-notice-edge-light",
+  "cl-notice-info-background",
+  "cl-notice-info-text",
+  "cl-notice-line",
+  "cl-notice-line-width",
+  "cl-notice-material-strength",
+  "cl-notice-padding-block",
+  "cl-notice-padding-inline",
+  "cl-notice-positive-background",
+  "cl-notice-positive-text",
+  "cl-notice-radius",
+  "cl-notice-shadow-blur",
+  "cl-notice-shadow-color",
+  "cl-notice-shadow-x",
+  "cl-notice-shadow-y",
+  "cl-notice-size",
+  "cl-notice-text",
+  "cl-notice-weight",
   "cl-offset-lg",
   "cl-offset-none",
   "cl-offset-sm",
@@ -2065,6 +2336,8 @@ export const TOKEN_NAMES = [
   "cl-palette-violet-focus-color",
   "cl-palette-violet-glow-color",
   "cl-palette-violet-text-on-accent",
+  "cl-positive-background",
+  "cl-positive-text",
   "cl-radius-full",
   "cl-radius-lg",
   "cl-radius-md",
@@ -2090,6 +2363,26 @@ export const TOKEN_NAMES = [
   "cl-region-shadow-color",
   "cl-region-shadow-x",
   "cl-region-shadow-y",
+  "cl-secret-field-background",
+  "cl-secret-field-disabled-strength",
+  "cl-secret-field-edge",
+  "cl-secret-field-edge-dark",
+  "cl-secret-field-edge-light",
+  "cl-secret-field-focus",
+  "cl-secret-field-focus-width",
+  "cl-secret-field-line",
+  "cl-secret-field-line-width",
+  "cl-secret-field-material-strength",
+  "cl-secret-field-padding-block",
+  "cl-secret-field-padding-inline",
+  "cl-secret-field-radius",
+  "cl-secret-field-shadow-blur",
+  "cl-secret-field-shadow-color",
+  "cl-secret-field-shadow-x",
+  "cl-secret-field-shadow-y",
+  "cl-secret-field-size",
+  "cl-secret-field-text",
+  "cl-secret-field-weight",
   "cl-select-background",
   "cl-select-edge",
   "cl-select-edge-dark",
@@ -2151,6 +2444,31 @@ export const TOKEN_NAMES = [
   "cl-surface-page",
   "cl-surface-raised",
   "cl-surface-sunken",
+  "cl-switch-accent",
+  "cl-switch-accent-text",
+  "cl-switch-background",
+  "cl-switch-control-height",
+  "cl-switch-disabled-strength",
+  "cl-switch-edge",
+  "cl-switch-edge-dark",
+  "cl-switch-edge-light",
+  "cl-switch-focus",
+  "cl-switch-focus-width",
+  "cl-switch-line",
+  "cl-switch-line-width",
+  "cl-switch-material-strength",
+  "cl-switch-radius",
+  "cl-switch-shadow-blur",
+  "cl-switch-shadow-color",
+  "cl-switch-shadow-x",
+  "cl-switch-shadow-y",
+  "cl-switch-size",
+  "cl-switch-text",
+  "cl-switch-thumb-color",
+  "cl-switch-thumb-radius",
+  "cl-switch-thumb-size",
+  "cl-switch-track-width",
+  "cl-switch-weight",
   "cl-table-background",
   "cl-table-cell-padding-block",
   "cl-table-cell-padding-inline",
@@ -2174,6 +2492,28 @@ export const TOKEN_NAMES = [
   "cl-table-shadow-y",
   "cl-table-size",
   "cl-table-text",
+  "cl-text-area-background",
+  "cl-text-area-disabled-strength",
+  "cl-text-area-edge",
+  "cl-text-area-edge-dark",
+  "cl-text-area-edge-light",
+  "cl-text-area-focus",
+  "cl-text-area-focus-width",
+  "cl-text-area-height-short",
+  "cl-text-area-height-tall",
+  "cl-text-area-line",
+  "cl-text-area-line-width",
+  "cl-text-area-material-strength",
+  "cl-text-area-padding-block",
+  "cl-text-area-padding-inline",
+  "cl-text-area-radius",
+  "cl-text-area-shadow-blur",
+  "cl-text-area-shadow-color",
+  "cl-text-area-shadow-x",
+  "cl-text-area-shadow-y",
+  "cl-text-area-size",
+  "cl-text-area-text",
+  "cl-text-area-weight",
   "cl-text-block-body-size",
   "cl-text-block-bold",
   "cl-text-block-caption-size",

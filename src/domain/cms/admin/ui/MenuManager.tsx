@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Heading, Region, Text, TextField } from "@/lib/coldlight/components";
+import { Button, Heading, List, Notice, Region, Text, TextField } from "@/lib/coldlight/components";
 import { MenuView } from "../../content";
 import { Callback } from "../schema";
 
@@ -28,26 +28,33 @@ function MenuForm({ menu, busy, onSave }: { menu: MenuView } & Pick<Props, "busy
   return (
     <Region label={menu.name}>
       <Heading level="section">{menu.name}</Heading>
-      {links.map((link, index) => (
-        <div key={link.key} className="flex w-full flex-wrap items-end gap-3">
-          <TextField
-            label={`Link ${index + 1} name`}
-            value={link.label}
-            onChange={(label) => change(link.key, { label })}
-          />
-          <TextField
-            label={`Link ${index + 1} address`}
-            value={link.url}
-            onChange={(url) => change(link.key, { url })}
-          />
-          <Button isDisabled={index === 0} onPress={() => moveUp(index)}>
-            {`Move ${link.label || "link"} up`}
-          </Button>
-          <Button onPress={() => setLinks(links.filter((one) => one.key !== link.key))}>
-            {`Remove ${link.label || "link"}`}
-          </Button>
-        </div>
-      ))}
+      <List
+        label={`${menu.name} links`}
+        items={links.map((link, index) => ({
+          id: String(link.key),
+          label: link.label || `Link ${index + 1}`,
+          body: (
+            <div key={link.key} className="flex w-full flex-wrap items-end gap-3">
+              <TextField
+                label={`Link ${index + 1} name`}
+                value={link.label}
+                onChange={(label) => change(link.key, { label })}
+              />
+              <TextField
+                label={`Link ${index + 1} address`}
+                value={link.url}
+                onChange={(url) => change(link.key, { url })}
+              />
+              <Button isDisabled={index === 0} onPress={() => moveUp(index)}>
+                {`Move ${link.label || "link"} up`}
+              </Button>
+              <Button onPress={() => setLinks(links.filter((one) => one.key !== link.key))}>
+                {`Remove ${link.label || "link"}`}
+              </Button>
+            </div>
+          ),
+        }))}
+      />
       <div className="flex flex-wrap gap-3">
         <Button
           onPress={() => {
@@ -82,9 +89,11 @@ export const MenuManager = defineUi({
       {menus.map((menu) => (
         <MenuForm key={menu.slug} menu={menu} busy={busy} onSave={onSave} />
       ))}
-      <Text level="label" tone="warning" live>
-        {message}
-      </Text>
+      {message ? (
+        <Notice title="Update" tone="info">
+          {message}
+        </Notice>
+      ) : null}
     </>
   ),
   examples: [

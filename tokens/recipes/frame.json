@@ -76,5 +76,15 @@
       }
     },
     "overlay": {}
-  }
+  },
+  "layout": [
+    "frame.bar-height",
+    "frame.bottom-height",
+    "frame.layer-bar",
+    "frame.layer-overlay",
+    "frame.overlay-gap",
+    "frame.panel-width",
+    "frame.rail-width",
+    "frame.rail-width-icons"
+  ]
 }

@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Card, Heading, Region, Text, TextField } from "@/lib/coldlight/components";
+import { Button, Heading, List, Notice, Region, Text, TextField } from "@/lib/coldlight/components";
 import { Topic, type TopicDraft, TopicKind } from "../../content";
 import { Callback, TOPIC_WORDS } from "../schema";
 
@@ -26,7 +26,7 @@ function TopicCard({
   const [description, setDescription] = useState(topic.description);
   const [sure, setSure] = useState(false);
   return (
-    <Card label={topic.name}>
+    <div className="flex flex-col gap-3">
       <TextField label="Name" value={name} onChange={setName} />
       <TextField label="Description" value={description} onChange={setDescription} />
       <Text level="caption" tone="muted">
@@ -43,7 +43,7 @@ function TopicCard({
           {sure ? `Yes, delete ${topic.name}` : `Delete ${topic.name}`}
         </Button>
       </div>
-    </Card>
+    </div>
   );
 }
 
@@ -70,16 +70,21 @@ function TopicsView({ kind, topics, message, busy, onSave, onRemove }: Props) {
           {`Add ${words.one}`}
         </Button>
       </Region>
-      <Text level="label" tone="warning" live>
-        {message}
-      </Text>
-      <ul className="flex w-full flex-col gap-3">
-        {topics.map((topic) => (
-          <li key={topic.id}>
+      {message ? (
+        <Notice title="Update" tone="info">
+          {message}
+        </Notice>
+      ) : null}
+      <List
+        label={words.many}
+        items={topics.map((topic) => ({
+          id: topic.id,
+          label: topic.name,
+          body: (
             <TopicCard topic={topic} kind={kind} busy={busy} onSave={onSave} onRemove={onRemove} />
-          </li>
-        ))}
-      </ul>
+          ),
+        }))}
+      />
     </>
   );
 }

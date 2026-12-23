@@ -1,7 +1,7 @@
 import { type } from "arktype";
 import { useState } from "react";
 import { defineUi } from "@/core/contracts";
-import { Button, Heading, Region, Text, TextField } from "@/lib/coldlight/components";
+import { Button, Heading, Notice, Region, TextField } from "@/lib/coldlight/components";
 import { SiteSettings } from "../../content";
 import { Callback } from "../schema";
 
@@ -51,9 +51,11 @@ function SettingsView({ settings, message, busy, onSave }: typeof Props.infer) {
           >
             Save settings
           </Button>
-          <Text level="label" tone="warning" live>
-            {message}
-          </Text>
+          {message ? (
+            <Notice title="Update" tone="info">
+              {message}
+            </Notice>
+          ) : null}
         </div>
       </Region>
     </>

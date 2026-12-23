@@ -1,0 +1,52 @@
+{
+  "component": "list",
+  "parts": {
+    "root": {},
+    "item": {
+      "base": {
+        "background-color": "mix({list.background}, {list.material-strength})",
+        "color": "{list.text}",
+        "border-style": "solid",
+        "border-width": "{list.line-width}",
+        "border-color": "{list.line}",
+        "border-radius": "{list.radius}",
+        "padding-inline": "{list.padding-inline}",
+        "padding-block": "{list.padding-block}",
+        "font-size": "{list.size}",
+        "font-weight": "{list.weight}",
+        "box-shadow": "depth({list.edge}, {list.edge-light}, {list.edge-dark}, {list.shadow-x}, {list.shadow-y}, {list.shadow-blur}, {list.shadow-color})"
+      },
+      "states": {
+        "hovered": {
+          "border-color": "{list.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{list.focus-width}",
+          "outline-color": "{list.focus}"
+        },
+        "current": {
+          "background-color": "{list.accent}",
+          "color": "{list.accent-text}"
+        }
+      },
+      "variants": {
+        "density": {
+          "roomy": {
+            "base": {
+              "padding-block": "{list.padding-inline}"
+            }
+          },
+          "snug": {
+            "base": {
+              "padding-block": "{list.padding-block}"
+            }
+          }
+        }
+      }
+    },
+    "lead": {},
+    "body": {},
+    "trail": {}
+  }
+}

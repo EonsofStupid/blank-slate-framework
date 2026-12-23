@@ -14,4 +14,5 @@ export const examples: readonly TableProps[] = [
       { id: "fig", cells: { name: "Fig", count: 40 } },
     ],
   },
+  { label: "Empty table", columns: [{ id: "title", label: "Title" }], rows: [] },
 ];

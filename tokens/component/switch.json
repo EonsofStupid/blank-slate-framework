@@ -1,0 +1,104 @@
+{
+  "switch": {
+    "line": {
+      "$type": "color",
+      "$value": "{line.subtle}"
+    },
+    "radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "shadow-x": {
+      "$type": "dimension",
+      "$value": "{depth.offset-x}"
+    },
+    "background": {
+      "$type": "color",
+      "$value": "{surface.raised}"
+    },
+    "material-strength": {
+      "$type": "number",
+      "$value": "{material.strength}"
+    },
+    "focus-width": {
+      "$type": "dimension",
+      "$value": "{stroke.thick}"
+    },
+    "shadow-y": {
+      "$type": "dimension",
+      "$value": "{depth.offset-y}"
+    },
+    "accent": {
+      "$type": "color",
+      "$value": "{accent.base}"
+    },
+    "weight": {
+      "$type": "fontWeight",
+      "$value": "{type.weight-control}"
+    },
+    "edge": {
+      "$type": "dimension",
+      "$value": "{material.edge}"
+    },
+    "line-width": {
+      "$type": "dimension",
+      "$value": "{shape.line}"
+    },
+    "edge-light": {
+      "$type": "color",
+      "$value": "{material.edge-light}"
+    },
+    "text": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    },
+    "shadow-color": {
+      "$type": "color",
+      "$value": "{depth.color}"
+    },
+    "shadow-blur": {
+      "$type": "dimension",
+      "$value": "{depth.blur}"
+    },
+    "focus": {
+      "$type": "color",
+      "$value": "{focus.color}"
+    },
+    "edge-dark": {
+      "$type": "color",
+      "$value": "{material.edge-dark}"
+    },
+    "accent-text": {
+      "$type": "color",
+      "$value": "{text.on-accent}"
+    },
+    "size": {
+      "$type": "dimension",
+      "$value": "{font-size.sm}"
+    },
+    "disabled-strength": {
+      "$type": "number",
+      "$value": "{strength.disabled}"
+    },
+    "track-width": {
+      "$type": "dimension",
+      "$value": "{size.10}"
+    },
+    "control-height": {
+      "$type": "dimension",
+      "$value": "{size.8}"
+    },
+    "thumb-size": {
+      "$type": "dimension",
+      "$value": "{size.4}"
+    },
+    "thumb-radius": {
+      "$type": "dimension",
+      "$value": "{shape.corner-control}"
+    },
+    "thumb-color": {
+      "$type": "color",
+      "$value": "{text.primary}"
+    }
+  }
+}

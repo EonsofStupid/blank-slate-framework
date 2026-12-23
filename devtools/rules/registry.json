@@ -560,6 +560,90 @@
       },
       "remediation": "Import the boundary's entry instead (the folder the message names). If the entry does not export what you need, export it from there. Do not move the file up to make the import legal unless it truly is a boundary of its own.",
       "extend": "A folder that needs a different limit gets an entry under `structure.depth.deeper` in fitness.config.json, through a decision."
+    },
+    {
+      "id": "RF302",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "recipe-token-unused",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Read the component token in its recipe, declare it bindable or list it under layout if code reads it for geometry. Remove a token that nothing consumes.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "RF303",
+      "version": 1,
+      "source": "renderforge",
+      "scope": "tokens/recipes/**",
+      "author": "project",
+      "problem": "recipe-state-unknown",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Use a state the behaviour primitive supplies, or add and test that state in the primitive before naming it in a recipe.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "kind/part-drawn",
+      "version": 1,
+      "source": "kinds",
+      "scope": "src/lib/coldlight/**",
+      "author": "project",
+      "problem": "The kind does not satisfy part-drawn.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Make the recipe, props and rendered examples agree. Add a real interaction for each state; never force attributes in the contract test.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "kind/variant-drawn",
+      "version": 1,
+      "source": "kinds",
+      "scope": "src/lib/coldlight/**",
+      "author": "project",
+      "problem": "The kind does not satisfy variant-drawn.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Make the recipe, props and rendered examples agree. Add a real interaction for each state; never force attributes in the contract test.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "kind/state-reached",
+      "version": 1,
+      "source": "kinds",
+      "scope": "src/lib/coldlight/**",
+      "author": "project",
+      "problem": "The kind does not satisfy state-reached.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Make the recipe, props and rendered examples agree. Add a real interaction for each state; never force attributes in the contract test.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
+    },
+    {
+      "id": "kind/props-match",
+      "version": 1,
+      "source": "kinds",
+      "scope": "src/lib/coldlight/**",
+      "author": "project",
+      "problem": "The kind does not satisfy props-match.",
+      "pattern": {
+        "ref": ".ai/specs/coldlight-recipes.md#values",
+        "summary": "A recipe maps a property to a component token of the same kind. Measures and colors live in tokens/component/; the recipe holds names only."
+      },
+      "remediation": "Make the recipe, props and rendered examples agree. Add a real interaction for each state; never force attributes in the contract test.",
+      "extend": "A new keyword or function is added to devtools/renderforge/recipes.ts with a test, never typed into a recipe."
     }
   ]
 }

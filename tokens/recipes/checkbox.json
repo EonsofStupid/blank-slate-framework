@@ -1,0 +1,67 @@
+{
+  "component": "checkbox",
+  "parts": {
+    "root": {
+      "states": {
+        "selected": {},
+        "indeterminate": {},
+        "hovered": {},
+        "focus-visible": {},
+        "invalid": {},
+        "disabled": {
+          "opacity": "{checkbox.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      }
+    },
+    "box": {
+      "base": {
+        "background-color": "mix({checkbox.background}, {checkbox.material-strength})",
+        "color": "{checkbox.text}",
+        "border-style": "solid",
+        "border-width": "{checkbox.line-width}",
+        "border-color": "{checkbox.line}",
+        "border-radius": "{checkbox.radius}",
+        "padding-inline": "{checkbox.line-width}",
+        "padding-block": "{checkbox.line-width}",
+        "font-size": "{checkbox.size}",
+        "font-weight": "{checkbox.weight}",
+        "box-shadow": "depth({checkbox.edge}, {checkbox.edge-light}, {checkbox.edge-dark}, {checkbox.shadow-x}, {checkbox.shadow-y}, {checkbox.shadow-blur}, {checkbox.shadow-color})",
+        "height": "{checkbox.control-height}",
+        "width": "{checkbox.control-width}"
+      },
+      "states": {
+        "selected": {
+          "background-color": "{checkbox.accent}",
+          "color": "{checkbox.accent-text}"
+        },
+        "indeterminate": {
+          "background-color": "{checkbox.accent}",
+          "color": "{checkbox.accent-text}"
+        },
+        "hovered": {
+          "border-color": "{checkbox.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{checkbox.focus-width}",
+          "outline-color": "{checkbox.focus}"
+        },
+        "invalid": {
+          "border-color": "{checkbox.focus}"
+        }
+      }
+    },
+    "mark": {
+      "base": {
+        "color": "{checkbox.text}"
+      }
+    },
+    "label": {
+      "base": {
+        "font-size": "{checkbox.size}",
+        "color": "{checkbox.text}"
+      }
+    }
+  }
+}

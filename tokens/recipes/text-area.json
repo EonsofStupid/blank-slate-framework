@@ -1,0 +1,64 @@
+{
+  "component": "text-area",
+  "parts": {
+    "root": {},
+    "label": {
+      "base": {
+        "color": "{text-area.text}",
+        "font-size": "{text-area.size}"
+      }
+    },
+    "control": {
+      "base": {
+        "background-color": "mix({text-area.background}, {text-area.material-strength})",
+        "color": "{text-area.text}",
+        "border-style": "solid",
+        "border-width": "{text-area.line-width}",
+        "border-color": "{text-area.line}",
+        "border-radius": "{text-area.radius}",
+        "padding-inline": "{text-area.padding-inline}",
+        "padding-block": "{text-area.padding-block}",
+        "font-size": "{text-area.size}",
+        "font-weight": "{text-area.weight}",
+        "box-shadow": "depth({text-area.edge}, {text-area.edge-light}, {text-area.edge-dark}, {text-area.shadow-x}, {text-area.shadow-y}, {text-area.shadow-blur}, {text-area.shadow-color})"
+      },
+      "states": {
+        "focused": {
+          "border-color": "{text-area.focus}"
+        },
+        "focus-visible": {
+          "outline-style": "solid",
+          "outline-width": "{text-area.focus-width}",
+          "outline-color": "{text-area.focus}"
+        },
+        "invalid": {
+          "border-color": "{text-area.focus}"
+        },
+        "disabled": {
+          "opacity": "{text-area.disabled-strength}",
+          "cursor": "not-allowed"
+        }
+      },
+      "variants": {
+        "size": {
+          "short": {
+            "base": {
+              "min-height": "{text-area.height-short}"
+            }
+          },
+          "tall": {
+            "base": {
+              "min-height": "{text-area.height-tall}"
+            }
+          }
+        }
+      }
+    },
+    "note": {
+      "base": {
+        "color": "{text-area.text}",
+        "font-size": "{text-area.size}"
+      }
+    }
+  }
+}

@@ -78,3 +78,7 @@ The token build writes [`generated/kinds.ts`](../../src/lib/coldlight/generated/
 - The structure checks read text, not syntax: an import assembled at run time is not seen.
 - A test file is not checked for how it imports a unit or how deep it reaches.
 - What the frame looks like is proven by a browser run in [the Pass 7a proof](../plans/pass-7a-proof.md), not by a test in the gate.
+
+## Completeness
+
+Every part, variant and state needs rendered proof; props enumerate the recipe. Checks, layout tokens and limits: [kind completeness](coldlight-completeness.md).
