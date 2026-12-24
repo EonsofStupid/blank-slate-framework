@@ -501,6 +501,9 @@ src/
         README.md
         index.ts
       primitives/
+        announcer/
+          announcer.ts
+          index.ts
         box/
           box.tsx
           index.ts
@@ -516,15 +519,45 @@ src/
         color-wheel/
           color-wheel.tsx
           index.ts
+        control/
+          control.ts
+          index.ts
+        controllable/
+          controllable.ts
+          index.ts
+        focus/
+          focus.ts
+          index.ts
         frame-state/
           frame-state.ts
           index.ts
+        hover/
+          hover.ts
+          index.ts
+        ids/
+          ids.ts
+          index.ts
+        interaction-state/
+          index.ts
+          interaction-state.ts
+        keyboard/
+          index.ts
+          keyboard.ts
         link/
           index.ts
           link.tsx
         list/
           index.ts
           list.tsx
+        modality/
+          index.ts
+          modality.ts
+        press/
+          index.ts
+          press.ts
+        roving/
+          index.ts
+          roving.ts
         secret-field/
           index.ts
           secret-field.tsx
@@ -549,6 +582,9 @@ src/
         text-field/
           index.ts
           text-field.tsx
+        typeahead/
+          index.ts
+          typeahead.ts
         README.md
         index.ts
       resolver/
@@ -628,8 +664,10 @@ src/
       components.test.tsx
       generated.test.ts
       hue-spacing.test.ts
+      interactions.test.tsx
       kinds.test.tsx
       patterns.test.tsx
+      pointer.ts
       resolver.test.ts
     contracts/
       contracts.test.tsx
